@@ -3,13 +3,14 @@
   "tasks": [
     {
       "label": "ABRA: Commit s časovým razítkem",
+      "detail": "Vytvoří commit z připravených změn a po úspěchu spustí git push.",
       "type": "process",
       "command": "powershell.exe",
       "args": [
         "-NoProfile",
         "-NonInteractive",
         "-Command",
-        "git commit -m (Get-Date -Format 'yyyyMMdd_HHmmss'); exit $LASTEXITCODE"
+        "git commit -m (Get-Date -Format 'yyyyMMdd_HHmmss'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git push; exit $LASTEXITCODE"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
