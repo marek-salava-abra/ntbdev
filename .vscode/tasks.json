@@ -3,14 +3,14 @@
   "tasks": [
     {
       "label": "ABRA: Commit s časovým razítkem",
-      "detail": "Vytvoří commit z připravených změn a po úspěchu spustí git push.",
+      "detail": "Commitne připravené změny, nebo při prázdném stagingu změny sledovaných souborů, a spustí git push.",
       "type": "process",
       "command": "powershell.exe",
       "args": [
         "-NoProfile",
         "-NonInteractive",
         "-Command",
-        "git commit -m (Get-Date -Format 'yyyyMMdd_HHmmss'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git push; exit $LASTEXITCODE"
+        "$message = Get-Date -Format 'yyyyMMdd_HHmmss'; git diff --cached --quiet --; $stagedStatus = $LASTEXITCODE; if ($stagedStatus -eq 0) { git commit -am $message } elseif ($stagedStatus -eq 1) { git commit -m $message } else { exit $stagedStatus }; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git push; exit $LASTEXITCODE"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
