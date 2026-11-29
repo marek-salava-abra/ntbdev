@@ -5,10 +5,10 @@
     "id": "11P1000101",
     "name": "bankvyp3",
     "license_holder": "Demoverze_44936672",
-    "objversion": 8,
+    "objversion": 10,
     "description": "",
     "cryptForExport": false,
-    "usageState": 0,
+    "usageState": 2,
     "usageStateTestConnection": 3,
     "runOrder": 0
   },
@@ -17,7 +17,7 @@
       "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 8,
+      "objversion": 10,
       "posindex": 1
     }
   ]

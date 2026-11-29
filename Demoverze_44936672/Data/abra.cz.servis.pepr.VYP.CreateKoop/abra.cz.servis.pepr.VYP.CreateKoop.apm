@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "11Q1000101",
+    "name": "abra.cz.servis.pepr.VYP.CreateKoop",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 1,
+    "description": "Generování kooperací",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 5
+  },
+  "scripts": [
+    {
+      "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
+      "filename": "AG_Vyrobniprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 1
+    },
+    {
+      "scriptid": "Lib_CreateCOOP",
+      "filename": "Lib_CreateCOOP.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 2
+    },
+    {
+      "scriptid": "Lib_common",
+      "filename": "Lib_common.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 3
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "11S1000101",
+    "name": "eu.abra.rone_automaticka_fakturace",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 1,
+    "description": "Odesílání faktur hromadně a elektronicky",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 1
+    },
+    {
+      "scriptid": "Constants",
+      "filename": "Constants.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 2
+    },
+    {
+      "scriptid": "uScFuncOS",
+      "filename": "uScFuncOS.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 3
+    },
+    {
+      "scriptid": "Commons",
+      "filename": "Commons.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 4
+    },
+    {
+      "scriptid": "5XOXR1PS5OAOR0NCB1MKDXURCO",
+      "filename": "AG_UnknownAgenda_5XOXR1PS5OAOR0NCB1MKDXURCO.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 5
+    },
+    {
+      "scriptid": "EMails",
+      "filename": "EMails.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 6
+    },
+    {
+      "scriptid": "Wizard",
+      "filename": "Wizard.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 7
+    },
+    {
+      "scriptid": "Images",
+      "filename": "Images.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 8
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 1,
+      "posindex": 9
+    },
+    {
+      "scriptid": "Process",
+      "filename": "Process.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 10
+    },
+    {
+      "scriptid": "S4RQ0AMDM3DL35J301C0CX3F40",
+      "filename": "AG_Zalohovelistyvydane_S4RQ0AMDM3DL35J301C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 11
+    },
+    {
+      "scriptid": "WEN033MLM3DL35J301C0CX3F40",
+      "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
+      "scriptkind": 1,
+      "objversion": 1,
+      "posindex": 12
+    },
+    {
+      "scriptid": "KA4H2HT5GEY4VBDAWWCQS0GAMW",
+      "filename": "AG_UnknownAgenda_KA4H2HT5GEY4VBDAWWCQS0GAMW.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 13
+    },
+    {
+      "scriptid": "Reports",
+      "filename": "Reports.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 14
+    },
+    {
+      "scriptid": "uLicence",
+      "filename": "uLicence.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 15
+    }
+  ]
+}

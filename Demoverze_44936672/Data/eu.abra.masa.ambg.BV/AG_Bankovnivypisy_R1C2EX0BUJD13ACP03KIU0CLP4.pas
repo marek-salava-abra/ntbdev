@@ -9,14 +9,6 @@ begin
     mAction.Hint := 'Seřadí řádky bankovního výpisu';
     mAction.Category := 'tabList';
     mAction.OnExecute := @SortRows;
-    //nove tlacitko pro založení nového dokladu 
-    maction := Self.GetNewAction;
-    maction.showcontrol := true;
-
-
-
-
-
 end;
 
 procedure SortRows(Sender: TObject);
