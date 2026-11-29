@@ -5,7 +5,7 @@
     "id": "11U1000101",
     "name": "eu.abra.masa.exel.imports",
     "license_holder": "Demoverze_44936672",
-    "objversion": 1,
+    "objversion": 5,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,28 +17,28 @@
       "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 1,
+      "objversion": 5,
       "posindex": 1
     },
     {
       "scriptid": "MHC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Uctovyrozvrh_MHC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 1,
+      "objversion": 3,
       "posindex": 2
     },
     {
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 1,
+      "objversion": 3,
       "posindex": 3
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 1,
+      "objversion": 3,
       "posindex": 4
     }
   ]

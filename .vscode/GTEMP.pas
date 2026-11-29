@@ -1,191 +1,227 @@
-procedure GenerateIIfromOPV(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+procedure FormCreate_Hook(Self: TSiteForm);
 var
- mList, mLogs, mPrintList:TStringList;
- mSQL, mFVDocQueue_ID, mHorizontalSplitter, mTO:String;
- i:integer;
- mImportMan:TNxDocumentImportManager;
- mInputParams:TNxParameters;
- mParam:TNxParameter;
- mBO, mInvoiceBO, mTextBO:TNxCustomBusinessObject;
- mFileName, mSubject, mMailText, mInvoice_ID, mMena, mCopyTO:string;
- //email do kopie Marek.zizka a tvůrce
- //faktury FV01
- //po faktuře změna procesního stavu na VO vyfakturováno
+  mAction: TBasicAction;
 begin
-  mFVDocQueue_ID:='H100000101';
-  mList := TStringList.Create;
-  mLogs := TStringList.Create;
-  mHorizontalSplitter:=GetHorizontalSplitter(50);
-  mLogs.Add(DateTimeToStr(Now)+'  začátek');
-  mLogs.add(mHorizontalSplitter);
-  mSQL:= 'SELECT RO.ID'#13#10 +
-    'FROM ReceivedOrders RO'#13#10 +
-    'WHERE RO.DocQueue_ID = ''7RQ0000101'''#13#10 +
-    '  AND RO.PMState_ID = ''2080000101'''#13#10 +
-    '  AND RO.Revided_ID IS NULL'#13#10 +
-    '  AND RO.X_BoolForAutoInvoice=''A'''#13#10 +
-    '  AND EXISTS ('#13#10 +
-    '    SELECT 1'#13#10 +
-    '    FROM StoreDocuments2 SD2'#13#10 +
-    '    JOIN StoreDocuments SD ON SD.ID = SD2.Parent_ID'#13#10 +
-    '    WHERE SD2.Provide_ID = RO.ID'#13#10 +
-    '      AND SD.DocumentType = ''21'''#13#10 +
-    '      AND SD.DocQueue_ID IN (''1100000101'', ''U200000101'')'#13#10 +
-    '      AND SD.Finished = ''N'''#13#10 +
-    '      AND SD.IsAvailableForDelivery = ''A'''#13#10 +
-    '  )';
-  try
-    OS.sqlselect(mSQL, mList);
-    if mList.Count > 0 then begin
-      mBO:=OS.CreateObject(Class_ReceivedOrder);
-      for i:=0 to mlist.Count-1 do begin
-                      mBO.load(mList.Strings[i],nil);
-                      mLogs.add('Objednávka '+mbo.DisplayName);
-                      mTO:=mBO.GetFieldValueAsString('X_TargetEmail');
-                      mCopyTO:=mBO.GetFieldValueAsString('CreatedBy_ID.Address_ID.Email');
-                      mInputParams := TNxParameters.Create;
-                      mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
-                      mParam.AsString := mFVDocQueue_ID;
-                      mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
-                      mParam.AsString := mBO.OID;
-                      mImportMan:=NxCreateDocumentImportManager(OS,Class_ReceivedOrder, Class_IssuedInvoice);
-                      mImportMan.AddInputDocument(mBO.OID);
-                      mImportMan.LoadParams(mInputParams);
-                      mImportMan.Execute;
-                      mImportMan.OutputDocument.SetFieldValueAsString('DocQueue_ID', mFVDocQueue_ID);
-                      mImportMan.OutputDocument.SetFieldValueAsString('Firm_ID',mBO.GetFieldValueAsString('Firm_ID'));
-                      mImportMan.OutputDocument.SetFieldValueAsString('FirmOffice_ID',mBO.GetFieldValueAsString('FirmOffice_ID'));
-                      mImportMan.OutputDocument.SetFieldValueAsDateTime('VatDate$Date',Date);
-                      mImportMan.OutputDocument.SetFieldValueAsString('CreatedBy_ID','AUTO000000');
-                      mimportman.OutputDocument.save;
-                      mLogs.add(mImportMan.OutputDocument.DisplayName);
-                      mInvoice_ID:=mImportMan.OutputDocument.OID;
-                      mTextBO:=OS.CreateObject('DCHDUXZ0S3RO1DVWDVB0PD51U0');
-                      mTextBO.Load('70JB000101',nil);
-                      mSubject:=mTextBO.GetFieldValueAsString('X_Subject');
-                      mInvoiceBO:=Os.CreateObject(Class_IssuedInvoice);
-                      mInvoiceBO.Load(mInvoice_ID,nil);
-                      mMailText:=mTextBO.GetFieldValueAsString('X_Note');
-                      mPrintList:=TStringList.Create;
-                      mPrintList.Add(mInvoiceBO.OID);
-                      mFileName:=NxSearchReplace(mBO.DisplayName,'/','-',[srAll])+'.pdf';
-                      mMena:= mBO.GetFieldValueAsString('Currency_ID.Symbol');
-                      mMailText:= NxSearchReplace(mMailText, '#CISLOFAKTURY#',    mInvoiceBO.DisplayName,[srAll]);
-                      mMailText:= NxSearchReplace(mMailText, '#VARSYMBOL#',       mInvoiceBO.GetFieldValueAsString('VarSymbol'), [srAll]);
-                      mMailText:= NxSearchReplace(mMailText, '#DATUMVYSTAVENI#',  DateToStr(mInvoiceBO.GetFieldValueAsDateTime('DocDate$Date')), [srAll]);
-                      mMailText:= NxSearchReplace(mMailText, '#DATUMSPLATNOSTI#', DateToStr(mInvoiceBO.GetFieldValueAsDateTime('DueDate$Date')), [srAll]);
-                      mMailText:= NxSearchReplace(mMailText, '#CASTKA_MENA#',     NxFormatNumeric('0.00,', mInvoiceBO.GetFieldValueAsFloat('Amount')) + ' ' + mMena, [srAll]);
-                      mMailText:= NxSearchReplace(mMailText, '#NEHRAZENACASTKA#', NxFormatNumeric('0.00,', mInvoiceBO.GetFieldValueAsFloat('Amount') - mInvoiceBO.GetFieldValueAsFloat('PaidAmount')) + ' ' + mMena,[srAll]);
-                      CFxReportManager.PrintByIDs(NxCreateContext_1(mInvoiceBO),mPrintList,GetDynSource(OS,mtextbo.GetFieldValueAsString('X_Form_ID')), mtextbo.GetFieldValueAsString('X_Form_ID'),rtoFile,pekPDF,'D:\tmp',mFileName);
-                      SendInternalMail(OS, mTO,mCopyTO,'marek.zizka@simonfm.cz',
-                                       mSubject+' '+mInvoiceBO.DisplayName,mMailText,
-                                       'D:\tmp'+'\'+ mFileName ,'',mInvoiceBO.GetFieldValueAsString('Firm_ID'),
-                                       mInvoiceBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('Division_ID'),
-                                       mInvoiceBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('BusTransaction_ID'), '2300000101', mInvoice_ID);
-                      DeleteFile('D:\tmp'+mFileName);
-        mLogs.add(mHorizontalSplitter);
-      end;
-      mbo.free;
-    end;
-  finally
-   Success := True;
-   LogInfoStr := ''+nxcrlf+mlogs.Text;
-  end; 
+  mAction := Self.GetNewAction;
+  mAction.ShowControl := True;
+  mAction.ShowMenuItem := True;
+  mAction.Caption := 'Import z XML Exel';
+  mAction.Hint := 'XML';
+  mAction.Category := 'tabList';
+  mAction.OnExecute := @ImportXMLFirms;
 end;
 
-function GetDynSource (AOS : TNxCustomObjectSpace; AValue : string) : String;
-
-const
-  cSQL = 'SELECT DataSource FROM Reports WHERE ID=''%s'' ';
+function FirmXMLText(ANode: Variant; const AXPath: string): string;
 var
-  mList : TStringList;
+  mNodes, mNode: Variant;
 begin
-  mList := TStringList.Create;
-  try
-    Result:='';
-    AOS.SQLSelect(Format(cSQL, [ AValue]), mList);
-    if mList.Count > 0 then
-      Result := (mList.Strings[0]);
-  finally
-    mList.Free;
+  Result := '';
+  mNodes := ANode.selectNodes(AXPath);
+  if mNodes.Length > 0 then begin
+    mNode := mNodes.Item(0);
+    Result := mNode.text;
+    Result := Trim(Result);
   end;
 end;
 
-function GetHorizontalSplitter(aLength: Integer): string;
+function FindOrCreateDivision(AOS: TNxCustomObjectSpace; const ACode: string): string;
 var
-  i: Integer;
+  mDivision: TNxCustomBusinessObject;
 begin
-  Result := '';
-  for i := 1 to aLength do
-    Result := Result + '─';
+  if Length(ACode) > 5 then
+    RaiseException('Kód střediska je delší než 5 znaků: ' + ACode);
+
+  Result := AOS.SQLSelectFirstAsString(
+    'select ID from Divisions where Hidden=''N'' and Code=' + QuotedStr(ACode), '');
+  if not NxIsEmptyOID(Result) then
+    Exit;
+
+  mDivision := AOS.CreateObject(Class_Division);
+  try
+    mDivision.New;
+    mDivision.Prefill;
+    mDivision.SetFieldValueAsString('Code', ACode);
+    mDivision.SetFieldValueAsString('Name', ACode);
+    mDivision.Save;
+    Result := mDivision.OID;
+  finally
+    mDivision.Free;
+  end;
 end;
 
-procedure SendInternalMail(AOS:TNxCustomObjectSpace; ATo:String; ACC:String; ABCC:String;
-                           ASubject:String; ABody:String; AAtachement, AAtachement2:String; AFirm_ID:String; ADivision_ID:String; ABusTransaction_ID:String; aAccount_ID, aInvoice_ID:string);
-Var
-  mMailBO, mUserXLink:TNxCustomBusinessObject;
-  mMRecipients:TNxCustomBusinessMonikerCollection;
-  mMailRecipient:TNxCustomBusinessObject;
+function NormalizeFirmAccount(const AAccount: string): string;
 begin
-  if not(ato='') then begin
-     mMailBO:=AOS.CreateObject('5C1HWDQDR3J4NAAYZRO5PWHLWK');
-     mMailBO.New;
-     mMailBO.Prefill;
-     mMailBO.SetFieldValueAsString('EmailAccount_ID',aAccount_ID);
-     mMailBO.SetFieldValueAsString('Subject',ASubject);
-     mMailBO.SetFieldValueAsString('BodySavedAs','1');
-     mMailbo.SetFieldValueAsInteger('SentState',1);
-     mMailBO.SetFieldValueAsString('Body',ABody);
-     mMailBO.SetFieldValueAsString('Firm_ID',AFirm_ID);
-     mMailBO.SetFieldValueAsString('Division_ID',ADivision_ID);
-     mMailBO.SetFieldValueAsString('BusTransaction_ID',ABusTransaction_ID);
-     mMRecipients:=mMailBO.GetCollectionMonikerForFieldCode(mMailBO.GetFieldCode('Recipients'));
+  Result := UpperCase(StringReplace(Trim(AAccount), ' ', '', [rfReplaceAll]));
+end;
 
-     mMailRecipient:=mMRecipients.AddNewObject;
-     mMailRecipient.SetFieldValueAsString('Email',ATo);
-     mMailRecipient.SetFieldValueAsInteger('EmailType',0);
-     if not(acc='') then begin
-     mMailRecipient:=mMRecipients.AddNewObject;
-     mMailRecipient.SetFieldValueAsString('Email',ACC);
-     mMailRecipient.SetFieldValueAsInteger('EmailType',1);
-     end;
-     if not(ABCC='') then begin
-     mMailRecipient:=mMRecipients.AddNewObject;
-     mMailRecipient.SetFieldValueAsString('Email',ABCC);
-     mMailRecipient.SetFieldValueAsInteger('EmailType',2);
-     end;
+procedure ImportFirmBankAccounts(AFirm: TNxCustomBusinessObject; AEntry: Variant);
+var
+  mNodes, mNode: Variant;
+  mRows: TNxCustomBusinessMonikerCollection;
+  mAccount: TNxCustomBusinessObject;
+  mNumber, mBankCode, mValue: string;
+  mIsIBAN, mDefault: Boolean;
+  mPass, i, j: Integer;
+begin
+  mNodes := AEntry.selectNodes('./*[local-name()="addressbookAccount"]/*[local-name()="accountItem"]');
+  if mNodes.Length = 0 then
+    Exit;
 
-     if not(AAtachement='') then begin
-      TNxEmailSent(mMailBO).AttachFile(AAtachement);
+  mRows := AFirm.GetLoadedCollectionMonikerForFieldCode(AFirm.GetFieldCode('Rows'));
+  // Výchozí účet z POHODY přidáme první, aby se předvyplňoval u firmy bez účtů.
+  for mPass := 0 to 1 do
+    for i := 0 to mNodes.Length - 1 do begin
+      mNode := mNodes.Item(i);
+      mValue := LowerCase(FirmXMLText(mNode, './*[local-name()="defaultAccount"]'));
+      mDefault := (mValue = 'true') or (mValue = '1');
+      if mDefault <> (mPass = 0) then
+        Continue;
 
-     end;
+      mNumber := NormalizeFirmAccount(FirmXMLText(mNode, './*[local-name()="accountNumber"]'));
+      if mNumber = '' then
+        Continue;
 
-     if not(AAtachement2='') then begin
-      TNxEmailSent(mMailBO).AttachFile(AAtachement2);
+      mBankCode := FirmXMLText(mNode, './*[local-name()="bankCode"]');
+      mIsIBAN := (Length(mNumber) >= 4)
+        and (Pos(Copy(mNumber, 1, 1), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') > 0)
+        and (Pos(Copy(mNumber, 2, 1), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') > 0)
+        and (Pos(Copy(mNumber, 3, 1), '0123456789') > 0)
+        and (Pos(Copy(mNumber, 4, 1), '0123456789') > 0);
+      if (not mIsIBAN) and (Pos('/', mNumber) = 0) and (mBankCode <> '') then
+        mNumber := mNumber + '/' + mBankCode;
 
-     end;
+      j := 0;
+      while j < mRows.Count do begin
+        mAccount := mRows.BusinessObject(j);
+        if NormalizeFirmAccount(mAccount.GetFieldValueAsString('BankAccount')) = mNumber then
+          Break;
+        j := j + 1;
+      end;
+      if j < mRows.Count then
+        Continue;
 
+      mAccount := mRows.AddNewObject;
+      mAccount.SetFieldValueAsString('BankAccount', mNumber);
+      mAccount.SetFieldValueAsString('Name', FirmXMLText(mNode, './*[local-name()="bankName"]'));
+      mAccount.SetFieldValueAsString('NameAccount', FirmXMLText(mNode, './*[local-name()="description"]'));
+      mAccount.SetFieldValueAsString('SpecSymbol', FirmXMLText(mNode, './*[local-name()="symSpec"]'));
+      mValue := FirmXMLText(mNode, './*[local-name()="bankStreet"]');
+      if mValue <> '' then
+        mAccount.SetFieldValueAsString('Address_ID.Street', mValue);
+      mValue := FirmXMLText(mNode, './*[local-name()="bankCity"]');
+      if mValue <> '' then
+        mAccount.SetFieldValueAsString('Address_ID.City', mValue);
+    end;
+end;
 
+procedure SaveImportedFirm(AOS: TNxCustomObjectSpace; AFirm: TNxCustomBusinessObject; AEntry: Variant);
+var
+  mCentreCode: string;
+  mOwnTransaction: Boolean;
+begin
+  mCentreCode := FirmXMLText(AEntry,
+    './*[local-name()="addressbookHeader"]/*[local-name()="centre"]/*[local-name()="ids"]');
+  mOwnTransaction := not AOS.InTransaction;
+  if mOwnTransaction then
+    AOS.StartTransaction(taReadCommited);
+  try
+    if mCentreCode <> '' then
+      AFirm.SetFieldValueAsString('X_Division_ID', FindOrCreateDivision(AOS, mCentreCode));
+    ImportFirmBankAccounts(AFirm, AEntry);
+    AFirm.Save;
+    if mOwnTransaction then
+      AOS.Commit;
+  except
+    if mOwnTransaction then
+      AOS.RollBack;
+    RaiseException(ExceptionMessage);
+  end;
+end;
 
-     mMailBO.Save;
-     if not(NxIsEmptyOID(aInvoice_ID)) then begin
-       mUserXLink:=AOS.CreateObject(Class_UserXLink);
-       try
-         mUserXLink.New;
-         mUserXLink.Prefill;
-         mUserXLink.SetFieldValueAsString('SourceCLSID', Class_IssuedInvoice);
-         mUserXLink.SetFieldValueAsString('Source_ID', aInvoice_ID);
-         mUserXLink.SetFieldValueAsString('DestinationCLSID', Class_EmailSent);
-         mUserXLink.SetFieldValueAsString('Destination_ID', mMailBO.OID);
-         mUserXLink.SetFieldValueAsBoolean('DisplayAsSystem', True);
-         mUserXLink.SetFieldValueAsString('Description', ASubject);
-         mUserXLink.Save;
-       finally
-         mUserXLink.Free;
-       end;
-     end;
-     mMailBO.free;
+procedure ImportXMLFirms(Sender: TComponent);
+var
+  mSite: TSiteForm;
+  mOS:TNxCustomObjectSpace;
+  mXML, currNode, EntryNode: Variant;
+  mOpenDlg: TOpenDialog;
+  mCount, i: integer;
+  mFirmName, mFirmICO, mFirmDIC, mFirmStreet, mFirmCity, mFirmPostCode:string;
+  mPohodaID, mFirm_ID, mErr:string;
+  mBO:TNxCustomBusinessObject;
+begin
+  mSite := TComponent(Sender).Site;
+  mOS:=msite.BaseObjectSpace;
+  mBO := nil;
+  mOpenDlg := TOpenDialog.Create(Sender);
+  try
+    mOpenDlg.Title := 'Import z XML';
+    mOpenDlg.Filter := 'Soubory s daty (*.xml)|*.xml';
+    if mOpenDlg.Execute then begin
+      mXML := CreateOleObject('Msxml2.DOMDocument.6.0');
+      mXML.async := false;
+      mXML.resolveExternals := false;
+      mXML.validateOnParse := false;
 
+      if mXML.load(mOpenDlg.FileName) then begin
+        EntryNode := mXML.documentElement.selectNodes('//*[local-name()="addressbook"]');
+
+        if not VarIsNull(EntryNode) then
+          mCount := min(100000000, EntryNode.Length)
+        else
+          mCount := 0;
+        mBO:=mOS.CreateObject(Class_Firm);
+        for i := 0 to mCount - 1 do begin
+          currNode := EntryNode.Item(i);
+          mPohodaID:='';
+          mFirmName := '';
+          mFirmICO :='';
+          mFirmDIC :='';
+          mFirmStreet:='';
+          mFirmCity:='';
+          mFirmPostCode:='';
+          mFirm_ID:='';
+          try mPohodaID := currNode.selectSingleNode('.//*[local-name()="addressbookHeader"]/*[local-name()="id"]').text; except end;
+          try mFirmName := currNode.selectSingleNode('.//*[local-name()="address"]/*[local-name()="company"]').text; except end;
+          try mFirmICO  := currNode.selectSingleNode('.//*[local-name()="address"]/*[local-name()="ico"]').text; except end;
+          try mFirmDIC  := currNode.selectSingleNode('.//*[local-name()="address"]/*[local-name()="dic"]').text; except end;
+          try mFirmStreet := currNode.selectSingleNode('.//*[local-name()="address"]/*[local-name()="street"]').text; except end;
+          try mFirmCity := currNode.selectSingleNode('.//*[local-name()="address"]/*[local-name()="city"]').text; except end;
+          try mFirmPostCode := currNode.selectSingleNode('.//*[local-name()="address"]/*[local-name()="zip"]').text; except end;
+          if not(NxIsBlank(mFirmICO)) and NxIsEmptyOID(mFirm_ID) then
+            mFirm_ID:=mOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_id is null and OrgIdentNumber='+QuotedStr(mFirmICO),'');
+          if not(NxIsBlank(mFirmDIC)) and NxIsEmptyOID(mFirm_ID) then
+            mFirm_ID:=mOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_id is null and VATIdentNumber='+QuotedStr(mFirmDIC),'');
+          if not(NxIsBlank(mFirmName)) and NxIsEmptyOID(mFirm_ID) then
+            mFirm_ID:=mOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_id is null and Name='+QuotedStr(mFirmName),'');
+          if NxIsEmptyOID(mFirm_ID) then begin
+            mBO.New;
+            mBO.Prefill;
+            mBO.SetFieldValueAsString('Name', mFirmName);
+            mBO.SetFieldValueAsString('OrgIdentNumber', mFirmICO);
+            mBO.SetFieldValueAsString('VATIdentNumber', mFirmDIC);
+            mBO.SetFieldValueAsString('ResidenceAddress_ID.Street', mFirmStreet);
+            mBO.SetFieldValueAsString('ResidenceAddress_ID.City', mFirmCity);
+            mBO.SetFieldValueAsString('ResidenceAddress_ID.Postcode', mFirmPostCode);
+          end else
+            mBO.load(mFirm_ID,nil);
+
+          mBO.SetFieldValueAsString('X_PohodaID',mPohodaID);
+          SaveImportedFirm(mOS, mBO, currNode);
+          try
+            TNxFirm(mBO).GetARESCZData(mErr);
+           except
+             //polknutí chyby ARES
+           end;
+        end;
+      end
+      else begin
+        NxShowSimpleMessage('Chyba při načítání XML souboru.', nil);
+      end;
+    end;
+  finally
+    if mBO <> nil then
+      mBO.Free;
+    mOpenDlg.Free;
   end;
 end;
 
