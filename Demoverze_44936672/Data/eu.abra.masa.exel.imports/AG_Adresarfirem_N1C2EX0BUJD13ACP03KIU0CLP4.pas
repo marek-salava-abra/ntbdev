@@ -6,7 +6,7 @@ begin
   mAction.ShowControl := True;
   mAction.ShowMenuItem := True;
   mAction.Name := 'actImportXMLFirms';
-  mAction.Caption := 'Import z XML Exel';
+  mAction.Caption := 'Import z XML Pohoda';
   mAction.Hint := 'XML';
   mAction.Category := 'tabList';
   mAction.OnExecute := @ImportXMLFirms;
