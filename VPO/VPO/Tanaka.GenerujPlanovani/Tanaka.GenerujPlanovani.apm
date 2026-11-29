@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2E30000101",
+    "name": "Tanaka.GenerujPlanovani",
+    "license_holder": "VPO",
+    "objversion": 4,
+    "description": "Generování plánování",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "NC45NAU54V14FDMEFVKRKFOUG4",
+      "filename": "AG_Planovanivyroby-volneaplanovanekapacity_NC45NAU54V14FDMEFVKRKFOUG4.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}

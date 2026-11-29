@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2V20000101",
+    "name": "eu.abra.vpo.hint",
+    "license_holder": "VPO",
+    "objversion": 12,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HS1OKPSIEDC4DG4SGRM0TSXJP4",
+      "filename": "AM_SpousteniAgend_HS1OKPSIEDC4DG4SGRM0TSXJP4.pas",
+      "scriptkind": 5,
+      "objversion": 11,
+      "posindex": 1
+    }
+  ]
+}

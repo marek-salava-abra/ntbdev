@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1CH0000101",
+    "name": "eu.vpo.api",
+    "license_holder": "VPO",
+    "objversion": 44,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PQQWVZ0ZBST455PE3KQYYZRDCG",
+      "filename": "BO_BOvazebCRMnaMOPR_PQQWVZ0ZBST455PE3KQYYZRDCG.pas",
+      "scriptkind": 1,
+      "objversion": 24,
+      "posindex": 1
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 28,
+      "posindex": 2
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 3
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1D20000101",
+    "name": "eu.abra.vpo.convertTXT",
+    "license_holder": "VPO",
+    "objversion": 8,
+    "description": "#Konverze TXT do win1250",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Convert",
+      "filename": "Convert.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 1
+    }
+  ]
+}

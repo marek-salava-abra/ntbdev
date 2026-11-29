@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2CM0000101",
+    "name": "Tanaka.Utils.ProgressBar",
+    "license_holder": "VPO",
+    "objversion": 4,
+    "description": "ProgressBar",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Main",
+      "filename": "Main.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1
+    },
+    {
+      "scriptid": "TComponents",
+      "filename": "TComponents.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 2
+    },
+    {
+      "scriptid": "LibProgressBar-VZOR",
+      "filename": "LibProgressBar-VZOR.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 3
+    }
+  ]
+}

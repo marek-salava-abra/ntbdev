@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1G20000101",
+    "name": "eu.abra.sendinternalmail",
+    "license_holder": "VPO",
+    "objversion": 38,
+    "description": "#Odeslání emailu přes interní emaily",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "SendInternalMail",
+      "filename": "SendInternalMail.pas",
+      "scriptkind": 0,
+      "objversion": 36,
+      "posindex": 1
+    }
+  ]
+}
