@@ -5,6 +5,7 @@ begin
   mAction := Self.GetNewAction;
   mAction.ShowControl := True;
   mAction.ShowMenuItem := True;
+  mAction.Name := 'actImportXMLFirms';
   mAction.Caption := 'Import z XML Exel';
   mAction.Hint := 'XML';
   mAction.Category := 'tabList';
@@ -145,6 +146,7 @@ var
   mXML, currNode, EntryNode: Variant;
   mOpenDlg: TOpenDialog;
   mCount, i: integer;
+  mProgressStarted: Boolean;
   mFirmName, mFirmICO, mFirmDIC, mFirmStreet, mFirmCity, mFirmPostCode:string;
   mPohodaID, mFirm_ID, mErr:string;
   mBO:TNxCustomBusinessObject;
@@ -152,6 +154,7 @@ begin
   mSite := TComponent(Sender).Site;
   mOS:=msite.BaseObjectSpace;
   mBO := nil;
+  mProgressStarted := False;
   mOpenDlg := TOpenDialog.Create(Sender);
   try
     mOpenDlg.Title := 'Import z XML';
@@ -169,6 +172,10 @@ begin
           mCount := min(100000000, EntryNode.Length)
         else
           mCount := 0;
+        if mCount > 0 then begin
+          WaitWin.StartProgress('Import firem z XML', '0 / ' + IntToStr(mCount), mCount);
+          mProgressStarted := True;
+        end;
         mBO:=mOS.CreateObject(Class_Firm);
         for i := 0 to mCount - 1 do begin
           currNode := EntryNode.Item(i);
@@ -212,6 +219,8 @@ begin
            except
              //polknutí chyby ARES
            end;
+          WaitWin.ChangeText(IntToStr(i + 1) + ' / ' + IntToStr(mCount));
+          WaitWin.StepIt;
         end;
       end
       else begin
@@ -219,6 +228,8 @@ begin
       end;
     end;
   finally
+    if mProgressStarted then
+      WaitWin.Stop;
     if mBO <> nil then
       mBO.Free;
     mOpenDlg.Free;

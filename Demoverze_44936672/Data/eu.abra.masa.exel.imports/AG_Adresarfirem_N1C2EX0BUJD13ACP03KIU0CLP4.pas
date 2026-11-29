@@ -5,6 +5,7 @@ begin
   mAction := Self.GetNewAction;
   mAction.ShowControl := True;
   mAction.ShowMenuItem := True;
+  mAction.Name := 'actImportXMLFirms';
   mAction.Caption := 'Import z XML Exel';
   mAction.Hint := 'XML';
   mAction.Category := 'tabList';
