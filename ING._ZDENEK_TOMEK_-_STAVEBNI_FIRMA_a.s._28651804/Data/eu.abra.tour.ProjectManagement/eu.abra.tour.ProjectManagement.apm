@@ -1,0 +1,129 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1CA0000101",
+    "name": "eu.abra.tour.ProjectManagement",
+    "license_holder": "ING._ZDENEK_TOMEK_-_STAVEBNI_FIRMA_a.s._28651804",
+    "objversion": 414,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "CDMK5QAWZZDL342X01C0CX3FCC",
+      "filename": "BO_Objednavkavydana_CDMK5QAWZZDL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 222,
+      "posindex": 1
+    },
+    {
+      "scriptid": "K2WTYL304VD13ACL03KIU0CLP4",
+      "filename": "BO_Zakazka_K2WTYL304VD13ACL03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 218,
+      "posindex": 2
+    },
+    {
+      "scriptid": "Lib",
+      "filename": "Lib.pas",
+      "scriptkind": 0,
+      "objversion": 229,
+      "posindex": 3
+    },
+    {
+      "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
+      "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 236,
+      "posindex": 4
+    },
+    {
+      "scriptid": "O5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zakazky_O5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 222,
+      "posindex": 5
+    },
+    {
+      "scriptid": "V3ZD0D3LY4U4VGHF2DSWRCP1K0",
+      "filename": "AG_AgendaKrosskategorii_V3ZD0D3LY4U4VGHF2DSWRCP1K0.pas",
+      "scriptkind": 2,
+      "objversion": 211,
+      "posindex": 6
+    },
+    {
+      "scriptid": "4AHE04FZGJD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturaprijata-radek_4AHE04FZGJD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 208,
+      "posindex": 7
+    },
+    {
+      "scriptid": "SelectForm",
+      "filename": "SelectForm.pas",
+      "scriptkind": 0,
+      "objversion": 244,
+      "posindex": 8
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 208,
+      "posindex": 9
+    },
+    {
+      "scriptid": "ItemsGrid",
+      "filename": "ItemsGrid.pas",
+      "scriptkind": 0,
+      "objversion": 216,
+      "posindex": 10
+    },
+    {
+      "scriptid": "FormOfferPrices",
+      "filename": "FormOfferPrices.pas",
+      "scriptkind": 0,
+      "objversion": 280,
+      "posindex": 11
+    },
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 174,
+      "posindex": 12
+    },
+    {
+      "scriptid": "FolderManagement",
+      "filename": "FolderManagement.pas",
+      "scriptkind": 0,
+      "objversion": 208,
+      "posindex": 13
+    },
+    {
+      "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
+      "filename": "BO_Nabidkavydana-radek_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
+      "scriptkind": 1,
+      "objversion": 136,
+      "posindex": 14
+    },
+    {
+      "scriptid": "42HE04FZGJD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturaprijata_42HE04FZGJD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 120,
+      "posindex": 15
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 41,
+      "posindex": 16
+    }
+  ]
+}

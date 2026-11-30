@@ -1,0 +1,94 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1CR0000101",
+    "name": "eu.abra.prohlidky",
+    "license_holder": "ING._ZDENEK_TOMEK_-_STAVEBNI_FIRMA_a.s._28651804",
+    "objversion": 204,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "MUMU1ZHTUMNOJ0WDLC5VGK2JTW",
+      "filename": "AG_Prohlidkyarevize_MUMU1ZHTUMNOJ0WDLC5VGK2JTW.pas",
+      "scriptkind": 2,
+      "objversion": 130,
+      "posindex": 1
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 91,
+      "posindex": 2
+    },
+    {
+      "scriptid": "AS",
+      "filename": "AS.pas",
+      "scriptkind": 0,
+      "objversion": 124,
+      "posindex": 3
+    },
+    {
+      "scriptid": "qr",
+      "filename": "qr.pas",
+      "scriptkind": 0,
+      "objversion": 70,
+      "posindex": 4
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 75,
+      "posindex": 5
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 87,
+      "posindex": 6
+    },
+    {
+      "scriptid": "NDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarosob_NDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 62,
+      "posindex": 7
+    },
+    {
+      "scriptid": "K0CPO0X11NEL314Z00C5PPZRR4",
+      "filename": "AG_Dlouhodobymajetek_K0CPO0X11NEL314Z00C5PPZRR4.pas",
+      "scriptkind": 2,
+      "objversion": 54,
+      "posindex": 8
+    },
+    {
+      "scriptid": "4M4R1JFNBREL31ME00C5PPBIWO",
+      "filename": "AG_Drobnymajetek_4M4R1JFNBREL31ME00C5PPBIWO.pas",
+      "scriptkind": 2,
+      "objversion": 51,
+      "posindex": 9
+    },
+    {
+      "scriptid": "ARTV4LHETHOOZ0OAN4IM2CYGQS",
+      "filename": "BO_BOProhlidekarevizi_ARTV4LHETHOOZ0OAN4IM2CYGQS.pas",
+      "scriptkind": 1,
+      "objversion": 44,
+      "posindex": 10
+    },
+    {
+      "scriptid": "dlg",
+      "filename": "dlg.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 11
+    }
+  ]
+}

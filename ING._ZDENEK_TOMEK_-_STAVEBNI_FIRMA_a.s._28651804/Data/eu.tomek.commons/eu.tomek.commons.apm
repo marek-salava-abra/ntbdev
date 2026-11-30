@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1C90000101",
+    "name": "eu.tomek.commons",
+    "license_holder": "ING._ZDENEK_TOMEK_-_STAVEBNI_FIRMA_a.s._28651804",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "mail",
+      "filename": "mail.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}

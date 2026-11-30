@@ -1,0 +1,220 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1CB0000101",
+    "name": "eu.abra.tour.APIWebServices",
+    "license_holder": "ING._ZDENEK_TOMEK_-_STAVEBNI_FIRMA_a.s._28651804",
+    "objversion": 13,
+    "description": "Definovatelné služby bez nutné znalosti scriptingu ABRA. Uživatelsky definovatelné , založené na objektové práci s ABRA a s DYNSQL",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Const",
+      "filename": "Const.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 1
+    },
+    {
+      "scriptid": "WebLib",
+      "filename": "WebLib.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 2
+    },
+    {
+      "scriptid": "XMLLogon",
+      "filename": "XMLLogon.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 3
+    },
+    {
+      "scriptid": "XMLModules",
+      "filename": "XMLModules.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 4
+    },
+    {
+      "scriptid": "XMLData",
+      "filename": "XMLData.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 5
+    },
+    {
+      "scriptid": "XMLDataSet",
+      "filename": "XMLDataSet.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 6
+    },
+    {
+      "scriptid": "XMLDescription",
+      "filename": "XMLDescription.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 7
+    },
+    {
+      "scriptid": "XMLDataDelete",
+      "filename": "XMLDataDelete.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 8
+    },
+    {
+      "scriptid": "XMLPrint",
+      "filename": "XMLPrint.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 9
+    },
+    {
+      "scriptid": "XMLPDMReceivedDocsConfirmation",
+      "filename": "XMLPDMReceivedDocsConfirmation.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 10
+    },
+    {
+      "scriptid": "RawData",
+      "filename": "RawData.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 11
+    },
+    {
+      "scriptid": "LPBVZPG0ZGA4LGFLPA2SIQCWM0",
+      "filename": "AG_Web-Definicewebovychsluzeb_LPBVZPG0ZGA4LGFLPA2SIQCWM0.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 12
+    },
+    {
+      "scriptid": "QACUNVHEHF3O52VWFR50B354FG",
+      "filename": "AG_Web-Modulyavypisy_QACUNVHEHF3O52VWFR50B354FG.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 13
+    },
+    {
+      "scriptid": "Lib",
+      "filename": "Lib.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 14
+    },
+    {
+      "scriptid": "Licences",
+      "filename": "Licences.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 15
+    },
+    {
+      "scriptid": "KTOSXMYWAVE13C5S00CA141B44",
+      "filename": "AG_Uzivatele_KTOSXMYWAVE13C5S00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 16
+    },
+    {
+      "scriptid": "CPUERVRRDARONHML3ONDD2YTTW",
+      "filename": "BO_BusinessobjektWeb-Definicewebovychsluzeb_CPUERVRRDARONHML3ONDD2YTTW.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 17
+    },
+    {
+      "scriptid": "XMLExport",
+      "filename": "XMLExport.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 18
+    },
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 8,
+      "posindex": 19
+    },
+    {
+      "scriptid": "H3BA3QQYSEQOTCQWPKM3DF1OPO",
+      "filename": "AG_Schvalovanidokladu_H3BA3QQYSEQOTCQWPKM3DF1OPO.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 20
+    },
+    {
+      "scriptid": "ISAXGZ5QTOKOVDRV2H15P0OTZK",
+      "filename": "BO_Schvalovanidokladu_ISAXGZ5QTOKOVDRV2H15P0OTZK.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 21
+    },
+    {
+      "scriptid": "2NQH4TZTWE3OV3WBIKM34NQC1S",
+      "filename": "BO_Schvalovanidokladu-radek_2NQH4TZTWE3OV3WBIKM34NQC1S.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 22
+    },
+    {
+      "scriptid": "01ZXNDSYDVD135SA02K2CQM5AW",
+      "filename": "BO_Vazbamezidoklady_01ZXNDSYDVD135SA02K2CQM5AW.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 23
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 24
+    },
+    {
+      "scriptid": "GAMJ5NQHOZ2OFHL1VV3ISBVUVG",
+      "filename": "BO_Dokument_GAMJ5NQHOZ2OFHL1VV3ISBVUVG.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 25
+    },
+    {
+      "scriptid": "Emails",
+      "filename": "Emails.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 26
+    },
+    {
+      "scriptid": "R1EW1EAWLQNOJHB15IXU22MGUW",
+      "filename": "BO_BusinessobjektWeb-Modulyavypisy_R1EW1EAWLQNOJHB15IXU22MGUW.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 27
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 28
+    },
+    {
+      "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
+      "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 29
+    }
+  ]
+}

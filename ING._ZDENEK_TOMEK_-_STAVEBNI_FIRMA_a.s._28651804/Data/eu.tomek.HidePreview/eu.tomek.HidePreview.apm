@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1C31000101",
+    "name": "eu.tomek.HidePreview",
+    "license_holder": "ING._ZDENEK_TOMEK_-_STAVEBNI_FIRMA_a.s._28651804",
+    "objversion": 8,
+    "description": "Skrytí tlačítka Zobrazit náhled",
+    "cryptForExport": false,
+    "usageState": 1,
+    "usageStateTestConnection": 2,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HS1OKPSIEDC4DG4SGRM0TSXJP4",
+      "filename": "AM_SpousteniAgend_HS1OKPSIEDC4DG4SGRM0TSXJP4.pas",
+      "scriptkind": 5,
+      "objversion": 8,
+      "posindex": 1
+    }
+  ]
+}

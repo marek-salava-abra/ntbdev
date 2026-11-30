@@ -1,0 +1,73 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2C21000101",
+    "name": "eu.abra.masa.tomek.TemplateDoc",
+    "license_holder": "ING._ZDENEK_TOMEK_-_STAVEBNI_FIRMA_a.s._28651804",
+    "objversion": 10,
+    "description": "Vyplnění WORD šablony dokumentu",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Consts",
+      "filename": "Consts.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 1
+    },
+    {
+      "scriptid": "uLicence",
+      "filename": "uLicence.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 2
+    },
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 3
+    },
+    {
+      "scriptid": "Form",
+      "filename": "Form.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 4
+    },
+    {
+      "scriptid": "LibOO",
+      "filename": "LibOO.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 5
+    },
+    {
+      "scriptid": "LibMSWord",
+      "filename": "LibMSWord.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 6
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 7
+    },
+    {
+      "scriptid": "HS1OKPSIEDC4DG4SGRM0TSXJP4",
+      "filename": "AM_SpousteniAgend_HS1OKPSIEDC4DG4SGRM0TSXJP4.pas",
+      "scriptkind": 5,
+      "objversion": 8,
+      "posindex": 8
+    }
+  ]
+}
