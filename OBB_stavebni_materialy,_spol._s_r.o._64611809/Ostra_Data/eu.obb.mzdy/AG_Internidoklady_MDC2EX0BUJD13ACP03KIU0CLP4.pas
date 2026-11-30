@@ -197,11 +197,14 @@ begin
               try
                 if mColumns.Count < 10 then
                   RaiseException('Očekává se alespoň 10 sloupců.');
-                mAmountText := NxSearchReplace(mColumns.Strings[1], ',', '.', [srAll]);
+                mAmountText := NxSearchReplace(mColumns.Strings[1], ' ', '', [srAll]);
+                mAmountText := NxSearchReplace(mAmountText, Chr(160), '', [srAll]);
+                mAmountText := NxSearchReplace(mAmountText, Chr(8239), '', [srAll]);
+                mAmountText := NxSearchReplace(mAmountText, ',', '.', [srAll]);
                 if mAmountText = '' then
                   RaiseException('Chybí částka ve sloupci 2.');
                 mAmount := NxIBStrToFloat(mAmountText);
-                mColumns.Strings[1] := FloatToStr(mAmount);
+                mColumns.Strings[1] := NxFloatToIBStr(mAmount);
 
                 mDebitDivisionCode := mColumns.Strings[3];
                 if mDebitDivisionCode = '' then
@@ -241,7 +244,7 @@ begin
             try
               for mLineIndex := 0 to mImportLines.Count - 1 do begin
                 mColumns.DelimitedText := mImportLines.Strings[mLineIndex];
-                mAmount := StrToFloat(mColumns.Strings[1]);
+                mAmount := NxIBStrToFloat(mColumns.Strings[1]);
                 mRow := mRowsDataSet.CreateBusinessObject;
                 try
                   mRow.Prefill;
