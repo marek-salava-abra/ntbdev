@@ -37,7 +37,6 @@ var
  mRows:TNxCustomBusinessMonikerCollection;
  mStoreCard_ID,mBusOrder_ID, mMaterial_ID, mPrefix, mKamen_ID, mPovrch_ID, mKomise:string;
  mGRows:TMultiGrid;
- dtRows: TNxRowsObjectDataSet;
  mQuantity, mRozmerA, mRozmerB, mProcOdpad, mTloustka: Extended;
  mResult:Integer;
 begin
@@ -88,10 +87,6 @@ begin
             if Assigned(mGRows) then begin
               mGRows.DataSource.DataSet.Refresh;
               mGRows.DataSource.DataSet.Last;
-              mGRows.SetFocus;
-              //NxRefreshDataSetWithKeptPosition(TNxCustomObjectDataSet(mGRows.DataSource.DataSet));
-              dtRows := TNxRowsObjectDataSet(mGRows.DataSource.DataSet);
-
             end;
            end;
        end;
