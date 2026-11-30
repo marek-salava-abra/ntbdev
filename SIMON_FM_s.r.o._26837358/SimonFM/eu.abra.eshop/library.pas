@@ -263,8 +263,13 @@ begin
      mReceivedOrderBO.SetFieldValueAsString('X_ComgateID',mXMLHead.getElementAsString('order['+inttostr(i)+'].payment.Comgate_ID'));
     except
     end;
+    // 30. 11. 2026 – převody úhrad přesunuty před volbu dopravy.
+    // Pro návrat seřaďte označené podmínky [1], [2], [3] hned za end; bloku X_ComgateID.
+    // [2] Převod úhrady D5 na D1 patřil hned za [1].
     if mreceivedorderBO.Getfieldvalueasstring('PaymentType_ID')='4210000101' then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID','4000000101');
+    // [3] Převod úhrady D4 na D2 patřil hned za [2].
     if mreceivedorderBO.Getfieldvalueasstring('PaymentType_ID')='3210000101' then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID','3100000101');
+    // [1] Volba firemní dobírky P3 patřila před oba převody úhrad.
     if not(NxIsBlank(mReceivedOrderBO.GetFieldValueAsString('Firm_ID.OrgIdentNumber'))) and (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2230000101') and (mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='4000000101') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','1000000101');
     if NxIsBlank(mReceivedOrderBO.GetFieldValueAsString('Firm_ID.OrgIdentNumber')) and (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2230000101') 
     and (mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='4000000101') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','4220000101');
