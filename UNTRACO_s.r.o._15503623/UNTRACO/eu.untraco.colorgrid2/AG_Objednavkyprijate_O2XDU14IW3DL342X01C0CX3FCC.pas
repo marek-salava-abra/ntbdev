@@ -3,33 +3,59 @@ begin
 	  Result := R or (G shl 8) or (B shl 16);
 end;
 
-Procedure SetBackgroundColor(Sender : TObject; AColumn: TNxMultiGridCustomColumn; const AIndex: Integer; const AMultiSelect: Boolean; const ASelectedActiveRow: Boolean; var ABckColor: TColor);
-Var
-   mDataSetList: TDataSet;
-   mDataSetRows: TDataSet;
-   ColorS, mSQL1, mSQL2: String;
-   Color: Integer;
-   mSite: TSiteForm;
-   mGrdList: TMultiGrid;
-   mPriceList, mList: TStringList;
-   mPrice:Extended;
+procedure SetBackgroundColor(Sender: TObject; AColumn: TNxMultiGridCustomColumn; const AIndex: Integer; const AMultiSelect: Boolean; const ASelectedActiveRow: Boolean; var ABckColor: TColor);
+const
+  cStockCheckSQL =
+    'SELECT CASE WHEN sc.IsProduct = ''A'' THEN ' +
+    '  CASE WHEN EXISTS ( ' +
+    '    SELECT 1 FROM SPMNorms n ' +
+    '    WHERE n.StoreCard_ID = sc.ID AND n.Quantity > 0 ' +
+    '      AND EXISTS (SELECT 1 FROM SPMNorms2 m WHERE m.Parent_ID = n.ID) ' +
+    '      AND NOT EXISTS ( ' +
+    '        SELECT 1 FROM SPMNorms2 m ' +
+    '        LEFT JOIN StoreSubCards s ON s.StoreCard_ID = m.StoreCard_ID ' +
+    '          AND s.Store_ID = %1:s ' +
+    '        WHERE m.Parent_ID = n.ID ' +
+    '        GROUP BY m.StoreCard_ID, s.Quantity ' +
+    '        HAVING COALESCE(s.Quantity, 0) < ROUND(' +
+    '          SUM(CAST(m.Quantity AS DOUBLE PRECISION) * (1 + m.WastePercentage / 100.00)) ' +
+    '          * %2:s / NULLIF(n.Quantity, 0), 6) ' +
+    '      ) ' +
+    '  ) THEN 0 ELSE 2 END ' +
+    '  WHEN COALESCE((SELECT s.Quantity FROM StoreSubCards s ' +
+    '    WHERE s.StoreCard_ID = sc.ID AND s.Store_ID = %1:s), 0) < %2:s THEN 1 ' +
+    '  ELSE 0 END ' +
+    'FROM StoreCards sc WHERE sc.ID = %0:s';
+var
+  rows: TDataSet;
+  storeCardID, storeID, orderQuantity: String;
+  stockCheck: TStringList;
 begin
+  rows := AColumn.Grid.DataSource.DataSet;
+  if rows.FieldByName('RowType').AsInteger <> 3 then
+    Exit;
 
-   //if AColumn.Name = 'colUnitPrice3' then
-//   if AColumn.Name = 'colStore_ID' then
-  // begin
-      mDataSetRows:= AColumn.Grid.DataSource.DataSet;
-      if true then
-      //if mDataSetRows.FieldByName('RowType').AsInteger = 3 then
-      begin
-        mPriceList:=TStringList.Create;
-        mList:=TStringList.Create;
-        mSQL2:='Select sum(ssc.quantity/su.unitrate) from storesubcards ssc left join storecards sc on sc.id=ssc.storecard_id left join storeunits su on su.parent_id=sc.id where ssc.storecard_id=''%s'' and ssc.store_id=''%s'' and su.code=sc.mainunitcode ';
-        mDataSetRows.Site.BaseObjectSpace.SQLSelect(Format(mSQL2,[mDataSetRows.FieldByName('StoreCard_ID').AsString,mDataSetRows.FieldByName('Store_ID').AsString]),mList);
-        if (NxIBStrToFloat(mlist.Strings[0])<mDataSetRows.FieldByName('UnitQuantity').AsFloat) and (mDataSetRows.FieldByName('RowType').AsInteger = 3) then  ABckColor:=RGBToColor(102,204,255);
+  storeCardID := rows.FieldByName('StoreCard_ID').AsString;
+  if NxIsEmptyOID(storeCardID) then
+    Exit;
 
-      end;
-   ///end;
+  storeID := rows.FieldByName('Store_ID').AsString;
+  orderQuantity := NxFloatToIBStr(rows.FieldByName('Quantity').AsFloat);
+
+  stockCheck := TStringList.Create;
+  try
+    rows.Site.BaseObjectSpace.SQLSelect(
+      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderQuantity]), stockCheck);
+    if stockCheck.Count > 0 then
+    begin
+      if stockCheck.Strings[0] = '2' then
+        ABckColor := RGBToColor(255, 218, 170)
+      else if stockCheck.Strings[0] = '1' then
+        ABckColor := RGBToColor(102, 204, 255);
+    end;
+  finally
+    stockCheck.Free;
+  end;
 end;
 
 {

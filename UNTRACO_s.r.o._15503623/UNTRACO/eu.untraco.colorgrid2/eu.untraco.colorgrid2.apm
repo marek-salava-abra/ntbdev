@@ -5,7 +5,7 @@
     "id": "1O60000101",
     "name": "eu.untraco.colorgrid2",
     "license_holder": "UNTRACO_s.r.o._15503623",
-    "objversion": 9,
+    "objversion": 11,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,7 +17,7 @@
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 9,
+      "objversion": 11,
       "posindex": 1
     }
   ]
