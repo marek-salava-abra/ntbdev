@@ -19,16 +19,18 @@ const
     '        GROUP BY m.StoreCard_ID, s.Quantity ' +
     '        HAVING COALESCE(s.Quantity, 0) < ROUND(' +
     '          SUM(CAST(m.Quantity AS DOUBLE PRECISION) * (1 + m.WastePercentage / 100.00)) ' +
-    '          * %2:s / NULLIF(n.Quantity, 0), 6) ' +
+    '          * %2:s * su.UnitRate / NULLIF(n.Quantity, 0), 6) ' +
     '      ) ' +
     '  ) THEN 0 ELSE 2 END ' +
     '  WHEN COALESCE((SELECT s.Quantity FROM StoreSubCards s ' +
-    '    WHERE s.StoreCard_ID = sc.ID AND s.Store_ID = %1:s), 0) < %2:s THEN 1 ' +
+    '    WHERE s.StoreCard_ID = sc.ID AND s.Store_ID = %1:s), 0) < %2:s * su.UnitRate THEN 1 ' +
     '  ELSE 0 END ' +
-    'FROM StoreCards sc WHERE sc.ID = %0:s';
+    'FROM StoreCards sc ' +
+    'JOIN StoreUnits su ON su.Parent_ID = sc.ID AND su.Code = sc.MainUnitCode ' +
+    'WHERE sc.ID = %0:s';
 var
   rows: TDataSet;
-  storeCardID, storeID, orderQuantity: String;
+  storeCardID, storeID, orderUnitQuantity: String;
   stockCheck: TStringList;
 begin
   rows := AColumn.Grid.DataSource.DataSet;
@@ -40,12 +42,12 @@ begin
     Exit;
 
   storeID := rows.FieldByName('Store_ID').AsString;
-  orderQuantity := NxFloatToIBStr(rows.FieldByName('Quantity').AsFloat);
+  orderUnitQuantity := NxFloatToIBStr(rows.FieldByName('UnitQuantity').AsFloat);
 
   stockCheck := TStringList.Create;
   try
     rows.Site.BaseObjectSpace.SQLSelect(
-      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderQuantity]), stockCheck);
+      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderUnitQuantity]), stockCheck);
     if stockCheck.Count > 0 then
     begin
       if stockCheck.Strings[0] = '2' then
