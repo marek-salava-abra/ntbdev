@@ -196,7 +196,7 @@ end;
 
 function API_GET_PDF(var AOS:tnxcustomobjectspace;var aInstanceKey, aPath, aFileName:string):String;
 var
- mAuthorization, mURL:String;
+ mAuthorization, mURL, mFilePath:String;
  mWinHTTP:Variant;
  mStream: TMemoryStream;
 begin
@@ -208,11 +208,12 @@ begin
  mWinHTTP.SetRequestHeader('Accept', 'application/pdf');
  mWinHTTP.Send();
 
+        mFilePath := NxAddPathDelimiter(NxGetTempDir) + aFileName;
         mStream := TMemoryStream.Create;
         try
           mStream.SetBytes(mWinHTTP.ResponseBody);
-          mStream.SaveToFile(NxGetTempDir+'\'+afilename);
-          Result:=NxGetTempDir+'\'+afilename;
+          mStream.SaveToFile(mFilePath);
+          Result := mFilePath;
         finally
           mStream.Free;
         end;
