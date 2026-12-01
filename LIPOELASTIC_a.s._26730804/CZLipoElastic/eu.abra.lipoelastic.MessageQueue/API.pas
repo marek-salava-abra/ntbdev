@@ -211,8 +211,8 @@ begin
         mStream := TMemoryStream.Create;
         try
           mStream.SetBytes(mWinHTTP.ResponseBody);
-          mStream.SaveToFile('c:\ABRA_CZ\print\'+afilename);
-          Result:='c:\ABRA_CZ\print\'+afilename;
+          mStream.SaveToFile(NxGetTempDir+'\'+afilename);
+          Result:=NxGetTempDir+'\'+afilename;
         finally
           mStream.Free;
         end;
