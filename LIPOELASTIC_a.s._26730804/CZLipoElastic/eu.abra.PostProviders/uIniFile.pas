@@ -106,7 +106,7 @@ var
 begin
   Result := ADefault;
   mPath := GetIniPath;
-
+  OutputDebugString('ExtraSetings cesta: '+NxAddPathDelimiter(ExtractFilePath( mPath ))+cExtrasSetingFileName+'   '+AReadName);
   if FileExists( NxAddPathDelimiter(ExtractFilePath( mPath ))+cExtrasSetingFileName ) then begin
      try
         mFile := TIniFile.Create(NxAddPathDelimiter(ExtractFilePath( mPath ))+cExtrasSetingFileName);
@@ -119,6 +119,7 @@ begin
            mFile.Free;
      end;
   end;
+  OutputDebugString('ExtraSetings cesta: '+NxAddPathDelimiter(ExtractFilePath( mPath ))+cExtrasSetingFileName+'   aSectionname: '+ASectionName+'   AReadName: '+AReadName+' Result: '+Result);
 end;
 
 

@@ -61,14 +61,14 @@ begin
         //Spuštění skriptu pro získání názvu. Pokud není, pak zůstane původní
       end;
 
-
+      OutputDebugString('row 64 APrintType '+IntToStr(aPrintType)+' ExtraSettings PDFXCView: '+GetExtrasSetings('PDFXCview','Enabled','N'));
       if aPrintType = 1 then
       begin
         if GetExtrasSetings('PDFXCview','Enabled','N') = 'A' then
           DoPrintXChange(mPrinterName , mFileName, GetExtrasSetings('PDFXCview','Path','xx') )
         else
         begin
-          OutputDebugString('ShellAPI.PrintFile '+'"'+NxTrim( GetExtrasSetings('PrintLabel','PrinterName',''), '"')+'"' +' ; ' +mFileName);
+          OutputDebugString('row 71 ShellAPI.PrintFile '+'"'+NxTrim( GetExtrasSetings('PrintLabel','PrinterName',''), '"')+'"' +' ; ' +mFileName);
           ShellAPI.PrintFile(mFileName ,'"'+NxTrim( GetExtrasSetings('PrintLabel','PrinterName',''), '"')+'"');
         end;
 
@@ -80,7 +80,7 @@ begin
         else
         begin
           ShellAPI.PrintFile(mFileName,'"'+NxTrim (GetExtrasSetings('Print','PrinterName',''),'"')+'"');
-          OutputDebugString('ShellAPI.PrintFile '+'"'+NxTrim (GetExtrasSetings('Print','PrinterName',''),'"')+'"' +' ; ' +mFileName);
+          OutputDebugString('row 83 ShellAPI.PrintFile '+'"'+NxTrim (GetExtrasSetings('Print','PrinterName',''),'"')+'"' +' ; ' +mFileName);
         end;
       end;
 
