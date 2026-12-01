@@ -1,23 +1,5 @@
 ﻿uses '.IssuedOrders', '.const', '.MQLog', '.API';
 
-procedure BeforeSave_Hook(Self: TNxCustomBusinessObject);
-var
-  mOriginalState: String;
-begin
-  if Self.GetFieldValueAsString('DocQueue_ID') <> cMQ_RO_DocQueue_ID_OPDS then
-    Exit;
-  if Self.GetFieldValueAsString('PMState_ID') <> cMQ_RO_PMState_ID_STORNOVANA then
-    Exit;
-
-  Self.GetOriginalValue('PMState_ID', mOriginalState);
-  if mOriginalState = cMQ_RO_PMState_ID_STORNOVANA then
-    Exit;
-
-  Self.SetFieldValueAsBoolean('Closed', True);
-  Self.SetFieldValueAsBoolean('X_canceled', True);
-end;
-
-
 procedure MQ_ZeroDepositInvoices(AOrder: TNxCustomBusinessObject);
 var
   mIDs: TStringList;
@@ -140,58 +122,73 @@ begin
 end;
 
 
-procedure MQ_ValidateOrderContacts(Self: TNxCustomBusinessObject; var AResult: Boolean);
+function MQ_WasContactVerified(AOrder: TNxCustomBusinessObject; AField: String): Boolean;
+var
+  mOriginalValue: String;
+begin
+  AOrder.GetOriginalValue(AField, mOriginalValue);
+  Result := SameText(mOriginalValue, 'True') or SameText(mOriginalValue, 'A') or
+    (mOriginalValue = '1') or (mOriginalValue = '-1');
+end;
+
+
+function MQ_GetDeliveryAddressMoniker(AOrder: TNxCustomBusinessObject; var AFirmOfficeMoniker: TNxBusinessMoniker): TNxBusinessMoniker;
+var
+  mOfficeField: String;
+  mFirmOffice: TNxCustomBusinessObject;
+begin
+  Result := nil;
+  case AOrder.GetFieldValueAsInteger('DeliveryType') of
+    0, 1: mOfficeField := 'FirmOffice_ID';
+    2: mOfficeField := 'DeliveryFirmOffice_ID';
+    3: begin
+      Result := AOrder.GetMonikerForFieldCode(AOrder.GetFieldCode('DeliveryAddress_ID'));
+      Exit;
+    end;
+    else Exit;
+  end;
+
+  AFirmOfficeMoniker := AOrder.GetMonikerForFieldCode(AOrder.GetFieldCode(mOfficeField));
+  if not Assigned(AFirmOfficeMoniker) then Exit;
+  if AFirmOfficeMoniker.IsNull then Exit;
+  mFirmOffice := AFirmOfficeMoniker.BusinessObject;
+  Result := mFirmOffice.GetMonikerForFieldCode(mFirmOffice.GetFieldCode('Address_ID'));
+end;
+
+
+procedure Validate_Hook(Self: TNxCustomBusinessObject; var AResult: Boolean);
 var
   mAddressField: String;
-  mErrorMessage: String;
-  mHasValidationError: Boolean;
   mIsPickupPoint: Boolean;
   mOriginalEmail, mOriginalPhone: String;
   mOriginalStreet, mOriginalCity, mOriginalPostCode, mOriginalCountryCode: String;
   mCurrentAddress, mOriginalAddress: String;
   mUserName: String;
-  mAddressBO, mFirmOfficeBO: TNxCustomBusinessObject;
+  mAddressBO: TNxCustomBusinessObject;
   mAddressMoniker, mFirmOfficeMoniker: TNxBusinessMoniker;
-  mResultJSON: TJSONSuperObject;
 begin
+  if not AResult or (osNew in Self.State) then
+    Exit;
   if Self.GetFieldValueAsString('DocQueue_ID') <> cMQ_RO_DocQueue_ID_OPDS then
     Exit;
 
-  mHasValidationError := False;
-  mAddressBO := nil;
-  mFirmOfficeBO := nil;
   mAddressMoniker := nil;
   mFirmOfficeMoniker := nil;
-  mResultJSON := nil;
 
   try
     mAddressField := Get_DeliveryAddressField(Self.GetFieldValueAsInteger('DeliveryType'));
+    if NxIsBlank(mAddressField) then
+      Exit;
     mIsPickupPoint := not NxIsBlank(Self.GetFieldValueAsString(mAddressField + '.X_PickupPoint'));
 
-    case Self.GetFieldValueAsInteger('DeliveryType') of
-      0, 1: begin
-        mFirmOfficeMoniker := Self.GetMonikerForFieldCode(Self.GetFieldCode('FirmOffice_ID'));
-        if not Assigned(mFirmOfficeMoniker) then Exit;
-        if mFirmOfficeMoniker.IsNull then Exit;
-        mFirmOfficeBO := mFirmOfficeMoniker.BusinessObject;
-        mAddressMoniker := mFirmOfficeBO.GetMonikerForFieldCode(mFirmOfficeBO.GetFieldCode('Address_ID'));
-      end;
-      2: begin
-        mFirmOfficeMoniker := Self.GetMonikerForFieldCode(Self.GetFieldCode('DeliveryFirmOffice_ID'));
-        if not Assigned(mFirmOfficeMoniker) then Exit;
-        if mFirmOfficeMoniker.IsNull then Exit;
-        mFirmOfficeBO := mFirmOfficeMoniker.BusinessObject;
-        mAddressMoniker := mFirmOfficeBO.GetMonikerForFieldCode(mFirmOfficeBO.GetFieldCode('Address_ID'));
-      end;
-      3: mAddressMoniker := Self.GetMonikerForFieldCode(Self.GetFieldCode('DeliveryAddress_ID'));
-    end;
+    mAddressMoniker := MQ_GetDeliveryAddressMoniker(Self, mFirmOfficeMoniker);
     if not Assigned(mAddressMoniker) then Exit;
     if mAddressMoniker.IsNull then Exit;
     mAddressBO := mAddressMoniker.BusinessObject;
 
     mUserName := NxGetUserName;
 
-    if Self.GetFieldValueAsBoolean('U_Foxentry_Email_Valid') and mAddressBO.DifferentFromOriginal_1('Email') and not MQ_HasPendingManualChangeLog(Self, 'FOXENTRY_EMAIL_MANUAL_CHANGE') then
+    if MQ_WasContactVerified(Self, 'U_Foxentry_Email_Valid') and mAddressBO.DifferentFromOriginal_1('Email') and not MQ_HasPendingManualChangeLog(Self, 'FOXENTRY_EMAIL_MANUAL_CHANGE') then
     begin
       mAddressBO.GetOriginalValue('Email', mOriginalEmail);
       if NxMessageBox('Upozornění', 'E-mailová adresa již byla ověřena službou FoxEntry. Opravdu si přejete e-mailovou adresu změnit?', mdConfirm, mdbYesNo, mrNo, nil, False, nil) = mrNo then
@@ -204,7 +201,7 @@ begin
       MQ_AppendLog(Self, cMQ_LOG_LEVEL_WARNING, 'VALIDATION', 'FOXENTRY_EMAIL_MANUAL_CHANGE', mUserName + ': manuální změna již validovaného e-mailu.', 'Původní hodnota: "' + mOriginalEmail + '"; nová hodnota: "' + mAddressBO.GetFieldValueAsString('Email') + '".');
     end;
 
-    if Self.GetFieldValueAsBoolean('U_FoxEntry_Phone_Valid') and mAddressBO.DifferentFromOriginal_1('PhoneNumber1') and not MQ_HasPendingManualChangeLog(Self, 'FOXENTRY_PHONE_MANUAL_CHANGE') then begin
+    if MQ_WasContactVerified(Self, 'U_FoxEntry_Phone_Valid') and mAddressBO.DifferentFromOriginal_1('PhoneNumber1') and not MQ_HasPendingManualChangeLog(Self, 'FOXENTRY_PHONE_MANUAL_CHANGE') then begin
       mAddressBO.GetOriginalValue('PhoneNumber1', mOriginalPhone);
       if NxMessageBox('Upozornění', 'Telefonní číslo již bylo ověřeno službou FoxEntry. Opravdu si přejete číslo změnit?', mdConfirm, mdbYesNo, mrNo, nil, False, nil) = mrNo then
       begin
@@ -216,7 +213,7 @@ begin
       MQ_AppendLog(Self, cMQ_LOG_LEVEL_WARNING, 'VALIDATION', 'FOXENTRY_PHONE_MANUAL_CHANGE', mUserName + ': manuální změna již validovaného telefonního čísla.', 'Původní hodnota: "' + mOriginalPhone + '"; nová hodnota: "' + mAddressBO.GetFieldValueAsString('PhoneNumber1') + '".');
     end;
 
-    if not mIsPickupPoint and Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid') and (mAddressBO.DifferentFromOriginal_1('Street') or mAddressBO.DifferentFromOriginal_1('City') or mAddressBO.DifferentFromOriginal_1('PostCode') or mAddressBO.DifferentFromOriginal_1('CountryCode')) and not MQ_HasPendingManualChangeLog(Self, 'FOXENTRY_ADDRESS_MANUAL_CHANGE') then begin
+    if not mIsPickupPoint and MQ_WasContactVerified(Self, 'U_FoxEntry_Address_Valid') and (mAddressBO.DifferentFromOriginal_1('Street') or mAddressBO.DifferentFromOriginal_1('City') or mAddressBO.DifferentFromOriginal_1('PostCode') or mAddressBO.DifferentFromOriginal_1('CountryCode')) and not MQ_HasPendingManualChangeLog(Self, 'FOXENTRY_ADDRESS_MANUAL_CHANGE') then begin
       mAddressBO.GetOriginalValue('Street', mOriginalStreet);
       mAddressBO.GetOriginalValue('City', mOriginalCity);
       mAddressBO.GetOriginalValue('PostCode', mOriginalPostCode);
@@ -236,13 +233,30 @@ begin
       MQ_AppendLog(Self, cMQ_LOG_LEVEL_WARNING, 'VALIDATION', 'FOXENTRY_ADDRESS_MANUAL_CHANGE', mUserName + ': manuální změna již validované dodací adresy.', 'Původní hodnota: "' + mOriginalAddress + '"; nová hodnota: "' + mCurrentAddress + '".');
     end;
 
+  finally
+    mAddressMoniker.Free;
+    mFirmOfficeMoniker.Free;
+  end;
+end;
+
+
+procedure MQ_VerifyOrderContacts(Self: TNxCustomBusinessObject; AAddressField: String; AIsPickupPoint: Boolean);
+var
+  mErrorMessage: String;
+  mHasValidationError: Boolean;
+  mResultJSON: TJSONSuperObject;
+begin
+  mHasValidationError := False;
+  mResultJSON := nil;
+  try
     if not Self.GetFieldValueAsBoolean('U_Foxentry_Email_Valid') then begin
       try
-        if FOXENTRY_ValidateEmail(Self.ObjectSpace, Self.GetFieldValueAsString(mAddressField + '.Email'), mResultJSON) then
-          Self.SetFieldValueAsBoolean('U_Foxentry_Email_Valid', True)
-        else begin
+        if FOXENTRY_ValidateEmail(Self.ObjectSpace, Self.GetFieldValueAsString(AAddressField + '.Email'), mResultJSON) then begin
+          Self.SetFieldValueAsBoolean('U_Foxentry_Email_Valid', True);
+          MQ_AppendLog(Self, cMQ_LOG_LEVEL_INFO, 'VALIDATION', 'FOXENTRY_EMAIL_VALIDATION', 'E-mailová adresa byla ověřena.', '', FOXENTRY_HTTPStatusDetail(mResultJSON));
+        end else begin
           mHasValidationError := True;
-          MQ_AppendLog(Self, cMQ_LOG_LEVEL_ERROR, 'VALIDATION', 'FOXENTRY_EMAIL_VALIDATION', 'Emailová adresa není validní.', '');
+          MQ_AppendLog(Self, cMQ_LOG_LEVEL_ERROR, 'VALIDATION', 'FOXENTRY_EMAIL_VALIDATION', 'Emailová adresa není validní.', '', FOXENTRY_HTTPStatusDetail(mResultJSON));
         end;
       except
         mHasValidationError := True;
@@ -255,11 +269,12 @@ begin
 
     if not Self.GetFieldValueAsBoolean('U_FoxEntry_Phone_Valid') then begin
       try
-        if FOXENTRY_ValidatePhone(Self.ObjectSpace, Self.GetFieldValueAsString(mAddressField + '.PhoneNumber1'), mResultJSON) then
-          Self.SetFieldValueAsBoolean('U_FoxEntry_Phone_Valid', True)
-        else begin
+        if FOXENTRY_ValidatePhone(Self.ObjectSpace, Self.GetFieldValueAsString(AAddressField + '.PhoneNumber1'), mResultJSON) then begin
+          Self.SetFieldValueAsBoolean('U_FoxEntry_Phone_Valid', True);
+          MQ_AppendLog(Self, cMQ_LOG_LEVEL_INFO, 'VALIDATION', 'FOXENTRY_PHONE_VALIDATION', 'Telefonní číslo bylo ověřeno.', '', FOXENTRY_HTTPStatusDetail(mResultJSON));
+        end else begin
           mHasValidationError := True;
-          MQ_AppendLog(Self, cMQ_LOG_LEVEL_ERROR, 'VALIDATION', 'FOXENTRY_PHONE_VALIDATION', 'Telefonní číslo "' + Self.GetFieldValueAsString(mAddressField + '.PhoneNumber1') + '" není validní.', '');
+          MQ_AppendLog(Self, cMQ_LOG_LEVEL_ERROR, 'VALIDATION', 'FOXENTRY_PHONE_VALIDATION', 'Telefonní číslo "' + Self.GetFieldValueAsString(AAddressField + '.PhoneNumber1') + '" není validní.', '', FOXENTRY_HTTPStatusDetail(mResultJSON));
         end;
       except
         mHasValidationError := True;
@@ -270,20 +285,21 @@ begin
       mResultJSON := nil;
     end;
 
-    if not mIsPickupPoint and not Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid') then begin
+    if not AIsPickupPoint and not Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid') then begin
       try
         if FOXENTRY_ValidateAddress(
           Self.ObjectSpace,
-          Self.GetFieldValueAsString(mAddressField + '.Street'),
-          Self.GetFieldValueAsString(mAddressField + '.City'),
-          Self.GetFieldValueAsString(mAddressField + '.PostCode'),
-          Self.GetFieldValueAsString(mAddressField + '.CountryCode'),
+          Self.GetFieldValueAsString(AAddressField + '.Street'),
+          Self.GetFieldValueAsString(AAddressField + '.City'),
+          Self.GetFieldValueAsString(AAddressField + '.PostCode'),
+          Self.GetFieldValueAsString(AAddressField + '.CountryCode'),
           mResultJSON
-        ) then
-          Self.SetFieldValueAsBoolean('U_FoxEntry_Address_Valid', True)
-        else begin
+        ) then begin
+          Self.SetFieldValueAsBoolean('U_FoxEntry_Address_Valid', True);
+          MQ_AppendLog(Self, cMQ_LOG_LEVEL_INFO, 'VALIDATION', 'FOXENTRY_ADDRESS_VALIDATION', 'Dodací adresa byla ověřena.', '', FOXENTRY_HTTPStatusDetail(mResultJSON));
+        end else begin
           mHasValidationError := True;
-          MQ_AppendLog(Self, cMQ_LOG_LEVEL_ERROR, 'VALIDATION', 'FOXENTRY_ADDRESS_VALIDATION', 'Dodací adresa není validní.', '');
+          MQ_AppendLog(Self, cMQ_LOG_LEVEL_ERROR, 'VALIDATION', 'FOXENTRY_ADDRESS_VALIDATION', 'Dodací adresa není validní.', '', FOXENTRY_HTTPStatusDetail(mResultJSON));
         end;
       except
         mHasValidationError := True;
@@ -300,32 +316,48 @@ begin
         Self.SetFieldValueAsString('PMState_ID', cMQ_RO_PMState_ID_ADRESA_NEOVERENA)
       else if Self.GetFieldValueAsBoolean('U_Foxentry_Email_Valid') and
               Self.GetFieldValueAsBoolean('U_FoxEntry_Phone_Valid') and
-              (mIsPickupPoint or Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid')) then
+              (AIsPickupPoint or Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid')) then
         Self.SetFieldValueAsString('PMState_ID', cMQ_RO_PMState_ID_ADRESA_OVERENA);
+    end;
+  finally
+    mResultJSON.Free;
+  end;
+end;
+
+
+procedure BeforeSave_Hook(Self: TNxCustomBusinessObject);
+var
+  mOriginalState, mState, mAddressField: String;
+  mIsPickupPoint, mContactsValid: Boolean;
+  mAddressMoniker, mFirmOfficeMoniker: TNxBusinessMoniker;
+begin
+  if Self.GetFieldValueAsString('DocQueue_ID') <> cMQ_RO_DocQueue_ID_OPDS then
+    Exit;
+
+  if Self.GetFieldValueAsString('PMState_ID') = cMQ_RO_PMState_ID_STORNOVANA then begin
+    Self.GetOriginalValue('PMState_ID', mOriginalState);
+    if mOriginalState <> cMQ_RO_PMState_ID_STORNOVANA then begin
+      Self.SetFieldValueAsBoolean('Closed', True);
+      Self.SetFieldValueAsBoolean('X_canceled', True);
+    end;
+  end;
+
+  mAddressField := Get_DeliveryAddressField(Self.GetFieldValueAsInteger('DeliveryType'));
+  if NxIsBlank(mAddressField) then
+    Exit;
+  mIsPickupPoint := not NxIsBlank(Self.GetFieldValueAsString(mAddressField + '.X_PickupPoint'));
+  mAddressMoniker := nil;
+  mFirmOfficeMoniker := nil;
+  try
+    mAddressMoniker := MQ_GetDeliveryAddressMoniker(Self, mFirmOfficeMoniker);
+    if Assigned(mAddressMoniker) then begin
+      if not mAddressMoniker.IsNull then
+        MQ_VerifyOrderContacts(Self, mAddressField, mIsPickupPoint);
     end;
   finally
     mAddressMoniker.Free;
     mFirmOfficeMoniker.Free;
-    mResultJSON.Free;
   end;
-  
-end;
-
-procedure Validate_Hook(Self: TNxCustomBusinessObject; var AResult: Boolean);
-var
-  mState, mAddressField: String;
-  mContactsValid: Boolean;
-begin
-  if not AResult then
-    Exit;
-
-  if Self.GetFieldValueAsString('DocQueue_ID') <> cMQ_RO_DocQueue_ID_OPDS then
-    Exit;
-
-  MQ_ValidateOrderContacts(Self, AResult);
-
-  if not AResult then
-    Exit;
 
   mState := Self.GetFieldValueAsString('PMState_ID');
   if (mState <> cMQ_RO_PMState_ID_ADRESA_OVERENA) and
@@ -334,12 +366,10 @@ begin
   if Self.GetFieldValueAsBoolean('Closed') then
     Exit;
 
-  mAddressField := Get_DeliveryAddressField(Self.GetFieldValueAsInteger('DeliveryType'));
   mContactsValid :=
     Self.GetFieldValueAsBoolean('U_Foxentry_Email_Valid') and
     Self.GetFieldValueAsBoolean('U_FoxEntry_Phone_Valid') and
-    (not NxIsBlank(Self.GetFieldValueAsString(mAddressField + '.X_PickupPoint')) or
-     Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid'));
+    (mIsPickupPoint or Self.GetFieldValueAsBoolean('U_FoxEntry_Address_Valid'));
   if not mContactsValid then
     Exit;
 

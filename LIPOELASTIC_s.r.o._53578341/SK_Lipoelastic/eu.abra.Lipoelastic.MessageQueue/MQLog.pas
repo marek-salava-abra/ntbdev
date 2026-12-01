@@ -15,21 +15,28 @@ begin
 end;
 
 
-function MQ_CreateLogEntry(ALevel: String; AProcess: String; AStep: String; AMessage: String; ADetail: String): String;
+function MQ_CreateLogEntry(ALevel: String; AProcess: String; AStep: String;
+  AMessage: String; ADetail: String; AHTTPStatus: String = ''): String;
 begin
   Result :=
     FormatDateTime('yyyy-mm-dd hh:nn:ss', Now) + ' | ' +
     UpperCase(MQ_LogValueToSingleLine(ALevel)) + ' | ' +
     UpperCase(MQ_LogValueToSingleLine(AProcess)) + ' | ' +
-    UpperCase(MQ_LogValueToSingleLine(AStep)) + ' | ' +
-    MQ_LogValueToSingleLine(AMessage);
+    UpperCase(MQ_LogValueToSingleLine(AStep));
 
   if not NxIsBlank(ADetail) then
+    Result := Result + ' | ' + MQ_LogValueToSingleLine(AMessage);
+  if not NxIsBlank(AHTTPStatus) then
+    Result := Result + ' | ' + MQ_LogValueToSingleLine(AHTTPStatus);
+  if NxIsBlank(ADetail) then
+    Result := Result + ' | ' + MQ_LogValueToSingleLine(AMessage)
+  else
     Result := Result + ' | ' + MQ_LogValueToSingleLine(ADetail);
 end;
 
 
-function MQ_AppendLog(AObject: TNxCustomBusinessObject; ALevel: String; AProcess: String; AStep: String; AMessage: String; ADetail: String): Boolean;
+function MQ_AppendLog(AObject: TNxCustomBusinessObject; ALevel: String; AProcess: String; AStep: String;
+  AMessage: String; ADetail: String; AHTTPStatus: String = ''): Boolean;
 var
   mEntry: String;
   mLog: String;
@@ -39,7 +46,7 @@ begin
     Exit;
 
   try
-    mEntry := MQ_CreateLogEntry(ALevel, AProcess, AStep, AMessage, ADetail);
+    mEntry := MQ_CreateLogEntry(ALevel, AProcess, AStep, AMessage, ADetail, AHTTPStatus);
     mLog := AObject.GetFieldValueAsString(cMQ_LOG_FIELD);
 
     if not NxIsBlank(mLog) then

@@ -9,6 +9,7 @@ begin
   if not AOS.ReadFromSecureStore(cFOXENTRY_TOKEN_SECURESTORE_KEY, mToken) then
     RaiseException('V bezpečném uložišti nebyl nalezen klíč ' + cFOXENTRY_TOKEN_SECURESTORE_KEY + '.');
 
+  mHTTPStatus := 0;
   try
     mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
     mWinHTTP.Open('POST', cFOXENTRY_API_URL + aEndpoint);
@@ -32,6 +33,21 @@ begin
     Result.I['status'] := 0;
     Result.S['endpoint'] := aEndpoint;
     Result.S['error'] := ExceptionMessage;
+  end;
+
+  if not Assigned(Result) then
+    Result := TJSONSuperObject.Create;
+  Result.I['httpStatus'] := mHTTPStatus;
+end;
+
+function FOXENTRY_HTTPStatusDetail(AResponse: TJSONSuperObject): String;
+begin
+  Result := '';
+  if Assigned(AResponse) then begin
+    if AResponse.I['httpStatus'] > 0 then
+      Result := 'HTTP ' + IntToStr(AResponse.I['httpStatus'])
+    else
+      Result := 'Bez HTTP odpovědi';
   end;
 end;
 

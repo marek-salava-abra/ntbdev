@@ -146,13 +146,15 @@ begin
         end;
       end;
 
-      // Stejné příznaky jako v Validate_Hook OP: True vynechá danou kontrolu.
+      // Stejné příznaky jako v BeforeSave_Hook OP: True vynechá danou kontrolu.
       if not mReceivedOrder.GetFieldValueAsBoolean('U_Foxentry_Email_Valid') then begin
-        if FOXENTRY_ValidateEmail(AOS, mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.Email'), mFOXENTRY_ResultJSON) then
-          mReceivedOrder.SetFieldValueAsBoolean('U_Foxentry_Email_Valid', True)
-        else begin
+        if FOXENTRY_ValidateEmail(AOS, mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.Email'), mFOXENTRY_ResultJSON) then begin
+          mReceivedOrder.SetFieldValueAsBoolean('U_Foxentry_Email_Valid', True);
+          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_INFO, 'DROPSHIPPING', 'FOXENTRY_EMAIL_VALIDATION',
+            'E-mailová adresa byla ověřena.', '', FOXENTRY_HTTPStatusDetail(mFOXENTRY_ResultJSON));
+        end else begin
           mLogMessage := 'Emailová adresa "' + mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.Email') + '" není validní.';
-          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_ERROR, 'DROPSHIPPING', 'FOXENTRY_EMAIL_VALIDATION', mLogMessage, '');
+          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_ERROR, 'DROPSHIPPING', 'FOXENTRY_EMAIL_VALIDATION', mLogMessage, '', FOXENTRY_HTTPStatusDetail(mFOXENTRY_ResultJSON));
           AAPIError := AAPIError + NxCrLF + 'Objednávka přijatá ' + mReceivedOrder.DisplayName + ': ' + mLogMessage;
         end;
         mFOXENTRY_ResultJSON.Free;
@@ -160,11 +162,13 @@ begin
       end;
 
       if not mReceivedOrder.GetFieldValueAsBoolean('U_FoxEntry_Phone_Valid') then begin
-        if FOXENTRY_ValidatePhone(AOS, mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.PhoneNumber1'), mFOXENTRY_ResultJSON) then
-          mReceivedOrder.SetFieldValueAsBoolean('U_FoxEntry_Phone_Valid', True)
-        else begin
+        if FOXENTRY_ValidatePhone(AOS, mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.PhoneNumber1'), mFOXENTRY_ResultJSON) then begin
+          mReceivedOrder.SetFieldValueAsBoolean('U_FoxEntry_Phone_Valid', True);
+          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_INFO, 'DROPSHIPPING', 'FOXENTRY_PHONE_VALIDATION',
+            'Telefonní číslo bylo ověřeno.', '', FOXENTRY_HTTPStatusDetail(mFOXENTRY_ResultJSON));
+        end else begin
           mLogMessage := 'Telefonní číslo "' + mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.PhoneNumber1') + '" není validní.';
-          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_ERROR, 'DROPSHIPPING', 'FOXENTRY_PHONE_VALIDATION', mLogMessage, '');
+          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_ERROR, 'DROPSHIPPING', 'FOXENTRY_PHONE_VALIDATION', mLogMessage, '', FOXENTRY_HTTPStatusDetail(mFOXENTRY_ResultJSON));
           AAPIError := AAPIError + NxCrLF +'Objednávka přijatá ' + mReceivedOrder.DisplayName + ': ' + mLogMessage + nxCrLf + mFOXENTRY_ResultJSON.AsString;
         end;
         mFOXENTRY_ResultJSON.Free;
@@ -179,11 +183,13 @@ begin
           mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.City'),
           mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.PostCode'),
           mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.CountryCode'),
-          mFOXENTRY_ResultJSON) then
-          mReceivedOrder.SetFieldValueAsBoolean('U_FoxEntry_Address_Valid', True)
-        else begin
+          mFOXENTRY_ResultJSON) then begin
+          mReceivedOrder.SetFieldValueAsBoolean('U_FoxEntry_Address_Valid', True);
+          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_INFO, 'DROPSHIPPING', 'FOXENTRY_ADDRESS_VALIDATION',
+            'Dodací adresa byla ověřena.', '', FOXENTRY_HTTPStatusDetail(mFOXENTRY_ResultJSON));
+        end else begin
           mLogMessage := 'Dodací adresa není validní.';
-          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_ERROR, 'DROPSHIPPING', 'FOXENTRY_ADDRESS_VALIDATION', mLogMessage, '');
+          MQ_AppendLog(mReceivedOrder, cMQ_LOG_LEVEL_ERROR, 'DROPSHIPPING', 'FOXENTRY_ADDRESS_VALIDATION', mLogMessage, '', FOXENTRY_HTTPStatusDetail(mFOXENTRY_ResultJSON));
           AAPIError := AAPIError + NxCrLF +'Objednávka přijatá ' + mReceivedOrder.DisplayName + ': adresa "' + 
             mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.Street') +
             mReceivedOrder.GetFieldValueAsString(mDeliveryAddressField + '.City') + ', ' + 
