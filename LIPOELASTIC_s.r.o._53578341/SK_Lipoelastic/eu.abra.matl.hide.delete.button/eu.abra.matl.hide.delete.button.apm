@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000C02",
+    "name": "eu.abra.matl.hide.delete.button",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 6,
+    "description": "skryje tlačítko vymazat z dokončených výrobků",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "4JD5M0AUN3NOB5EXFME5MCH1D4",
+      "filename": "AG_Dokoncenevyrobky_4JD5M0AUN3NOB5EXFME5MCH1D4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "H000000101",
+    "name": "abra.eu.MASK.funkce_ctecky2017",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 11,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 58
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 1
+    },
+    {
+      "scriptid": "T2FWDKF0NSSOBC2KLELLUBPBXW",
+      "filename": "AG_Pohybynaobjednavkachprijatych_T2FWDKF0NSSOBC2KLELLUBPBXW.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 2
+    },
+    {
+      "scriptid": "Base_function",
+      "filename": "Base_function.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 3
+    },
+    {
+      "scriptid": "LIBS",
+      "filename": "LIBS.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 4
+    },
+    {
+      "scriptid": "Forms",
+      "filename": "Forms.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 5
+    },
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-riadok_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 6
+    },
+    {
+      "scriptid": "5JXY100I12P4TITWSNE0LD1IKS",
+      "filename": "IM_Import_5JXY100I12P4TITWSNE0LD1IKS_5JXY100I12P4TITWSNE0LD1IKS.pas",
+      "scriptkind": 4,
+      "objversion": 6,
+      "posindex": 7
+    }
+  ]
+}

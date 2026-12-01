@@ -1,0 +1,66 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "D100000101",
+    "name": "abra.eu.mask_import.2018",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 269,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 20
+  },
+  "scripts": [
+    {
+      "scriptid": "Objednavka_prijata",
+      "filename": "Objednavka_prijata.pas",
+      "scriptkind": 0,
+      "objversion": 237,
+      "posindex": 1
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 188,
+      "posindex": 2
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 113,
+      "posindex": 3
+    },
+    {
+      "scriptid": "QSGQOA2NYGF4L1Q5KKKU5MTPJK",
+      "filename": "IM_Import_QSGQOA2NYGF4L1Q5KKKU5MTPJK_QSGQOA2NYGF4L1Q5KKKU5MTPJK.pas",
+      "scriptkind": 4,
+      "objversion": 99,
+      "posindex": 4
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 102,
+      "posindex": 5
+    },
+    {
+      "scriptid": "WEN033MLM3DL35J301C0CX3F40",
+      "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
+      "scriptkind": 1,
+      "objversion": 97,
+      "posindex": 6
+    },
+    {
+      "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
+      "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
+      "scriptkind": 4,
+      "objversion": 102,
+      "posindex": 7
+    }
+  ]
+}

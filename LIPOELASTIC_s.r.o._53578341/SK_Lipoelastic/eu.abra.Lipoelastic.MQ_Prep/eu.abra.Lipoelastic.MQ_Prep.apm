@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000U04",
+    "name": "eu.abra.Lipoelastic.MQ_Prep",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "SAS0LLLPLK0OXGE3FILDONHRHC",
+      "filename": "AG_Messagequeue-Frontazprav_SAS0LLLPLK0OXGE3FILDONHRHC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    }
+  ]
+}

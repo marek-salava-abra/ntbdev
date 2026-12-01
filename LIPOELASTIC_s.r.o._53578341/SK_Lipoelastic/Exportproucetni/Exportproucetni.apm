@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000D06",
+    "name": "Exportproucetni",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 46,
+    "description": "Automatické export XMLz skladových karet",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Reporting",
+      "filename": "Reporting.pas",
+      "scriptkind": 0,
+      "objversion": 45,
+      "posindex": 1
+    },
+    {
+      "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
+      "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
+      "scriptkind": 2,
+      "objversion": 28,
+      "posindex": 2
+    }
+  ]
+}

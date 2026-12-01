@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000A02",
+    "name": "eu.abra.alec.Lipoelastic.ImportWorkers",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 19,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "ZEWHLUCFSSVOZFBY5YBYU0CG2G",
+      "filename": "AG_Pracovnicivovyrobe_ZEWHLUCFSSVOZFBY5YBYU0CG2G.pas",
+      "scriptkind": 2,
+      "objversion": 16,
+      "posindex": 1
+    }
+  ]
+}

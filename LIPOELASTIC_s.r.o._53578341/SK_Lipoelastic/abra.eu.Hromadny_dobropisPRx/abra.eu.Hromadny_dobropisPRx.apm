@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "6050000S01",
+    "name": "abra.eu.Hromadny_dobropisPRx",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 158,
+    "description": "Dobropisy FV",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "BGNME5QQIEQ4LIEDG1ZR4TU31G",
+      "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
+      "scriptkind": 2,
+      "objversion": 130,
+      "posindex": 1
+    },
+    {
+      "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
+      "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
+      "scriptkind": 2,
+      "objversion": 57,
+      "posindex": 2
+    }
+  ]
+}

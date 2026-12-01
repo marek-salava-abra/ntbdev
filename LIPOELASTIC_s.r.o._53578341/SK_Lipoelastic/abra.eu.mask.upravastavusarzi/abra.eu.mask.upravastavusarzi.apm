@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000N02",
+    "name": "abra.eu.mask.upravastavusarzi",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 4,
+    "description": "Narovnání stavu šarží",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "A1TAS3OJNGU4HE5WCEMWHOQDFO",
+      "filename": "AG_Ciastkovesarze-seriovecisla_A1TAS3OJNGU4HE5WCEMWHOQDFO.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 1
+    }
+  ]
+}

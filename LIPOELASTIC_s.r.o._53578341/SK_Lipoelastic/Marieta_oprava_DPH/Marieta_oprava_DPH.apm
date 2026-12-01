@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000F03",
+    "name": "Marieta_oprava_DPH",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 13,
+    "description": "oprava DPH na dokladu podle sazby na skladové kartě s ponecháním částek na řádcích . ",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 5,
+      "posindex": 1
+    },
+    {
+      "scriptid": "T2FWDKF0NSSOBC2KLELLUBPBXW",
+      "filename": "AG_Pohybynaobjednavkachprijatych_T2FWDKF0NSSOBC2KLELLUBPBXW.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "IVTQ1OO0W5G4L4FASWWNYU0P0S",
+      "filename": "AG_Pohybynafakturachvydanych_IVTQ1OO0W5G4L4FASWWNYU0P0S.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 3
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 5,
+      "posindex": 4
+    }
+  ]
+}

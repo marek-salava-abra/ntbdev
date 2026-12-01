@@ -1,0 +1,178 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "R100000101",
+    "name": "_Knihovny_ALL",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 44,
+    "description": "Všeobecné knihovny k využití   2021",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "XML",
+      "filename": "XML.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 1
+    },
+    {
+      "scriptid": "HTTP",
+      "filename": "HTTP.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 2
+    },
+    {
+      "scriptid": "SQL",
+      "filename": "SQL.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 3
+    },
+    {
+      "scriptid": "MSSQL",
+      "filename": "MSSQL.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 4
+    },
+    {
+      "scriptid": "Filesystem",
+      "filename": "Filesystem.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 5
+    },
+    {
+      "scriptid": "DateTime",
+      "filename": "DateTime.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 6
+    },
+    {
+      "scriptid": "ABRA",
+      "filename": "ABRA.pas",
+      "scriptkind": 0,
+      "objversion": 16,
+      "posindex": 7
+    },
+    {
+      "scriptid": "Validation",
+      "filename": "Validation.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 8
+    },
+    {
+      "scriptid": "Visual",
+      "filename": "Visual.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 9
+    },
+    {
+      "scriptid": "VisualForms",
+      "filename": "VisualForms.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 10
+    },
+    {
+      "scriptid": "Store",
+      "filename": "Store.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 11
+    },
+    {
+      "scriptid": "Wage",
+      "filename": "Wage.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 12
+    },
+    {
+      "scriptid": "SelDat",
+      "filename": "SelDat.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 13
+    },
+    {
+      "scriptid": "Email",
+      "filename": "Email.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 14
+    },
+    {
+      "scriptid": "Rows",
+      "filename": "Rows.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 15
+    },
+    {
+      "scriptid": "Head",
+      "filename": "Head.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 16
+    },
+    {
+      "scriptid": "Progress",
+      "filename": "Progress.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 17
+    },
+    {
+      "scriptid": "QWOSKVTSQCJOTGHJAYPSZLTHQG",
+      "filename": "FRM_QWOSKVTSQCJOTGHJAYPSZLTHQG.pas",
+      "scriptkind": 6,
+      "objversion": 21,
+      "posindex": 18
+    },
+    {
+      "scriptid": "Parse",
+      "filename": "Parse.pas",
+      "scriptkind": 0,
+      "objversion": 27,
+      "posindex": 19
+    },
+    {
+      "scriptid": "Firms_params",
+      "filename": "Firms_params.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 20
+    },
+    {
+      "scriptid": "API",
+      "filename": "API.pas",
+      "scriptkind": 0,
+      "objversion": 11,
+      "posindex": 21
+    },
+    {
+      "scriptid": "Komunikace",
+      "filename": "Komunikace.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 22
+    },
+    {
+      "scriptid": "Stavovost",
+      "filename": "Stavovost.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 23
+    }
+  ]
+}

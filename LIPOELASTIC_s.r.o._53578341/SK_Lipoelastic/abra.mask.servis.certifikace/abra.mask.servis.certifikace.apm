@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "S100000101",
+    "name": "abra.mask.servis.certifikace",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 6,
+    "description": "Vytvoření DL z OP",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 1
+  },
+  "scripts": [
+    {
+      "scriptid": "EGMJZ1SA5KO410TMWEZXONIKOS",
+      "filename": "AG_AgendaCertifikacezbozi_EGMJZ1SA5KO410TMWEZXONIKOS.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "GXP1GR0NJ5J4RG5WYUM2IBRC2O",
+      "filename": "AG_Certifikaceosob_GXP1GR0NJ5J4RG5WYUM2IBRC2O.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata-riadok_05CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 3
+    }
+  ]
+}

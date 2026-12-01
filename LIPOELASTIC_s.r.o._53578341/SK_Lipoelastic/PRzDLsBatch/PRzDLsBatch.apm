@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "8100000101",
+    "name": "PRzDLsBatch",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 36,
+    "description": "Z dodacího listu vygeneruje příjemku včetně šarží",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 31,
+      "posindex": 1
+    },
+    {
+      "scriptid": "QSNMTCUOXEO4J54SH11XNYRA3C",
+      "filename": "IM_Import_QSNMTCUOXEO4J54SH11XNYRA3C_QSNMTCUOXEO4J54SH11XNYRA3C.pas",
+      "scriptkind": 4,
+      "objversion": 15,
+      "posindex": 2
+    }
+  ]
+}

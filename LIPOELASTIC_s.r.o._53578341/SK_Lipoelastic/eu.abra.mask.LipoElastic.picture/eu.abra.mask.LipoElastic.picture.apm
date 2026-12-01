@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000802",
+    "name": "eu.abra.mask.LipoElastic.picture",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 40,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 1,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 27,
+      "posindex": 2
+    },
+    {
+      "scriptid": "J5O4HSHO3RY4HACKL1G0D0Y404",
+      "filename": "AG_Obrazkytechnologickychpostupov_J5O4HSHO3RY4HACKL1G0D0Y404.pas",
+      "scriptkind": 2,
+      "objversion": 17,
+      "posindex": 5
+    },
+    {
+      "scriptid": "TEMCU0UVB5J4VC0LJO3GXGSCXK",
+      "filename": "AG_Obrazky_TEMCU0UVB5J4VC0LJO3GXGSCXK.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 6
+    }
+  ]
+}

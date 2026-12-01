@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000P02",
+    "name": "eu.abra.masa.lipoelastic.GenOV",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 39,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 36,
+      "posindex": 1
+    }
+  ]
+}

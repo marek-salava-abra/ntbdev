@@ -1,0 +1,94 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000A09",
+    "name": "eu.abra.masa.lipoelastic.CreatePLM",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 302,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 193,
+      "posindex": 1
+    },
+    {
+      "scriptid": "HTI3OTLGNRPO32EEISEPC0XZ0K",
+      "filename": "BO_Vyrobnyprikaz_HTI3OTLGNRPO32EEISEPC0XZ0K.pas",
+      "scriptkind": 1,
+      "objversion": 150,
+      "posindex": 2
+    },
+    {
+      "scriptid": "NWWNX02WFV2ORFJOXIW4BHBLWG",
+      "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
+      "scriptkind": 2,
+      "objversion": 125,
+      "posindex": 3
+    },
+    {
+      "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
+      "filename": "AG_Vyrobneprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
+      "scriptkind": 2,
+      "objversion": 123,
+      "posindex": 4
+    },
+    {
+      "scriptid": "ONWLBO0DUPX4B400AJEI4YETD4",
+      "filename": "AG_Poziadavkynavyrobu_ONWLBO0DUPX4B400AJEI4YETD4.pas",
+      "scriptkind": 2,
+      "objversion": 124,
+      "posindex": 5
+    },
+    {
+      "scriptid": "YSUQ5LVE4YW4NB0WVYPECNYQR4",
+      "filename": "AG_Pracovnelistky_YSUQ5LVE4YW4NB0WVYPECNYQR4.pas",
+      "scriptkind": 2,
+      "objversion": 137,
+      "posindex": 6
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 121,
+      "posindex": 7
+    },
+    {
+      "scriptid": "XTVGL0IK2F14PDPCEHMYNWX4T4",
+      "filename": "BO_Pracovnylistok_XTVGL0IK2F14PDPCEHMYNWX4T4.pas",
+      "scriptkind": 1,
+      "objversion": 116,
+      "posindex": 8
+    },
+    {
+      "scriptid": "BAT0KH5TA0Z4F5CFHKEVXBDOVC",
+      "filename": "BO_Uzolstromupoziadavkynavyrobu_BAT0KH5TA0Z4F5CFHKEVXBDOVC.pas",
+      "scriptkind": 1,
+      "objversion": 69,
+      "posindex": 9
+    },
+    {
+      "scriptid": "2MV0SHPYLFJOL3D4WN02HCPX5S",
+      "filename": "BO_Vydajmaterialudovyroby_2MV0SHPYLFJOL3D4WN02HCPX5S.pas",
+      "scriptkind": 1,
+      "objversion": 34,
+      "posindex": 10
+    },
+    {
+      "scriptid": "EY1VHUCFUEW455OMM2KXYUWR4K",
+      "filename": "AG_Technologickepostupy_EY1VHUCFUEW455OMM2KXYUWR4K.pas",
+      "scriptkind": 2,
+      "objversion": 14,
+      "posindex": 11
+    }
+  ]
+}

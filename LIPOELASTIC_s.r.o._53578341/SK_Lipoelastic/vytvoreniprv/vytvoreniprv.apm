@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "O100000101",
+    "name": "vytvoreniprv",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 7,
+    "description": "wfwef",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "TCKW1IYPS4SO1CZB5ROVXUKODC",
+      "filename": "AG_TEMP_TCKW1IYPS4SO1CZB5ROVXUKODC.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}

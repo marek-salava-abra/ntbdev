@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "L100000101",
+    "name": "abra.eu.mask_importOP_B2B.XML",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 10,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 55
+  },
+  "scripts": [
+    {
+      "scriptid": "Objednavka_prijata",
+      "filename": "Objednavka_prijata.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 1
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 2
+    }
+  ]
+}

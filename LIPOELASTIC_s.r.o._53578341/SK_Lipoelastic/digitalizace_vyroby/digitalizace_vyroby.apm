@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "0200000101",
+    "name": "digitalizace_vyroby",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 6,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "DQTZF3V3XIC4B1WR3ERGIXKXDO",
+      "filename": "AG_Pracanaoperaciach_DQTZF3V3XIC4B1WR3ERGIXKXDO.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "3KHZXPR1T5145JROOCIYSV00OO",
+      "filename": "BO_Technologickypostup-riadok_3KHZXPR1T5145JROOCIYSV00OO.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "RMBJ1K5KJKJOVGZZPKYSUS5N3O",
+      "filename": "BO_Poziadavkanavyrobu-technologickypostup_RMBJ1K5KJKJOVGZZPKYSUS5N3O.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 3
+    },
+    {
+      "scriptid": "DLUH2Z5HXIN4LGIZR5BHPE4CY4",
+      "filename": "RL_Pracovisko_DLUH2Z5HXIN4LGIZR5BHPE4CY4.pas",
+      "scriptkind": 3,
+      "objversion": 3,
+      "posindex": 4
+    }
+  ]
+}

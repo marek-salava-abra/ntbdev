@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "M100000101",
+    "name": "ukazka.prace.s.json",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 6,
+    "description": "Ukázka práce s objekty TJSON, TJSONArray a manipulace s daty v json formátu obecně.",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Příklady a návody JSON",
+      "filename": "PrikladyanavodyJSON_Příklady a návody JSON.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1
+    }
+  ]
+}

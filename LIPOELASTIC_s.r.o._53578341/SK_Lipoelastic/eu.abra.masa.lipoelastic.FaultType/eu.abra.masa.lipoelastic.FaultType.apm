@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000H01",
+    "name": "eu.abra.masa.lipoelastic.FaultType",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 15,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prevodky-vydaje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 10,
+      "posindex": 1
+    },
+    {
+      "scriptid": "BH0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prevodky-prijmy_BH0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 9,
+      "posindex": 2
+    },
+    {
+      "scriptid": "ZOABC3UMJZMOX0DVIFUCDX5LRW",
+      "filename": "AG_Nezhody_ZOABC3UMJZMOX0DVIFUCDX5LRW.pas",
+      "scriptkind": 2,
+      "objversion": 8,
+      "posindex": 3
+    }
+  ]
+}

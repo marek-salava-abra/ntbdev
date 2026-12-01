@@ -1,0 +1,66 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "E000000101",
+    "name": "eu.abra.eu.aviza",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 6,
+    "description": "eu.abra.rama.aviza",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "consts",
+      "filename": "consts.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1
+    },
+    {
+      "scriptid": "xml",
+      "filename": "xml.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 3
+    },
+    {
+      "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Bankovevypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 4
+    },
+    {
+      "scriptid": "rolls",
+      "filename": "rolls.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 5
+    },
+    {
+      "scriptid": "libs",
+      "filename": "libs.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 6
+    },
+    {
+      "scriptid": "uLicence",
+      "filename": "uLicence.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 7
+    }
+  ]
+}

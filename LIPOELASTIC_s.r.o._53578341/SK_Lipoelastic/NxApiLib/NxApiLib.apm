@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10D0000S01",
+    "name": "NxApiLib",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 602,
+    "description": "Knihovny pro API",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Lib",
+      "filename": "Lib.pas",
+      "scriptkind": 0,
+      "objversion": 594,
+      "posindex": 1
+    }
+  ]
+}

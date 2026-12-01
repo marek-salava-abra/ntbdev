@@ -1,0 +1,171 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5060000S01",
+    "name": "eu.abra.mask.Lipoelastic.Storebatch_GridField_Doc",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 37,
+    "description": "#Doplneni poctu do DV",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 50
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 16,
+      "posindex": 1
+    },
+    {
+      "scriptid": "C2BQY04KTVDL342W01C0CX3FCC",
+      "filename": "RL_Sarze-seriovecisla_C2BQY04KTVDL342W01C0CX3FCC.pas",
+      "scriptkind": 3,
+      "objversion": 15,
+      "posindex": 2
+    },
+    {
+      "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
+      "filename": "AG_Ponukyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 3
+    },
+    {
+      "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
+      "filename": "BO_Ponukavydana-riadok_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 4
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 33,
+      "posindex": 5
+    },
+    {
+      "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
+      "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 6
+    },
+    {
+      "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
+      "filename": "BO_Objednavkavydana-riadok_CHMK5QAWZZDL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 7
+    },
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 8
+    },
+    {
+      "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
+      "filename": "BO_Prijemka-riadok_FLQIA44IVWM4B20GYRHC42BHGW.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 9
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 10
+    },
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-riadok_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 11
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 12
+    },
+    {
+      "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana-riadok_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 13
+    },
+    {
+      "scriptid": "ZYVE2RJ0SDJ4NHIE44CH4FEUT4",
+      "filename": "AG_Dopytovanepolozky_ZYVE2RJ0SDJ4NHIE44CH4FEUT4.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 14
+    },
+    {
+      "scriptid": "NNFCS5ZRZKN4PE3K2BYR2MQK1O",
+      "filename": "AG_Dopytovelisty_NNFCS5ZRZKN4PE3K2BYR2MQK1O.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 15
+    },
+    {
+      "scriptid": "Y4EEPPMY430O1GSOJUKFEVXPAS",
+      "filename": "BO_Dopytvydany-riadok_Y4EEPPMY430O1GSOJUKFEVXPAS.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 16
+    },
+    {
+      "scriptid": "UL111W0UZE3OHHIXREO0SDASXC",
+      "filename": "BO_Dopytovylist-riadok_UL111W0UZE3OHHIXREO0SDASXC.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 17
+    },
+    {
+      "scriptid": "2G2NF000OAW453RLXBYYSGPGAS",
+      "filename": "AG_Vydajmaterialudovyroby_2G2NF000OAW453RLXBYYSGPGAS.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 18
+    },
+    {
+      "scriptid": "YMPR5ATH032O1H3R4VWVLDLY4S",
+      "filename": "BO_Vydajmaterialudovyroby-riadok_YMPR5ATH032O1H3R4VWVLDLY4S.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 19
+    },
+    {
+      "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 20
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 21
+    },
+    {
+      "scriptid": "ZFQNOUBQ4NEO5APLFIS5352F2O",
+      "filename": "AG_Ciastkoveinventarneprotokoly_ZFQNOUBQ4NEO5APLFIS5352F2O.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 22
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000D0C",
+    "name": "eu.abra.alec.Lipoelastic.PLMOperationsCorrection",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 30,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "YSUQ5LVE4YW4NB0WVYPECNYQR4",
+      "filename": "AG_Pracovnelistky_YSUQ5LVE4YW4NB0WVYPECNYQR4.pas",
+      "scriptkind": 2,
+      "objversion": 27,
+      "posindex": 1
+    }
+  ]
+}

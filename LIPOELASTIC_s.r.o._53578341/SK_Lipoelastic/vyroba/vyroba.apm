@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000002",
+    "name": "vyroba",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 8,
+    "description": "výroba",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "031N4GRZ4OT4TC5LYFK2WV1IFS",
+      "filename": "BO_Kusovnik_031N4GRZ4OT4TC5LYFK2WV1IFS.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 1
+    }
+  ]
+}

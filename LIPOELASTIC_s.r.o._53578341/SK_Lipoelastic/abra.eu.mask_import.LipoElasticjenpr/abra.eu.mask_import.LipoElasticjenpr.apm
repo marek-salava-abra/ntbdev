@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2010000101",
+    "name": "abra.eu.mask_import.LipoElasticjenpr",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 345,
+    "description": "Import , export a přenos dat pro funkce lipoelastic, snychronizace lipo",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 99
+  },
+  "scripts": [
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 250,
+      "posindex": 1
+    },
+    {
+      "scriptid": "Objednavka_prijata",
+      "filename": "Objednavka_prijata.pas",
+      "scriptkind": 0,
+      "objversion": 145,
+      "posindex": 2
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 120,
+      "posindex": 4
+    },
+    {
+      "scriptid": "Prijemka",
+      "filename": "Prijemka.pas",
+      "scriptkind": 0,
+      "objversion": 272,
+      "posindex": 5
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 120,
+      "posindex": 6
+    }
+  ]
+}

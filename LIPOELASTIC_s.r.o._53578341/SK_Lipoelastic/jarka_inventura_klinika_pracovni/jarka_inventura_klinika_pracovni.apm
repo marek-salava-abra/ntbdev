@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1090000S01",
+    "name": "jarka_inventura_klinika_pracovni",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 16,
+    "description": "inventura kliniky",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 51
+  },
+  "scripts": [
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 9,
+      "posindex": 1
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 10,
+      "posindex": 2
+    },
+    {
+      "scriptid": "RQE0MPXTACU4B2B5HGG053P44C",
+      "filename": "AG_Zameny-vydaje_RQE0MPXTACU4B2B5HGG053P44C.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 3
+    }
+  ]
+}

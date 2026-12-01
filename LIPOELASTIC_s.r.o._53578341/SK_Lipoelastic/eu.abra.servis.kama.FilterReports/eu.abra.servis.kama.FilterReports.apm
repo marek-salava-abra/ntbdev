@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "O000000101",
+    "name": "eu.abra.servis.kama.FilterReports",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 6,
+    "description": "Skript zamezuje zobrazení některých tiskových sestav n vabídkách vydaných",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "4CQONRMN0ND13BYP02K2DBYMG4",
+      "filename": "RL_Tlacovezostavy_4CQONRMN0ND13BYP02K2DBYMG4.pas",
+      "scriptkind": 3,
+      "objversion": 3,
+      "posindex": 1
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "#300000501",
+    "name": "_GlobalSettings",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 12,
+    "description": "Konstatny pro běh systému",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Konstanty",
+      "filename": "Konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 11,
+      "posindex": 1
+    }
+  ]
+}

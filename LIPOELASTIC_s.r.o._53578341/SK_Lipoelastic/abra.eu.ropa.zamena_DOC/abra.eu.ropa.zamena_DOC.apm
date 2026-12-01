@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "N100000101",
+    "name": "abra.eu.ropa.zamena_DOC",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 7,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 90
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 2
+    },
+    {
+      "scriptid": "2G2NF000OAW453RLXBYYSGPGAS",
+      "filename": "AG_Vydajmaterialudovyroby_2G2NF000OAW453RLXBYYSGPGAS.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 3
+    },
+    {
+      "scriptid": "H1V34BK4BJOOLFNU4WANHL3M2C",
+      "filename": "AG_Prijemhotovychvyrobkov_H1V34BK4BJOOLFNU4WANHL3M2C.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 4
+    }
+  ]
+}
