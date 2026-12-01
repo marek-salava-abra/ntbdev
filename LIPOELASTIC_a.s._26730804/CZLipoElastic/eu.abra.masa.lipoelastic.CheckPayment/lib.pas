@@ -20,7 +20,7 @@ begin
   mLogs.Add(DateTimeToStr(Now) + ' Start of action');
   mLogs.Add(mHorizontalSplitter);
   mLogs.Add(mToken);
-   for l:=trunc(date) to trunc(date) do begin
+   for l:=trunc(date-1) to trunc(date) do begin
    //for l:=46346 to trunc(date)-1 do begin
       mDateFrom:=l;
       mDateTo:=l;
@@ -204,6 +204,51 @@ begin
   LogInfoStr := ''+NxCrLf+mLogs.Text;
 end;
 
+procedure CheckMollieOrderPayment(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+ mHorizontalSplitter, mToken:string;
+ mList, mLogs:TStringList;
+ i:integer;
+ mBO:TNxCustomBusinessObject;
+ mPaymentJSON:TJSONSuperObject;
+begin
+  mHorizontalSplitter:=GetHorizontalSplitter(50);
+  mList:=TStringList.Create;
+  mLogs:=TStringList.Create;
+  mLogs.add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(now)+' Start of action');
+  mLogs.add(mHorizontalSplitter);
+  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')', mList);
+  if mList.count>0 then begin
+    mBO:=OS.CreateObject(Class_ReceivedOrder);
+    for i:=0 to mList.count-1 do begin
+     try
+      mBO.Load(mlist.Strings[i],nil);
+      mLogs.Add(DateTimeToStr(now)+' '+mBO.DisplayName);
+      mPaymentJSON:=API_GET_Mollie(OS,mBo.GetFieldValueAsString('X_paymentid'));
+      mLogs.add(DateTimeToStr(now)+
+                ' Mollie Amount: '+NxFloatToIBStr(mPaymentJSON.D['amount.value']/100)+
+                '   AbraGen Amount: '+NxFloatToIBStr(mbo.GetFieldValueAsFloat('Amount'))+
+                '   Status: '+mPaymentJSON.S['status']);
+      if mPaymentJSON.S['status']='paid' then begin
+       if ((mPaymentJSON.D['amount.value']/100)=mbo.GetFieldValueAsFloat('Amount')) then
+         mbo.SetFieldValueAsInteger('X_PaymentState',1) else
+         mbo.SetFieldValueAsInteger('X_PaymentState',2);
+       if mBO.NeedSave then mBo.save;
+      end;
+     except
+      CFxLog.SaveLog(NxCreateContext(OS), 'MQ_Log', 'Except Platba '+mBo.DisplayName, ExceptionMessage , ltScripting, Now);
+     end;
+    end;
+    mBO.free;
+  end;
+  mLogs.add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(now)+' End of action');
+  mLogs.add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := ''+NxCrLf+mLogs.Text;
+end;
+
 
 function GetHorizontalSplitter(aLength: Integer): string;
 var
@@ -212,6 +257,25 @@ begin
   Result := '';
   for i := 1 to aLength do
     Result := Result + '─';
+end;
+
+function API_GET_Mollie(var aOS:TNxCustomObjectSpace;var aURL:string): TJSONSuperObject;
+var
+  mWinHTTP: Variant;
+  mToken: string;
+begin
+  try
+    if not AOS.ReadFromSecureStore('Mollie_Token', mToken) then
+     RaiseException('V bezpečném úložišti nebyl nalezen klíč Mollie_Token.');
+    mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
+    mWinHTTP.Open('GET', cURLMollie + AURL);
+    mWinHTTP.SetRequestHeader('Accept', 'application/json');
+    mWinHTTP.SetRequestHeader('Authorization', 'Bearer '+mToken);
+    mWinHTTP.Send();
+    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
+  except
+    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Při GET dotazu do Mollie nastala neočekávaná chyba: '+ExceptionMessage);
+  end;
 end;
 
 

@@ -172,7 +172,7 @@ var
   mAmount:Extended;
   mCount:Integer;
 
-Const cSQLSel_RORowby21 = 'select RO.id as ID,Sum(RO2.TAmount) as TAmount  '+
+Const cSQLSel_RORowby21 = 'select RO.id as ID,Sum(RO2.LocalTAmount) as TAmount  '+
               'from ReceivedOrders2 RO2 '+
               'join ReceivedOrders RO on RO.ID = RO2.PARENT_ID '+
               'join STOREDOCUMENTS2 SD2 on SD2.PROVIDEROW_ID = RO2.ID '+

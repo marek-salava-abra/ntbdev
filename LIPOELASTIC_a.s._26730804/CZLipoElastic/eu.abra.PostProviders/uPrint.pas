@@ -14,11 +14,10 @@ function PrintDocumentLabel(const AOS : TNxCustomObjectSpace; const AIDs : TStri
 var i: integer;
     mList, mTmpIDs: TStringList;
     mBODocumentCon, mBOPDM: TNxCustomBusinessObject;
-    mFileName, mPrinterName, mRequestedPrinter: string;
+    mFileName, mPrinterName: string;
     mDataSet :  TMemoryDataset;
 begin
   mFileName := '';
-  mRequestedPrinter := NxTrim(Trim(APrinterName), '"');
   mList := nil;
   mTmpIDs := nil;
   mBODocumentCon := nil;
@@ -41,15 +40,13 @@ begin
                   ' and a.LEFTSIDE_ID in ('+ mTmpIDs.CommaText + ') order by pd.postnumber ',mDataSet);
     if mDataSet.Active then
       mDataSet.First;
-    if mDataSet.Eof and (mRequestedPrinter <> '') then
-      RaiseException('Pro tisk na tiskárně ' + mRequestedPrinter + ' nebyl nalezen připojený PDF dokument.');
     while not mDataSet.Eof do
     begin
       mBOPDM.Load(mDataSet.FieldByName('PDMDoc_ID').AsString,nil);
       mBODocumentCon.Load(mDataSet.FieldByName('Document_ID').AsString,nil);
 
       mFileName := SaveDocumentContentTMPFile(AOS, mBODocumentCon);
-      mPrinterName := mRequestedPrinter;
+      mPrinterName := APrinterName;
       if mPrinterName = '' then
         mPrinterName := RunScript_PrintHook(AOS, ObjToInt(mBOPDM), cScriptGetPrinterNameHook);
       OutputDebugString('Tiskárna získaná z háčku: '+ mPrinterName);
@@ -68,22 +65,22 @@ begin
       if aPrintType = 1 then
       begin
         if GetExtrasSetings('PDFXCview','Enabled','N') = 'A' then
-          DoPrintXChange(mPrinterName, mFileName, GetExtrasSetings('PDFXCview','Path','xx'), Trim(GetExtrasSetings('PrintLabel','Pages','')), mRequestedPrinter <> '')
+          DoPrintXChange(mPrinterName , mFileName, GetExtrasSetings('PDFXCview','Path','xx') )
         else
         begin
-          OutputDebugString('ShellAPI.PrintFile "' + mPrinterName + '" ; ' + mFileName);
-          ShellAPI.PrintFile(mFileName, '"' + NxTrim(mPrinterName, '"') + '"');
+          OutputDebugString('ShellAPI.PrintFile '+'"'+NxTrim( GetExtrasSetings('PrintLabel','PrinterName',''), '"')+'"' +' ; ' +mFileName);
+          ShellAPI.PrintFile(mFileName ,'"'+NxTrim( GetExtrasSetings('PrintLabel','PrinterName',''), '"')+'"');
         end;
 
       end
       else
       begin
         if GetExtrasSetings('PDFXCview','Enabled','N') = 'A' then
-          DoPrintXChange(mPrinterName, mFileName, GetExtrasSetings('PDFXCview','Path','xx'), Trim(GetExtrasSetings('Print','Pages','')), mRequestedPrinter <> '')
+          DoPrintXChange( mPrinterName, mFileName, GetExtrasSetings('PDFXCview','Path','xx') )
         else
         begin
-          OutputDebugString('ShellAPI.PrintFile "' + mPrinterName + '" ; ' + mFileName);
-          ShellAPI.PrintFile(mFileName, '"' + NxTrim(mPrinterName, '"') + '"');
+          ShellAPI.PrintFile(mFileName,'"'+NxTrim (GetExtrasSetings('Print','PrinterName',''),'"')+'"');
+          OutputDebugString('ShellAPI.PrintFile '+'"'+NxTrim (GetExtrasSetings('Print','PrinterName',''),'"')+'"' +' ; ' +mFileName);
         end;
       end;
 
@@ -108,11 +105,11 @@ end;
 
 
 //řeší dohledání v rámci problému s redirectem
-function DoPrintXChange(const APrinterName:String;const AFileName:String; PathToPDFXCahnge: String = 'S:\ABRA-APPS\PDFXCview\PDFXCview.exe'; APages: String = ''; APrintToNamedPrinter: Boolean = False):String;
+function DoPrintXChange(const APrinterName:String;const AFileName:String; PathToPDFXCahnge: String = 'S:\ABRA-APPS\PDFXCview\PDFXCview.exe'):String;
 var  mList : TStringList;
-    i, mPageSeparator:integer;
+    i:integer;
     mPrinters : TPrinter;
-    mPar1,mPar2,mSettingFile, mResPrinterName, mPages, mPrintOptions:String;
+    mPar1,mPar2,mSettingFile, mResPrinterName:String;
 
 begin
   mSettingFile :='';
@@ -139,23 +136,10 @@ begin
       end;
     end;
 
-    if APrintToNamedPrinter and (mResPrinterName = '') then
-      RaiseException('Tiskárna ' + NxTrim(APrinterName, '"') + ' není dostupná v tiskové relaci.');
-
-     if (not APrintToNamedPrinter) and (UpperCase(GetExtrasSetings('PDFXCview','ShowUI','N')) = 'A') then
+     if UpperCase(GetExtrasSetings('PDFXCview','ShowUI','N')) = 'A' then
       mPar1:=' '+'"'+AFileName+'" '
      else
-     begin
-       mPrintOptions := 'default=no';
-       mPages := Trim(APages);
-       mPageSeparator := Pos('-', mPages);
-       if mPageSeparator > 0 then
-         mPages := Trim(Copy(mPages, 1, mPageSeparator - 1)) + '-' +
-                   Trim(Copy(mPages, mPageSeparator + 1, Length(mPages)));
-       if mPages <> '' then
-         mPrintOptions := mPrintOptions + '&showui=no&pages=' + mPages;
-       mPar1 := ' /printto:' + mPrintOptions + ' "' + mResPrinterName + '" "' + AFileName + '" ';
-     end;
+      mPar1:=' /printto:default=no "'+mResPrinterName+'" "'+AFileName+'" ';
 
      if (Trim(GetExtrasSetings('PDFXCview','SettingFile','')) <> '') then
      begin
@@ -170,9 +154,7 @@ begin
 
     OutputDebugString('ABRA RUN CMD: '+PathToPDFXCahnge+mPar1+mPar2);
     if NxExecFile(PathToPDFXCahnge+mPar1+mPar2,false,true) then
-      OutputDebugString('NxExecFile OK')
-    else
-      RaiseException('Nepodařilo se spustit tisk PDF na tiskárně ' + mResPrinterName + '.');
+      OutputDebugString('NxExecFile OK');
 
     (*OutputDebugString(PathToPDFXCahnge+' /printto:default=no "'+mResPrinterName+'" "'+AFileName+'" /importp "'+ExtractFilePath(PathToPDFXCahnge)+'Settings.dat');
     if NxExecFile(PathToPDFXCahnge+' /printto:default=no "'+mResPrinterName+'" "'+AFileName+'" /importp "'+ExtractFilePath(PathToPDFXCahnge)+'Settings.dat',false,true) then
