@@ -1,4 +1,4 @@
-﻿uses '.receivedOrder', '.BillOfDelivery_JSON';
+﻿uses '.receivedOrder', '.BillOfDelivery_JSON', '.API', '.const';
 
 const
   cMQ_State_Done = 1;
@@ -136,56 +136,199 @@ begin
 end;
 
 
+function Create_IssuedInvoice_SK_JSON(AInvoice: TNxCustomBusinessObject; ADocQueueCode: String): TJSONSuperObject;
+var
+  mContext: TNxContext;
+  mJSON, mRowJSON, mBatchJSON: TJSONSuperObject;
+  mRow, mDeliveryRow, mBatch: TNxCustomBusinessObject;
+  mRows, mBatches: TNxCustomBusinessMonikerCollection;
+  mStoreCode, mDivisionCode, mDeliveryRow_ID: String;
+  i, j: Integer;
+begin
+  mContext := nil;
+  mDeliveryRow := nil;
+  mJSON := TJSONSuperObject.Create;
+  try
+    mContext := NxCreateContext_1(AInvoice);
+    mJSON.S['DocumentName'] := AInvoice.DisplayName;
+    mJSON.S['DocumentID'] := AInvoice.OID;
+    mJSON.S['DocQueueCode'] := ADocQueueCode;
+    mJSON.S['VarSymbol'] := AInvoice.GetFieldValueAsString('VarSymbol');
+    mJSON.DT8601['DocDate$DATE'] := AInvoice.GetFieldValueAsDateTime('DocDate$DATE');
+    mJSON.DT8601['DueDate$DATE'] := AInvoice.GetFieldValueAsDateTime('DueDate$DATE');
+    mJSON.DT8601['VATDate$DATE'] := AInvoice.GetFieldValueAsDateTime('VATDate$DATE');
+    mJSON.S['IssuerFirmName'] := mContext.GetCompanyCache.CompanyName;
+    mJSON.S['IssuerOrgIdentNumber'] := mContext.GetCompanyCache.OrgIdentNumber;
+    mJSON.S['IssuerVATIdentNumber'] := mContext.GetCompanyCache.VATIdentNumber;
+    mJSON.S['Description'] := AInvoice.GetFieldValueAsString('Description');
+    mJSON.S['BankAccount'] := AInvoice.GetFieldValueAsString('BankAccount_ID.BankAccount');
+    mJSON.S['PaymentTypeCode'] := AInvoice.GetFieldValueAsString('PaymentType_ID.Code');
+    mJSON.B['VATDocument'] := AInvoice.GetFieldValueAsBoolean('VATDocument');
+    mJSON.B['PricesWithVAT'] := AInvoice.GetFieldValueAsBoolean('PricesWithVAT');
+    mJSON.I['TradeType'] := AInvoice.GetFieldValueAsInteger('TradeType');
+    mJSON.S['VATCountryCode'] := AInvoice.GetFieldValueAsString('VATCountry_ID.Code');
+    mJSON.S['CountryCode'] := AInvoice.GetFieldValueAsString('Country_ID.Code');
+    mJSON.S['CurrencyCode'] := AInvoice.GetFieldValueAsString('Currency_ID.Code');
+    mJSON.D['CurrRate'] := AInvoice.GetFieldValueAsFloat('CurrRate');
+    mJSON.D['RefCurrRate'] := AInvoice.GetFieldValueAsFloat('RefCurrRate');
+    mJSON.D['Amount'] := AInvoice.GetFieldValueAsFloat('Amount');
+
+    mStoreCode := AInvoice.GetFieldValueAsString('DocQueue_ID.U_SK_StoreCode');
+    mDivisionCode := AInvoice.GetFieldValueAsString('DocQueue_ID.U_SK_DivisionCode');
+    mRows := AInvoice.GetLoadedCollectionMonikerForFieldCode(AInvoice.GetFieldCode('Rows'));
+    mJSON.O['Rows'] := mJSON.CreateJSONArray;
+    for i := 0 to mRows.Count - 1 do begin
+      mRow := mRows.BusinessObject[i];
+      mRowJSON := TJSONSuperObject.Create;
+      mJSON.A['Rows'].Add(mRowJSON);
+      mRowJSON.I['RowType'] := mRow.GetFieldValueAsInteger('RowType');
+      mRowJSON.S['StoreCode'] := mStoreCode;
+      mRowJSON.S['StoreCardCode'] := '';
+      if not NxIsEmptyOID(mRow.GetFieldValueAsString('StoreCard_ID')) then
+        mRowJSON.S['StoreCardCode'] := mRow.GetFieldValueAsString('StoreCard_ID.Code');
+      mRowJSON.D['Quantity'] := mRow.GetFieldValueAsFloat('Quantity');
+      mRowJSON.S['DivisionCode'] := mDivisionCode;
+      mRowJSON.S['Text'] := mRow.GetFieldValueAsString('Text');
+      mRowJSON.S['QUnit'] := mRow.GetFieldValueAsString('QUnit');
+      mRowJSON.S['Row_ID'] := mRow.OID;
+      mRowJSON.D['UnitPrice'] := mRow.GetFieldValueAsFloat('UnitPrice');
+      mRowJSON.D['TAmount'] := mRow.GetFieldValueAsFloat('TAmount');
+      mRowJSON.D['TAmountWithoutVAT'] := mRow.GetFieldValueAsFloat('TAmountWithoutVAT');
+      mRowJSON.D['VATRate'] := mRow.GetFieldValueAsFloat('VATRate_ID.Tariff');
+      mDeliveryRow_ID := mRow.GetFieldValueAsString('ProvideRow_ID');
+      mRowJSON.S['BODRowID'] := mDeliveryRow_ID;
+      mRowJSON.S['IORowID'] := '';
+      mRowJSON.O['StoreBatches'] := mRowJSON.CreateJSONArray;
+      if not NxIsEmptyOID(mDeliveryRow_ID) then begin
+        mRowJSON.S['IORowID'] := AInvoice.ObjectSpace.SQLSelectFirstAsString(
+          'SELECT RO2.X_ProvideRow_ID FROM StoreDocuments2 SD2' +
+          ' LEFT JOIN ReceivedOrders2 RO2 ON RO2.ID = SD2.ProvideRow_ID' +
+          ' WHERE SD2.ID = ' + QuotedStr(mDeliveryRow_ID), '');
+        if not Assigned(mDeliveryRow) then
+          mDeliveryRow := AInvoice.ObjectSpace.CreateObject(Class_BillOfDeliveryRow);
+        mDeliveryRow.Load(mDeliveryRow_ID, nil);
+        mBatches := mDeliveryRow.GetLoadedCollectionMonikerForFieldCode(mDeliveryRow.GetFieldCode('DocRowBatches'));
+        for j := 0 to mBatches.Count - 1 do begin
+          mBatch := mBatches.BusinessObject[j];
+          mBatchJSON := TJSONSuperObject.Create;
+          mRowJSON.A['StoreBatches'].Add(mBatchJSON);
+          mBatchJSON.S['Name'] := mBatch.GetFieldValueAsString('StoreBatch_ID.Name');
+          mBatchJSON.S['Note'] := mBatch.GetFieldValueAsString('StoreBatch_ID.Note');
+          mBatchJSON.S['Specification'] := mBatch.GetFieldValueAsString('StoreBatch_ID.Specification');
+          mBatchJSON.DT8601['ExpirationDate$DATE'] := mBatch.GetFieldValueAsDateTime('StoreBatch_ID.ExpirationDate$DATE');
+          mBatchJSON.D['Quantity'] := mBatch.GetFieldValueAsFloat('Quantity');
+          mBatchJSON.S['QUnit'] := mBatch.GetFieldValueAsString('QUnit');
+        end;
+      end;
+    end;
+    Result := mJSON;
+    mJSON := nil;
+  finally
+    mJSON.Free;
+    mDeliveryRow.Free;
+    mContext.Free;
+  end;
+end;
+
+
+procedure Sync_IssuedInvoice_To_SK(AInvoice: TNxCustomBusinessObject; ALogs: TStringList);
+const
+  cTargetInstanceKey = 'SK';
+  cInvoiceQueuePath = 'script/eu.abra.alec.Lipoelastic.SK_API/lib/InvoiceQueue';
+var
+  mJSON, mResponse: TJSONSuperObject;
+  mDocQueueCode, mInvoice_ID, mURL, mAuthorization: String;
+begin
+  mDocQueueCode := AInvoice.GetFieldValueAsString('DocQueue_ID.U_SK_ReceivedInvoiceCode');
+  if NxIsBlank(mDocQueueCode) then
+    RaiseException('invoice_sync.missing_received_invoice_queue doc_queue=' +
+      AInvoice.GetFieldValueAsString('DocQueue_ID.Code'));
+
+  mInvoice_ID := AInvoice.OID;
+  mResponse := nil;
+  mJSON := Create_IssuedInvoice_SK_JSON(AInvoice, mDocQueueCode);
+  try
+    API_LoadConnection(AInvoice.ObjectSpace, cTargetInstanceKey, mURL, mAuthorization);
+    mResponse := API_Request('POST', API_BuildURL(mURL, cInvoiceQueuePath), mAuthorization,
+      mJSON.AsJson, 'InvoiceQueue', cTargetInstanceKey, True);
+    if not Is_API_PUT_Response_Successful(mResponse) then
+      RaiseException('invoice_sync.post_failed id=' + mInvoice_ID +
+        ' error=' + Get_API_PUT_Response_ErrorMessage(mResponse));
+
+    ALogs.Add('invoice_sync.queued id=' + mInvoice_ID + ' queue_id=' + mResponse.S['id']);
+    AInvoice.Load(mInvoice_ID, nil);
+    if NxIsBlank(AInvoice.GetFieldValueAsString('U_ReceivedInvoice_SK')) then begin
+      AInvoice.SetFieldValueAsString('U_ReceivedInvoice_SK',
+        mDocQueueCode + '-XXX/' + AInvoice.GetFieldValueAsString('Period_ID.Code'));
+      AInvoice.Save;
+    end;
+  finally
+    mResponse.Free;
+    mJSON.Free;
+  end;
+end;
+
+
 procedure AutoSync_CreateAndSyncInvoice_DS(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
- mList, mLogs:TStringList;
- i:integer;
- mFirm_ID, mSQL, mOrder_ID:String;
- mImportMan:TNxDocumentImportManager;
- mInputParams:TNxParameters;
- mParam:TNxParameter;
+  mList, mLogs: TStringList;
+  mFirm_ID, mSQL, mOrder_ID: String;
+  mImportMan: TNxDocumentImportManager;
+  mInputParams: TNxParameters;
+  mParam: TNxParameter;
+  mInvoice: TNxCustomBusinessObject;
 begin
-  mList:=TStringList.Create;
-  mLogs:=TStringList.Create;
-  mFirm_ID:=OS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_ID is null and OrgIdentNumber='+Quotedstr('53578341'),'');
-  mSQL:=  'SELECT a.ID FROM StoreDocuments A JOIN Firms F ON F.ID=A.Firm_ID'#13#10 +
-          'WHERE A.DocumentType=''21'''#13#10 +
-          'AND ((((A.DOCQUEUE_ID IN ('+QuotedStr(cMQ_BOD_DocQueue_ID_DLDS)+')) )) AND (F.ID='+Quotedstr(mFirm_ID)+' OR ((F.Firm_ID IS NOT NULL) AND (F.Firm_ID='+Quotedstr(mFirm_ID)+'))) '#13#10 +
-          'AND (((''A'' = ''A'') AND ((A.Finished = ''N'') AND (A.IsAvailableForDelivery = ''A''))) OR ((''A'' = ''N'') AND ((A.Finished ' +
-          '= ''A'') OR (A.IsAvailAbleForDelivery = ''N''))))) order by a.docdate$date desc';
-  OS.SQLSelect(mSQL,mList);
-  if mList.count>0 then begin
-              try
-                      mOrder_ID:=OS.SQLSelectFirstAsString('Select distinct(provide_id) from storedocuments2 where parent_id='+QuotedStr(mList.Strings[0]),'');
-                      mInputParams := TNxParameters.Create;
-                      mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
-                      mParam.AsString := cMQ_II_DocQueue_ID_FVE;
-                      if not(NxIsEmptyOID(mOrder_ID)) then begin
-                       mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
-                       mParam.AsString := mOrder_ID;
-                      end else begin
-                       mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
-                       mParam.AsString := mList.Strings[0];
-                      end;
-                      mImportMan:=NxCreateDocumentImportManager(OS,Class_BillOfDelivery,Class_IssuedInvoice);
-                      mImportMan.AddInputDocuments(mList);
-                      mImportMan.LoadParams(mInputParams);
-                      mImportMan.Execute;
-                      mImportMan.OutputDocument.SetFieldValueAsString('DocQueue_ID', cMQ_II_DocQueue_ID_FVE);
-                      mImportMan.OutputDocument.SetFieldValueAsString('Firm_ID',mFirm_ID);
-                      mImportMan.OutputDocument.SetFieldValueAsString('Description','');
-                      mImportMan.OutputDocument.save;
-                      mLogs.add(mImportMan.OutputDocument.DisplayName);
-              except
-               mLogs.add(ExceptionMessage);
-              end;
-
-  end;
-  mList.Free;
   Success := True;
-  LogInfoStr := ''+NxCrLf+mLogs.Text;
-  mLogs.free;
+  mImportMan := nil;
+  mInputParams := nil;
+  mList := TStringList.Create;
+  mLogs := TStringList.Create;
+  try
+    try
+      mFirm_ID:=OS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_ID is null and OrgIdentNumber='+Quotedstr('53578341'),'');
+      mSQL:=  'SELECT a.ID FROM StoreDocuments A JOIN Firms F ON F.ID=A.Firm_ID'#13#10 +
+              'WHERE A.DocumentType=''21'''#13#10 +
+              'AND ((((A.DOCQUEUE_ID IN ('+QuotedStr(cMQ_BOD_DocQueue_ID_DLDS)+')) )) AND (F.ID='+Quotedstr(mFirm_ID)+' OR ((F.Firm_ID IS NOT NULL) AND (F.Firm_ID='+Quotedstr(mFirm_ID)+'))) '#13#10 +
+              'AND (((''A'' = ''A'') AND ((A.Finished = ''N'') AND (A.IsAvailableForDelivery = ''A''))) OR ((''A'' = ''N'') AND ((A.Finished ' +
+              '= ''A'') OR (A.IsAvailAbleForDelivery = ''N''))))) order by a.docdate$date desc';
+      OS.SQLSelect(mSQL, mList);
+      if mList.Count > 0 then begin
+        mOrder_ID := OS.SQLSelectFirstAsString(
+          'Select distinct(provide_id) from storedocuments2 where parent_id=' + QuotedStr(mList.Strings[0]), '');
+        mInputParams := TNxParameters.Create;
+        mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
+        mParam.AsString := cMQ_II_DocQueue_ID_FVE;
+        mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
+        if NxIsEmptyOID(mOrder_ID) then
+          mParam.AsString := mList.Strings[0]
+        else
+          mParam.AsString := mOrder_ID;
+
+        mImportMan := NxCreateDocumentImportManager(OS, Class_BillOfDelivery, Class_IssuedInvoice);
+        mImportMan.AddInputDocuments(mList);
+        mImportMan.LoadParams(mInputParams);
+        mImportMan.Execute;
+        mInvoice := mImportMan.OutputDocument;
+        mInvoice.SetFieldValueAsString('DocQueue_ID', cMQ_II_DocQueue_ID_FVE);
+        mInvoice.SetFieldValueAsString('Firm_ID', mFirm_ID);
+        mInvoice.SetFieldValueAsString('Description', '');
+        mInvoice.Save;
+        mLogs.Add('invoice.created id=' + mInvoice.OID + ' name=' + mInvoice.DisplayName);
+        Sync_IssuedInvoice_To_SK(mInvoice, mLogs);
+      end;
+    except
+      Success := False;
+      mLogs.Add(ExceptionMessage);
+    end;
+    LogInfoStr := NxCrLf + mLogs.Text;
+  finally
+    mImportMan.Free;
+    mInputParams.Free;
+    mList.Free;
+    mLogs.Free;
+  end;
 end;
+
 
 procedure AutoSync_BillsOfDelivery_DS(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
