@@ -15,6 +15,8 @@ begin
 end;
 
 procedure SendOverAPI(Sender:TComponent);
+const
+  cTradeTypeEU = 2;
 var
   mSite: tSiteForm;
   mHeaderJSON, mRowJSON, mResultJSON, mLogJSON: TJSONSuperObject;
@@ -22,16 +24,37 @@ var
   i,j: integer;
   mRows: TNxCustomBusinessMonikerCollection;
   mMessage, mErrorMessage,mReceivedOrderCZ_ID:string;
+  mInvalidTradeTypeOrders: string;
   mList:TStringList;
 begin
   mSite:=TComponent(Sender).DynSite;
   mList:=TStringList.Create;
-  TDynSiteForm(mSite).List.GetSelectedId(mList);
-  if mlist.Count>0 then begin
-   mErrorMessage:='';
-   mLogJSON:=TJSONSuperObject.Create;
-   WaitWin.StartProgress('Přenáším do ČR ...', '', mList.Count);
-   for j:=0 to mList.count-1 do begin
+  try
+    TDynSiteForm(mSite).List.GetSelectedId(mList);
+    if mList.Count = 0 then
+      exit;
+
+    mInvalidTradeTypeOrders := '';
+    mBO := mSite.BaseObjectSpace.CreateObject(Class_IssuedOrder);
+    try
+      for j := 0 to mList.Count - 1 do begin
+        mBO.Load(mList.Strings[j], nil);
+        if mBO.GetFieldValueAsInteger('TradeType') <> cTradeTypeEU then
+          mInvalidTradeTypeOrders := mInvalidTradeTypeOrders + NxCrLf + mBO.DisplayName;
+      end;
+    finally
+      mBO.Free;
+    end;
+    if mInvalidTradeTypeOrders <> '' then begin
+      NxShowSimpleMessage('Přenos do ČR byl zrušen. U těchto objednávek nastavte typ obchodu „Do jiné země EU“:' +
+                          mInvalidTradeTypeOrders, mSite);
+      exit;
+    end;
+
+    mErrorMessage:='';
+    mLogJSON:=TJSONSuperObject.Create;
+    WaitWin.StartProgress('Přenáším do ČR ...', '', mList.Count);
+    for j:=0 to mList.count-1 do begin
       mBO:=msite.BaseObjectSpace.CreateObject(Class_IssuedOrder);
       mBO.Load(mList.strings[j],nil);
       if Assigned(mBO) then begin
@@ -127,6 +150,8 @@ begin
     TDynSiteForm(mSite).RefreshData;
     if not(NxIsBlank(mErrorMessage)) then NxShowSimpleMessage(mErrorMessage,mSite);
     //mSite.ShowSite(Site_IssuedOrders,true,'QueryByUserDynSQLCondition;A.ID in ('+mlist.DelimitedText+')');
+  finally
+    mList.Free;
   end;
 end;
 

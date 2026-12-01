@@ -5,7 +5,7 @@
     "id": "~S00000601",
     "name": "eu.abra.alec.Lipoelastic.SK_API",
     "license_holder": "LIPOELASTIC_s.r.o._53578341",
-    "objversion": 989,
+    "objversion": 997,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,126 +17,126 @@
       "scriptid": "Lib",
       "filename": "Lib.pas",
       "scriptkind": 0,
-      "objversion": 775,
+      "objversion": 781,
       "posindex": 1
     },
     {
       "scriptid": "0MRATHIJ3ZPOPCFD2FG4R4GJA4",
       "filename": "AG_Tarifnetriedy_0MRATHIJ3ZPOPCFD2FG4R4GJA4.pas",
       "scriptkind": 2,
-      "objversion": 466,
+      "objversion": 470,
       "posindex": 2
     },
     {
       "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
       "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 466,
+      "objversion": 470,
       "posindex": 3
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 466,
+      "objversion": 470,
       "posindex": 4
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 466,
+      "objversion": 470,
       "posindex": 5
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 461,
+      "objversion": 465,
       "posindex": 6
     },
     {
       "scriptid": "Const",
       "filename": "Const.pas",
       "scriptkind": 0,
-      "objversion": 460,
+      "objversion": 464,
       "posindex": 7
     },
     {
       "scriptid": "API",
       "filename": "API.pas",
       "scriptkind": 0,
-      "objversion": 457,
+      "objversion": 461,
       "posindex": 8
     },
     {
       "scriptid": "NTC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Radydokladov_NTC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 442,
+      "objversion": 446,
       "posindex": 9
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
-      "objversion": 459,
+      "objversion": 464,
       "posindex": 10
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 395,
+      "objversion": 399,
       "posindex": 11
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 283,
+      "objversion": 287,
       "posindex": 12
     },
     {
       "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
-      "objversion": 219,
+      "objversion": 223,
       "posindex": 13
     },
     {
       "scriptid": "5XGE0QFOGIWOB5ANMTYRIVKJ0O",
       "filename": "BO_Pracovisko_5XGE0QFOGIWOB5ANMTYRIVKJ0O.pas",
       "scriptkind": 1,
-      "objversion": 215,
+      "objversion": 219,
       "posindex": 14
     },
     {
       "scriptid": "42HE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata_42HE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
-      "objversion": 187,
+      "objversion": 191,
       "posindex": 15
     },
     {
       "scriptid": "auto",
       "filename": "auto.pas",
       "scriptkind": 0,
-      "objversion": 202,
+      "objversion": 206,
       "posindex": 16
     },
     {
       "scriptid": "005WXDGLTVDL342W01C0CX3FCC",
       "filename": "AG_Sarze-seriovecisla_005WXDGLTVDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 72,
+      "objversion": 76,
       "posindex": 17
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 59,
+      "objversion": 63,
       "posindex": 18
     }
   ]

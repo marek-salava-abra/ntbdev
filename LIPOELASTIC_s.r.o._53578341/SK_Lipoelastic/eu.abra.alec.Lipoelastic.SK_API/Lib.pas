@@ -2433,6 +2433,47 @@ begin
   end;
 end;
 
+function POST_ChangePMState(AContext: TNXContext; AInput: TJSONSuperObject; APath: String): TJSONSuperObject;
+var
+  mOS: TNxCustomObjectSpace;
+  mBO: TNxCustomBusinessObject;
+  mDocumentId, mPMStateId, mClassID, mDocumentDisplayName, mPMStateCode: string;
+begin
+  Result:= TJSONSuperObject.Create;
+  Result.S['status']:= 'error';
+  try
+    mDocumentId:= Trim(AInput.S['documentId']);
+    mPMStateId:= Trim(AInput.S['pmStateId']);
+    if NxIsEmptyOID(mDocumentId) or NxIsEmptyOID(mPMStateId) then
+      RaiseException('Zadejte ID dokladu (documentId) a ID procesního stavu (pmStateId).');
+
+    mOS:= AContext.GetObjectSpace;
+    mClassID:= mOS.SQLSelectFirstAsString('SELECT CLSID FROM PMStates WHERE ID = '+QuotedStr(mPMStateId), '');
+    if NxIsBlank(mClassID) then
+      RaiseException('Procesní stav s uvedeným ID neexistuje.');
+
+    mBO:= mOS.CreateObject(mClassID);
+    try
+      mBO.Load(mDocumentId, nil);
+      if mBO.GetFieldValueAsString('PMState_ID') <> mPMStateId then
+        mBO.PMChangeState(mPMStateId);
+        mDocumentDisplayName:= mBO.DisplayName;
+        mPMStateCode:= mBO.GetFieldValueAsString('PMState_ID.Code');
+    finally
+      mBO.Free;
+    end;
+
+    Result.S['documentId']:= mDocumentId;
+    Result.S['pmStateId']:= mPMStateId;
+    Result.S['documentDisplayName']:= mDocumentDisplayName;
+    Result.S['pmStateCode']:= mPMStateCode;
+    Result.S['statusMessage']:= '';
+    Result.S['status']:= 'ok';
+  except
+    Result.S['statusMessage']:= ExceptionMessage;
+  end;
+end;
+
 function POST_PrintDocument(AContext: TNXContext; AInput: TJSONSuperObject; APath: String): TJSONSuperObject;
 var
   mPrintList:TStringList;
