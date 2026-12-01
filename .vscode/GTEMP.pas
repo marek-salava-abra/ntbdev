@@ -1,369 +1,272 @@
-uses '.const', 'eu.abra.PostProviders.uImportManager';
+const
+ cURLGoPay = 'https://gate.gopay.cz/api';
+ cMQ_RO_DocQueue_ID_OPDS = '~S00000I01';
 
-
-function API_GetInstanceKey_By_VATIdentNumber(AVATIdentNumber: String): String;
-begin
-  Result := AnsiLeftStr(AVATIdentNumber, 2);
-end;
-
-
-// Compatibility helper; callers will migrate to full VAT identification.
-function API_GetInstanceKey_By_OrgIdentNumber(AOrgIdentNumber: String): String;
-begin
-  Result := '';
-  // The instance key selects the existing URL and authentication in secure store.
-  case Trim(AOrgIdentNumber) of
-    '53578341': Result := 'SK';
-  else
-    RaiseException('api.instance_not_mapped OrgIdentNumber=' + AOrgIdentNumber);
-  end;
-end;
-
-
-procedure API_LoadConnection(AOS: TNxCustomObjectSpace; AInstanceKey: String; var AURL: String; var AAuthorization: String);
+procedure GetStatement(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
-  mURLKey, mAuthorizationKey: String;
-begin
-  AURL := '';
-  AAuthorization := '';
-  if not Assigned(AOS) then
-    RaiseException('ObjectSpace pro nacteni konfigurace API neni prirazen.');
-  mURLKey := cAPI_SECURESTORE_KEY_PREFIX + AInstanceKey + cAPI_URL_SECURESTORE_KEY_SUFFIX;
-  mAuthorizationKey := cAPI_SECURESTORE_KEY_PREFIX + AInstanceKey + cAPI_AUTHENTICATION_SECURESTORE_KEY_SUFFIX;
-
-  if not AOS.ReadFromSecureStore(mURLKey, AURL) then
-    RaiseException('V bezpecnem ulozisti nebyl nalezen klic ' + mURLKey + '.');
-  if NxIsBlank(AURL) then
-    RaiseException('api.connection_url_empty key=' + mURLKey);
-  if not AOS.ReadFromSecureStore(mAuthorizationKey, AAuthorization) then
-    RaiseException('V bezpecnem ulozisti nebyl nalezen klic ' + mAuthorizationKey + '.');
-  if NxIsBlank(AAuthorization) then
-    RaiseException('api.connection_authentication_empty key=' + mAuthorizationKey);
-end;
-
-
-procedure API_LoadConnection_By_VATIdentNumber(AOS: TNxCustomObjectSpace; AVATIdentNumber: String;
-  var AInstanceKey: String; var AURL: String; var AAuthorization: String);
-begin
-  AInstanceKey := '';
-  AURL := '';
-  AAuthorization := '';
-  AInstanceKey := API_GetInstanceKey_By_VATIdentNumber(AVATIdentNumber);
-  API_LoadConnection(AOS, AInstanceKey, AURL, AAuthorization);
-end;
-
-
-
-function API_BuildURL(ABaseURL, APath: String): String;
-var
-  mBaseURL, mPath: String;
-begin
-  mBaseURL := Trim(ABaseURL);
-  mPath := Trim(APath);
-
-  if mPath = '' then begin
-    Result := mBaseURL;
-    Exit;
-  end;
-
-  if Copy(mBaseURL, Length(mBaseURL), 1) = '/' then begin
-    if Copy(mPath, 1, 1) = '/' then begin
-      Result := mBaseURL + Copy(mPath, 2, Length(mPath) - 1);
-    end else begin
-      Result := mBaseURL + mPath;
-    end;
-  end else begin
-    if Copy(mPath, 1, 1) = '/' then begin
-      Result := mBaseURL + mPath;
-    end else begin
-      Result := mBaseURL + '/' + mPath;
-    end;
-  end;
-end;
-
-
-function API_Result(AJSON: TJSONSuperObject): TJSONSuperObject;
-var
+  mHorizontalSplitter, mToken: string;
+  mList, mLogs: TStringList;
+  mPostJSON: TJSONSuperObject;
   mWinHTTP: Variant;
+  mStream: TMemoryStream;
+  mDateTo, mDateFrom:Extended;
+  l:integer;
 begin
-  try
-    mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open('POST', 'https://log-api.eu.newrelic.com/log/v1');
-    mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
-    mWinHTTP.SetRequestHeader('Api-Key', 'eu01xx9184505e1c59528b186a0dd8edFFFFNRAL');
-    mWinHTTP.Send(AJSON.AsJson);
-    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
-  except
-    Result := TJSONSuperObject.Create;
-    Result.S['error'] := 'error';
-  end;
-end;
+  mHorizontalSplitter := GetHorizontalSplitter(50);
+  mToken := GetToken(OS);
+  mList := TStringList.Create;
+  mLogs := TStringList.Create;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' Start of action');
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(mToken);
+   for l:=46113 to trunc(date)-1 do begin
+      mDateFrom:=l;
+      mDateTo:=l;
+      mPostJSON := TJSONSuperObject.Create;
+      try
+        mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
+        mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
+        mPostJSON.S['goid'] := '8065566003';
+        mPostJSON.S['currency'] := 'EUR';
+        mPostJSON.S['format'] := 'CSV_A';
 
-function API_FoxEntry_POST(var AOS:TNxCustomObjectSpace;var aURL:string; var aInputJSON: TJSONSuperObject): TJSONSuperObject;
-var
-  mWinHTTP: Variant;
-  mFoxToken: string;
-begin
-  try
-    mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open('POST', 'https://api.foxentry.com/'+aURL);
-    mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
-    mWinHTTP.SetRequestHeader('Api-Key', 'Bearer '+mFoxToken);
-    mWinHTTP.Send(AJSON.AsJson);
-    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
-  except
-    Result := TJSONSuperObject.Create;
-    Result.S['error'] := 'error';
-  end;
-end;
-
-
-function API_Request(AHTTPMethod, AURL, AAuthorization, APayload, ACategory, AInstanceKey: String; ALogResult: Boolean): TJSONSuperObject;
-var
-  mWinHTTP: Variant;
-  mResultJSON: TJSONSuperObject;
-  mHTTPStatus: Integer;
-  mResponseText: String;
-begin
-  mHTTPStatus := 0;
-  mResponseText := '';
-  try
-    mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open(AHTTPMethod, AURL);
-    mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
-    mWinHTTP.SetRequestHeader('Authorization', 'Basic ' + AAuthorization);
-    if APayload = '' then begin
-      mWinHTTP.Send();
-    end else begin
-      mWinHTTP.Send(APayload);
-    end;
-
-    mHTTPStatus := StrToInt(mWinHTTP.Status);
-    mResponseText := mWinHTTP.ResponseText;
-
-    if ALogResult then begin
-      mResultJSON := TJSONSuperObject.Create;
-      mResultJSON.S['Category'] := ACategory;
-      mResultJSON.S['InstanceKey'] := AInstanceKey;
-      mResultJSON.S['ServiceName'] := cServiceName;
-      mResultJSON.I['HTTPStatus'] := mHTTPStatus;
-      mResultJSON.S['InputJSON'] := '#' + APayload + '#';
-    end;
-
-    if (mHTTPStatus >= 200) and (mHTTPStatus < 300) then begin
-      if Trim(mResponseText) = '' then begin
-        Result := TJSONSuperObject.Create;
-        Result.I['HTTPStatus'] := mHTTPStatus;
-      end else begin
-        Result := TJSONSuperObject.ParseString(mResponseText, True);
-      end;
-      if ALogResult then begin
-        mResultJSON.S['Status'] := 'OK';
-      end;
-    end else begin
-      Result := TJSONSuperObject.Create;
-      Result.S['ID'] := '';
-      Result.S['status'] := 'error';
-      Result.S['statusMessage'] := IntToStr(mHTTPStatus);
-      Result.S['responseText'] := mResponseText;
-      if ALogResult then begin
-        mResultJSON.S['Status'] := 'Error1';
-      end;
-    end;
-
-    if ALogResult then begin
-      API_Result(mResultJSON);
-    end;
-  except
-    Result := TJSONSuperObject.Create;
-    Result.S['error'] := 'error';
-    Result.S['except'] := ExceptionMessage;
-    Result.I['HTTPStatus'] := mHTTPStatus;
-    Result.S['responseText'] := mResponseText;
-
-    if ALogResult then begin
-      mResultJSON := TJSONSuperObject.Create;
-      mResultJSON.S['Category'] := ACategory;
-      mResultJSON.S['InstanceKey'] := AInstanceKey;
-      mResultJSON.S['ServiceName'] := cServiceName;
-      mResultJSON.I['HTTPStatus'] := mHTTPStatus;
-      mResultJSON.S['InputJSON'] := '#' + APayload + '#';
-      mResultJSON.S['Status'] := 'Error1';
-      API_Result(mResultJSON);
-    end;
-  end;
-end;
-
-function API_GET_PDF(var AOS:tnxcustomobjectspace;var aInstanceKey, aPath, aFileName:string):String;
-var
- mAuthorization, mURL:String;
- mWinHTTP:Variant;
- mStream: TMemoryStream;
-begin
- Result:='';
- API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
- mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
- mWinHTTP.Open('GET',mURL+aPath);
- mWinHTTP.SetRequestHeader('Authorization', 'Basic '+mAuthorization);
- mWinHTTP.SetRequestHeader('Accept', 'application/pdf');
- mWinHTTP.Send();
+        mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+        mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
+        mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+        mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
+        mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
+        mWinHTTP.Send(mPostJSON.AsJson);
 
         mStream := TMemoryStream.Create;
         try
           mStream.SetBytes(mWinHTTP.ResponseBody);
-          mStream.SaveToFile(NxGetTempDir+'\'+afilename);
-          Result:=NxGetTempDir+'\'+afilename;
+          mStream.Position := 0;
+          mList.LoadFromStream(mStream);
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo,'~S00000002');
+          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count));
         finally
           mStream.Free;
         end;
-end;
-
-
-{POST_CreateBB}
-
-procedure POST_CreateBB(AContext:TNxContext; ARequest: TAPIRequest; AResponse: TAPIResponse);
-var
-  mInputJSON, mOutputJSON:TJSONSuperObject;
-  mOS:TNxCustomObjectSpace;
-  mPrinterName:string;
-  mBO:TNxCustomBusinessObject;
-  mList, mLog:TStringList;
-begin
-  mOS:=AContext.GetObjectSpace;
-  mInputJSON:=TJSONSuperObject.Create;
-  mOutputJSON:=TJSONSuperObject.Create;
-  mInputJSON:=TJSONSuperObject.ParseString(ARequest.Body,True);
-  if not(NxIsEmptyOID(mInputJSON.S['billOfDelivery'])) then begin
-    mBO:=mOS.CreateObject(Class_BillOfDelivery);
-    if mBO.Test(mInputJSON.S['billOfDelivery']) then begin
-      mList:=TStringList.Create;
-      mLog:=TStringList.Create;
-      mList.add(mInputJSON.S['billOfDelivery']);
-      mBO.Load(mInputJSON.S['billOfDelivery'],nil);
-      if NxIsBlank(mInputJSON.S['printerName']) then mPrinterName:=cPrinterNameLabel else mPrinterName:=mInputJSON.S['printerName'];
-      StartAutoCreatePackageNonVisual(mOS, mlist, mBO, mBO.CLSID,'','',mLog,nil,mPrinterName);
-      if NxIsBlank(mLog.Text) then
-       mOutputJSON.S['status']:='ok'
-      else
-       mOutputJSON.S['status']:='error';
-      mOutputJSON.S['log']:=mLog.text;
-    end else begin
-      mOutputJSON.S['status']:='not found';
+      finally
+        mPostJSON.Free;
+      end;
     end;
-  end else begin
-    mOutputJSON.S['status']:='error';
-  end;
-  try
-        AResponse.Body:=mOutputJSON.AsString;
-        AResponse.SetHeader('Content-Type','application/json');
-        AResponse.Status := 200;
-
-  finally
-
-  end;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' End of action');
+  mLogs.Add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := '' + NxCrLf + mLogs.Text;
 end;
 
-function HUB_API_POST(var aOS:TNxCustomObjectSpace;var aInputJSON:TJSONSuperObject): TJSONSuperObject;
+function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string;):boolean;
+var
+ i, j:integer;
+ mBO, mRowBO, mExternalIDBO, mLogBO:TNxCustomBusinessObject;
+ mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
+ mRowList, mLogs:TStringList;
+ mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID:String;
+ mDate, mAmount:Extended;
+begin
+ mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('53578341'),'');
+ mRowList:=TStringList.create;
+ mRowList.Delimiter:=';';
+ mLogs:=TStringList.Create;
+ mBankStatement_ID:=aOS.SQLSelectFirstAsString('Select id from bankstatements where BankAccount_id='+QuotedStr(aBankAccount_ID)+' and docdate$date='+IntToStr(Trunc(aDate)),'');
+ mBO:=aOS.CreateObject(Class_BankStatement);
+ if NxIsEmptyOID(mBankStatement_ID) then begin
+  mBO.new;
+  mBO.Prefill;
+  mBO.SetFieldValueAsString('BankAccount_ID',aBankAccount_ID);
+  mBO.SetFieldValueAsDateTime('DocDate$Date', aDate);
+ end else mBO.Load(mBankStatement_ID);
+ mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('Rows'));
+ for i:=1 to aList.count-1 do begin
+    mRowList.Clear;
+    mRowList.DelimitedText:=aList.Strings[i];
+    mIDPohybu:=NxSearchReplace(mRowList.Strings[0],'"','',[srAll]);
+    mDate:=ISODateTimeToDateTime(NxSearchReplace(mRowList.Strings[1],'"','',[srAll]));
+    mTyp:=NxSearchReplace(mRowList.Strings[2],'"','',[srAll]);
+    mAccountText:=NxSearchReplace(mRowList.Strings[3],'"','',[srAll]);
+    mVarSymbol:=NxSearchReplace(mRowList.Strings[4],'"','',[srAll]);
+    mAmount:=NxIBStrToFloat(NxSearchReplace(mRowList.Strings[5],'"','',[srAll]));
+    mBSRow_ID:=aOS.SQLSelectFirstAsString('Select bs2.id from bankstatements2 bs2 join BankStatementRowEIDS bseid on bs2.id=bseid.parent_id where bseid.ExternalID='
+                                          +QuotedStr(mIDPohybu)+' and bs2.parent_id='+QuotedStr(mBankStatement_ID),'');
+    if not(mAmount=0) and NxIsEmptyOID(mBSRow_ID) then begin
+       mRowBO:=mRows.AddNewObject;
+       mRowBO.Prefill;
+       if mAmount>0 then
+       mRowBO.SetFieldValueAsBoolean('Credit',true) else mRowBO.SetFieldValueAsBoolean('Credit',false);
+       mRowBO.SetFieldValueAsString('Division_ID',mbo.GetFieldValueAsString('BankAccount_ID.Division_ID'));
+       if mAmount>0 then
+       mRowBO.SetFieldValueAsFloat('Amount',mAmount) else mRowBO.SetFieldValueAsFloat('Amount',-mAmount);
+       mRowBO.SetFieldValueAsString('VarSymbol',mVarSymbol);
+       mRowBO.SetFieldValueAsString('BankAccount', AnsiLeftStr(mAccountText,42));
+       mRowBO.SetFieldValueAsString('Text', mTyp+' '+mIDPohybu);
+       mRowBO.SetFieldValueAsDateTime('DocDate$DATE',mDate);
+       mExternalIDs:=mRowBO.GetLoadedCollectionMonikerForFieldCode(mRowBO.GetFieldCode('ExternalIDs'));
+       mExternalIDBO:=mExternalIDs.AddNewObject;
+       mExternalIDBO.Prefill;
+       mExternalIDBO.SetFieldValueAsString('ExternalID', mIDPohybu);
+       if NxIsEmptyOID(mRowBO.GetFieldValueAsString('Firm_ID')) then mRowBO.SetFieldValueAsString('Firm_ID',mDefaultFirm_ID);
+       mText:='nový';
+    end else begin
+       mText:='existující';
+       for j:=0 to mRows.count-1 do begin
+         mRowBO:=mRows.BusinessObject[j];
+         if mRowBO.OID=mBSRow_ID then begin
+           if NxIsEmptyOID(mRowBO.GetFieldValueAsString('PDocument_ID')) then begin
+             mZLV_ID:=aOS.SQLSelectFirstAsString('Select id from issueddinvoices where paidamount=0 and varsymbol='+QuotedStr(mVarSymbol),'');
+             if not(NxIsEmptyOID(mZLV_ID)) then begin
+               mRowBO.SetFieldValueAsString('PDocumentType','10');
+               mRowBO.SetFieldValueAsString('PDocument_ID', mZLV_ID);
+             end;
+           end;
+         end;
+       end;
+    end;
+    mLogs.add(DateTimeToStr(Now)+' '+ansirightstr('000'+IntToStr(i),4)+'   pohyb:  '+mIDPohybu+'  datum:  '+DateTimeToStr(mDate)+'   var symbol: '+mVarSymbol+'  částka: '+FloatToStr(mAmount)+'   '+mTyp+'    '+mText);
+ end;
+ mbo.save;
+ mLogs.add(GetHorizontalSplitter(50));
+  mLog_ID:=aOS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('~000000B02')+' and pl.code='+QuotedStr('Banka '+mBO.DisplayName),'');
+   if NxIsEmptyOID(mLog_ID) then
+    CFxLog.SaveLog(NxCreateContext(aOS),'LA','Banka '+mBO.DisplayName,mLogs.Text,ltScripting,Now)
+   else begin
+     mLogBO:=aOS.CreateObject(Class_PRFLog);
+     mLogBO.Load(mLog_ID,nil);
+     mLogBO.SetFieldValueAsString('Note', mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
+     mLogBO.save;
+     mLogBO.free;
+   end;
+
+ mbo.free;
+end;
+
+function ISODateTimeToDateTime(AISODateTime: string): TDateTime;
+var
+  mY, mM, mD, mHH, mMM, mSS: Integer;
+begin;
+  mY := StrToInt(Copy(AISODateTime, 1, 4));
+  mM := StrToInt(Copy(AISODateTime, 6, 2));
+  mD := StrToInt(Copy(AISODateTime, 9, 2));
+  mHH := StrToInt(Copy(AISODateTime, 12, 2));
+  mMM := StrToInt(Copy(AISODateTime, 15, 2));
+  mSS := StrToInt(Copy(AISODateTime, 18, 2));
+  Result := EncodeDateTime(mY, mM, mD, mHH, mMM, mSS, 0);
+end;
+
+procedure CheckOrderPayment(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+ mHorizontalSplitter, mToken:string;
+ mList, mLogs:TStringList;
+ i:integer;
+ mBO:TNxCustomBusinessObject;
+ mPaymentJSON:TJSONSuperObject;
+begin
+  mHorizontalSplitter:=GetHorizontalSplitter(50);
+  mToken:=GetToken(OS);
+  mList:=TStringList.Create;
+  mLogs:=TStringList.Create;
+  mLogs.add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(now)+' Start of action');
+  mLogs.add(mHorizontalSplitter);
+  mLogs.add(mToken);
+  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+
+               ' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')'+
+               ' and PaymentType_ID='+QuotedStr('~000000005'), mList);
+  if mList.count>0 then begin
+    mBO:=OS.CreateObject(Class_ReceivedOrder);
+    for i:=0 to mList.count-1 do begin
+     try
+      mBO.Load(mlist.Strings[i],nil);
+      mLogs.Add(DateTimeToStr(now)+' '+mBO.DisplayName);
+      mPaymentJSON:=API_GET(OS,'/payments/payment/'+mBo.GetFieldValueAsString('X_paymentid'),mToken);
+      mLogs.add(DateTimeToStr(now)+
+                ' GoPay Amount: '+NxFloatToIBStr(mPaymentJSON.D['amount']/100)+
+                '   AbraGen Amount: '+NxFloatToIBStr(mbo.GetFieldValueAsFloat('Amount'))+
+                '   Status: '+mPaymentJSON.S['state']);
+      if mPaymentJSON.S['state']='PAID' then begin
+       if ((mPaymentJSON.D['amount']/100)=mbo.GetFieldValueAsFloat('Amount')) then
+         mbo.SetFieldValueAsInteger('X_PaymentState',1) else
+         mbo.SetFieldValueAsInteger('X_PaymentState',2);
+       if mBO.NeedSave then mBo.save;
+      end;
+     except
+      CFxLog.SaveLog(NxCreateContext(OS), 'MQ_Log', 'Except Platba '+mBo.DisplayName, ExceptionMessage , ltScripting, Now);
+     end;
+    end;
+    mBO.free;
+  end;
+  mLogs.add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(now)+' End of action');
+  mLogs.add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := ''+NxCrLf+mLogs.Text;
+end;
+
+
+function GetHorizontalSplitter(aLength: Integer): string;
+var
+  i: Integer;
+begin
+  Result := '';
+  for i := 1 to aLength do
+    Result := Result + '─';
+end;
+
+
+function API_GET(var aOS:TNxCustomObjectSpace;var aURL, aToken:string): TJSONSuperObject;
 var
   mWinHTTP: Variant;
-  mURL, mToken:string;
+  mRequest: string;
 begin
   try
-    if not AOS.ReadFromSecureStore('HUB_URL', mURL) then
-     RaiseException('V bezpečném úložišti nebyl nalezen klíč HUB_URL.');
-    if not AOS.ReadFromSecureStore('HUB_Token', mToken) then
-     RaiseException('V bezpečném úložišti nebyl nalezen klíč HUB_Token.');
+
+    if NxIsBlank(aToken) then
+      exit;
     mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open('POST', mURL);
+    mWinHTTP.Open('GET', cURLGoPay + AURL);
     mWinHTTP.SetRequestHeader('Accept', 'application/json');
-    mWinHTTP.SetRequestHeader('Authorization', 'Bearer '+mToken);
-    mWinHTTP.Send(aInputJSON.AsJson);
+    mWinHTTP.SetRequestHeader('Authorization', 'Bearer '+aToken);
+    mWinHTTP.Send();
     Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
   except
-    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Při POST dostazu nastala neočekávaná chyba: '+ExceptionMessage);
+    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Při GET dotazu do GoPay nastala neočekávaná chyba: '+ExceptionMessage);
   end;
 end;
 
-
-function API_GET(AOS: TNxCustomObjectSpace; AInstanceKey, APath: String): TJSONSuperObject;
+function GetToken(var aOS:TNxCustomObjectSpace;): string;
 var
-  mAuthorization, mURL: String;
+  mWinHTTP: Variant;
+  mJson: TJSONSuperObject;
+  mToken,mRequest, mLogin, mPass, mAuthorization: string;
 begin
-  API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
-  Result := API_Request('GET', API_BuildURL(mURL, APath), mAuthorization, '', APath, AInstanceKey, False);
-end;
-
-
-function API_POST(AOS: TNxCustomObjectSpace; AInstanceKey: String; AJSON: TJSONSuperObject; AName: String; AIsScript: Boolean = True): TJSONSuperObject;
-var
-  mAuthorization, mURL, mPath: String;
-begin
-  if not Assigned(AJSON) then begin
-    RaiseException('Vstupní JSON pro POST není přiřazen.');
-  end;
-  if Trim(AName) = '' then begin
-    RaiseException('Název cílového API endpointu pro POST není vyplněn.');
-  end;
-
-  API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
-  mPath := AName;
-  if AIsScript then begin
-    mPath := cAPI_SCRIPT_PATH + AName;
-  end else begin
-    if Pos('?', mPath) = 0 then
-      mPath := mPath + '?select=id'
-    else
-      mPath := mPath + '&select=id';
-  end;
-
-  Result := API_Request('POST', API_BuildURL(mURL, mPath), mAuthorization, AJSON.AsJson, AName, AInstanceKey, True);
-end;
-
-
-function API_PUT(AOS: TNxCustomObjectSpace; AInstanceKey: String; AJSON: TJSONSuperObject; AObjectName, AID: String): TJSONSuperObject;
-var
-  mAuthorization, mURL, mPath: String;
-begin
-  if not Assigned(AJSON) then begin
-    RaiseException('Vstupní JSON pro PUT není přiřazen.');
-  end;
-  if Trim(AObjectName) = '' then begin
-    RaiseException('Název cílového API objektu pro PUT není vyplněn.');
-  end;
-  if Trim(AID) = '' then begin
-    RaiseException('ID cílového API objektu pro PUT není vyplněno.');
-  end;
-
-  API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
-  mPath := AObjectName + '/' + AID + '?select=id';
-  Result := API_Request('PUT', API_BuildURL(mURL, mPath), mAuthorization, AJSON.AsJson, AObjectName, AInstanceKey, True);
-end;
-
-
-function API_ChangePMState(AOS: TNxCustomObjectSpace; AInstanceKey, AObjectName, AID, APMState_ID: String): TJSONSuperObject;
-var
-  mAuthorization, mURL, mPath: String;
-  mJSON: TJSONSuperObject;
-begin
-  if Trim(AObjectName) = '' then begin
-    RaiseException('Název cílového API objektu pro změnu procesního stavu není vyplněn.');
-  end;
-  if Trim(AID) = '' then begin
-    RaiseException('ID cílového API objektu pro změnu procesního stavu není vyplněno.');
-  end;
-  if NxIsEmptyOID(APMState_ID) then begin
-    RaiseException('ID cílového procesního stavu není vyplněno.');
-  end;
-
-  API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
-  mPath := AObjectName + '/' + AID + '/pmchangestate?select=id';
-
-  mJSON := TJSONSuperObject.Create;
   try
-    mJSON.S['pmstate_id'] := APMState_ID;
-    Result := API_Request('PUT', API_BuildURL(mURL, mPath), mAuthorization, mJSON.AsJson, AObjectName + '.pmchangestate', AInstanceKey, True);
-  finally
-    mJSON.Free;
+    if not AOS.ReadFromSecureStore('GoPay_ClientID', mLogin) then
+     RaiseException('V bezpečném úložišti nebyl nalezen klíč GoPay_ClientID.');
+    if not AOS.ReadFromSecureStore('GoPay_ClientSecret', mPass) then
+     RaiseException('V bezpečném úložišti nebyl nalezen klíč GoPay_ClientSecret.');
+    mAuthorization:=EncodeBase64(TEncoding.UTF8.GetBytes(mLogin+':'+mPass));
+    mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
+    mWinHTTP.Open('POST', cURLGoPay + '/oauth2/token');
+    mWinHTTP.SetRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    mWinHTTP.SetRequestHeader('Accept', 'application/json');
+    mWinHTTP.SetRequestHeader('Authorization','Basic '+mAuthorization);
+    mRequest := mRequest + 'grant_type=' + 'client_credentials' + '&';
+    mRequest := mRequest + 'scope=' + 'payment-all';
+    mWinHTTP.Send(mRequest);
+    if mWinHTTP.Status <> 200 then begin    //kód <> 200 = dotaz vůbec neprošel
+      //CFxLog.SaveLog(NxCreateContext(aOS), 'MQ_Log', 'pokus', 'Nebylo možné vygenerovat přístupový token: ' + IntToStr(mWinHTTP.Status) +': '+ mWinHTTP.StatusText + ' '+mWinHTTP.ResponseText+NxCrLf+mAuthorization+NxCrLf+mLogin+':'+mPass, ltScripting, Now);
+      if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Nebylo možné vygenerovat přístupový token: ' + IntToStr(mWinHTTP.Status) +': '+ mWinHTTP.StatusText + ' '+mWinHTTP.ResponseText);
+    end
+    else begin
+      mJson := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
+      mToken := mJSon.S['access_token'];
+      Result:= mToken;
+    end;
+  except
+    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Nastala neočekávaná chyba při získávání tokenu: '+ExceptionMessage);
   end;
 end;
 

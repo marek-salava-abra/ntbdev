@@ -82,15 +82,24 @@ begin
 end;
 
 
-function API_Result(AJSON: TJSONSuperObject): TJSONSuperObject;
+function API_Result(AOS: TNxCustomObjectSpace; AJSON: TJSONSuperObject): TJSONSuperObject;
+const
+  cNewRelicApiKey = 'NewRelic_Token';
 var
   mWinHTTP: Variant;
+  mApiKey: String;
 begin
   try
+    if not Assigned(AOS) then
+      RaiseException('ObjectSpace pro načtení klíče New Relic není přiřazen.');
+    if not AOS.ReadFromSecureStore(cNewRelicApiKey, mApiKey) then
+      RaiseException('V bezpečném úložišti nebyl nalezen klíč ' + cNewRelicApiKey + '.');
+    if NxIsBlank(mApiKey) then
+      RaiseException('Klíč ' + cNewRelicApiKey + ' v bezpečném úložišti je prázdný.');
     mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
     mWinHTTP.Open('POST', 'https://log-api.eu.newrelic.com/log/v1');
     mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
-    mWinHTTP.SetRequestHeader('Api-Key', 'eu01xx9184505e1c59528b186a0dd8edFFFFNRAL');
+    mWinHTTP.SetRequestHeader('Api-Key', mApiKey);
     mWinHTTP.Send(AJSON.AsJson);
     Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
   except
@@ -118,7 +127,7 @@ begin
 end;
 
 
-function API_Request(AHTTPMethod, AURL, AAuthorization, APayload, ACategory, AInstanceKey: String; ALogResult: Boolean): TJSONSuperObject;
+function API_Request(AOS: TNxCustomObjectSpace; AHTTPMethod, AURL, AAuthorization, APayload, ACategory, AInstanceKey: String; ALogResult: Boolean): TJSONSuperObject;
 var
   mWinHTTP: Variant;
   mResultJSON: TJSONSuperObject;
@@ -172,7 +181,7 @@ begin
     end;
 
     if ALogResult then begin
-      API_Result(mResultJSON);
+      API_Result(AOS, mResultJSON);
     end;
   except
     Result := TJSONSuperObject.Create;
@@ -189,7 +198,7 @@ begin
       mResultJSON.I['HTTPStatus'] := mHTTPStatus;
       mResultJSON.S['InputJSON'] := '#' + APayload + '#';
       mResultJSON.S['Status'] := 'Error1';
-      API_Result(mResultJSON);
+      API_Result(AOS, mResultJSON);
     end;
   end;
 end;
@@ -242,11 +251,10 @@ begin
       mList.add(mInputJSON.S['billOfDelivery']);
       mBO.Load(mInputJSON.S['billOfDelivery'],nil);
       if NxIsBlank(mInputJSON.S['printerName']) then mPrinterName:=cPrinterNameLabel else mPrinterName:=mInputJSON.S['printerName'];
-      StartAutoCreatePackageNonVisual(mOS, mlist, mBO, mBO.CLSID,'','',mLog,nil,mPrinterName);
-      if NxIsBlank(mLog.Text) then
-       mOutputJSON.S['status']:='ok'
+      if StartAutoCreatePackageNonVisual(mOS, mList, mBO, mBO.CLSID, '', '', mLog, nil, mPrinterName) then
+        mOutputJSON.S['status'] := 'ok'
       else
-       mOutputJSON.S['status']:='error';
+        mOutputJSON.S['status'] := 'error';
       mOutputJSON.S['log']:=mLog.text;
     end else begin
       mOutputJSON.S['status']:='not found';
@@ -291,7 +299,7 @@ var
   mAuthorization, mURL: String;
 begin
   API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
-  Result := API_Request('GET', API_BuildURL(mURL, APath), mAuthorization, '', APath, AInstanceKey, False);
+  Result := API_Request(AOS, 'GET', API_BuildURL(mURL, APath), mAuthorization, '', APath, AInstanceKey, False);
 end;
 
 
@@ -317,7 +325,7 @@ begin
       mPath := mPath + '&select=id';
   end;
 
-  Result := API_Request('POST', API_BuildURL(mURL, mPath), mAuthorization, AJSON.AsJson, AName, AInstanceKey, True);
+  Result := API_Request(AOS, 'POST', API_BuildURL(mURL, mPath), mAuthorization, AJSON.AsJson, AName, AInstanceKey, True);
 end;
 
 
@@ -337,7 +345,7 @@ begin
 
   API_LoadConnection(AOS, AInstanceKey, mURL, mAuthorization);
   mPath := AObjectName + '/' + AID + '?select=id';
-  Result := API_Request('PUT', API_BuildURL(mURL, mPath), mAuthorization, AJSON.AsJson, AObjectName, AInstanceKey, True);
+  Result := API_Request(AOS, 'PUT', API_BuildURL(mURL, mPath), mAuthorization, AJSON.AsJson, AObjectName, AInstanceKey, True);
 end;
 
 
@@ -362,7 +370,7 @@ begin
   mJSON := TJSONSuperObject.Create;
   try
     mJSON.S['pmstate_id'] := APMState_ID;
-    Result := API_Request('PUT', API_BuildURL(mURL, mPath), mAuthorization, mJSON.AsJson, AObjectName + '.pmchangestate', AInstanceKey, True);
+    Result := API_Request(AOS, 'PUT', API_BuildURL(mURL, mPath), mAuthorization, mJSON.AsJson, AObjectName + '.pmchangestate', AInstanceKey, True);
   finally
     mJSON.Free;
   end;

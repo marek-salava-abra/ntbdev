@@ -5,7 +5,7 @@
     "id": "~S00000U03",
     "name": "eu.abra.masa.lipoelastic.CheckPayment",
     "license_holder": "LIPOELASTIC_s.r.o._53578341",
-    "objversion": 9,
+    "objversion": 11,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,7 +17,7 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 9,
+      "objversion": 11,
       "posindex": 1
     }
   ]

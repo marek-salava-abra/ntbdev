@@ -398,6 +398,7 @@ begin
         mOrderBO.SetFieldValueAsDateTime('DocDate$DATE', mJSON.DT8601['DocDate']);
         mOrderBO.SetFieldValueAsString('ExternalNumber', mJSON.S['ExternalNumber']);
         mOrderBO.SetFieldValueAsString('X_MQ_External_ID', mSourceIssuedOrder_ID);
+        mOrderBO.SetFieldValueAsString('X_MQ_OrderType', mJSON.S['X_MQ_OrderType']);
         mOrderBO.SetFieldValueAsInteger('TradeType', mJSON.I['TradeType']);
         mOrderBO.SetFieldValueAsString('Description', mJSON.S['Description']);
         mOrderBO.SetFieldValueAsString('X_Poznam_exp', mJSON.S['X_Poznam_exp']);

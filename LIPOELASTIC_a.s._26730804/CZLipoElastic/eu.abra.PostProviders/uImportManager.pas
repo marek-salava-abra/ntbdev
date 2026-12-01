@@ -67,7 +67,7 @@ begin
       //Tisknu pokud již existují
       ABOMainDoc.Refresh;
       if mres then
-        mRes := AUT_PDPrintPackages(AOS, mP,dsHeader, dsRows,AIDs,mIDsExistPackage,nil,APrinterName);
+        mRes := AUT_PDPrintPackages(AOS, mP, dsHeader, dsRows, AIDs, ALogInfoStr, mIDsExistPackage, APrinterName);
       if (not mRes) and (mIDsExistPackage.Count = 0) then
       begin
         if not CFxOID.IsEmptyOrFull(APMStateEerror) then
@@ -692,6 +692,7 @@ begin
         try //todo  GetProviderDriver nahradit funkcí na dohledání správného dopravce
           PrintPackages(AOS, mIDs, GetProviderDriver(mOS,mPostProvider), 0,APrinterName );
         except
+          Result := False;
           ALogInfoStr.Add( lng_msg_Stop+cCrLf+ExceptionMessage);
         end;
     end else

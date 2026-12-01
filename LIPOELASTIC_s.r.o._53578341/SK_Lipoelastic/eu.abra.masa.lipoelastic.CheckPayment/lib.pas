@@ -1,6 +1,6 @@
 ﻿const
  cURLGoPay = 'https://gate.gopay.cz/api';
- cMQ_RO_DocQueue_ID_OPDS = '~S00000F01';
+ cMQ_RO_DocQueue_ID_OPDS = '~S00000I01';
 
 procedure GetStatement(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var

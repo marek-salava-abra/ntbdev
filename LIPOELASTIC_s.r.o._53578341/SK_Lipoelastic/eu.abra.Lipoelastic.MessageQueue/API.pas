@@ -119,7 +119,7 @@ begin
      Result.S['responseText']:= mWinHTTP.ResponseText;
      mResultJSON.S['Status']:='Error1';
    end;
-   API_Result(mResultJSON);
+   API_Result(AOS, mResultJSON);
   except
    Result:=TJSONSuperObject.create;
    Result.S['error']:='error';
@@ -130,7 +130,7 @@ begin
    mResultJSON.I['HTTPStatus']:=404;
    mResultJSON.S['InputJSON']:=aJSON.AsString;
    mResultJSON.S['Status']:='Error1';
-   API_Result(mResultJSON);
+   API_Result(AOS, mResultJSON);
   end;
 end;
 
@@ -226,7 +226,7 @@ begin
       mLogJSON.S['Status'] := 'Error';
     end;
 
-    mLogResultJSON := API_Result(mLogJSON);
+    mLogResultJSON := API_Result(AOS, mLogJSON);
   finally
     mLogResultJSON.Free;
     mLogJSON.Free;
@@ -234,20 +234,29 @@ begin
 end;
 
 
-function API_Result(aJSON:TJSONSuperObject):TJSONSuperObject;
+function API_Result(AOS: TNxCustomObjectSpace; AJSON: TJSONSuperObject): TJSONSuperObject;
+const
+  cNewRelicApiKey = 'NewRelic_Token';
 var
- mWinHTTP:Variant;
+  mWinHTTP: Variant;
+  mApiKey: String;
 begin
   try
-   mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
-   mWinHTTP.Open('POST', 'https://log-api.eu.newrelic.com/log/v1');
-   mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
-   mWinHTTP.SetRequestHeader('Api-Key','eu01xx9184505e1c59528b186a0dd8edFFFFNRAL');
-   mWinHTTP.Send(aJSON.AsJson);
-   Result:=TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
+    if not Assigned(AOS) then
+      RaiseException('ObjectSpace pro načtení klíče New Relic není přiřazen.');
+    if not AOS.ReadFromSecureStore(cNewRelicApiKey, mApiKey) then
+      RaiseException('V bezpečném úložišti nebyl nalezen klíč ' + cNewRelicApiKey + '.');
+    if NxIsBlank(mApiKey) then
+      RaiseException('Klíč ' + cNewRelicApiKey + ' v bezpečném úložišti je prázdný.');
+    mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+    mWinHTTP.Open('POST', 'https://log-api.eu.newrelic.com/log/v1');
+    mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+    mWinHTTP.SetRequestHeader('Api-Key', mApiKey);
+    mWinHTTP.Send(AJSON.AsJson);
+    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
   except
-   Result:=TJSONSuperObject.create;
-   Result.S['error']:='error';
+    Result := TJSONSuperObject.Create;
+    Result.S['error'] := 'error';
   end;
 end;
 

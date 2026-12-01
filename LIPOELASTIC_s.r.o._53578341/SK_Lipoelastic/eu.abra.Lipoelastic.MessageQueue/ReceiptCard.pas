@@ -289,12 +289,6 @@ begin
       if not Assigned(mRowJSON) then
         RaiseException('import.unexpected_row issued_order_row_id=' + mSourceRow_ID);
 
-      mSourceBODRow_ID := mRowJSON.S['BODRowID'];
-      if NxIsEmptyOID(mSourceBODRow_ID) then
-        mSourceBODRow_ID := mRowJSON.S['ID'];
-      if not NxIsEmptyOID(mSourceBODRow_ID) then
-        mReceiptCardRowBO.SetFieldValueAsString('X_StoreDocuments2_ID', mSourceBODRow_ID);
-
       mReceiptCardRowBO.SetFieldValueAsFloat('Quantity', mRowJSON.D['Quantity']);
       mReceiptCardRowBO.SetFieldValueAsString('QUnit', mRowJSON.S['QUnit']);
       mReceiptCardRowBO.SetFieldValueAsFloat('UnitRate', mRowJSON.D['UnitRate']);

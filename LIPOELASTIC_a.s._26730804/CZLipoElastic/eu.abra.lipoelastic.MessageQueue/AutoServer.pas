@@ -249,7 +249,7 @@ begin
   mJSON := Create_IssuedInvoice_SK_JSON(AInvoice, mDocQueueCode);
   try
     API_LoadConnection(AInvoice.ObjectSpace, cTargetInstanceKey, mURL, mAuthorization);
-    mResponse := API_Request('POST', API_BuildURL(mURL, cInvoiceQueuePath), mAuthorization,
+    mResponse := API_Request(AInvoice.ObjectSpace, 'POST', API_BuildURL(mURL, cInvoiceQueuePath), mAuthorization,
       mJSON.AsJson, 'InvoiceQueue', cTargetInstanceKey, True);
     if not Is_API_PUT_Response_Successful(mResponse) then
       RaiseException('invoice_sync.post_failed id=' + mInvoice_ID +
