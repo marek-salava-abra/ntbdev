@@ -50,9 +50,9 @@ begin
       //mBool:=ShellAPI.PrintFile(mFilename,mPrinterName);
        mBool := ShellAPI.Execute(
                 'open',
-                'C:\ABRA_CZ\_exe\PDFXCview\PDFXCview.exe',
+                'C:\AbraG3\_exe\PDFXCview\PDFXCview.exe',
                 '/printto '+mPrinterName+' "' + mFileName + '"',
-                'C:\ABRA_CZ\_exe\PDFXCview'
+                'C:\AbraG3\_exe\PDFXCview'
               );
       CFxLog.SaveLog(NxCreateContext(self.ObjectSpace),'LA','Print  #'+BoolToStr(mBool,true)+'#',NxGetUserName+NxCrlF+mFilename,ltScripting,Now);
 

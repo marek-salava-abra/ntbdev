@@ -14,7 +14,7 @@
   cAPI_AUTHENTICATION_SECURESTORE_KEY_SUFFIX = '_AUTHENTICATION';
 
   // Výchozí tiskárny
-  cPrinterNameA4 = '"T69"';
+  cPrinterNameA4 = '"T39"';
   cPrinterNameLabel = '"T88"';
 
   // Dokladové řady v CZ
