@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "20E1000101",
+    "name": "eu.abra.todu.clear_saldo",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 60,
+    "description": "Vyrovná nenulové saldo u FV.",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 57,
+      "posindex": 1
+    },
+    {
+      "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 21,
+      "posindex": 2
+    },
+    {
+      "scriptid": "W01A21CP33DL35IV01C0CX3F40",
+      "filename": "AG_Ostatniprijmy_W01A21CP33DL35IV01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 12,
+      "posindex": 3
+    },
+    {
+      "scriptid": "0LHHWWVMXVD13ACQ03KIU0CLP4",
+      "filename": "BO_Ostatniprijem_0LHHWWVMXVD13ACQ03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 4
+    }
+  ]
+}

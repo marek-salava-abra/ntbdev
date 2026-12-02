@@ -1,0 +1,80 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "30N1000101",
+    "name": "eu.abra.todu.StoreCardVATIndex",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 10,
+    "description": "Indexy DPH skladových karet",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 9999
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 8,
+      "posindex": 1
+    },
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 2
+    },
+    {
+      "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 3
+    },
+    {
+      "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 4
+    },
+    {
+      "scriptid": "WIN033MLM3DL35J301C0CX3F40",
+      "filename": "BO_Zalohovylistvydany-radek_WIN033MLM3DL35J301C0CX3F40.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 5
+    },
+    {
+      "scriptid": "1FC5XHSBZQR4J5GXADRSC2RYM4",
+      "filename": "BO_Danovyzalohovylistvydany-radek_1FC5XHSBZQR4J5GXADRSC2RYM4.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 6
+    },
+    {
+      "scriptid": "11D54IKOQROOT2UK2UMDLNL1HG",
+      "filename": "BO_Dobropisdan.zal.listuvydaneho-radek_11D54IKOQROOT2UK2UMDLNL1HG.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 7
+    },
+    {
+      "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 8
+    },
+    {
+      "scriptid": "X002MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Vracenipokladnihoprijmu-radek_X002MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 9
+    }
+  ]
+}

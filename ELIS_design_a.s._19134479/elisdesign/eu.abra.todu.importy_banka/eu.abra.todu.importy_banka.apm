@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "20F1000101",
+    "name": "eu.abra.todu.importy_banka",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 97,
+    "description": "Jednoduchý import řádků rozeditovaného dokladu z XLS nebo CSV",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Import",
+      "filename": "Import.pas",
+      "scriptkind": 0,
+      "objversion": 94,
+      "posindex": 1
+    },
+    {
+      "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 83,
+      "posindex": 2
+    },
+    {
+      "scriptid": "OBSCO4S1BRD13FY1010DELDFKK",
+      "filename": "BO_Bankovnivypis-radek_OBSCO4S1BRD13FY1010DELDFKK.pas",
+      "scriptkind": 1,
+      "objversion": 83,
+      "posindex": 3
+    },
+    {
+      "scriptid": "AvizoGLS",
+      "filename": "AvizoGLS.pas",
+      "scriptkind": 0,
+      "objversion": 47,
+      "posindex": 4
+    }
+  ]
+}

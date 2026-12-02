@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10I1000101",
+    "name": "eu.abra.todu.ExternalWarehouse",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 166,
+    "description": "Komunikace s externím skladem",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 134,
+      "posindex": 1
+    },
+    {
+      "scriptid": "Autoserver",
+      "filename": "Autoserver.pas",
+      "scriptkind": 0,
+      "objversion": 151,
+      "posindex": 2
+    },
+    {
+      "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
+      "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
+      "scriptkind": 2,
+      "objversion": 132,
+      "posindex": 3
+    },
+    {
+      "scriptid": "T2FWDKF0NSSOBC2KLELLUBPBXW",
+      "filename": "AG_Pohybynaobjednavkachprijatych_T2FWDKF0NSSOBC2KLELLUBPBXW.pas",
+      "scriptkind": 2,
+      "objversion": 36,
+      "posindex": 4
+    },
+    {
+      "scriptid": "O3SCO4S1BRD13FY1010DELDFKK",
+      "filename": "BO_Bankovnivypis_O3SCO4S1BRD13FY1010DELDFKK.pas",
+      "scriptkind": 1,
+      "objversion": 20,
+      "posindex": 5
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "20N1000101",
+    "name": "eu.abra.todu.schvalovani_dokladu",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 13,
+    "description": "Aplikace sloužící k rozpuštění účetních zápisů bez zakázky, obchodního případu nebo projektu poměrově na zaúčtované zakázky, obchodní případy nebo projekty",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "H3BA3QQYSEQOTCQWPKM3DF1OPO",
+      "filename": "AG_Schvalovanidokladu_H3BA3QQYSEQOTCQWPKM3DF1OPO.pas",
+      "scriptkind": 2,
+      "objversion": 13,
+      "posindex": 1
+    },
+    {
+      "scriptid": "33H4G5TW1HO4X50FMD550R0DQG",
+      "filename": "AG_Role_33H4G5TW1HO4X50FMD550R0DQG.pas",
+      "scriptkind": 2,
+      "objversion": 12,
+      "posindex": 2
+    },
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 3
+    },
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 12,
+      "posindex": 4
+    },
+    {
+      "scriptid": "T5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zalohovelistyprijate_T5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 12,
+      "posindex": 5
+    }
+  ]
+}

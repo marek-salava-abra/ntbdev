@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10L1000101",
+    "name": "eu_api",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 43,
+    "description": "komunikace s balíkobotem přes API",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 999
+  },
+  "scripts": [
+    {
+      "scriptid": "api",
+      "filename": "api.pas",
+      "scriptkind": 0,
+      "objversion": 40,
+      "posindex": 1
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 25,
+      "posindex": 2
+    },
+    {
+      "scriptid": "PostProviders",
+      "filename": "PostProviders.pas",
+      "scriptkind": 0,
+      "objversion": 27,
+      "posindex": 3
+    },
+    {
+      "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
+      "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 4
+    }
+  ]
+}

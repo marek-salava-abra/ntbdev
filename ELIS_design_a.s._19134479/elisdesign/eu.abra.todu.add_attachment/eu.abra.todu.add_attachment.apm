@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10N1000101",
+    "name": "eu.abra.todu.add_attachment",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 27,
+    "description": "Schvalování dokladů",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 20,
+      "posindex": 1
+    },
+    {
+      "scriptid": "T5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zalohovelistyprijate_T5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 10,
+      "posindex": 2
+    },
+    {
+      "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
+      "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
+      "scriptkind": 2,
+      "objversion": 8,
+      "posindex": 3
+    },
+    {
+      "scriptid": "attachment",
+      "filename": "attachment.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 4
+    },
+    {
+      "scriptid": "UYQKGUQWDC3OD2XUW0334DG5PC",
+      "filename": "AG_Danovezalohovelistyprijate_UYQKGUQWDC3OD2XUW0334DG5PC.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 5
+    }
+  ]
+}

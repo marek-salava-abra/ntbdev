@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1070000101",
+    "name": "eu.abra.rahu.elisdesign.AddUDFToDocsRows",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 16,
+    "description": "Přidání položek do řádků dokladů",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 6
+    },
+    {
+      "scriptid": "Lib",
+      "filename": "Lib.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 7
+    }
+  ]
+}

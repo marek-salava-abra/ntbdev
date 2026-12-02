@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10D1000101",
+    "name": "ABRA.RAHU.Emails.AttachmentsRemover",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 5,
+    "description": "Skript pro odstranění příloh e-mailů",
+    "cryptForExport": false,
+    "usageState": 1,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "KJAGOM3EAOI45GTB45MXJQTD0S",
+      "filename": "AG_Odeslanee-maily_KJAGOM3EAOI45GTB45MXJQTD0S.pas",
+      "scriptkind": 2,
+      "objversion": 5,
+      "posindex": 1
+    }
+  ]
+}

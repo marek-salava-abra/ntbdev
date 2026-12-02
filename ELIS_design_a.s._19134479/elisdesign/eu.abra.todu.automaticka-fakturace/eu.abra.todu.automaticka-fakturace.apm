@@ -1,0 +1,101 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10Z0000101",
+    "name": "eu.abra.todu.automaticka-fakturace",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 406,
+    "description": "Automatická fakturace",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 277,
+      "posindex": 1
+    },
+    {
+      "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
+      "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
+      "scriptkind": 2,
+      "objversion": 284,
+      "posindex": 2
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 273,
+      "posindex": 3
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 291,
+      "posindex": 4
+    },
+    {
+      "scriptid": "ZLV2FAV",
+      "filename": "ZLV2FAV.pas",
+      "scriptkind": 0,
+      "objversion": 283,
+      "posindex": 5
+    },
+    {
+      "scriptid": "DZLV2FAV",
+      "filename": "DZLV2FAV.pas",
+      "scriptkind": 0,
+      "objversion": 303,
+      "posindex": 6
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 281,
+      "posindex": 7
+    },
+    {
+      "scriptid": "grids",
+      "filename": "grids.pas",
+      "scriptkind": 0,
+      "objversion": 207,
+      "posindex": 8
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 164,
+      "posindex": 9
+    },
+    {
+      "scriptid": "BOD_from_RO",
+      "filename": "BOD_from_RO.pas",
+      "scriptkind": 0,
+      "objversion": 213,
+      "posindex": 10
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 124,
+      "posindex": 11
+    },
+    {
+      "scriptid": "ZUMBGNJTXF44H4YIMBETLJJRQ0",
+      "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
+      "scriptkind": 4,
+      "objversion": 78,
+      "posindex": 13
+    }
+  ]
+}

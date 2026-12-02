@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4081000101",
+    "name": "REST_SkladTerm_Const",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 61,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Const",
+      "filename": "Const.pas",
+      "scriptkind": 0,
+      "objversion": 54,
+      "posindex": 1
+    }
+  ]
+}

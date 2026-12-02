@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10B0000101",
+    "name": "eu.abra.dope.elis.prefillRO",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 47,
+    "description": "Předvyplňování dopravy z řádků do hlavičky",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 45,
+      "posindex": 1
+    }
+  ]
+}

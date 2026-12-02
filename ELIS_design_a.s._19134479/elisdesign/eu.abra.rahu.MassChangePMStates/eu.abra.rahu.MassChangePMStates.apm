@@ -1,0 +1,164 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10P0000101",
+    "name": "eu.abra.rahu.MassChangePMStates",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 12,
+    "description": "Hromadná změna procesních stavů bez ohledu na řadu a zdrojový stav - volitelně respektuje definované přechody",
+    "cryptForExport": false,
+    "usageState": 1,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 1
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 2
+    },
+    {
+      "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
+      "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 3
+    },
+    {
+      "scriptid": "SF5MZPEK3JE1342X01C0CX3FCC",
+      "filename": "AG_Pozadavkynaobjednavkyvydane_SF5MZPEK3JE1342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 4
+    },
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 5
+    },
+    {
+      "scriptid": "NN20CW0TDQSODH2FPC5IVSYIKW",
+      "filename": "AG_Vratkyprijemek_NN20CW0TDQSODH2FPC5IVSYIKW.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 6
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 7
+    },
+    {
+      "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Vratkydodacichlistu_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 8
+    },
+    {
+      "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prevodky-vydeje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 9
+    },
+    {
+      "scriptid": "BH0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prevodky-prijmy_BH0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 10
+    },
+    {
+      "scriptid": "BT0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Inventarnimanka_BT0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 11
+    },
+    {
+      "scriptid": "BP0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 12
+    },
+    {
+      "scriptid": "2G2NF000OAW453RLXBYYSGPGAS",
+      "filename": "AG_Vydejmaterialudovyroby_2G2NF000OAW453RLXBYYSGPGAS.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 13
+    },
+    {
+      "scriptid": "H1V34BK4BJOOLFNU4WANHL3M2C",
+      "filename": "AG_Prijemhotovychvyrobku_H1V34BK4BJOOLFNU4WANHL3M2C.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 14
+    },
+    {
+      "scriptid": "F2ZW2PN25Z0OP1MMW1HUY2UCXC",
+      "filename": "AG_Vracenimaterialuzvyroby_F2ZW2PN25Z0OP1MMW1HUY2UCXC.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 15
+    },
+    {
+      "scriptid": "RQE0MPXTACU4B2B5HGG053P44C",
+      "filename": "AG_Zameny-vydeje_RQE0MPXTACU4B2B5HGG053P44C.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 16
+    },
+    {
+      "scriptid": "EGVDANSIQWY4V2Y52YRUPRHAK4",
+      "filename": "AG_Zameny-prijmy_EGVDANSIQWY4V2Y52YRUPRHAK4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 17
+    },
+    {
+      "scriptid": "1R5YABXVW0DOD23YKZUXCZQUZK",
+      "filename": "AG_Premeny-vydeje_1R5YABXVW0DOD23YKZUXCZQUZK.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 18
+    },
+    {
+      "scriptid": "HEXW4ANPOVOONHN5GTAHG4KKHC",
+      "filename": "AG_Premeny-prijmy_HEXW4ANPOVOONHN5GTAHG4KKHC.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 19
+    },
+    {
+      "scriptid": "QXFY5NRBLK34H1NV2WOJUOXDSS",
+      "filename": "AG_Expedicnilisty_QXFY5NRBLK34H1NV2WOJUOXDSS.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 20
+    },
+    {
+      "scriptid": "5IDMARUGCQ5OF2FRO4WOJD3KP4",
+      "filename": "AG_Vyskladnovacilisty_5IDMARUGCQ5OF2FRO4WOJD3KP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 21
+    }
+  ]
+}
