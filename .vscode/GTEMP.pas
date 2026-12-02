@@ -1,10 +1,10 @@
 const
  cURLGoPay = 'https://gate.gopay.cz/api';
- cMQ_RO_DocQueue_ID_OPDS = '~S00000I01';
+ cMQ_RO_DocQueue_ID_OPDS = '~S00000F01';
 
 procedure GetStatement(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
-  mHorizontalSplitter, mToken: string;
+  mHorizontalSplitter, mToken, mFormat: string;
   mList, mLogs: TStringList;
   mPostJSON: TJSONSuperObject;
   mWinHTTP: Variant;
@@ -20,15 +20,16 @@ begin
   mLogs.Add(DateTimeToStr(Now) + ' Start of action');
   mLogs.Add(mHorizontalSplitter);
   mLogs.Add(mToken);
-   for l:=46113 to trunc(date)-1 do begin
+  mFormat:='CSV_A';
+   for l:=trunc(date-2) to trunc(date-2) do begin
       mDateFrom:=l;
       mDateTo:=l;
       mPostJSON := TJSONSuperObject.Create;
       try
         mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
         mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
-        mPostJSON.S['goid'] := '8065566003';
-        mPostJSON.S['currency'] := 'EUR';
+        mPostJSON.S['goid'] := '8050013686';
+        mPostJSON.S['currency'] := 'CZK';
         mPostJSON.S['format'] := 'CSV_A';
 
         mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
@@ -43,8 +44,9 @@ begin
           mStream.SetBytes(mWinHTTP.ResponseBody);
           mStream.Position := 0;
           mList.LoadFromStream(mStream);
-          if mList.Count>1 then CreateStatement(OS, mList, mDateTo,'~S00000002');
-          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count));
+          mList.SaveToFile('c:\abra\bs\CZK_'+FormatDateTime('YYYYMMDD', mDateTo)+'_'+mFormat+'.csv');
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo, '2050000101');
+          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
         finally
           mStream.Free;
         end;
@@ -59,16 +61,18 @@ begin
   LogInfoStr := '' + NxCrLf + mLogs.Text;
 end;
 
-function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string;):boolean;
+function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
 var
  i, j:integer;
  mBO, mRowBO, mExternalIDBO, mLogBO:TNxCustomBusinessObject;
  mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
  mRowList, mLogs:TStringList;
- mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID:String;
+ mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID, mReference:String;
  mDate, mAmount:Extended;
+ mCreditNoteVarSymbol:string;
 begin
- mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('53578341'),'');
+ //mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('26730804'),'');
+ mDefaultFirm_ID:='AAA1000000';
  mRowList:=TStringList.create;
  mRowList.Delimiter:=';';
  mLogs:=TStringList.Create;
@@ -89,9 +93,11 @@ begin
     mTyp:=NxSearchReplace(mRowList.Strings[2],'"','',[srAll]);
     mAccountText:=NxSearchReplace(mRowList.Strings[3],'"','',[srAll]);
     mVarSymbol:=NxSearchReplace(mRowList.Strings[4],'"','',[srAll]);
+    mReference:=NxSearchReplace(mRowList.Strings[9],'"','',[srAll]);
     mAmount:=NxIBStrToFloat(NxSearchReplace(mRowList.Strings[5],'"','',[srAll]));
     mBSRow_ID:=aOS.SQLSelectFirstAsString('Select bs2.id from bankstatements2 bs2 join BankStatementRowEIDS bseid on bs2.id=bseid.parent_id where bseid.ExternalID='
                                           +QuotedStr(mIDPohybu)+' and bs2.parent_id='+QuotedStr(mBankStatement_ID),'');
+    //if (mAmount<0) and NxIsEmptyOID(mBSRow_ID) then begin
     if not(mAmount=0) and NxIsEmptyOID(mBSRow_ID) then begin
        mRowBO:=mRows.AddNewObject;
        mRowBO.Prefill;
@@ -100,7 +106,41 @@ begin
        mRowBO.SetFieldValueAsString('Division_ID',mbo.GetFieldValueAsString('BankAccount_ID.Division_ID'));
        if mAmount>0 then
        mRowBO.SetFieldValueAsFloat('Amount',mAmount) else mRowBO.SetFieldValueAsFloat('Amount',-mAmount);
-       mRowBO.SetFieldValueAsString('VarSymbol',mVarSymbol);
+       if NxIsBlank(mReference) then begin
+         mCreditNoteVarSymbol:=aOS.SQLSelectFirstAsString(
+           'SELECT ddv.VarSymbol'#13#10 +
+           'FROM VATIssuedDCreditNotes ddv'#13#10 +
+           'JOIN VATIssuedDInvoices dzv ON dzv.ID = ddv.Source_ID'#13#10 +
+           'WHERE EXISTS ('#13#10 +
+           '    SELECT 1'#13#10 +
+           '    FROM IssuedDepositUsages zuctovani'#13#10 +
+           '    JOIN IssuedDInvoices zlv ON zlv.ID = zuctovani.DepositDocument_ID'#13#10 +
+           '    JOIN ReceivedOrders op ON op.ID = zlv.ReceivedOrder_ID'#13#10 +
+           '    WHERE zuctovani.PDocument_ID = dzv.ID'#13#10 +
+           '      AND zuctovani.PDocumentType = ''62'''#13#10 +
+           '      AND op.ExternalNumber = '+QuotedStr(mVarSymbol)+')','');
+         if NxIsBlank(mCreditNoteVarSymbol) and not NxIsBlank(mVarSymbol) then
+           mCreditNoteVarSymbol:=aOS.SQLSelectFirstAsString(
+             'SELECT MIN(dob.VarSymbol)'#13#10 +
+             'FROM IssuedCreditNotes dob'#13#10 +
+             'WHERE EXISTS ('#13#10 +
+             '    SELECT 1'#13#10 +
+             '    FROM IssuedInvoices2 fvr'#13#10 +
+             '    JOIN StoreDocuments2 dlr ON dlr.ID = fvr.ProvideRow_ID'#13#10 +
+             '    JOIN StoreDocuments dl ON dl.ID = dlr.Parent_ID'#13#10 +
+             '    JOIN ReceivedOrders2 opr ON opr.ID = dlr.ProvideRow_ID'#13#10 +
+             '    JOIN ReceivedOrders op ON op.ID = opr.Parent_ID'#13#10 +
+             '    WHERE fvr.Parent_ID = dob.Source_ID'#13#10 +
+             '      AND dl.DocumentType = ''21'''#13#10 +
+             '      AND op.ExternalNumber = '+QuotedStr(mVarSymbol)+')'#13#10 +
+             'HAVING COUNT(*) = 1','');
+         if NxIsBlank(mCreditNoteVarSymbol) then
+           mCreditNoteVarSymbol:=mVarSymbol;
+         mRowBO.SetFieldValueAsString('VarSymbol',mCreditNoteVarSymbol);
+       end else begin
+         mRowBO.SetFieldValueAsString('VarSymbol','');
+         mRowBO.SetFieldValueAsString('AccPresetDef_ID','W101000000');
+       end;
        mRowBO.SetFieldValueAsString('BankAccount', AnsiLeftStr(mAccountText,42));
        mRowBO.SetFieldValueAsString('Text', mTyp+' '+mIDPohybu);
        mRowBO.SetFieldValueAsDateTime('DocDate$DATE',mDate);
@@ -129,9 +169,9 @@ begin
  end;
  mbo.save;
  mLogs.add(GetHorizontalSplitter(50));
-  mLog_ID:=aOS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('~000000B02')+' and pl.code='+QuotedStr('Banka '+mBO.DisplayName),'');
+  mLog_ID:=aOS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('10E2000101')+' and pl.code='+QuotedStr('Banka '+mBO.DisplayName),'');
    if NxIsEmptyOID(mLog_ID) then
-    CFxLog.SaveLog(NxCreateContext(aOS),'LA','Banka '+mBO.DisplayName,mLogs.Text,ltScripting,Now)
+    CFxLog.SaveLog(NxCreateContext(aOS),'LB','Banka '+mBO.DisplayName,mLogs.Text,ltScripting,Now)
    else begin
      mLogBO:=aOS.CreateObject(Class_PRFLog);
      mLogBO.Load(mLog_ID,nil);
@@ -172,9 +212,7 @@ begin
   mLogs.Add(DateTimeToStr(now)+' Start of action');
   mLogs.add(mHorizontalSplitter);
   mLogs.add(mToken);
-  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+
-               ' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')'+
-               ' and PaymentType_ID='+QuotedStr('~000000005'), mList);
+  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')', mList);
   if mList.count>0 then begin
     mBO:=OS.CreateObject(Class_ReceivedOrder);
     for i:=0 to mList.count-1 do begin
@@ -205,6 +243,51 @@ begin
   LogInfoStr := ''+NxCrLf+mLogs.Text;
 end;
 
+procedure CheckMollieOrderPayment(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+ mHorizontalSplitter, mToken:string;
+ mList, mLogs:TStringList;
+ i:integer;
+ mBO:TNxCustomBusinessObject;
+ mPaymentJSON:TJSONSuperObject;
+begin
+  mHorizontalSplitter:=GetHorizontalSplitter(50);
+  mList:=TStringList.Create;
+  mLogs:=TStringList.Create;
+  mLogs.add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(now)+' Start of action');
+  mLogs.add(mHorizontalSplitter);
+  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')', mList);
+  if mList.count>0 then begin
+    mBO:=OS.CreateObject(Class_ReceivedOrder);
+    for i:=0 to mList.count-1 do begin
+     try
+      mBO.Load(mlist.Strings[i],nil);
+      mLogs.Add(DateTimeToStr(now)+' '+mBO.DisplayName);
+      mPaymentJSON:=API_GET_Mollie(OS,mBo.GetFieldValueAsString('X_paymentid'));
+      mLogs.add(DateTimeToStr(now)+
+                ' Mollie Amount: '+NxFloatToIBStr(mPaymentJSON.D['amount.value']/100)+
+                '   AbraGen Amount: '+NxFloatToIBStr(mbo.GetFieldValueAsFloat('Amount'))+
+                '   Status: '+mPaymentJSON.S['status']);
+      if mPaymentJSON.S['status']='paid' then begin
+       if ((mPaymentJSON.D['amount.value']/100)=mbo.GetFieldValueAsFloat('Amount')) then
+         mbo.SetFieldValueAsInteger('X_PaymentState',1) else
+         mbo.SetFieldValueAsInteger('X_PaymentState',2);
+       if mBO.NeedSave then mBo.save;
+      end;
+     except
+      CFxLog.SaveLog(NxCreateContext(OS), 'MQ_Log', 'Except Platba '+mBo.DisplayName, ExceptionMessage , ltScripting, Now);
+     end;
+    end;
+    mBO.free;
+  end;
+  mLogs.add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(now)+' End of action');
+  mLogs.add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := ''+NxCrLf+mLogs.Text;
+end;
+
 
 function GetHorizontalSplitter(aLength: Integer): string;
 var
@@ -213,6 +296,25 @@ begin
   Result := '';
   for i := 1 to aLength do
     Result := Result + '─';
+end;
+
+function API_GET_Mollie(var aOS:TNxCustomObjectSpace;var aURL:string): TJSONSuperObject;
+var
+  mWinHTTP: Variant;
+  mToken: string;
+begin
+  try
+    if not AOS.ReadFromSecureStore('Mollie_Token', mToken) then
+     RaiseException('V bezpečném úložišti nebyl nalezen klíč Mollie_Token.');
+    mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
+    mWinHTTP.Open('GET', cURLMollie + AURL);
+    mWinHTTP.SetRequestHeader('Accept', 'application/json');
+    mWinHTTP.SetRequestHeader('Authorization', 'Bearer '+mToken);
+    mWinHTTP.Send();
+    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
+  except
+    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Při GET dotazu do Mollie nastala neočekávaná chyba: '+ExceptionMessage);
+  end;
 end;
 
 
