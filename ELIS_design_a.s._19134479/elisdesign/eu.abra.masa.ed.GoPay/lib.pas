@@ -80,7 +80,7 @@ begin
   mLogs.Add(mHorizontalSplitter);
   mLogs.Add(mToken);
   mFormat:='CSV_A';
-   for l:=trunc(date-3) to trunc(date) do begin
+   for l:=trunc(date-1) to trunc(date) do begin
       mDateFrom:=l;
       mDateTo:=l;
       mPostJSON := TJSONSuperObject.Create;
@@ -197,6 +197,7 @@ begin
                 mDateTo := mDay;
                 if mList.Count > 1 then
                   CreateStatement(OS, mList, mDateTo, mBankAccountEUR_ID);
+                mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));  
               finally
                 mList.Free;
               end;
