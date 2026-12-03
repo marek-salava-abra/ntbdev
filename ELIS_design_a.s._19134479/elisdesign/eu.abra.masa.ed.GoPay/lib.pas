@@ -21,7 +21,7 @@ begin
   mLogs.Add(mHorizontalSplitter);
   mLogs.Add(mToken);
   mFormat:='CSV_A';
-   for l:=trunc(date-2) to trunc(date) do begin
+   for l:=trunc(date-1) to trunc(date) do begin
       mDateFrom:=l;
       mDateTo:=l;
       mPostJSON := TJSONSuperObject.Create;
@@ -144,6 +144,7 @@ begin
          mRowBO.SetFieldValueAsString('VarSymbol','');
          mRowBO.SetFieldValueAsString('AccPresetDef_ID','W101000000');
        end;
+       if mtyp='GOPAY-vyuctovani' then mrowbo.setfieldvalueasstring('accpresetdef_id','6201000000');
        mRowBO.SetFieldValueAsString('BankAccount', AnsiLeftStr(mAccountText,42));
        mRowBO.SetFieldValueAsString('Text', mTyp+' '+mIDPohybu);
        mRowBO.SetFieldValueAsDateTime('DocDate$DATE',mDate);
