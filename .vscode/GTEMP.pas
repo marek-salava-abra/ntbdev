@@ -136,7 +136,8 @@ begin
                   mUnitBO:=mUnits.BusinessObject[0];
                   mUnitBO.SetFieldValueAsString('Code',VarToStr(mSheet.Cells[i, 3]));
                   mUnitBO.SetFieldValueAsString('EAN',VarToStr(mSheet.Cells[i, 8]));
-                  mUnitBO.SetFieldValueAsInteger('PLU',StrToInt(VarToStr(mSheet.Cells[i, 17])));
+                  if trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 17])))>0 then                   
+                   mUnitBO.SetFieldValueAsInteger('PLU',StrToInt(VarToStr(mSheet.Cells[i, 17])));
                   mSCBO.SetFieldValueAsString('MainUnitCode',VarToStr(mSheet.Cells[i, 3]));
                   mSCBO.save;
                   mStoreCard_ID:=mSCBO.OID;
