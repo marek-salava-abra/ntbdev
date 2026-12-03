@@ -21,7 +21,7 @@ begin
   mLogs.Add(mHorizontalSplitter);
   mLogs.Add(mToken);
   mFormat:='CSV_A';
-   for l:=trunc(date-2) to trunc(date-2) do begin
+   for l:=trunc(date-2) to trunc(date) do begin
       mDateFrom:=l;
       mDateTo:=l;
       mPostJSON := TJSONSuperObject.Create;
