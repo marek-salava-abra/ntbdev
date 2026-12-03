@@ -61,6 +61,65 @@ begin
   LogInfoStr := '' + NxCrLf + mLogs.Text;
 end;
 
+procedure GetStatementHUF(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+  mHorizontalSplitter, mToken, mFormat: string;
+  mList, mLogs: TStringList;
+  mPostJSON: TJSONSuperObject;
+  mWinHTTP: Variant;
+  mStream: TMemoryStream;
+  mDateTo, mDateFrom:Extended;
+  l:integer;
+begin
+  mHorizontalSplitter := GetHorizontalSplitter(50);
+  mToken := GetToken(OS);
+  mList := TStringList.Create;
+  mLogs := TStringList.Create;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' Start of action');
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(mToken);
+  mFormat:='CSV_A';
+   for l:=trunc(date-3) to trunc(date) do begin
+      mDateFrom:=l;
+      mDateTo:=l;
+      mPostJSON := TJSONSuperObject.Create;
+      try
+        mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
+        mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
+        mPostJSON.S['goid'] := '8424279083';
+        mPostJSON.S['currency'] := 'HUF';
+        mPostJSON.S['format'] := 'CSV_A';
+
+        mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+        mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
+        mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+        mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
+        mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
+        mWinHTTP.Send(mPostJSON.AsJson);
+
+        mStream := TMemoryStream.Create;
+        try
+          mStream.SetBytes(mWinHTTP.ResponseBody);
+          mStream.Position := 0;
+          mList.LoadFromStream(mStream);
+          mList.SaveToFile('c:\abra\bs\HUF_'+FormatDateTime('YYYYMMDD', mDateTo)+'_'+mFormat+'.csv');
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo, '60B0000101');
+          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
+        finally
+          mStream.Free;
+        end;
+      finally
+        mPostJSON.Free;
+      end;
+    end;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' End of action');
+  mLogs.Add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := '' + NxCrLf + mLogs.Text;
+end;
+
 procedure GetStatementEUR(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 const
   cArchiveDirectory = 'c:\abra\bs';
@@ -97,7 +156,7 @@ begin
     mLogs.Add(DateTimeToStr(Now) + ' Start of action');
     mLogs.Add(mHorizontalSplitter);
     Success := True;
-    for mDay := Trunc(Date)-3 to Trunc(Date) do begin
+    for mDay := Trunc(Date)-1 to Trunc(Date) do begin
       mDateText := FormatDateTime('YYYY-MM-DD', mDay);
       for mAccountIndex := 0 to 2 do begin
         case mAccountIndex of

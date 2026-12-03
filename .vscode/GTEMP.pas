@@ -61,7 +61,7 @@ begin
   LogInfoStr := '' + NxCrLf + mLogs.Text;
 end;
 
-procedure GetStatementEUR(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+procedure GetStatementHUF(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
   mHorizontalSplitter, mToken, mFormat: string;
   mList, mLogs: TStringList;
@@ -87,8 +87,8 @@ begin
       try
         mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
         mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
-        mPostJSON.S['goid'] := '8654252695';
-        mPostJSON.S['currency'] := 'EUR';
+        mPostJSON.S['goid'] := '8424279083';
+        mPostJSON.S['currency'] := 'HUF';
         mPostJSON.S['format'] := 'CSV_A';
 
         mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
@@ -103,8 +103,8 @@ begin
           mStream.SetBytes(mWinHTTP.ResponseBody);
           mStream.Position := 0;
           mList.LoadFromStream(mStream);
-          mList.SaveToFile('c:\abra\bs\EUR_SK_'+FormatDateTime('YYYYMMDD', mDateTo)+'_'+mFormat+'.csv');
-          if mList.Count>1 then CreateStatement(OS, mList, mDateTo, '1060000101');
+          mList.SaveToFile('c:\abra\bs\HUF_'+FormatDateTime('YYYYMMDD', mDateTo)+'_'+mFormat+'.csv');
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo, '60B0000101');
           mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
         finally
           mStream.Free;
@@ -118,6 +118,107 @@ begin
   mLogs.Add(mHorizontalSplitter);
   Success := True;
   LogInfoStr := '' + NxCrLf + mLogs.Text;
+end;
+
+procedure GetStatementEUR(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+const
+  cArchiveDirectory = 'c:\abra\bs';
+  cFormat = 'CSV_A';
+  cGoID_SK = '8654252695';
+  cGoID_DE = '8245081966';
+  cGoID_HR = '8919745494';
+var
+  mHorizontalSplitter, mToken, mCountry, mGoID, mDateText, mFileName: string;
+  mBankAccountEUR_ID: string;
+  mList, mLogs: TStringList;
+  mPostJSON: TJSONSuperObject;
+  mWinHTTP: Variant;
+  mStream: TMemoryStream;
+  mDateTo: Extended;
+  mDay, mAccountIndex: Integer;
+begin
+  Success := False;
+  mBankAccountEUR_ID := '1060000101';
+  mHorizontalSplitter := GetHorizontalSplitter(50);
+  mToken := GetToken(OS);
+  if NxIsBlank(mToken) then begin
+    LogInfoStr := 'Nepodařilo se získat přístupový token GoPay pro EUR výpisy.';
+    Exit;
+  end;
+  if not ForceDirectories(cArchiveDirectory) then begin
+    LogInfoStr := 'Nepodařilo se vytvořit složku pro EUR výpisy ' + cArchiveDirectory;
+    Exit;
+  end;
+
+  mLogs := TStringList.Create;
+  try
+    mLogs.Add(mHorizontalSplitter);
+    mLogs.Add(DateTimeToStr(Now) + ' Start of action');
+    mLogs.Add(mHorizontalSplitter);
+    Success := True;
+    for mDay := Trunc(Date)-1 to Trunc(Date) do begin
+      mDateText := FormatDateTime('YYYY-MM-DD', mDay);
+      for mAccountIndex := 0 to 2 do begin
+        case mAccountIndex of
+          0: begin mCountry := 'SK'; mGoID := cGoID_SK; end;
+          1: begin mCountry := 'DE'; mGoID := cGoID_DE; end;
+          2: begin mCountry := 'HR'; mGoID := cGoID_HR; end;
+        end;
+        mFileName := cArchiveDirectory + '\EUR_' + mCountry + '_' +
+          FormatDateTime('YYYYMMDD', mDay) + '_' + cFormat + '.csv';
+        try
+          mPostJSON := TJSONSuperObject.Create;
+          try
+            mPostJSON.S['date_from'] := mDateText;
+            mPostJSON.S['date_to'] := mDateText;
+            mPostJSON.S['goid'] := mGoID;
+            mPostJSON.S['currency'] := 'EUR';
+            mPostJSON.S['format'] := cFormat;
+
+            mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+            mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
+            mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+            mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
+            mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
+            mWinHTTP.Send(mPostJSON.AsJson);
+            if mWinHTTP.Status <> 200 then
+              RaiseException('GoPay vrátil HTTP ' + IntToStr(mWinHTTP.Status));
+
+            mStream := TMemoryStream.Create;
+            try
+              mStream.SetBytes(mWinHTTP.ResponseBody);
+              mStream.SaveToFile(mFileName);
+              mLogs.Add('Uložen EUR výpis GoID ' + mGoID + ' do ' + mFileName);
+
+              mList := TStringList.Create;
+              try
+                mStream.Position := 0;
+                mList.LoadFromStream(mStream);
+                mDateTo := mDay;
+                if mList.Count > 1 then
+                  CreateStatement(OS, mList, mDateTo, mBankAccountEUR_ID);
+              finally
+                mList.Free;
+              end;
+            finally
+              mStream.Free;
+            end;
+          finally
+            mPostJSON.Free;
+          end;
+        except
+          Success := False;
+          mLogs.Add('Chyba EUR ' + mCountry + ' GoID ' + mGoID + ' ' + mDateText + ' – ' + ExceptionMessage);
+        end;
+      end;
+    end;
+    mLogs.Add(mHorizontalSplitter);
+    mLogs.Add(DateTimeToStr(Now) + ' End of action');
+    mLogs.Add(mHorizontalSplitter);
+    LogInfoStr := NxCrLf + mLogs.Text;
+  finally
+    mLogs.Free;
+  end;
 end;
 
 function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
