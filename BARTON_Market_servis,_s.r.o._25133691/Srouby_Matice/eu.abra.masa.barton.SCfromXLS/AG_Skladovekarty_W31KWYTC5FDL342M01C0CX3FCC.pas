@@ -105,9 +105,9 @@ begin
                   mSCBO.SetFieldValueAsString('Specification',VarToStr(mSheet.Cells[i, 16]));
                   mSCBO.SetFieldValueAsString('X_Name_35',AnsiLeftStr(VarToStr(mSheet.Cells[i, 2]),35));
                   mSCBO.SetFieldValueAsString('X_Rozmer',VarToStr(mSheet.Cells[i, 4]));
-                  mSCBO.SetFieldValueAsInteger('X_Prumer',StrToInt(VarToStr(mSheet.Cells[i, 18])));
-                  mSCBO.SetFieldValueAsInteger('X_DELKA',StrToInt(VarToStr(mSheet.Cells[i, 19])));
-                  mSCBO.SetFieldValueAsInteger('X_TYP_ZAVITU',StrToInt(VarToStr(mSheet.Cells[i, 20])));
+                  mSCBO.SetFieldValueAsInteger('X_Prumer',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 18]))));
+                  mSCBO.SetFieldValueAsInteger('X_DELKA',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 19]))));
+                  mSCBO.SetFieldValueAsInteger('X_TYP_ZAVITU',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 20]))));
                   mSCBO.SetFieldValueAsString('X_DIN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 22]),12));
                   mSCBO.SetFieldValueAsString('X_ISO',AnsiLeftStr(VarToStr(mSheet.Cells[i, 23]),12));
                   mSCBO.SetFieldValueAsString('X_CSN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 24]),12));

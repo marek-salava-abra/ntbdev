@@ -62,16 +62,12 @@ begin
 end;
 
 function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
-const
- cLogQueueCode = 'LB';
 var
  i, j:integer;
- mBO, mRowBO, mExternalIDBO, mLogBO, mUserXLinkBO:TNxCustomBusinessObject;
- mLogContext:TNxContext;
+ mBO, mRowBO, mExternalIDBO, mLogBO:TNxCustomBusinessObject;
  mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
  mRowList, mLogs:TStringList;
  mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID, mReference:String;
- mLogCode, mLogSQL, mUserXLink_ID:string;
  mDate, mAmount:Extended;
  mCreditNoteVarSymbol:string;
 begin
@@ -101,8 +97,8 @@ begin
     mAmount:=NxIBStrToFloat(NxSearchReplace(mRowList.Strings[5],'"','',[srAll]));
     mBSRow_ID:=aOS.SQLSelectFirstAsString('Select bs2.id from bankstatements2 bs2 join BankStatementRowEIDS bseid on bs2.id=bseid.parent_id where bseid.ExternalID='
                                           +QuotedStr(mIDPohybu)+' and bs2.parent_id='+QuotedStr(mBankStatement_ID),'');
-    if (mAmount<0) and NxIsEmptyOID(mBSRow_ID) then begin
-    //if not(mAmount=0) and NxIsEmptyOID(mBSRow_ID) then begin
+    //if (mAmount<0) and NxIsEmptyOID(mBSRow_ID) then begin
+    if not(mAmount=0) and NxIsEmptyOID(mBSRow_ID) then begin
        mRowBO:=mRows.AddNewObject;
        mRowBO.Prefill;
        if mAmount>0 then
@@ -111,33 +107,36 @@ begin
        if mAmount>0 then
        mRowBO.SetFieldValueAsFloat('Amount',mAmount) else mRowBO.SetFieldValueAsFloat('Amount',-mAmount);
        if NxIsBlank(mReference) then begin
-         mCreditNoteVarSymbol:=aOS.SQLSelectFirstAsString(
-           'SELECT ddv.VarSymbol'#13#10 +
-           'FROM VATIssuedDCreditNotes ddv'#13#10 +
-           'JOIN VATIssuedDInvoices dzv ON dzv.ID = ddv.Source_ID'#13#10 +
-           'WHERE EXISTS ('#13#10 +
-           '    SELECT 1'#13#10 +
-           '    FROM IssuedDepositUsages zuctovani'#13#10 +
-           '    JOIN IssuedDInvoices zlv ON zlv.ID = zuctovani.DepositDocument_ID'#13#10 +
-           '    JOIN ReceivedOrders op ON op.ID = zlv.ReceivedOrder_ID'#13#10 +
-           '    WHERE zuctovani.PDocument_ID = dzv.ID'#13#10 +
-           '      AND zuctovani.PDocumentType = ''62'''#13#10 +
-           '      AND op.ExternalNumber = '+QuotedStr(mVarSymbol)+')','');
-         if NxIsBlank(mCreditNoteVarSymbol) and not NxIsBlank(mVarSymbol) then
+         mCreditNoteVarSymbol:='';
+         if mAmount<0 then begin
            mCreditNoteVarSymbol:=aOS.SQLSelectFirstAsString(
-             'SELECT MIN(dob.VarSymbol)'#13#10 +
-             'FROM IssuedCreditNotes dob'#13#10 +
+             'SELECT ddv.VarSymbol'#13#10 +
+             'FROM VATIssuedDCreditNotes ddv'#13#10 +
+             'JOIN VATIssuedDInvoices dzv ON dzv.ID = ddv.Source_ID'#13#10 +
              'WHERE EXISTS ('#13#10 +
              '    SELECT 1'#13#10 +
-             '    FROM IssuedInvoices2 fvr'#13#10 +
-             '    JOIN StoreDocuments2 dlr ON dlr.ID = fvr.ProvideRow_ID'#13#10 +
-             '    JOIN StoreDocuments dl ON dl.ID = dlr.Parent_ID'#13#10 +
-             '    JOIN ReceivedOrders2 opr ON opr.ID = dlr.ProvideRow_ID'#13#10 +
-             '    JOIN ReceivedOrders op ON op.ID = opr.Parent_ID'#13#10 +
-             '    WHERE fvr.Parent_ID = dob.Source_ID'#13#10 +
-             '      AND dl.DocumentType = ''21'''#13#10 +
-             '      AND op.ExternalNumber = '+QuotedStr(mVarSymbol)+')'#13#10 +
-             'HAVING COUNT(*) = 1','');
+             '    FROM IssuedDepositUsages zuctovani'#13#10 +
+             '    JOIN IssuedDInvoices zlv ON zlv.ID = zuctovani.DepositDocument_ID'#13#10 +
+             '    JOIN ReceivedOrders op ON op.ID = zlv.ReceivedOrder_ID'#13#10 +
+             '    WHERE zuctovani.PDocument_ID = dzv.ID'#13#10 +
+             '      AND zuctovani.PDocumentType = ''62'''#13#10 +
+             '      AND op.ExternalNumber = '+QuotedStr(mVarSymbol)+')','');
+           if NxIsBlank(mCreditNoteVarSymbol) and not NxIsBlank(mVarSymbol) then
+             mCreditNoteVarSymbol:=aOS.SQLSelectFirstAsString(
+               'SELECT MIN(dob.VarSymbol)'#13#10 +
+               'FROM IssuedCreditNotes dob'#13#10 +
+               'WHERE EXISTS ('#13#10 +
+               '    SELECT 1'#13#10 +
+               '    FROM IssuedInvoices2 fvr'#13#10 +
+               '    JOIN StoreDocuments2 dlr ON dlr.ID = fvr.ProvideRow_ID'#13#10 +
+               '    JOIN StoreDocuments dl ON dl.ID = dlr.Parent_ID'#13#10 +
+               '    JOIN ReceivedOrders2 opr ON opr.ID = dlr.ProvideRow_ID'#13#10 +
+               '    JOIN ReceivedOrders op ON op.ID = opr.Parent_ID'#13#10 +
+               '    WHERE fvr.Parent_ID = dob.Source_ID'#13#10 +
+               '      AND dl.DocumentType = ''21'''#13#10 +
+               '      AND op.ExternalNumber = '+QuotedStr(mVarSymbol)+')'#13#10 +
+               'HAVING COUNT(*) = 1','');
+         end;
          if NxIsBlank(mCreditNoteVarSymbol) then
            mCreditNoteVarSymbol:=mVarSymbol;
          mRowBO.SetFieldValueAsString('VarSymbol',mCreditNoteVarSymbol);
@@ -173,56 +172,16 @@ begin
  end;
  mbo.save;
  mLogs.add(GetHorizontalSplitter(50));
- mBankStatement_ID:=mBO.OID;
- mLogCode:='Banka '+mBO.DisplayName;
- mLogSQL:='SELECT pl.ID FROM PRFLogs pl JOIN DocQueues dq ON dq.ID = pl.DocQueue_ID' +
-          ' WHERE dq.DocumentType = ''LO'' AND dq.Hidden = ''N'' AND dq.Code = '+QuotedStr(cLogQueueCode)+
-          ' AND pl.Code = '+QuotedStr(mLogCode)+
-          ' ORDER BY pl.CreatedAt$DATE DESC, pl.ID DESC';
- mLog_ID:=aOS.SQLSelectFirstAsString(mLogSQL,'');
- if NxIsEmptyOID(mLog_ID) then begin
-   mLogContext:=NxCreateContext(aOS);
-   try
-     CFxLog.SaveLog(mLogContext,cLogQueueCode,mLogCode,mLogs.Text,ltScripting,Now);
-   finally
-     mLogContext.Free;
-   end;
-   mLog_ID:=aOS.SQLSelectFirstAsString(mLogSQL,'');
+  mLog_ID:=aOS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('10E2000101')+' and pl.code='+QuotedStr('Banka '+mBO.DisplayName),'');
    if NxIsEmptyOID(mLog_ID) then
-     RaiseException('Nepodařilo se dohledat vytvořený log '+mLogCode+' v řadě '+cLogQueueCode+'.');
- end else begin
-   mLogBO:=aOS.CreateObject(Class_PRFLog);
-   try
+    CFxLog.SaveLog(NxCreateContext(aOS),'LB','Banka '+mBO.DisplayName,mLogs.Text,ltScripting,Now)
+   else begin
+     mLogBO:=aOS.CreateObject(Class_PRFLog);
      mLogBO.Load(mLog_ID,nil);
      mLogBO.SetFieldValueAsString('Note', mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
-     mLogBO.Save;
-   finally
-     mLogBO.Free;
+     mLogBO.save;
+     mLogBO.free;
    end;
- end;
-
- mUserXLink_ID:=aOS.SQLSelectFirstAsString(
-   'SELECT x.ID FROM UserXLinks x WHERE' +
-   ' (x.SourceCLSID = '+QuotedStr(Class_BankStatement)+' AND x.Source_ID = '+QuotedStr(mBankStatement_ID)+
-   ' AND x.DestinationCLSID = '+QuotedStr(Class_PRFLog)+' AND x.Destination_ID = '+QuotedStr(mLog_ID)+')' +
-   ' OR (x.SourceCLSID = '+QuotedStr(Class_PRFLog)+' AND x.Source_ID = '+QuotedStr(mLog_ID)+
-   ' AND x.DestinationCLSID = '+QuotedStr(Class_BankStatement)+' AND x.Destination_ID = '+QuotedStr(mBankStatement_ID)+
-   ' AND x.OneSided = ''N'')','');
- if NxIsEmptyOID(mUserXLink_ID) then begin
-   mUserXLinkBO:=aOS.CreateObject(Class_UserXLink);
-   try
-     mUserXLinkBO.New;
-     mUserXLinkBO.Prefill;
-     mUserXLinkBO.SetFieldValueAsString('SourceCLSID',Class_BankStatement);
-     mUserXLinkBO.SetFieldValueAsString('Source_ID',mBankStatement_ID);
-     mUserXLinkBO.SetFieldValueAsString('DestinationCLSID',Class_PRFLog);
-     mUserXLinkBO.SetFieldValueAsString('Destination_ID',mLog_ID);
-     mUserXLinkBO.SetFieldValueAsBoolean('OneSided',false);
-     mUserXLinkBO.Save;
-   finally
-     mUserXLinkBO.Free;
-   end;
- end;
 
  mbo.free;
 end;
