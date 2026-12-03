@@ -61,15 +61,76 @@ begin
   LogInfoStr := '' + NxCrLf + mLogs.Text;
 end;
 
+procedure GetStatementEUR(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+  mHorizontalSplitter, mToken, mFormat: string;
+  mList, mLogs: TStringList;
+  mPostJSON: TJSONSuperObject;
+  mWinHTTP: Variant;
+  mStream: TMemoryStream;
+  mDateTo, mDateFrom:Extended;
+  l:integer;
+begin
+  mHorizontalSplitter := GetHorizontalSplitter(50);
+  mToken := GetToken(OS);
+  mList := TStringList.Create;
+  mLogs := TStringList.Create;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' Start of action');
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(mToken);
+  mFormat:='CSV_A';
+   for l:=trunc(date-3) to trunc(date) do begin
+      mDateFrom:=l;
+      mDateTo:=l;
+      mPostJSON := TJSONSuperObject.Create;
+      try
+        mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
+        mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
+        mPostJSON.S['goid'] := '8654252695';
+        mPostJSON.S['currency'] := 'EUR';
+        mPostJSON.S['format'] := 'CSV_A';
+
+        mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+        mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
+        mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+        mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
+        mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
+        mWinHTTP.Send(mPostJSON.AsJson);
+
+        mStream := TMemoryStream.Create;
+        try
+          mStream.SetBytes(mWinHTTP.ResponseBody);
+          mStream.Position := 0;
+          mList.LoadFromStream(mStream);
+          mList.SaveToFile('c:\abra\bs\EUR_SK_'+FormatDateTime('YYYYMMDD', mDateTo)+'_'+mFormat+'.csv');
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo, '1060000101');
+          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
+        finally
+          mStream.Free;
+        end;
+      finally
+        mPostJSON.Free;
+      end;
+    end;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' End of action');
+  mLogs.Add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := '' + NxCrLf + mLogs.Text;
+end;
+
 function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
 var
  i, j:integer;
- mBO, mRowBO, mExternalIDBO, mLogBO:TNxCustomBusinessObject;
+ mBO, mRowBO, mExternalIDBO, mLogBO, mUserXLinkBO:TNxCustomBusinessObject;
+ mLogContext:TNxContext;
  mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
  mRowList, mLogs:TStringList;
  mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID, mReference:String;
  mDate, mAmount:Extended;
  mCreditNoteVarSymbol:string;
+ mLogCode, mLogSQL, mUserXLink_ID:string;
 begin
  //mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('26730804'),'');
  mDefaultFirm_ID:='AAA1000000';
@@ -173,18 +234,58 @@ begin
  end;
  mbo.save;
  mLogs.add(GetHorizontalSplitter(50));
-  mLog_ID:=aOS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('10E2000101')+' and pl.code='+QuotedStr('Banka '+mBO.DisplayName),'');
-   if NxIsEmptyOID(mLog_ID) then
-    CFxLog.SaveLog(NxCreateContext(aOS),'LB','Banka '+mBO.DisplayName,mLogs.Text,ltScripting,Now)
-   else begin
+ try
+   mBankStatement_ID:=mBO.OID;
+   mLogCode:='Banka '+mBO.DisplayName;
+   mLogSQL:='SELECT pl.ID FROM PRFLogs pl WHERE pl.DocQueue_ID='+QuotedStr('10E2000101')+
+            ' AND pl.Code='+QuotedStr(mLogCode);
+   mLog_ID:=aOS.SQLSelectFirstAsString(mLogSQL,'');
+   if NxIsEmptyOID(mLog_ID) then begin
+     mLogContext:=NxCreateContext(aOS);
+     try
+       CFxLog.SaveLog(mLogContext,'LB',mLogCode,mLogs.Text,ltScripting,Now);
+     finally
+       mLogContext.Free;
+     end;
+     mLog_ID:=aOS.SQLSelectFirstAsString(mLogSQL,'');
+     if NxIsEmptyOID(mLog_ID) then
+       RaiseException('Nepodařilo se dohledat vytvořený log '+mLogCode+' v řadě LB.');
+   end else begin
      mLogBO:=aOS.CreateObject(Class_PRFLog);
-     mLogBO.Load(mLog_ID,nil);
-     mLogBO.SetFieldValueAsString('Note', mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
-     mLogBO.save;
-     mLogBO.free;
+     try
+       mLogBO.Load(mLog_ID,nil);
+       mLogBO.SetFieldValueAsString('Note', mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
+       mLogBO.Save;
+     finally
+       mLogBO.Free;
+     end;
    end;
 
- mbo.free;
+   mUserXLink_ID:=aOS.SQLSelectFirstAsString(
+     'SELECT x.ID FROM UserXLinks x WHERE' +
+     ' (x.SourceCLSID='+QuotedStr(Class_BankStatement)+' AND x.Source_ID='+QuotedStr(mBankStatement_ID)+
+     ' AND x.DestinationCLSID='+QuotedStr(Class_PRFLog)+' AND x.Destination_ID='+QuotedStr(mLog_ID)+')' +
+     ' OR (x.SourceCLSID='+QuotedStr(Class_PRFLog)+' AND x.Source_ID='+QuotedStr(mLog_ID)+
+     ' AND x.DestinationCLSID='+QuotedStr(Class_BankStatement)+' AND x.Destination_ID='+QuotedStr(mBankStatement_ID)+
+     ' AND x.OneSided=''N'')','');
+   if NxIsEmptyOID(mUserXLink_ID) then begin
+     mUserXLinkBO:=aOS.CreateObject(Class_UserXLink);
+     try
+       mUserXLinkBO.New;
+       mUserXLinkBO.Prefill;
+       mUserXLinkBO.SetFieldValueAsString('SourceCLSID',Class_BankStatement);
+       mUserXLinkBO.SetFieldValueAsString('Source_ID',mBankStatement_ID);
+       mUserXLinkBO.SetFieldValueAsString('DestinationCLSID',Class_PRFLog);
+       mUserXLinkBO.SetFieldValueAsString('Destination_ID',mLog_ID);
+       mUserXLinkBO.SetFieldValueAsBoolean('OneSided',false);
+       mUserXLinkBO.Save;
+     finally
+       mUserXLinkBO.Free;
+     end;
+   end;
+ finally
+   mBO.Free;
+ end;
 end;
 
 function ISODateTimeToDateTime(AISODateTime: string): TDateTime;
