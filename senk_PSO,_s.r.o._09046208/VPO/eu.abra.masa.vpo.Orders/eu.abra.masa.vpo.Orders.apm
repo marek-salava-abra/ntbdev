@@ -5,7 +5,7 @@
     "id": "~000000C01",
     "name": "eu.abra.masa.vpo.Orders",
     "license_holder": "senk_PSO,_s.r.o._09046208",
-    "objversion": 17,
+    "objversion": 21,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,7 +17,7 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 17,
+      "objversion": 21,
       "posindex": 1
     }
   ]

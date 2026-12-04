@@ -1,11 +1,70 @@
-﻿procedure CreateTransfers(OS: TNxCustomObjectSpace;  var Success: Boolean; var LogInfoStr: String);
+﻿const
+  cSourceStoreID = '1000000101';  // 154
+
+function CanTransferRow(OS: TNxCustomObjectSpace; AOrderRow: TNxCustomBusinessObject;
+  ATransferRows: TNxCustomBusinessMonikerCollection; ALogs: TStringList): Boolean;
+var
+  mStoreCardCode, mStoreCardID, mTodaySQL, mActiveReservationSQL: string;
+  mReservationDate, mQuantity, mStoreQuantity, mReservedQuantity, mAvailableQuantity: Extended;
+  i: Integer;
+begin
+  Result := False;
+  mStoreCardCode := AOrderRow.GetFieldValueAsString('StoreCard_ID.Code');
+  ALogs.Add(mStoreCardCode + ' (řádek ' + AOrderRow.OID + ')');
+  if CompareText(mStoreCardCode, 'MN1') = 0 then begin
+    ALogs.Add('Přeskočeno: karta MN1 je vyloučena z automatického převodu.');
+    Exit;
+  end;
+
+  mStoreCardID := AOrderRow.GetFieldValueAsString('StoreCard_ID');
+  mTodaySQL := IntToStr(Trunc(Date));
+  mActiveReservationSQL := ' AND R.Reserved > R.Supplied AND R.Revided_ID IS NULL' +
+    ' AND R.DateFrom$DATE <= ' + mTodaySQL +
+    ' AND (R.DateTo$DATE = 0 OR R.DateTo$DATE >= ' + mTodaySQL + ')';
+
+  mReservationDate := OS.SQLSelectFirstAsExtended(
+    'SELECT COALESCE(MIN(R.DateFrom$DATE), -1) FROM Reservations R' +
+    ' WHERE R.OwnerKind = 0 AND R.Owner_ID = ' + QuotedStr(AOrderRow.OID) +
+    ' AND R.Store_ID = ' + QuotedStr(AOrderRow.GetFieldValueAsString('Store_ID')) +
+    ' AND R.StoreCard_ID = ' + QuotedStr(mStoreCardID) + mActiveReservationSQL, -1);
+
+  if mReservationDate = -1 then begin
+    ALogs.Add('Přeskočeno: řádek nemá platnou nevyčerpanou rezervaci v cílovém skladu.');
+    Exit;
+  end;
+
+  mQuantity := AOrderRow.GetFieldValueAsFloat('Quantity');
+  mStoreQuantity := OS.SQLSelectFirstAsExtended(
+    'SELECT COALESCE(SUM(Quantity), 0) FROM StoreSubCards' +
+    ' WHERE StoreCard_ID = ' + QuotedStr(mStoreCardID) +
+    ' AND Store_ID = ' + QuotedStr(cSourceStoreID), 0);
+  mReservedQuantity := OS.SQLSelectFirstAsExtended(
+    'SELECT COALESCE(SUM(R.Reserved - R.Supplied), 0) FROM Reservations R' +
+    ' WHERE R.StoreCard_ID = ' + QuotedStr(mStoreCardID) +
+    ' AND R.Store_ID = ' + QuotedStr(cSourceStoreID) + mActiveReservationSQL +
+    ' AND R.DateFrom$DATE < ' + NxFloatToIBStr(mReservationDate), 0);
+
+  mAvailableQuantity := mStoreQuantity - mReservedQuantity;
+  // Řádky rozpracované převodky ještě nejsou odečtené ze skladového stavu.
+  for i := 0 to ATransferRows.Count - 1 do
+    if ATransferRows.BusinessObject[i].GetFieldValueAsString('StoreCard_ID') = mStoreCardID then
+      mAvailableQuantity := mAvailableQuantity - ATransferRows.BusinessObject[i].GetFieldValueAsFloat('Quantity');
+
+  ALogs.Add('Rezervace od = ' + DateToStr(mReservationDate) +
+    ', množství řádku = ' + FloatToStr(mQuantity) +
+    ', stav 154 = ' + FloatToStr(mStoreQuantity) +
+    ', starší rezervace 154 = ' + FloatToStr(mReservedQuantity) +
+    ', dostupné k převodu = ' + FloatToStr(mAvailableQuantity));
+  // Skladová množství mají šest desetinných míst.
+  Result := CompareValue(mAvailableQuantity, mQuantity, 0.0000005) > 0;
+end;
+
+procedure CreateTransfers(OS: TNxCustomObjectSpace;  var Success: Boolean; var LogInfoStr: String);
 var
  mList, mLogs:TStringList;
  mOTBO, mOTBORow, mOrderRow:TNxCustomBusinessObject;
  mHorizontalSplitter:string;
  mSQL381P, mSQL381B:string;
- mStoreCard_ID:string;
- mQuantity, mStoreQuantity,mReservedQuantity:Extended;
  i:integer;
  mOTRows:TNxCustomBusinessMonikerCollection;
  mImportMan:TNxDocumentImportManager;
@@ -49,18 +108,11 @@ begin
     for i:=0 to mList.count-1 do begin
       mOrderRow.load(mList.Strings[i],nil);
       if not(mOrderRow.GetFieldValueAsBoolean('BusOrder_ID.closed')) then begin
-        mStoreCard_ID:=mOrderRow.GetFieldValueAsString('StoreCard_ID');
-        mQuantity:=mOrderRow.GetFieldValueAsFloat('Quantity');
-        mStoreQuantity:=OS.SQLSelectFirstAsExtended('Select sum(quantity) from storesubcards where storecard_id='+QuotedStr(mStoreCard_ID)+' and store_id='+QuotedStr('1000000101'),0);
-        mReservedQuantity:=NxEvalObjectExprAsFloat(mOrderRow,'NxGetReservedQuantity('+QuotedStr(mStoreCard_ID)+','+QuotedStr('1000000101')+')');
         mLogs.add(mHorizontalSplitter);
-        mLogs.Add(mOrderRow.GetFieldValueAsString('StoreCard_ID.Code')+chr(9)+'množství: '+FloatToStr(mQuantity)+chr(9)+
-                  'sklad 154: '+FloatToStr(mStoreQuantity)+chr(9)+ 'Rezervace: '+FloatToStr(mReservedQuantity));
-        mLogs.add('Výpočet cílového množství do převodu množství:'+FloatToStr(mQuantity)+chr(9)+'sklad:'+FloatToStr(mStoreQuantity-mReservedQuantity));
-        if mQuantity<=(mStoreQuantity-mReservedQuantity) then begin
+        if CanTransferRow(OS, mOrderRow, mOTRows, mLogs) then begin
           mOTBORow:=mOTRows.AddNewObject;
           mOTBORow.prefill;
-          mOTBORow.SetFieldValueAsString('Store_ID', '1000000101');
+          mOTBORow.SetFieldValueAsString('Store_ID', cSourceStoreID);
           mOTBORow.SetFieldValueAsString('StoreCard_ID',mOrderRow.GetFieldValueAsString('StoreCard_ID'));
           mOTBORow.SetFieldValueAsFloat('Quantity',mOrderRow.GetFieldValueAsFloat('Quantity'));
           mOTBORow.SetFieldValueAsString('Qunit',mOrderRow.GetFieldValueAsString('Qunit'));
@@ -105,18 +157,11 @@ begin
     for i:=0 to mList.count-1 do begin
       mOrderRow.load(mList.Strings[i],nil);
       if not(mOrderRow.GetFieldValueAsBoolean('BusOrder_ID.closed')) then begin
-        mStoreCard_ID:=mOrderRow.GetFieldValueAsString('StoreCard_ID');
-        mQuantity:=mOrderRow.GetFieldValueAsFloat('Quantity');
-        mStoreQuantity:=OS.SQLSelectFirstAsExtended('Select sum(quantity) from storesubcards where storecard_id='+QuotedStr(mStoreCard_ID)+' and store_id='+QuotedStr('1000000101'),0);
-        mReservedQuantity:=NxEvalObjectExprAsFloat(mOrderRow,'NxGetReservedQuantity('+QuotedStr(mStoreCard_ID)+','+QuotedStr('1000000101')+')');
         mLogs.add(mHorizontalSplitter);
-        mLogs.Add(mOrderRow.GetFieldValueAsString('StoreCard_ID.Code')+chr(9)+'množství: '+FloatToStr(mQuantity)+chr(9)+
-                  'sklad 154: '+FloatToStr(mStoreQuantity)+chr(9)+ 'Rezervace: '+FloatToStr(mReservedQuantity));
-        mLogs.add('Výpočet cílového množství do převodu množství:'+FloatToStr(mQuantity)+chr(9)+'sklad:'+FloatToStr(mStoreQuantity-mReservedQuantity));
-        if mQuantity<=(mStoreQuantity-mReservedQuantity) then begin
+        if CanTransferRow(OS, mOrderRow, mOTRows, mLogs) then begin
           mOTBORow:=mOTRows.AddNewObject;
           mOTBORow.prefill;
-          mOTBORow.SetFieldValueAsString('Store_ID', '1000000101');
+          mOTBORow.SetFieldValueAsString('Store_ID', cSourceStoreID);
           mOTBORow.SetFieldValueAsString('StoreCard_ID',mOrderRow.GetFieldValueAsString('StoreCard_ID'));
           mOTBORow.SetFieldValueAsFloat('Quantity',mOrderRow.GetFieldValueAsFloat('Quantity'));
           mOTBORow.SetFieldValueAsString('Qunit',mOrderRow.GetFieldValueAsString('Qunit'));
