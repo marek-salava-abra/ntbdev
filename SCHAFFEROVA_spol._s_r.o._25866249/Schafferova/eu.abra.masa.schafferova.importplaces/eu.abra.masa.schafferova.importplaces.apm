@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "23V0000101",
+    "name": "eu.abra.masa.schafferova.importplaces",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 29,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "DBG4IHIKXAK4RDZSV0HO1HB3FW",
+      "filename": "AG_Skladovepozice_DBG4IHIKXAK4RDZSV0HO1HB3FW.pas",
+      "scriptkind": 2,
+      "objversion": 16,
+      "posindex": 1
+    },
+    {
+      "scriptid": "VQL23RLXWQM4XGN2I0S5VXCAPC",
+      "filename": "AG_Naskladnenidopozic_VQL23RLXWQM4XGN2I0S5VXCAPC.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 2
+    },
+    {
+      "scriptid": "progress",
+      "filename": "progress.pas",
+      "scriptkind": 0,
+      "objversion": 16,
+      "posindex": 3
+    }
+  ]
+}

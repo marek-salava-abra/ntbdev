@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2301000101",
+    "name": "eu.abra.toda.zamestnanec.prenosUdajuNaOsobu",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 12,
+    "description": "Predvyplnení hodnot",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "CPP5AZU1CVF13JXS00KEZYD5AW",
+      "filename": "BO_Zamestnanec_CPP5AZU1CVF13JXS00KEZYD5AW.pas",
+      "scriptkind": 1,
+      "objversion": 12,
+      "posindex": 1
+    }
+  ]
+}

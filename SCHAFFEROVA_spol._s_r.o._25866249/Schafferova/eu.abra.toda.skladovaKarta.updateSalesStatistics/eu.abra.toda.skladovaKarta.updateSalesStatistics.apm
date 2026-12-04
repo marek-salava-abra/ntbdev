@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "33R1000101",
+    "name": "eu.abra.toda.skladovaKarta.updateSalesStatistics",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 6,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 1
+    },
+    {
+      "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
+      "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
+      "scriptkind": 2,
+      "objversion": 5,
+      "posindex": 2
+    }
+  ]
+}

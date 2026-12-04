@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "23H0000101",
+    "name": "ReceivedOrders",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 2,
+    "description": "Vše kolem OP",
+    "cryptForExport": false,
+    "usageState": 1,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1
+    },
+    {
+      "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 2
+    },
+    {
+      "scriptid": "BOOK",
+      "filename": "BOOK.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 3
+    }
+  ]
+}

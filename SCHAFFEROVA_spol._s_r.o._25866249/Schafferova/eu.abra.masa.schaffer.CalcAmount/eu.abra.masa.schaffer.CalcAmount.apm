@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "23P1000101",
+    "name": "eu.abra.masa.schaffer.CalcAmount",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 22,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 22,
+      "posindex": 1
+    }
+  ]
+}

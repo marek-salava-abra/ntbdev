@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2370000101",
+    "name": "eu.schaffer.kurzEUR",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W3AWZR451FD133N2010DELDFKK",
+      "filename": "BO_Kurzovnilistek_W3AWZR451FD133N2010DELDFKK.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 1
+    }
+  ]
+}

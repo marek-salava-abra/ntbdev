@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2380000101",
+    "name": "eu.schaffer.IIReminder",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 237,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 127,
+      "posindex": 1
+    },
+    {
+      "scriptid": "GenMail",
+      "filename": "GenMail.pas",
+      "scriptkind": 0,
+      "objversion": 230,
+      "posindex": 2
+    },
+    {
+      "scriptid": "BUXNRM1PFX44JD2XECNCORE5Q4",
+      "filename": "AG_Textye-mailu_BUXNRM1PFX44JD2XECNCORE5Q4.pas",
+      "scriptkind": 2,
+      "objversion": 54,
+      "posindex": 3
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 26,
+      "posindex": 4
+    }
+  ]
+}

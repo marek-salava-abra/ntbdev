@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1I00000101",
+    "name": "abra.eu.mask.Servis.ML_CRM",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 56,
+    "description": "Propojení servis CRM",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Funkce",
+      "filename": "Funkce.pas",
+      "scriptkind": 0,
+      "objversion": 38,
+      "posindex": 1
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 25,
+      "posindex": 2
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 30,
+      "posindex": 3
+    },
+    {
+      "scriptid": "T3S00IN35IV4D0M3AQ0Y10CDFC",
+      "filename": "BO_Radekmontazniholistu_T3S00IN35IV4D0M3AQ0Y10CDFC.pas",
+      "scriptkind": 1,
+      "objversion": 35,
+      "posindex": 4
+    }
+  ]
+}

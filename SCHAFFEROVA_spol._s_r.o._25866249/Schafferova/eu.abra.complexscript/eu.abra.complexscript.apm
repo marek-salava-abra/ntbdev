@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1D00000101",
+    "name": "eu.abra.complexscript",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "ODC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Obchodnipripady_ODC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "mail",
+      "filename": "mail.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "NDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarosob_NDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 3
+    },
+    {
+      "scriptid": "JZ22ZRJ0NNU4B10XV5SWGOHYR4",
+      "filename": "BO_Osobavefirme_JZ22ZRJ0NNU4B10XV5SWGOHYR4.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 4
+    }
+  ]
+}

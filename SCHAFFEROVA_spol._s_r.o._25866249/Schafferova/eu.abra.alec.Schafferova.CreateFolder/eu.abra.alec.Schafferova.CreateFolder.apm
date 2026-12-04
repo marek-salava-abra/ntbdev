@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "43A1000101",
+    "name": "eu.abra.alec.Schafferova.CreateFolder",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 12,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "BCHF52UGXCO4H5MIAQVY5P3ZOC",
+      "filename": "BO_Servisnilist_BCHF52UGXCO4H5MIAQVY5P3ZOC.pas",
+      "scriptkind": 1,
+      "objversion": 11,
+      "posindex": 1
+    },
+    {
+      "scriptid": "qr",
+      "filename": "qr.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 2
+    }
+  ]
+}

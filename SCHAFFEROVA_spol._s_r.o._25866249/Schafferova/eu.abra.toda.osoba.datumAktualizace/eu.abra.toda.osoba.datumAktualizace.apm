@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "23Z0000101",
+    "name": "eu.abra.toda.osoba.datumAktualizace",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "WEC02QYERNCL35CH000ILPWJF4",
+      "filename": "BO_Osoba_WEC02QYERNCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}

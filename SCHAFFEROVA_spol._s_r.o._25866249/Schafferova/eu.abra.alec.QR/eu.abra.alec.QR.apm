@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "23K0000101",
+    "name": "eu.abra.alec.QR",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 54,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HIBC_fce",
+      "filename": "HIBC_fce.pas",
+      "scriptkind": 0,
+      "objversion": 28,
+      "posindex": 1
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 52,
+      "posindex": 2
+    }
+  ]
+}

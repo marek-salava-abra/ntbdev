@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1500000101",
+    "name": "_Books_803",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 9,
+    "description": "Knihovny bez potřeby DevelUsr",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "uScFunc",
+      "filename": "uScFunc.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 2
+    },
+    {
+      "scriptid": "uScPersistParam",
+      "filename": "uScPersistParam.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 3
+    },
+    {
+      "scriptid": "uScOLEFunc",
+      "filename": "uScOLEFunc.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 4
+    },
+    {
+      "scriptid": "uScSiteFunc",
+      "filename": "uScSiteFunc.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 5
+    },
+    {
+      "scriptid": "uScDialog",
+      "filename": "uScDialog.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 9
+    }
+  ]
+}

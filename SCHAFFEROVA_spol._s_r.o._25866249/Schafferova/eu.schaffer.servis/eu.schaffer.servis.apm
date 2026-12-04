@@ -1,0 +1,136 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "33D0000101",
+    "name": "eu.schaffer.servis",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 628,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "4CZ1SHIQK42OF3O11XEOAXDXL0",
+      "filename": "AG_Servisnidispecink_4CZ1SHIQK42OF3O11XEOAXDXL0.pas",
+      "scriptkind": 2,
+      "objversion": 294,
+      "posindex": 2
+    },
+    {
+      "scriptid": "NHT5Z3GSFFQ4F024JRFLUNOS30",
+      "filename": "AG_Servisnilisty_NHT5Z3GSFFQ4F024JRFLUNOS30.pas",
+      "scriptkind": 2,
+      "objversion": 333,
+      "posindex": 3
+    },
+    {
+      "scriptid": "5H5Q1YT0BNE45EFK3SPKR4AD4S",
+      "filename": "AG_Montaznilisty_5H5Q1YT0BNE45EFK3SPKR4AD4S.pas",
+      "scriptkind": 2,
+      "objversion": 254,
+      "posindex": 4
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 197,
+      "posindex": 5
+    },
+    {
+      "scriptid": "2PFD3PM4JRR4V1SDHPQO0MKND4",
+      "filename": "AG_Servisovanepredmety_2PFD3PM4JRR4V1SDHPQO0MKND4.pas",
+      "scriptkind": 2,
+      "objversion": 225,
+      "posindex": 6
+    },
+    {
+      "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 295,
+      "posindex": 7
+    },
+    {
+      "scriptid": "T3S00IN35IV4D0M3AQ0Y10CDFC",
+      "filename": "BO_Radekmontazniholistu_T3S00IN35IV4D0M3AQ0Y10CDFC.pas",
+      "scriptkind": 1,
+      "objversion": 296,
+      "posindex": 8
+    },
+    {
+      "scriptid": "I3CRLLN3XYVO30ZDQ2WB4CRZW0",
+      "filename": "BO_Montaznilist_I3CRLLN3XYVO30ZDQ2WB4CRZW0.pas",
+      "scriptkind": 1,
+      "objversion": 301,
+      "posindex": 9
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 302,
+      "posindex": 10
+    },
+    {
+      "scriptid": "BCHF52UGXCO4H5MIAQVY5P3ZOC",
+      "filename": "BO_Servisnilist_BCHF52UGXCO4H5MIAQVY5P3ZOC.pas",
+      "scriptkind": 1,
+      "objversion": 251,
+      "posindex": 11
+    },
+    {
+      "scriptid": "55M1I2VZTF24B3PMVQHTUPX1RO",
+      "filename": "BO_Dokladkserv.listu_55M1I2VZTF24B3PMVQHTUPX1RO.pas",
+      "scriptkind": 1,
+      "objversion": 216,
+      "posindex": 12
+    },
+    {
+      "scriptid": "OWHN2TMXL2COJJ3LKNBV4OVSTC",
+      "filename": "BO_Servisovanypredmet_OWHN2TMXL2COJJ3LKNBV4OVSTC.pas",
+      "scriptkind": 1,
+      "objversion": 212,
+      "posindex": 13
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 286,
+      "posindex": 14
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 356,
+      "posindex": 15
+    },
+    {
+      "scriptid": "auto",
+      "filename": "auto.pas",
+      "scriptkind": 0,
+      "objversion": 279,
+      "posindex": 16
+    },
+    {
+      "scriptid": "01ZXNDSYDVD135SA02K2CQM5AW",
+      "filename": "BO_Vazbamezidoklady_01ZXNDSYDVD135SA02K2CQM5AW.pas",
+      "scriptkind": 1,
+      "objversion": 154,
+      "posindex": 17
+    },
+    {
+      "scriptid": "GAMJ5NQHOZ2OFHL1VV3ISBVUVG",
+      "filename": "BO_Dokument_GAMJ5NQHOZ2OFHL1VV3ISBVUVG.pas",
+      "scriptkind": 1,
+      "objversion": 16,
+      "posindex": 18
+    }
+  ]
+}

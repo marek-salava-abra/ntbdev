@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "43J0000101",
+    "name": "eu.abra.mavy.Schafferova.BatchesPrefill",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 2,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "C32QXZWCTVDL342W01C0CX3FCC",
+      "filename": "BO_Sarze-seriovecislo_C32QXZWCTVDL342W01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1
+    }
+  ]
+}

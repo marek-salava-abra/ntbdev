@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "33B1000101",
+    "name": "eu.abra.masa.schaffer.massmail",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 44,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 44,
+      "posindex": 1
+    }
+  ]
+}

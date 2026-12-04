@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "23U0000101",
+    "name": "Const",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 24,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Const",
+      "filename": "Const.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 1
+    }
+  ]
+}

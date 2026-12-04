@@ -1,0 +1,59 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "53K1000101",
+    "name": "eu.abra.masa.schafferova.ServiceFunctions",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 159,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 55
+  },
+  "scripts": [
+    {
+      "scriptid": "BCHF52UGXCO4H5MIAQVY5P3ZOC",
+      "filename": "BO_Servisnilist_BCHF52UGXCO4H5MIAQVY5P3ZOC.pas",
+      "scriptkind": 1,
+      "objversion": 81,
+      "posindex": 1
+    },
+    {
+      "scriptid": "I3CRLLN3XYVO30ZDQ2WB4CRZW0",
+      "filename": "BO_Montaznilist_I3CRLLN3XYVO30ZDQ2WB4CRZW0.pas",
+      "scriptkind": 1,
+      "objversion": 113,
+      "posindex": 2
+    },
+    {
+      "scriptid": "5H5Q1YT0BNE45EFK3SPKR4AD4S",
+      "filename": "AG_Montaznilisty_5H5Q1YT0BNE45EFK3SPKR4AD4S.pas",
+      "scriptkind": 2,
+      "objversion": 74,
+      "posindex": 3
+    },
+    {
+      "scriptid": "0P0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Prevodkavydej_0P0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 65,
+      "posindex": 4
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 50,
+      "posindex": 5
+    },
+    {
+      "scriptid": "NHT5Z3GSFFQ4F024JRFLUNOS30",
+      "filename": "AG_Servisnilisty_NHT5Z3GSFFQ4F024JRFLUNOS30.pas",
+      "scriptkind": 2,
+      "objversion": 26,
+      "posindex": 6
+    }
+  ]
+}

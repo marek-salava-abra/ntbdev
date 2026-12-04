@@ -1,0 +1,73 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2391000101",
+    "name": "eu.abra.alec.ParametryBTK",
+    "license_holder": "SCHAFFEROVA_spol._s_r.o._25866249",
+    "objversion": 65,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "0L1VJHPYN3QOHC2U4W2ZOKJZS0",
+      "filename": "AG_BTKSkupinyparametru_0L1VJHPYN3QOHC2U4W2ZOKJZS0.pas",
+      "scriptkind": 2,
+      "objversion": 41,
+      "posindex": 2
+    },
+    {
+      "scriptid": "OD4JP4GMMNRO5DTOIFTDVCLISC",
+      "filename": "BO_BOBTKskupinparametru_OD4JP4GMMNRO5DTOIFTDVCLISC.pas",
+      "scriptkind": 1,
+      "objversion": 33,
+      "posindex": 3
+    },
+    {
+      "scriptid": "qr",
+      "filename": "qr.pas",
+      "scriptkind": 0,
+      "objversion": 34,
+      "posindex": 4
+    },
+    {
+      "scriptid": "NHT5Z3GSFFQ4F024JRFLUNOS30",
+      "filename": "AG_Servisnilisty_NHT5Z3GSFFQ4F024JRFLUNOS30.pas",
+      "scriptkind": 2,
+      "objversion": 45,
+      "posindex": 6
+    },
+    {
+      "scriptid": "BCHF52UGXCO4H5MIAQVY5P3ZOC",
+      "filename": "BO_Servisnilist_BCHF52UGXCO4H5MIAQVY5P3ZOC.pas",
+      "scriptkind": 1,
+      "objversion": 37,
+      "posindex": 7
+    },
+    {
+      "scriptid": "I3CRLLN3XYVO30ZDQ2WB4CRZW0",
+      "filename": "BO_Montaznilist_I3CRLLN3XYVO30ZDQ2WB4CRZW0.pas",
+      "scriptkind": 1,
+      "objversion": 40,
+      "posindex": 8
+    },
+    {
+      "scriptid": "ZQJTYJXKX1QODGWTLUH4UR3F0G",
+      "filename": "AG_BTKProtokolymalychpredmetu_ZQJTYJXKX1QODGWTLUH4UR3F0G.pas",
+      "scriptkind": 2,
+      "objversion": 17,
+      "posindex": 9
+    },
+    {
+      "scriptid": "HKVTKGVLMGY4BCS4ICW4HBGGSS",
+      "filename": "BO_BOBTKProtokolumalychpredmetu_HKVTKGVLMGY4BCS4ICW4HBGGSS.pas",
+      "scriptkind": 1,
+      "objversion": 19,
+      "posindex": 10
+    }
+  ]
+}
