@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "9200000101",
+    "name": "eu.abra.vpo.AddRowIssuedOrder",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 3,
+    "description": "#Přidá řádek do OP dle vybrané karty a rozdělí množství podle označených záznamů",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "QSGQOA2NYGF4L1Q5KKKU5MTPJK",
+      "filename": "IM_Import_QSGQOA2NYGF4L1Q5KKKU5MTPJK_QSGQOA2NYGF4L1Q5KKKU5MTPJK.pas",
+      "scriptkind": 4,
+      "objversion": 3,
+      "posindex": 3
+    },
+    {
+      "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
+      "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
+      "scriptkind": 4,
+      "objversion": 3,
+      "posindex": 4
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "CN00000101",
+    "name": "abra.eu.masa.vpo.boreservation.prefill",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 5,
+    "description": "#Předvyplnění kódu do rezervací",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "3QC0BBFEEZQOPBKRXHTNICM4IG",
+      "filename": "BO_Businessobjektrezervaci_3QC0BBFEEZQOPBKRXHTNICM4IG.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}

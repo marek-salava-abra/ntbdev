@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1070000101",
+    "name": "eu.abra.masa.vpo.logo",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HS1OKPSIEDC4DG4SGRM0TSXJP4",
+      "filename": "AM_SpousteniAgend_HS1OKPSIEDC4DG4SGRM0TSXJP4.pas",
+      "scriptkind": 5,
+      "objversion": 3,
+      "posindex": 1
+    }
+  ]
+}

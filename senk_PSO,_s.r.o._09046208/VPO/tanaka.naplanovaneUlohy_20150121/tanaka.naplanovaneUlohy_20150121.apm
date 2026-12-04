@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1130000101",
+    "name": "tanaka.naplanovaneUlohy_20150121",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 6,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "zakazkyZakazRezervaci",
+      "filename": "zakazkyZakazRezervaci.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1
+    },
+    {
+      "scriptid": "NDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarosob_NDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 2
+    }
+  ]
+}

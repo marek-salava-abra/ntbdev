@@ -1,0 +1,101 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1W30000101",
+    "name": "eu.vpo.XML",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 1112,
+    "description": "Importy dat z KLAESu",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zakazky_O5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 533,
+      "posindex": 1
+    },
+    {
+      "scriptid": "ImportFile",
+      "filename": "ImportFile.pas",
+      "scriptkind": 0,
+      "objversion": 822,
+      "posindex": 2
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 560,
+      "posindex": 3
+    },
+    {
+      "scriptid": "CHAXOLB2KTZ4JC0YKAW41L1UE4",
+      "filename": "AG_Projekty_CHAXOLB2KTZ4JC0YKAW41L1UE4.pas",
+      "scriptkind": 2,
+      "objversion": 410,
+      "posindex": 4
+    },
+    {
+      "scriptid": "Fronta",
+      "filename": "Fronta.pas",
+      "scriptkind": 0,
+      "objversion": 419,
+      "posindex": 5
+    },
+    {
+      "scriptid": "bomaImportFile",
+      "filename": "bomaImportFile.pas",
+      "scriptkind": 0,
+      "objversion": 285,
+      "posindex": 6
+    },
+    {
+      "scriptid": "ImportFile2",
+      "filename": "ImportFile2.pas",
+      "scriptkind": 0,
+      "objversion": 475,
+      "posindex": 7
+    },
+    {
+      "scriptid": "Doc",
+      "filename": "Doc.pas",
+      "scriptkind": 0,
+      "objversion": 187,
+      "posindex": 8
+    },
+    {
+      "scriptid": "Lomax",
+      "filename": "Lomax.pas",
+      "scriptkind": 0,
+      "objversion": 187,
+      "posindex": 9
+    },
+    {
+      "scriptid": "b60_U",
+      "filename": "b60_U.pas",
+      "scriptkind": 0,
+      "objversion": 87,
+      "posindex": 10
+    },
+    {
+      "scriptid": "Z60_U",
+      "filename": "Z60_U.pas",
+      "scriptkind": 0,
+      "objversion": 87,
+      "posindex": 11
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 73,
+      "posindex": 12
+    }
+  ]
+}

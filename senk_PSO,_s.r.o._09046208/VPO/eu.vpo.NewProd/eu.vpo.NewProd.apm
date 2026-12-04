@@ -1,0 +1,87 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1240000101",
+    "name": "eu.vpo.NewProd",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 175,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 126,
+      "posindex": 1
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 83,
+      "posindex": 2
+    },
+    {
+      "scriptid": "KAP_U",
+      "filename": "KAP_U.pas",
+      "scriptkind": 0,
+      "objversion": 84,
+      "posindex": 3
+    },
+    {
+      "scriptid": "B60_U",
+      "filename": "B60_U.pas",
+      "scriptkind": 0,
+      "objversion": 71,
+      "posindex": 4
+    },
+    {
+      "scriptid": "G60_U",
+      "filename": "G60_U.pas",
+      "scriptkind": 0,
+      "objversion": 64,
+      "posindex": 5
+    },
+    {
+      "scriptid": "G61_U",
+      "filename": "G61_U.pas",
+      "scriptkind": 0,
+      "objversion": 62,
+      "posindex": 6
+    },
+    {
+      "scriptid": "K60_U",
+      "filename": "K60_U.pas",
+      "scriptkind": 0,
+      "objversion": 80,
+      "posindex": 7
+    },
+    {
+      "scriptid": "Z60_U",
+      "filename": "Z60_U.pas",
+      "scriptkind": 0,
+      "objversion": 65,
+      "posindex": 8
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 35,
+      "posindex": 9
+    },
+    {
+      "scriptid": "PUR",
+      "filename": "PUR.pas",
+      "scriptkind": 0,
+      "objversion": 39,
+      "posindex": 10
+    }
+  ]
+}

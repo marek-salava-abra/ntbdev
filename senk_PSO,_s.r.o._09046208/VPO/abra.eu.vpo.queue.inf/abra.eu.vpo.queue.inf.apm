@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "LN00000101",
+    "name": "abra.eu.vpo.queue.inf",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 179,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "inf lib",
+      "filename": "inflib_inf lib.pas",
+      "scriptkind": 0,
+      "objversion": 173,
+      "posindex": 1
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 44,
+      "posindex": 2
+    }
+  ]
+}

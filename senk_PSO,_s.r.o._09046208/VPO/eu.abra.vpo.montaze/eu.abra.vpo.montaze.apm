@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1M20000101",
+    "name": "eu.abra.vpo.montaze",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 112,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 45,
+      "posindex": 1
+    },
+    {
+      "scriptid": "library",
+      "filename": "library.pas",
+      "scriptkind": 0,
+      "objversion": 104,
+      "posindex": 2
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1200000101",
+    "name": "eu.abra.vpo.infilterhookBO",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 3,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "ZX20VMNR1NV4N30K2MRDAXLRN4",
+      "filename": "RL_Projekty_ZX20VMNR1NV4N30K2MRDAXLRN4.pas",
+      "scriptkind": 3,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "03OXHKRF4VD13ACL03KIU0CLP4",
+      "filename": "RL_Zakazky_03OXHKRF4VD13ACL03KIU0CLP4.pas",
+      "scriptkind": 3,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 3
+    }
+  ]
+}

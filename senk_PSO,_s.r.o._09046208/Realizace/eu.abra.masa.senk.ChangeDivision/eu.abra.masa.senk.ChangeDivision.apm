@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1050000101",
+    "name": "eu.abra.masa.senk.ChangeDivision",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 21,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 1
+    },
+    {
+      "scriptid": "0NXJZGDLBBDL3ACR03KIU0CLP4",
+      "filename": "BO_Pokladnivydej-radek_0NXJZGDLBBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 2
+    },
+    {
+      "scriptid": "4AHE04FZGJD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturaprijata-radek_4AHE04FZGJD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 14,
+      "posindex": 3
+    },
+    {
+      "scriptid": "1HHHWWVMXVD13ACQ03KIU0CLP4",
+      "filename": "BO_Ostatnivydaj-radek_1HHHWWVMXVD13ACQ03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 4
+    }
+  ]
+}

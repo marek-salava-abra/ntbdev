@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "M100000101",
+    "name": "eu.vpo.XML",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 3,
+    "description": "Importy dat z KLAESu",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zakazky_O5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "ImportFile",
+      "filename": "ImportFile.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 3
+    },
+    {
+      "scriptid": "CHAXOLB2KTZ4JC0YKAW41L1UE4",
+      "filename": "AG_Projekty_CHAXOLB2KTZ4JC0YKAW41L1UE4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 4
+    },
+    {
+      "scriptid": "Fronta",
+      "filename": "Fronta.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 5
+    }
+  ]
+}

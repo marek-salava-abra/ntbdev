@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1F20000101",
+    "name": "eu.abra.changestate",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 150,
+    "description": "#Změna řešitele na aktivitě po zaplánování, změna stavu na Zakázce po splnění všech OV, odeslání emailu o změně",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 95,
+      "posindex": 1
+    },
+    {
+      "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
+      "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
+      "scriptkind": 1,
+      "objversion": 108,
+      "posindex": 2
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 50,
+      "posindex": 3
+    },
+    {
+      "scriptid": "AutoServer",
+      "filename": "AutoServer.pas",
+      "scriptkind": 0,
+      "objversion": 45,
+      "posindex": 4
+    }
+  ]
+}

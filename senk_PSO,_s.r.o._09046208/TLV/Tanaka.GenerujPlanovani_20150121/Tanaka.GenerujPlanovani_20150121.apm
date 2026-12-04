@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "V200000101",
+    "name": "Tanaka.GenerujPlanovani_20150121",
+    "license_holder": "senk_PSO,_s.r.o._09046208",
+    "objversion": 3,
+    "description": "#Generování plánování",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "NC45NAU54V14FDMEFVKRKFOUG4",
+      "filename": "AG_Planovanivyroby-volneaplanovanekapacity_NC45NAU54V14FDMEFVKRKFOUG4.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1
+    }
+  ]
+}
