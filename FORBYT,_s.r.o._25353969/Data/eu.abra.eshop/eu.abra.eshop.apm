@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1900000101",
+    "name": "eu.abra.eshop",
+    "license_holder": "FORBYT,_s.r.o._25353969",
+    "objversion": 21,
+    "description": "Automaticky vytvořený balíček pro webové služby",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Library",
+      "filename": "Library.pas",
+      "scriptkind": 0,
+      "objversion": 16,
+      "posindex": 1
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 16,
+      "posindex": 2
+    }
+  ]
+}

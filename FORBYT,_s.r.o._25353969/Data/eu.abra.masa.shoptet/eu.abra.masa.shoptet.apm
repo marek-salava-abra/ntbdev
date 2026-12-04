@@ -1,0 +1,66 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1JB0000101",
+    "name": "eu.abra.masa.shoptet",
+    "license_holder": "FORBYT,_s.r.o._25353969",
+    "objversion": 5,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "LibExport",
+      "filename": "LibExport.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1
+    },
+    {
+      "scriptid": "LibImport",
+      "filename": "LibImport.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 3
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 4
+    },
+    {
+      "scriptid": "LibControlPayment",
+      "filename": "LibControlPayment.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 5
+    },
+    {
+      "scriptid": "LibControlAvaliability",
+      "filename": "LibControlAvaliability.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 6
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 7
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1I00000101",
+    "name": "eu.forbyt.importDobirka",
+    "license_holder": "FORBYT,_s.r.o._25353969",
+    "objversion": 24,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W01A21CP33DL35IV01C0CX3F40",
+      "filename": "AG_Ostatniprijmy_W01A21CP33DL35IV01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 22,
+      "posindex": 1
+    },
+    {
+      "scriptid": "progress",
+      "filename": "progress.pas",
+      "scriptkind": 0,
+      "objversion": 19,
+      "posindex": 2
+    }
+  ]
+}

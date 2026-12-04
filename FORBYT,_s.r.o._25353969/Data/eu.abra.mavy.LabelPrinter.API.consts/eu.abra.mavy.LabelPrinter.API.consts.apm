@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3J10000101",
+    "name": "eu.abra.mavy.LabelPrinter.API.consts",
+    "license_holder": "FORBYT,_s.r.o._25353969",
+    "objversion": 13,
+    "description": "v1.08",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "consts",
+      "filename": "consts.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 1
+    }
+  ]
+}

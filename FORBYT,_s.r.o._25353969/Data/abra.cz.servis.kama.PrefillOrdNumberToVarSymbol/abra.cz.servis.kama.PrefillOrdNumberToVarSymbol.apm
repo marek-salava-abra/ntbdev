@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1500000101",
+    "name": "abra.cz.servis.kama.PrefillOrdNumberToVarSymbol",
+    "license_holder": "FORBYT,_s.r.o._25353969",
+    "objversion": 8,
+    "description": "Přenos čísla shopové objednávky do variabilního symbolu faktury",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
+      "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
+      "scriptkind": 4,
+      "objversion": 8,
+      "posindex": 1
+    }
+  ]
+}
