@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1000000401",
+    "name": "eu.abra.masa.MP.CreateInvoice",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 144,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zakazky_O5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 95,
+      "posindex": 1
+    },
+    {
+      "scriptid": "K2WTYL304VD13ACL03KIU0CLP4",
+      "filename": "BO_Zakazka_K2WTYL304VD13ACL03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 61,
+      "posindex": 2
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 99,
+      "posindex": 3
+    }
+  ]
+}
