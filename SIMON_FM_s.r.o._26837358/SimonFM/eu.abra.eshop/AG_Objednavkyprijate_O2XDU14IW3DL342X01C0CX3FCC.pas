@@ -383,22 +383,22 @@ begin
      if not(NxIsEmptyOID(mOrder_ID)) then begin
      mFileName:='d:\abragen\Orders.xml';
       if mResultList.count>0 then begin
-       CFxReportManager.ExportByIDs(NxCreateContext(mOS),mResultList,'40V53DORW3DL342X01C0CX3FCC','2Z00000101',0,'',mFileName);
+       //CFxReportManager.ExportByIDs(NxCreateContext(mOS),mResultList,'40V53DORW3DL342X01C0CX3FCC','2Z00000101',0,'',mFileName);
         if FileExists(mFileName) then begin
          //Result:=mOutputList.Text;
           //Result:=EncodeBase64(getfiletobytes(mFileName));
         end;
     end;
      {if not(NxIsBlank(mreceivedOrderbo.GetFieldValueAsString('Firm_id.U_bustransaction_ID.U_emailOP'))) then begin  }
-        mListPrint:=TStringList.Create;
-        mlistPrint.add(mreceivedOrderbo.OID);
-        mFileName2:=NxSearchReplace(mreceivedOrderbo.DisplayName,'/','-',[srAll])+'.pdf';
-        //CFxReportManager.PrintByIDs(NxCreateContext_1(mreceivedOrderbo),mListPrint,'40V53DORW3DL342X01C0CX3FCC','4VD0000101',rtoFile,pekPDF,NxGetTempDir,mFileName2);
-        SendInternalMail2(mreceivedOrderbo.ObjectSpace,'mario.zizka@simonfm.cz',
-        {mreceivedOrderbo.GetFieldValueAsString('Firm_id.U_bustransaction_ID.U_emailAS')}'','', 'Nová objednávka '+mreceivedOrderbo.DisplayName,
-        'Přišla nová objednávka'+'<br>'+mObsah,'', mreceivedOrderbo.GetFieldValueAsString('Firm_ID'),
-                   '1400000101','1000000101','');
-        DeleteFile(NxGetTempDir+mFileName2);
+     //   mListPrint:=TStringList.Create;
+     //   mlistPrint.add(mreceivedOrderbo.OID);
+     //   mFileName2:=NxSearchReplace(mreceivedOrderbo.DisplayName,'/','-',[srAll])+'.pdf';
+     // CFxReportManager.PrintByIDs(NxCreateContext_1(mreceivedOrderbo),mListPrint,'40V53DORW3DL342X01C0CX3FCC','4VD0000101',rtoFile,pekPDF,NxGetTempDir,mFileName2);
+     //   SendInternalMail2(mreceivedOrderbo.ObjectSpace,'mario.zizka@simonfm.cz',
+     //   {mreceivedOrderbo.GetFieldValueAsString('Firm_id.U_bustransaction_ID.U_emailAS')}'','', 'Nová objednávka '+mreceivedOrderbo.DisplayName,
+     //   'Přišla nová objednávka'+'<br>'+mObsah,'', mreceivedOrderbo.GetFieldValueAsString('Firm_ID'),
+     //              '1400000101','1000000101','');
+     //   DeleteFile(NxGetTempDir+mFileName2);
       { end;   }
      end;
     End;
