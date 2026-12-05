@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19J0000101",
+    "name": "ambg.mch.reclaim_email",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 172,
+    "description": "Emaily s reklamacemi",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "OYC0P3TDDY1ORIJO2SKTP2KZKG",
+      "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
+      "scriptkind": 2,
+      "objversion": 83,
+      "posindex": 1
+    },
+    {
+      "scriptid": "procesy",
+      "filename": "procesy.pas",
+      "scriptkind": 0,
+      "objversion": 59,
+      "posindex": 2
+    },
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 49,
+      "posindex": 3
+    }
+  ]
+}

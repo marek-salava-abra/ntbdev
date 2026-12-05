@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000O01",
+    "name": "eu.abra.masa.ambg.FVPrefill",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 21,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 1
+    },
+    {
+      "scriptid": "W402MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Dobropisfakturyvydane_W402MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 9,
+      "posindex": 2
+    },
+    {
+      "scriptid": "ZCYYYNQCDLA4L3L33VUB3EHOC4",
+      "filename": "IM_Import_ZCYYYNQCDLA4L3L33VUB3EHOC4_ZCYYYNQCDLA4L3L33VUB3EHOC4.pas",
+      "scriptkind": 4,
+      "objversion": 11,
+      "posindex": 3
+    },
+    {
+      "scriptid": "A3KMO1WAAMS4H3SAH2IXI1QOEW",
+      "filename": "IM_Import_A3KMO1WAAMS4H3SAH2IXI1QOEW_A3KMO1WAAMS4H3SAH2IXI1QOEW.pas",
+      "scriptkind": 4,
+      "objversion": 5,
+      "posindex": 4
+    }
+  ]
+}

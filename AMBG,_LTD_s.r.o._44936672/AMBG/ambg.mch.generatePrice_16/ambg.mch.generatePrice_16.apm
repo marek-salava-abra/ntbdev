@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19N0000101",
+    "name": "ambg.mch.generatePrice_16",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 130,
+    "description": "generování ceny",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "G5GESPQ23FE13DQC01C0CX3F40",
+      "filename": "AG_Ceniky_G5GESPQ23FE13DQC01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 95,
+      "posindex": 1
+    }
+  ]
+}

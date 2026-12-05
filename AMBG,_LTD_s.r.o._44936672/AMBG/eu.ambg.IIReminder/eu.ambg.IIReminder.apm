@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1990000101",
+    "name": "eu.ambg.IIReminder",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 50,
+    "description": "Automatizace upomínek FV po splatnosti",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 29,
+      "posindex": 1
+    },
+    {
+      "scriptid": "GenMail",
+      "filename": "GenMail.pas",
+      "scriptkind": 0,
+      "objversion": 41,
+      "posindex": 2
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 3
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000H01",
+    "name": "eu.abra.matl.StoresToFirms",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 99,
+    "description": "při založení nového skladu připojí viditelné sklad k firmě podle dealer skladu",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 47,
+      "posindex": 1
+    },
+    {
+      "scriptid": "SFMSB5W15BDL3CL100C4RHECN0",
+      "filename": "BO_Sklad_SFMSB5W15BDL3CL100C4RHECN0.pas",
+      "scriptkind": 1,
+      "objversion": 68,
+      "posindex": 2
+    },
+    {
+      "scriptid": "TZZQCFYQCPH4ZABIGJPZEWNY00",
+      "filename": "RL_Provozovny_TZZQCFYQCPH4ZABIGJPZEWNY00.pas",
+      "scriptkind": 3,
+      "objversion": 31,
+      "posindex": 3
+    }
+  ]
+}

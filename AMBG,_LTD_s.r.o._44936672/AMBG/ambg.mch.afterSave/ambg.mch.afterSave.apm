@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19F0000101",
+    "name": "ambg.mch.afterSave",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 18,
+    "description": "Procesy pro uložení objektů",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "KGKSPD2IGUXOV3V2JN0IILOSRG",
+      "filename": "BO_Hlavniinventarniprotokol_KGKSPD2IGUXOV3V2JN0IILOSRG.pas",
+      "scriptkind": 1,
+      "objversion": 11,
+      "posindex": 1
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 2
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "39O0000101",
+    "name": "ambg.mch.export.doklady",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 162,
+    "description": "Export dat pro PowerBI - report dokladů",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "XBWWBPBOFFY4351OILNPC4KW34",
+      "filename": "AG_Balickyskriptu_XBWWBPBOFFY4351OILNPC4KW34.pas",
+      "scriptkind": 2,
+      "objversion": 42,
+      "posindex": 1
+    },
+    {
+      "scriptid": "naplanovane_ulohy",
+      "filename": "naplanovane_ulohy.pas",
+      "scriptkind": 0,
+      "objversion": 42,
+      "posindex": 2
+    },
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 44,
+      "posindex": 3
+    },
+    {
+      "scriptid": "procesy",
+      "filename": "procesy.pas",
+      "scriptkind": 0,
+      "objversion": 59,
+      "posindex": 4
+    },
+    {
+      "scriptid": "funkce",
+      "filename": "funkce.pas",
+      "scriptkind": 0,
+      "objversion": 41,
+      "posindex": 5
+    },
+    {
+      "scriptid": "security_user",
+      "filename": "security_user.pas",
+      "scriptkind": 0,
+      "objversion": 48,
+      "posindex": 6
+    },
+    {
+      "scriptid": "bus_transaction",
+      "filename": "bus_transaction.pas",
+      "scriptkind": 0,
+      "objversion": 47,
+      "posindex": 7
+    },
+    {
+      "scriptid": "bus_project",
+      "filename": "bus_project.pas",
+      "scriptkind": 0,
+      "objversion": 45,
+      "posindex": 8
+    },
+    {
+      "scriptid": "country",
+      "filename": "country.pas",
+      "scriptkind": 0,
+      "objversion": 46,
+      "posindex": 9
+    },
+    {
+      "scriptid": "received_order",
+      "filename": "received_order.pas",
+      "scriptkind": 0,
+      "objversion": 48,
+      "posindex": 10
+    },
+    {
+      "scriptid": "received_order_row",
+      "filename": "received_order_row.pas",
+      "scriptkind": 0,
+      "objversion": 49,
+      "posindex": 11
+    },
+    {
+      "scriptid": "issued_invoice",
+      "filename": "issued_invoice.pas",
+      "scriptkind": 0,
+      "objversion": 53,
+      "posindex": 12
+    },
+    {
+      "scriptid": "issued_invoice_row",
+      "filename": "issued_invoice_row.pas",
+      "scriptkind": 0,
+      "objversion": 57,
+      "posindex": 13
+    },
+    {
+      "scriptid": "issued_credit_note",
+      "filename": "issued_credit_note.pas",
+      "scriptkind": 0,
+      "objversion": 45,
+      "posindex": 14
+    },
+    {
+      "scriptid": "issued_credit_note_row",
+      "filename": "issued_credit_note_row.pas",
+      "scriptkind": 0,
+      "objversion": 44,
+      "posindex": 15
+    },
+    {
+      "scriptid": "bill_of_delivery",
+      "filename": "bill_of_delivery.pas",
+      "scriptkind": 0,
+      "objversion": 41,
+      "posindex": 16
+    },
+    {
+      "scriptid": "bill_of_delivery_row",
+      "filename": "bill_of_delivery_row.pas",
+      "scriptkind": 0,
+      "objversion": 41,
+      "posindex": 17
+    },
+    {
+      "scriptid": "issued_order",
+      "filename": "issued_order.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 18
+    },
+    {
+      "scriptid": "issued_order_row",
+      "filename": "issued_order_row.pas",
+      "scriptkind": 0,
+      "objversion": 14,
+      "posindex": 19
+    }
+  ]
+}

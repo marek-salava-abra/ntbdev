@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000001201",
+    "name": "MATL_QR",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "QR",
+      "filename": "QR.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}

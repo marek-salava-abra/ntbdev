@@ -1,0 +1,73 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1L00000101",
+    "name": "eu.ambg.GetMorel",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 248,
+    "description": "září",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 221,
+      "posindex": 1
+    },
+    {
+      "scriptid": "progress",
+      "filename": "progress.pas",
+      "scriptkind": 0,
+      "objversion": 118,
+      "posindex": 2
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 131,
+      "posindex": 3
+    },
+    {
+      "scriptid": "SavePic",
+      "filename": "SavePic.pas",
+      "scriptkind": 0,
+      "objversion": 119,
+      "posindex": 4
+    },
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 122,
+      "posindex": 5
+    },
+    {
+      "scriptid": "odberatel",
+      "filename": "odberatel.pas",
+      "scriptkind": 0,
+      "objversion": 127,
+      "posindex": 6
+    },
+    {
+      "scriptid": "NDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarosob_NDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 106,
+      "posindex": 7
+    },
+    {
+      "scriptid": "C03HFKOASUP4J1D3KKGVQGAING",
+      "filename": "BO_Obrazekkeskladovekarte_C03HFKOASUP4J1D3KKGVQGAING.pas",
+      "scriptkind": 1,
+      "objversion": 48,
+      "posindex": 8
+    }
+  ]
+}

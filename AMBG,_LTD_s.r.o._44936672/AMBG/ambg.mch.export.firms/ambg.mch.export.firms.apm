@@ -1,0 +1,59 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "29M0000101",
+    "name": "ambg.mch.export.firms",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 53,
+    "description": "Export dat pro PowerBI - report firem",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "naplanovane_ulohy",
+      "filename": "naplanovane_ulohy.pas",
+      "scriptkind": 0,
+      "objversion": 17,
+      "posindex": 1
+    },
+    {
+      "scriptid": "procesy",
+      "filename": "procesy.pas",
+      "scriptkind": 0,
+      "objversion": 18,
+      "posindex": 2
+    },
+    {
+      "scriptid": "firm",
+      "filename": "firm.pas",
+      "scriptkind": 0,
+      "objversion": 27,
+      "posindex": 3
+    },
+    {
+      "scriptid": "firm_office",
+      "filename": "firm_office.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 4
+    },
+    {
+      "scriptid": "funkce",
+      "filename": "funkce.pas",
+      "scriptkind": 0,
+      "objversion": 17,
+      "posindex": 5
+    },
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 16,
+      "posindex": 6
+    }
+  ]
+}

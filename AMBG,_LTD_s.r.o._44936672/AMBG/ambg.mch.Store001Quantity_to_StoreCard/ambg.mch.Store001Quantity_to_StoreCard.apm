@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19I0000101",
+    "name": "ambg.mch.Store001Quantity_to_StoreCard",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 41,
+    "description": "Přenáší množství na dílčí skladové kartě na skladu 001 do skladové karty",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "GAWVAN4GFNDL342T01C0CX3FCC",
+      "filename": "BO_Dilciskladovakarta_GAWVAN4GFNDL342T01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 23,
+      "posindex": 1
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 23,
+      "posindex": 2
+    }
+  ]
+}

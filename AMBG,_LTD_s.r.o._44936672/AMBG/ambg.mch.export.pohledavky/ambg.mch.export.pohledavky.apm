@@ -1,0 +1,52 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000W03",
+    "name": "ambg.mch.export.pohledavky",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 36,
+    "description": "Export dat pro PowerBI - report pohledavek",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "naplanovane_ulohy",
+      "filename": "naplanovane_ulohy.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 2
+    },
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 11,
+      "posindex": 3
+    },
+    {
+      "scriptid": "procesy",
+      "filename": "procesy.pas",
+      "scriptkind": 0,
+      "objversion": 21,
+      "posindex": 4
+    },
+    {
+      "scriptid": "funkce",
+      "filename": "funkce.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 5
+    },
+    {
+      "scriptid": "issued_invoice",
+      "filename": "issued_invoice.pas",
+      "scriptkind": 0,
+      "objversion": 21,
+      "posindex": 12
+    }
+  ]
+}

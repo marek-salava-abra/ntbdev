@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000902",
+    "name": "eu.abra.matl.ambg_do_kufru",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 23,
+    "description": "přenese datum první příjemky ze skladu 001 na sklad 007 na skladovou kartu (X_Datum_prijeti_2)",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "1D0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Prevodkaprijem_1D0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 23,
+      "posindex": 1
+    }
+  ]
+}

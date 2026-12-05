@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1J00000101",
+    "name": "abra.cz.servis.fika.FolderSupport",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 7,
+    "description": "\\\\SERVERDB.ambg.local\\ABRA-DOKUMENTY\\FOTO",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 1
+    },
+    {
+      "scriptid": "QRF",
+      "filename": "QRF.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2
+    },
+    {
+      "scriptid": "Example",
+      "filename": "Example.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 3
+    }
+  ]
+}

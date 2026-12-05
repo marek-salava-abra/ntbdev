@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000T01",
+    "name": "eu.abra.matl.reporting",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 309,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "CreateReports",
+      "filename": "CreateReports.pas",
+      "scriptkind": 0,
+      "objversion": 249,
+      "posindex": 2
+    },
+    {
+      "scriptid": "CalcPaymentDays",
+      "filename": "CalcPaymentDays.pas",
+      "scriptkind": 0,
+      "objversion": 32,
+      "posindex": 3
+    },
+    {
+      "scriptid": "CalcDuePaymentDays",
+      "filename": "CalcDuePaymentDays.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 4
+    },
+    {
+      "scriptid": "krizovka",
+      "filename": "krizovka.pas",
+      "scriptkind": 0,
+      "objversion": 14,
+      "posindex": 5
+    }
+  ]
+}

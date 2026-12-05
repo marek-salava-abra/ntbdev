@@ -1,0 +1,108 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19B0000101",
+    "name": "ambg.mch.export.sklad",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 450,
+    "description": "Export dat pro PowerBI - report skladů",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "XBWWBPBOFFY4351OILNPC4KW34",
+      "filename": "AG_Balickyskriptu_XBWWBPBOFFY4351OILNPC4KW34.pas",
+      "scriptkind": 2,
+      "objversion": 122,
+      "posindex": 1
+    },
+    {
+      "scriptid": "naplanovane_ulohy",
+      "filename": "naplanovane_ulohy.pas",
+      "scriptkind": 0,
+      "objversion": 123,
+      "posindex": 2
+    },
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 143,
+      "posindex": 3
+    },
+    {
+      "scriptid": "procesy",
+      "filename": "procesy.pas",
+      "scriptkind": 0,
+      "objversion": 176,
+      "posindex": 4
+    },
+    {
+      "scriptid": "funkce",
+      "filename": "funkce.pas",
+      "scriptkind": 0,
+      "objversion": 174,
+      "posindex": 5
+    },
+    {
+      "scriptid": "store_card",
+      "filename": "store_card.pas",
+      "scriptkind": 0,
+      "objversion": 124,
+      "posindex": 6
+    },
+    {
+      "scriptid": "store",
+      "filename": "store.pas",
+      "scriptkind": 0,
+      "objversion": 105,
+      "posindex": 7
+    },
+    {
+      "scriptid": "store_sub_card_actual",
+      "filename": "store_sub_card_actual.pas",
+      "scriptkind": 0,
+      "objversion": 91,
+      "posindex": 8
+    },
+    {
+      "scriptid": "issued_order",
+      "filename": "issued_order.pas",
+      "scriptkind": 0,
+      "objversion": 89,
+      "posindex": 9
+    },
+    {
+      "scriptid": "reclaim",
+      "filename": "reclaim.pas",
+      "scriptkind": 0,
+      "objversion": 85,
+      "posindex": 10
+    },
+    {
+      "scriptid": "transfer",
+      "filename": "transfer.pas",
+      "scriptkind": 0,
+      "objversion": 95,
+      "posindex": 11
+    },
+    {
+      "scriptid": "store_sub_card_history",
+      "filename": "store_sub_card_history.pas",
+      "scriptkind": 0,
+      "objversion": 63,
+      "posindex": 12
+    },
+    {
+      "scriptid": "received_order",
+      "filename": "received_order.pas",
+      "scriptkind": 0,
+      "objversion": 47,
+      "posindex": 13
+    }
+  ]
+}

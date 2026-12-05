@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "29D0000101",
+    "name": "eu.ambg.powerbi",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 63,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 63,
+      "posindex": 1
+    }
+  ]
+}

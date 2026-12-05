@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000Q05",
+    "name": "eu.abra.masa.LSW.importVATSKIndex",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 25,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "QPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_DPHindexy_QPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 17,
+      "posindex": 1
+    },
+    {
+      "scriptid": "YO3OQEA5UY4OVC5HUPPOMHDIQO",
+      "filename": "AG_Typyplneni-prenesenidanovepovinnosti_YO3OQEA5UY4OVC5HUPPOMHDIQO.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 2
+    },
+    {
+      "scriptid": "M1ICEQGDAXGON5WWIIDEYBFYPW",
+      "filename": "AG_DefiniceproDPHpriznani_M1ICEQGDAXGON5WWIIDEYBFYPW.pas",
+      "scriptkind": 2,
+      "objversion": 17,
+      "posindex": 3
+    }
+  ]
+}

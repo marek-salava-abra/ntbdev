@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "49Q0000101",
+    "name": "saveattach",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 34,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "33XZARXR1BM4L55MOX54NTRBWG",
+      "filename": "BO_Vzkaz_33XZARXR1BM4L55MOX54NTRBWG.pas",
+      "scriptkind": 1,
+      "objversion": 34,
+      "posindex": 1
+    }
+  ]
+}

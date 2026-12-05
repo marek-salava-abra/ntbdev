@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19H0000101",
+    "name": "ambg.mch.export.provize_RV",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 93,
+    "description": "exportuje provize pro Radim Veselovsky",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "proces",
+      "filename": "proces.pas",
+      "scriptkind": 0,
+      "objversion": 70,
+      "posindex": 1
+    }
+  ]
+}

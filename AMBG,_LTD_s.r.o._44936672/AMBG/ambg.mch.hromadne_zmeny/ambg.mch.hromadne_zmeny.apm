@@ -1,0 +1,66 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "59D0000101",
+    "name": "ambg.mch.hromadne_zmeny",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 58,
+    "description": "Provádí hromadné změny dle zadaných seznamů",
+    "cryptForExport": false,
+    "usageState": 1,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "XBWWBPBOFFY4351OILNPC4KW34",
+      "filename": "AG_Balickyskriptu_XBWWBPBOFFY4351OILNPC4KW34.pas",
+      "scriptkind": 2,
+      "objversion": 19,
+      "posindex": 1
+    },
+    {
+      "scriptid": "Process",
+      "filename": "Process.pas",
+      "scriptkind": 0,
+      "objversion": 25,
+      "posindex": 2
+    },
+    {
+      "scriptid": "Process_00",
+      "filename": "Process_00.pas",
+      "scriptkind": 0,
+      "objversion": 25,
+      "posindex": 3
+    },
+    {
+      "scriptid": "Process_01",
+      "filename": "Process_01.pas",
+      "scriptkind": 0,
+      "objversion": 18,
+      "posindex": 4
+    },
+    {
+      "scriptid": "Process_02",
+      "filename": "Process_02.pas",
+      "scriptkind": 0,
+      "objversion": 21,
+      "posindex": 5
+    },
+    {
+      "scriptid": "Process_03",
+      "filename": "Process_03.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 6
+    },
+    {
+      "scriptid": "Process_04",
+      "filename": "Process_04.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 7
+    }
+  ]
+}

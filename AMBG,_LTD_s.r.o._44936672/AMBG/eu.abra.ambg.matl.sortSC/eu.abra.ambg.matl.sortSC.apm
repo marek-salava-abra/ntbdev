@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000N04",
+    "name": "eu.abra.ambg.matl.sortSC",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 110,
+    "description": "Přiřazuje skladovým kartám párovací kartu",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "SortPairingCards",
+      "filename": "SortPairingCards.pas",
+      "scriptkind": 0,
+      "objversion": 51,
+      "posindex": 1
+    },
+    {
+      "scriptid": "constList",
+      "filename": "constList.pas",
+      "scriptkind": 0,
+      "objversion": 54,
+      "posindex": 3
+    }
+  ]
+}

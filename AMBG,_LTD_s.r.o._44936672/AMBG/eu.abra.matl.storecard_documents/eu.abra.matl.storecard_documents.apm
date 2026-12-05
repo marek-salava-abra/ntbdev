@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000Y02",
+    "name": "eu.abra.matl.storecard_documents",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 64,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 54,
+      "posindex": 1
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 33,
+      "posindex": 2
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 36,
+      "posindex": 3
+    },
+    {
+      "scriptid": "GAMJ5NQHOZ2OFHL1VV3ISBVUVG",
+      "filename": "BO_Dokument_GAMJ5NQHOZ2OFHL1VV3ISBVUVG.pas",
+      "scriptkind": 1,
+      "objversion": 25,
+      "posindex": 4
+    }
+  ]
+}

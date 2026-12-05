@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "29L0000101",
+    "name": "ambg.mch.automatic_order_request",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 35,
+    "description": "Tvorba požadavků na objednávky vydané",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "proces",
+      "filename": "proces.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 1
+    },
+    {
+      "scriptid": "SF5MZPEK3JE1342X01C0CX3FCC",
+      "filename": "AG_Pozadavkynaobjednavkyvydane_SF5MZPEK3JE1342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 2
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000U01",
+    "name": "eu.abra.matl.DL_FV",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 65,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "ZUMBGNJTXF44H4YIMBETLJJRQ0",
+      "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
+      "scriptkind": 4,
+      "objversion": 59,
+      "posindex": 1
+    },
+    {
+      "scriptid": "ReturnOPS",
+      "filename": "ReturnOPS.pas",
+      "scriptkind": 0,
+      "objversion": 30,
+      "posindex": 2
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 3
+    }
+  ]
+}

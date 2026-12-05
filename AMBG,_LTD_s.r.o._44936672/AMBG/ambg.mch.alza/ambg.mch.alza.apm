@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "19G0000101",
+    "name": "ambg.mch.alza",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 78,
+    "description": "Procedury potřebné pro alza komunikaci",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 32,
+      "posindex": 1
+    },
+    {
+      "scriptid": "naplanovane_ulohy",
+      "filename": "naplanovane_ulohy.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 2
+    },
+    {
+      "scriptid": "create_xml",
+      "filename": "create_xml.pas",
+      "scriptkind": 0,
+      "objversion": 42,
+      "posindex": 4
+    },
+    {
+      "scriptid": "create_product_xml",
+      "filename": "create_product_xml.pas",
+      "scriptkind": 0,
+      "objversion": 19,
+      "posindex": 5
+    }
+  ]
+}

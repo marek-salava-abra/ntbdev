@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000000I03",
+    "name": "ambg.matl.afterPrint",
+    "license_holder": "AMBG,_LTD_s.r.o._44936672",
+    "objversion": 56,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "S2FMB2WMS4U4NIBGZVCWYYPFYK",
+      "filename": "AM_SystemoveUdalosti_S2FMB2WMS4U4NIBGZVCWYYPFYK.pas",
+      "scriptkind": 5,
+      "objversion": 56,
+      "posindex": 1
+    }
+  ]
+}
