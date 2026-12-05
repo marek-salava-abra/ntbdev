@@ -91,5 +91,31 @@ begin
 end;
 
 
+procedure NormalizeOrderPaymentAndPPLTransport(AOrder: TNxCustomBusinessObject;
+  AXMLPaymentType_ID, AXMLCompanyNumber: string; var AFirmCompanyNumber: string);
+var
+  mPaymentType_ID: string;
+  mHasCompanyNumber, mCashOnDelivery: Boolean;
+begin
+  mPaymentType_ID:=AXMLPaymentType_ID;
+  if NxIsEmptyOID(mPaymentType_ID) then
+    mPaymentType_ID:=AOrder.GetFieldValueAsString('PaymentType_ID');
+  mCashOnDelivery:=(mPaymentType_ID='4210000101') or (mPaymentType_ID='4000000101');
+  if mPaymentType_ID='4210000101' then AOrder.SetFieldValueAsString('PaymentType_ID','4000000101');
+  if mPaymentType_ID='3210000101' then AOrder.SetFieldValueAsString('PaymentType_ID','3100000101');
+
+  AFirmCompanyNumber:=Trim(AOrder.GetFieldValueAsString('Firm_ID.OrgIdentNumber'));
+  mHasCompanyNumber:=not NxIsBlank(AXMLCompanyNumber) or not NxIsBlank(AFirmCompanyNumber);
+  if AOrder.GetFieldValueAsString('TransportationType_ID')='2230000101' then begin
+    if mCashOnDelivery then begin
+      if mHasCompanyNumber then
+        AOrder.SetFieldValueAsString('TransportationType_ID','1000000101')
+      else
+        AOrder.SetFieldValueAsString('TransportationType_ID','4220000101');
+    end else if not mHasCompanyNumber then
+      AOrder.SetFieldValueAsString('TransportationType_ID','2200000101');
+  end;
+end;
+
 begin
 end.

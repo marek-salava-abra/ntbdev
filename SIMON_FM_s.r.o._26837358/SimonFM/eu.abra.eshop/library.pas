@@ -52,6 +52,9 @@ Var
   mMessage: string;
   mStream, mFile, mListPrint:TStringList;
   mTempfileName, mObsah:string;
+  mOrderPath, mXMLCompanyNumber, mFirmCompanyNumber, mXMLPaymentType_ID:string;
+  mPPLLogPrefix:string;
+  mLogPPLTransport:Boolean;
   mVIES, mNewsLetter:Boolean;
 begin
  Aresult:='';
@@ -93,6 +96,9 @@ begin
 
 
     if NxIsBlank(mOrder_ID) then begin
+    mOrderPath:='order['+IntToStr(i)+']';
+    mXMLCompanyNumber:=Trim(mXMLHead.getElementAsString(mOrderPath+'.invoicedata.ic'));
+    mXMLPaymentType_ID:=Trim(mXMLHead.getElementAsString(mOrderPath+'.payment.System_ID'));
     mFirm_ID:='';
     mFirmOffice_ID:='';
     mObsah:='';
@@ -105,7 +111,7 @@ begin
     if UpperCase(mXMLHead.getElementAsString('order['+inttostr(i)+'].Newsletter'))='ANO' then mNewsLetter:=true;
     mReceivedOrderBO.SetFieldValueAsString('U_OrderState_ID','5C92000101');
     if not(NxIsEmptyOID(mXMLHead.getElementAsString('order['+inttostr(i)+'].transport.System_ID'))) then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID',mXMLHead.getElementAsString('order['+inttostr(i)+'].transport.System_ID'));
-    if not(NxIsEmptyOID(mXMLHead.getElementAsString('order['+inttostr(i)+'].payment.System_ID'))) then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID',mXMLHead.getElementAsString('order['+inttostr(i)+'].payment.System_ID'));
+    if not NxIsEmptyOID(mXMLPaymentType_ID) then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID',mXMLPaymentType_ID);
     if (mXMLHead.getElementAsString('order['+inttostr(i)+'].transport.Name')='DPD') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','1300000101');
     if (mXMLHead.getElementAsString('order['+inttostr(i)+'].transport.Name')='Česká pošta') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','00000P1000');
     if (mXMLHead.getElementAsString('order['+inttostr(i)+'].transport.System_ID') in ['2260000101','4260000101','5260000101','6260000101','7260000101','8260000101','9260000101','C260000101','2280000101']) then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','2230000101');
@@ -258,23 +264,13 @@ begin
     end;
     if mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='4100000101' then mReceivedOrderBO.SetFieldValueAsString('X_LP_DeliveryPointID',Ansileftstr(mXMLHead.getElementAsString('order['+inttostr(i)+'].deliverydata.zip'),30));
     if mXMLHead.getElementAsString('order['+inttostr(i)+'].transport.code') in ['P93', 'P97', 'P107', 'P108', 'P109', 'P110'] then mReceivedOrderBO.SetFieldValueAsString('X_LP_DeliveryPointID',Ansileftstr(mXMLHead.getElementAsString('order['+inttostr(i)+'].deliverydata.Code'),30));
-    if not(NxIsEmptyOID(mXMLHead.getElementAsString('order['+inttostr(i)+'].payment.System_ID'))) then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID',mXMLHead.getElementAsString('order['+inttostr(i)+'].payment.System_ID'));
+    if not NxIsEmptyOID(mXMLPaymentType_ID) then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID',mXMLPaymentType_ID);
     try
      mReceivedOrderBO.SetFieldValueAsString('X_ComgateID',mXMLHead.getElementAsString('order['+inttostr(i)+'].payment.Comgate_ID'));
     except
     end;
-    // 30. 11. 2026 – převody úhrad přesunuty před volbu dopravy.
-    // Pro návrat seřaďte označené podmínky [1], [2], [3] hned za end; bloku X_ComgateID.
-    // [2] Převod úhrady D5 na D1 patřil hned za [1].
-    if mreceivedorderBO.Getfieldvalueasstring('PaymentType_ID')='4210000101' then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID','4000000101');
-    // [3] Převod úhrady D4 na D2 patřil hned za [2].
-    if mreceivedorderBO.Getfieldvalueasstring('PaymentType_ID')='3210000101' then mReceivedOrderBO.SetFieldValueAsString('PaymentType_ID','3100000101');
-    // [1] Volba firemní dobírky P3 patřila před oba převody úhrad.
-    if not(NxIsBlank(mReceivedOrderBO.GetFieldValueAsString('Firm_ID.OrgIdentNumber'))) and (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2230000101') and (mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='4000000101') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','1000000101');
-    if NxIsBlank(mReceivedOrderBO.GetFieldValueAsString('Firm_ID.OrgIdentNumber')) and (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2230000101') 
-    and (mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='4000000101') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','4220000101');
-    if NxIsBlank(mReceivedOrderBO.GetFieldValueAsString('Firm_ID.OrgIdentNumber')) and (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2230000101') 
-     and not(mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='4000000101') then mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','2200000101');
+    mLogPPLTransport:=mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2230000101';
+    NormalizeOrderPaymentAndPPLTransport(mReceivedOrderBO,mXMLPaymentType_ID,mXMLCompanyNumber,mFirmCompanyNumber);
     if (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='2240000101') and (mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='4000000101') then 
      mReceivedOrderBO.SetFieldValueAsString('TransportationType_ID','3240000101');
     if (mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')='3250000101') and (mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID')='3100000101') then 
@@ -370,7 +366,17 @@ begin
            end;
 
      end;
-     mReceivedOrderBO.save;
+     if mLogPPLTransport then begin
+       mPPLLogPrefix:='InsertOrder '+mReceivedOrderBO.GetFieldValueAsString('ExternalNumber');
+       NxScriptingLog.WriteEvent(logInfo,mPPLLogPrefix+
+         ' | IČO v XML / v ABRA: '+mXMLCompanyNumber+' / '+mFirmCompanyNumber+
+         ' | doprava a úhrada v XML: '+mXMLHead.getElementAsString(mOrderPath+'.transport.System_ID')+' / '+mXMLPaymentType_ID+
+         ' | doprava a úhrada před uložením: '+mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')+' / '+mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID'));
+     end;
+     mReceivedOrderBO.Save;
+     if mLogPPLTransport then
+       NxScriptingLog.WriteEvent(logInfo,mPPLLogPrefix+' | doklad: '+mReceivedOrderBO.DisplayName+
+         ' | doprava a úhrada po uložení: '+mReceivedOrderBO.GetFieldValueAsString('TransportationType_ID')+' / '+mReceivedOrderBO.GetFieldValueAsString('PaymentType_ID'));
      NxScriptingLog.WriteEvent(logInfo, ExceptionMessage);
      if not(NxIsBlank(ExceptionMessage)) then result:=ExceptionMessage;
      mOrder_ID:=mreceivedOrderbo.OID;//AResult :=AResult+('id_eshop:'+mXMLHead.getElementAsString('order['+inttostr(i)+'].orderdata.id')+'|id_abra:'+mReceivedOrderBO.oid+'#');
