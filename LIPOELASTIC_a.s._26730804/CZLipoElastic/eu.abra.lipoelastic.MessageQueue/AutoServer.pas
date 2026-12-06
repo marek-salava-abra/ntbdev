@@ -286,7 +286,7 @@ begin
   mPatek := DayOfWeek(mDnes) = 6;
   mPosledniDen := DayOfTheMonth(mDnes) = DaysInMonth(mDnes);
   if not (mPatek or mPosledniDen) then begin
-    LogInfoStr := 'Fakturace přeskočena. Datum: ' + FormatDateTime('yyyy-mm-dd', mDnes) +
+    LogInfoStr := 'Fakturace přeskočena. Datum: ' + FormatDateTime('d.m.yyyy', mDnes) +
       ', den v týdnu: ' + FormatDateTime('dddd', mDnes) + '.';
     Exit;
   end;
