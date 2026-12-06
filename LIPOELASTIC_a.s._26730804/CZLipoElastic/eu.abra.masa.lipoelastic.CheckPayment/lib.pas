@@ -105,6 +105,7 @@ begin
        mRowBO.SetFieldValueAsString('BankAccount', AnsiLeftStr(mAccountText,42));
        mRowBO.SetFieldValueAsString('Text', mTyp+' '+mIDPohybu);
        mRowBO.SetFieldValueAsDateTime('DocDate$DATE',mDate);
+       if mtyp='GOPAY-popl' then mrowbo.setfieldvalueasstring('accpresetdef_id','W101000000');
        mExternalIDs:=mRowBO.GetLoadedCollectionMonikerForFieldCode(mRowBO.GetFieldCode('ExternalIDs'));
        mExternalIDBO:=mExternalIDs.AddNewObject;
        mExternalIDBO.Prefill;
