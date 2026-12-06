@@ -633,19 +633,21 @@ end;
 procedure ActualizeTrackingStatuses(AObjectSpace: TNxCustomObjectSpace; const AIDs: TStrings; var AErrorMessage: string);
 var
   i: Integer;
+  mItemError: string;
 begin
-  if AIDs <> nil then
+  AErrorMessage := '';
+  if AIDs = nil then
+    Exit;
+
+  for i := 0 to AIDs.Count - 1 do
   begin
-    AErrorMessage := '';
-    for i := 0 to AIDs.Count - 1 do
-    begin
-      try
-        ActualizeTrackingStatus(AObjectSpace, AIDs[i], AErrorMessage);
-        if AErrorMessage <> '' then
-          RaiseException(Format(lng_msg_TaTCantFinish,[AIDs[i] ]) + cCrLf + AErrorMessage + cCrLf);
-      except
-        AErrorMessage :=AErrorMessage + ccrlf + ExceptionMessage;
-      end;
+    mItemError := '';
+    try
+      ActualizeTrackingStatus(AObjectSpace, AIDs[i], mItemError);
+      if mItemError <> '' then
+        AErrorMessage := AErrorMessage + Format(lng_msg_TaTCantFinish, [AIDs[i]]) + cCrLf + mItemError + cCrLf;
+    except
+      AErrorMessage := AErrorMessage + Format(lng_msg_TaTCantFinish, [AIDs[i]]) + cCrLf + ExceptionMessage + cCrLf;
     end;
   end;
 end;

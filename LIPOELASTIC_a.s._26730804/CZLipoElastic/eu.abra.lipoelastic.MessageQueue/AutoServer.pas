@@ -277,12 +277,15 @@ var
   mInputParams: TNxParameters;
   mParam: TNxParameter;
   mInvoice: TNxCustomBusinessObject;
+  mPatek, mPosledniDen: boolean;
 begin
   Success := True;
   mImportMan := nil;
   mInputParams := nil;
   mList := TStringList.Create;
   mLogs := TStringList.Create;
+  mPatek:=(DayOfWeek(Date)=6);
+  mPosledniDen:=(DayOfTheMonth(Date) = DaysInMonth(Date));
   try
     try
       mFirm_ID:=OS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_ID is null and OrgIdentNumber='+Quotedstr('53578341'),'');
