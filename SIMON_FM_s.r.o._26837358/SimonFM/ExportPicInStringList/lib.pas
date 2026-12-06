@@ -19,7 +19,7 @@ const
 var
   mDataSet: TMemoryDataset;
   mFileList: TStringList;
-  mImageID, mImageName, mExtension: string;
+  mImageName: string;
   mSkippedCount: Integer;
 begin
   Success := False;
@@ -37,11 +37,8 @@ begin
         mFileList.Add('ID_karty;Kod_karty;Soubor');
         mDataSet.First;
         while not mDataSet.Eof do begin
-          mImageID := Trim(mDataSet.FieldByName('Image_ID').AsString);
           mImageName := ExtractFileName(mDataSet.FieldByName('PathAndFileName').AsString);
-          mExtension := ExtractFileExt(mImageName);
-          // FTP export uloží výsledný název ID obrázku.přípona do PathAndFileName.
-          if (Length(mExtension) > 1) and (mImageName = mImageID + mExtension) then
+          if not NxIsBlank(Trim(mImageName)) then
             mFileList.Add(
               QuoteCsvField(Trim(mDataSet.FieldByName('Card_ID').AsString)) + ';' +
               QuoteCsvField(mDataSet.FieldByName('CardCode').AsString) + ';' +
@@ -53,7 +50,7 @@ begin
 
         mFileList.SaveToFile(cFileName);
         LogInfoStr := 'Uloženo do ' + cFileName + ': ' + IntToStr(mFileList.Count - 1) +
-          ' obrázků. Bez uloženého názvu z FTP exportu: ' + IntToStr(mSkippedCount) + '.';
+          ' obrázků. Bez uloženého názvu souboru: ' + IntToStr(mSkippedCount) + '.';
         Success := True;
       finally
         mDataSet.Free;
