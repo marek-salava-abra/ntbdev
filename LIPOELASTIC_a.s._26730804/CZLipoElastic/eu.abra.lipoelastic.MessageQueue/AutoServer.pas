@@ -277,15 +277,24 @@ var
   mInputParams: TNxParameters;
   mParam: TNxParameter;
   mInvoice: TNxCustomBusinessObject;
+  mDnes: TDateTime;
   mPatek, mPosledniDen: boolean;
 begin
   Success := True;
+  LogInfoStr := '';
+  mDnes := Date;
+  mPatek := DayOfWeek(mDnes) = 6;
+  mPosledniDen := DayOfTheMonth(mDnes) = DaysInMonth(mDnes);
+  if not (mPatek or mPosledniDen) then begin
+    LogInfoStr := 'Fakturace přeskočena. Datum: ' + FormatDateTime('yyyy-mm-dd', mDnes) +
+      ', den v týdnu: ' + FormatDateTime('dddd', mDnes) + '.';
+    Exit;
+  end;
+
   mImportMan := nil;
   mInputParams := nil;
   mList := TStringList.Create;
   mLogs := TStringList.Create;
-  mPatek:=(DayOfWeek(Date)=6);
-  mPosledniDen:=(DayOfTheMonth(Date) = DaysInMonth(Date));
   try
     try
       mFirm_ID:=OS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_ID is null and OrgIdentNumber='+Quotedstr('53578341'),'');
