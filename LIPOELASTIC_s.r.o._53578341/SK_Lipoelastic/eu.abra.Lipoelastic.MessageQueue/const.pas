@@ -20,7 +20,7 @@
   //TODO nastavit pro SK
   cMQ_RO_DocQueue_ID_OPDS = '~S00000I01';
   cMQ_IO_DocQueue_ID_OVDS = '~S00000I04';
-  cMQ_RC_DocQueue_ID_SPDS = 'I7N1000101';
+  cMQ_RC_DocQueue_ID_SPDS = 'G7N1000101';
   cMQ_BOD_DocQueue_ID_SDDS = '4752000101';
   cMQ_II_DocQueue_ID_SFDS = '5752000101';
 

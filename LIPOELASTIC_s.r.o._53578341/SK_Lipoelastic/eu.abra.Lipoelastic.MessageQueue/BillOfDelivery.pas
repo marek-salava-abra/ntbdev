@@ -231,6 +231,273 @@ begin
 end;
 
 
+procedure Load_Invoice_Order_Amounts(AInvoice, ADelivery: TNxCustomBusinessObject; AOrderIDs: TStringList; var AGross, ANet: TStringDynArray);
+var
+  mInvoiceRows, mDeliveryRows: TNxCustomBusinessMonikerCollection;
+  mInvoiceRow, mDeliveryRow: TNxCustomBusinessObject;
+  mDeliveryRowID: String;
+  i, j, mOrderIndex: Integer;
+begin
+  SetLength(AGross, AOrderIDs.Count);
+  SetLength(ANet, AOrderIDs.Count);
+  for i := 0 to AOrderIDs.Count - 1 do begin
+    AGross[i] := '0';
+    ANet[i] := '0';
+  end;
+  mInvoiceRows := AInvoice.GetLoadedCollectionMonikerForFieldCode(AInvoice.GetFieldCode('Rows'));
+  mDeliveryRows := ADelivery.GetLoadedCollectionMonikerForFieldCode(ADelivery.GetFieldCode('Rows'));
+  for i := 0 to mInvoiceRows.Count - 1 do begin
+    mInvoiceRow := mInvoiceRows.BusinessObject[i];
+    mDeliveryRowID := mInvoiceRow.GetFieldValueAsString('ProvideRow_ID');
+    if NxIsEmptyOID(mDeliveryRowID) then
+      Continue;
+    for j := 0 to mDeliveryRows.Count - 1 do begin
+      mDeliveryRow := mDeliveryRows.BusinessObject[j];
+      if mDeliveryRow.OID <> mDeliveryRowID then
+        Continue;
+      mOrderIndex := AOrderIDs.IndexOf(mDeliveryRow.GetFieldValueAsString('Provide_ID'));
+      if mOrderIndex >= 0 then begin
+        AGross[mOrderIndex] := NxFloatToIBStr(NxIBStrToFloat(AGross[mOrderIndex]) +
+          mInvoiceRow.GetFieldValueAsFloat('TAmount'));
+        ANet[mOrderIndex] := NxFloatToIBStr(NxIBStrToFloat(ANet[mOrderIndex]) +
+          mInvoiceRow.GetFieldValueAsFloat('TAmountWithoutVAT'));
+      end;
+      Break;
+    end;
+  end;
+end;
+
+
+procedure Import_VAT_Deposit_Row(AInvoice: TNxCustomBusinessObject; ADepositID, ARowID: String; AAmount: Currency);
+var
+  mManager: TNxDocumentImportManager;
+  mParams: TNxParameters;
+begin
+  mManager := NxCreateDocumentImportManager(AInvoice.ObjectSpace, Class_VATIssuedDepositInvoice, Class_IssuedInvoice);
+  try
+    mParams := TNxParameters.Create;
+    try
+      mParams.GetOrCreateParam(dtString, 'DocQueue_ID').AsString := AInvoice.GetFieldValueAsString('DocQueue_ID');
+      mParams.GetOrCreateParam(dtString, 'SelectedRows').AsString := ARowID;
+      mParams.GetOrCreateParam(dtString, 'DepositAmounts').AsString := FloatToStr(AAmount);
+      mManager.AddInputDocument(ADepositID);
+      mManager.OutputDocument := AInvoice;
+      mManager.LoadParams(mParams);
+      mManager.Execute;
+    finally
+      mParams.Free;
+    end;
+  finally
+    mManager.Free;
+  end;
+end;
+
+
+procedure Import_VAT_Deposits(AInvoice: TNxCustomBusinessObject; AOrderIDs: TStringList; var AGross, ANet: TStringDynArray);
+var
+  mRows: TMemoryDataset;
+  mOS: TNxCustomObjectSpace;
+  mDeposit: TNxCustomBusinessObject;
+  mCurrencyID, mDepositID: String;
+  mInvoiceDate: TDateTime;
+  mNet, mGross, mLimit, mAmount, mGrossBefore, mNetBefore, mGrossUsed, mNetUsed: Currency;
+  mDepositGross, mDepositNet: Currency;
+  mOrderGross, mOrderNet: Currency;
+  mPricesWithVAT, mDepositChecked: Boolean;
+  i: Integer;
+begin
+  if not AInvoice.GetFieldValueAsBoolean('VATDocument') then
+    Exit;
+  mOS := AInvoice.ObjectSpace;
+  mPricesWithVAT := AInvoice.GetFieldValueAsBoolean('PricesWithVAT');
+  mCurrencyID := AInvoice.GetFieldValueAsString('Currency_ID');
+  mInvoiceDate := AInvoice.GetFieldValueAsDateTime('DocDate$DATE');
+  for i := 0 to AOrderIDs.Count - 1 do begin
+    mOrderGross := NxIBStrToFloat(AGross[i]);
+    mOrderNet := NxIBStrToFloat(ANet[i]);
+    if mOrderGross <= 0 then
+      Continue;
+    mRows := TMemoryDataset.Create(nil);
+    mDeposit := nil;
+    try
+      mDeposit := mOS.CreateObject(Class_VATIssuedDepositInvoice);
+      mDepositID := '';
+      mDepositChecked := False;
+      mOS.SQLSelect2(
+        'SELECT D.ID AS DepositID, R.ID AS RowID,' +
+        ' R.TAmount - R.UsedAmount - R.CreditAmount AS RemainingGross,' +
+        ' R.TAmountWithoutVAT - R.UsedAmountWithoutVAT - R.CreditAmountWithoutVAT AS RemainingNet' +
+        ' FROM VATIssuedDInvoices D JOIN VATIssuedDInvoices2 R ON R.Parent_ID = D.ID' +
+        ' WHERE R.RowType = 4 AND D.DocDate$DATE < ' + IntToStr(Trunc(mInvoiceDate) + 1) +
+        ' AND EXISTS (' +
+        ' SELECT 1 FROM IssuedDepositUsages U JOIN IssuedDInvoices Z ON Z.ID = U.DepositDocument_ID' +
+        ' WHERE U.PDocument_ID = D.ID AND Z.ReceivedOrder_ID = ' + QuotedStr(AOrderIDs[i]) + ')' +
+        ' ORDER BY D.DocDate$DATE, D.ID, R.PosIndex, R.ID', mRows);
+      if not mRows.Active then
+        Continue;
+      mRows.First;
+      while not mRows.EOF do begin
+        if mRows.FieldByName('DepositID').AsString <> mDepositID then begin
+          mDepositID := mRows.FieldByName('DepositID').AsString;
+          mDeposit.Load(mDepositID, nil);
+          mDepositChecked := False;
+          // CorrectionAmount fields are calculated by the BO.
+          mDepositGross := mDeposit.GetFieldValueAsFloat('Amount') -
+            mDeposit.GetFieldValueAsFloat('UsedAmount') - mDeposit.GetFieldValueAsFloat('CreditAmount') -
+            mDeposit.GetFieldValueAsFloat('CorrectionAmount');
+          mDepositNet := mDeposit.GetFieldValueAsFloat('AmountWithoutVAT') -
+            mDeposit.GetFieldValueAsFloat('UsedAmountWithoutVAT') -
+            mDeposit.GetFieldValueAsFloat('CreditAmountWithoutVAT') -
+            mDeposit.GetFieldValueAsFloat('CorrectionAmountWithoutVAT');
+        end;
+        mGross := mRows.FieldByName('RemainingGross').AsFloat;
+        mNet := mRows.FieldByName('RemainingNet').AsFloat;
+        if mDepositGross < mGross then
+          mGross := mDepositGross;
+        if mDepositNet < mNet then
+          mNet := mDepositNet;
+        mLimit := mOrderGross;
+        mAmount := mGross;
+        if not mPricesWithVAT then begin
+          mLimit := mOrderNet;
+          mAmount := mNet;
+        end;
+        if (mGross > 0) and (mNet > 0) and (mLimit > 0) then begin
+          mGrossBefore := AInvoice.GetFieldValueAsFloat('Amount');
+          mNetBefore := AInvoice.GetFieldValueAsFloat('AmountWithoutVAT');
+          if mPricesWithVAT then begin
+            if mGrossBefore < mLimit then
+              mLimit := mGrossBefore;
+          end else if mNetBefore < mLimit then
+            mLimit := mNetBefore;
+          if mAmount > mLimit then
+            mAmount := mLimit;
+          if mAmount > 0 then begin
+            if not mDepositChecked then begin
+              if mDeposit.GetFieldValueAsString('Currency_ID') <> mCurrencyID then
+                RaiseException('invoice.deposit.currency_mismatch vat_deposit_id=' + mDepositID);
+              if mOS.SQLSelectFirstAsExtended(
+                'SELECT COUNT(DISTINCT Z.ReceivedOrder_ID) FROM IssuedDepositUsages U' +
+                ' JOIN IssuedDInvoices Z ON Z.ID = U.DepositDocument_ID' +
+                ' WHERE U.PDocument_ID = ' + QuotedStr(mDepositID) +
+                ' AND Z.ReceivedOrder_ID IS NOT NULL', 0) > 1 then
+                RaiseException('invoice.deposit.ambiguous_order vat_deposit_id=' + mDepositID);
+              mDepositChecked := True;
+            end;
+            Import_VAT_Deposit_Row(AInvoice, mDepositID, mRows.FieldByName('RowID').AsString, mAmount);
+            mGrossUsed := mGrossBefore - AInvoice.GetFieldValueAsFloat('Amount');
+            mNetUsed := mNetBefore - AInvoice.GetFieldValueAsFloat('AmountWithoutVAT');
+            if (mGrossUsed <= 0) or (mNetUsed <= 0) or
+               (mGrossUsed > mOrderGross) or (mNetUsed > mOrderNet) or
+               (mGrossUsed > mGrossBefore) or (mNetUsed > mNetBefore) then
+              RaiseException('invoice.deposit.invalid_vat_amount vat_deposit_row_id=' + mRows.FieldByName('RowID').AsString);
+            mOrderGross := mOrderGross - mGrossUsed;
+            mOrderNet := mOrderNet - mNetUsed;
+            mDepositGross := mDepositGross - mGrossUsed;
+            mDepositNet := mDepositNet - mNetUsed;
+          end;
+        end;
+        mRows.Next;
+      end;
+      AGross[i] := NxFloatToIBStr(mOrderGross);
+      ANet[i] := NxFloatToIBStr(mOrderNet);
+    finally
+      mDeposit.Free;
+      mRows.Free;
+    end;
+  end;
+end;
+
+
+procedure Attach_Paid_Deposits(AInvoice: TNxCustomBusinessObject;
+  AOrderIDs: TStringList; AGross: TStringDynArray);
+var
+  mOS: TNxCustomObjectSpace;
+  mDeposit, mUsage: TNxCustomBusinessObject;
+  mDepositIDs: TStringList;
+  mPayments: TMemoryDataset;
+  mCurrencyID: String;
+  mPaymentDate: TDateTime;
+  mAvailable, mLocalAvailable, mAmount, mInvoiceRemaining, mPaid: Currency;
+  mOrderGross: Currency;
+  i, j: Integer;
+begin
+  mInvoiceRemaining := AInvoice.GetFieldValueAsFloat('Amount') -
+    AInvoice.GetFieldValueAsFloat('PaidAmount') - AInvoice.GetFieldValueAsFloat('CreditAmount');
+  if mInvoiceRemaining <= 0 then
+    Exit;
+  mOS := AInvoice.ObjectSpace;
+  mCurrencyID := AInvoice.GetFieldValueAsString('Currency_ID');
+  mPaymentDate := AInvoice.GetFieldValueAsDateTime('VATDate$DATE');
+  if (not AInvoice.GetFieldValueAsBoolean('VATDocument')) or (mPaymentDate <= 0) then
+    mPaymentDate := AInvoice.GetFieldValueAsDateTime('DocDate$DATE');
+  mDepositIDs := TStringList.Create;
+  mDeposit := nil;
+  mPayments := nil;
+  try
+    mDeposit := mOS.CreateObject(Class_IssuedDepositInvoice);
+    mPayments := TMemoryDataset.Create(nil);
+    for i := 0 to AOrderIDs.Count - 1 do begin
+      mOrderGross := NxIBStrToFloat(AGross[i]);
+      if mOrderGross <= 0 then
+        Continue;
+      mDepositIDs.Clear;
+      mOS.SQLSelect('SELECT ID FROM IssuedDInvoices WHERE ReceivedOrder_ID = ' +
+        QuotedStr(AOrderIDs[i]) + ' AND Amount > UsedAmount ORDER BY DocDate$DATE, ID', mDepositIDs);
+      for j := 0 to mDepositIDs.Count - 1 do begin
+        if (mInvoiceRemaining <= 0) or (mOrderGross <= 0) then
+          Break;
+        mDeposit.Load(mDepositIDs[j], nil);
+        mPayments.Close;
+        mOS.SQLSelect2(
+          'SELECT COALESCE(SUM(PAmount), 0) AS Paid, COALESCE(SUM(LocalPAmount), 0) AS LocalPaid' +
+          ' FROM PaymentsForDocument(''10'', ' + QuotedStr(mDeposit.OID) +
+          ', ' + IntToStr(Trunc(mPaymentDate)) + ')', mPayments);
+        if not mPayments.Active then
+          RaiseException('invoice.deposit.payments_unavailable deposit_id=' + mDeposit.OID);
+        mPayments.First;
+        mPaid := mPayments.FieldByName('Paid').AsFloat;
+        mAvailable := mDeposit.GetFieldValueAsFloat('Amount');
+        if mPaid < mAvailable then
+          mAvailable := mPaid;
+        mAvailable := mAvailable - mDeposit.GetFieldValueAsFloat('UsedAmount');
+        if mAvailable <= 0 then
+          Continue;
+        if mDeposit.GetFieldValueAsString('Currency_ID') <> mCurrencyID then
+          RaiseException('invoice.deposit.currency_mismatch deposit_id=' + mDeposit.OID);
+
+        mLocalAvailable := mPayments.FieldByName('LocalPaid').AsFloat;
+        if mDeposit.GetFieldValueAsFloat('LocalAmount') < mLocalAvailable then
+          mLocalAvailable := mDeposit.GetFieldValueAsFloat('LocalAmount');
+        mLocalAvailable := mLocalAvailable - mDeposit.GetFieldValueAsFloat('LocalUsedAmount');
+        if mLocalAvailable <= 0 then
+          RaiseException('invoice.deposit.invalid_local_amount deposit_id=' + mDeposit.OID);
+        mAmount := mAvailable;
+        if mAmount > mOrderGross then
+          mAmount := mOrderGross;
+        if mAmount > mInvoiceRemaining then
+          mAmount := mInvoiceRemaining;
+        mUsage := NxCreateDepositUsage(mDeposit, AInvoice);
+        try
+          mUsage.SetFieldValueAsDateTime('PaymentDate$DATE', mPaymentDate);
+          mUsage.SetFieldValueAsFloat('Amount', mAmount);
+          mUsage.SetFieldValueAsFloat('LocalAmount', SimpleRoundTo(mLocalAvailable * mAmount / mAvailable, -2));
+          mUsage.Save;
+        finally
+          mUsage.Free;
+        end;
+        mOrderGross := mOrderGross - mAmount;
+        mInvoiceRemaining := mInvoiceRemaining - mAmount;
+      end;
+    end;
+  finally
+    mPayments.Free;
+    mDeposit.Free;
+    mDepositIDs.Free;
+  end;
+end;
+
+
 procedure Create_IssuedInvoice_From_ReceiptCard(AOS: TNxCustomObjectSpace; AReceiptCard_ID: String; var AIssuedInvoice_ID: String; var ABillOfDelivery_ID: String);
 var
   mReceiptCardBO, mIssuedInvoiceBO: TNxCustomBusinessObject;
@@ -239,6 +506,7 @@ var
   mImportManager: TNxDocumentImportManager;
   mImportParams: TNxParameters;
   mLinkedDocuments: TObjectList;
+  mOrderGross, mOrderNet: TStringDynArray;
   i: Integer;
 begin
   AIssuedInvoice_ID := '';
@@ -280,8 +548,12 @@ begin
     Fill_BillOfDelivery_From_ReceiptCard(mBillOfDeliveryBO, mReceivedOrderRow_IDs);
     Synchronize_IssuedInvoice_Row_Quantities(mIssuedInvoiceBO, mBillOfDeliveryBO);
 
+    Load_Invoice_Order_Amounts(mIssuedInvoiceBO, mBillOfDeliveryBO, mReceivedOrder_IDs, mOrderGross, mOrderNet);
+    Import_VAT_Deposits(mIssuedInvoiceBO, mReceivedOrder_IDs, mOrderGross, mOrderNet);
+
     mImportManager.CheckOutputDocument;
     mIssuedInvoiceBO.Save;
+    Attach_Paid_Deposits(mIssuedInvoiceBO, mReceivedOrder_IDs, mOrderGross);
     AIssuedInvoice_ID := mIssuedInvoiceBO.OID;
     ABillOfDelivery_ID := mBillOfDeliveryBO.OID;
   finally

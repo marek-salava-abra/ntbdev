@@ -341,7 +341,7 @@ var
   mSourceBillOfDelivery_ID, mSourceABRA: String;
   mReceiptCard_ID, mIssuedInvoice_ID, mBillOfDelivery_ID: String;
   mState: Integer;
-  mCallbackPending: Boolean;
+  mCallbackPending, mOwnInvoiceTransaction: Boolean;
 begin
   // A manual repeat of a completed message must not create any documents.
   mState := AMessageQueueBO.GetFieldValueAsInteger('X_MQ_State');
@@ -387,14 +387,29 @@ begin
         mJSON.S['_MQProcessing.ReceiptCard_ID'] := mReceiptCard_ID;
         AMessageQueueBO.SetFieldValueAsString('X_MQ_JSON', mJSON.AsString);
         AMessageQueueBO.Save;
-        Create_IssuedInvoice_From_ReceiptCard(AOS, mReceiptCard_ID,
-          mIssuedInvoice_ID, mBillOfDelivery_ID);
-        mJSON.S['_MQProcessing.IssuedInvoice_ID'] := mIssuedInvoice_ID;
-        mJSON.S['_MQProcessing.BillOfDelivery_ID'] := mBillOfDelivery_ID;
-        AMessageQueueBO.SetFieldValueAsString('X_MQ_JSON', mJSON.AsString);
-        Set_ReceiptCard_MessageQueue_Result(AMessageQueueBO, cMQ_RC_State_CallbackPending,
-          'callback.pending source_bill_of_delivery_id=' + mSourceBillOfDelivery_ID +
-          ' bill_of_delivery_id=' + mBillOfDelivery_ID);
+        mOwnInvoiceTransaction := not AOS.InTransaction;
+        if mOwnInvoiceTransaction then
+          AOS.StartTransaction(taReadCommited);
+        try
+          Create_IssuedInvoice_From_ReceiptCard(AOS, mReceiptCard_ID,
+            mIssuedInvoice_ID, mBillOfDelivery_ID);
+          mJSON.S['_MQProcessing.IssuedInvoice_ID'] := mIssuedInvoice_ID;
+          mJSON.S['_MQProcessing.BillOfDelivery_ID'] := mBillOfDelivery_ID;
+          AMessageQueueBO.SetFieldValueAsString('X_MQ_JSON', mJSON.AsString);
+          Set_ReceiptCard_MessageQueue_Result(AMessageQueueBO, cMQ_RC_State_CallbackPending,
+            'callback.pending source_bill_of_delivery_id=' + mSourceBillOfDelivery_ID +
+            ' bill_of_delivery_id=' + mBillOfDelivery_ID);
+          if mOwnInvoiceTransaction then
+            AOS.Commit;
+        except
+          if not mOwnInvoiceTransaction then
+            RaiseException(ExceptionMessage);
+          AOS.RollBack;
+          mJSON.S['_MQProcessing.IssuedInvoice_ID'] := '';
+          mJSON.S['_MQProcessing.BillOfDelivery_ID'] := '';
+          AMessageQueueBO.SetFieldValueAsString('X_MQ_JSON', mJSON.AsString);
+          RaiseException(ExceptionMessage);
+        end;
         // Do not call CZ while this invocation still owns the local writes.
         // The next queue run sends the callback using the saved document IDs.
         Exit;
