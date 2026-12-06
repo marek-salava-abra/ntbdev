@@ -99,8 +99,6 @@ var
 begin
   mFileName := 'C:\ABRA_EXPORT\stock.csv';
   mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
-  //mWinHTTP.Open('GET','http://207.154.227.54/kingtony/handlowiec/stock.csv');
-  //mWinHTTP.SetRequestHeader('Authorization','Basic '+EncodeBase64(TEncoding.ANSI.GetBytes( 'MarekCZ:MarekCZ123?')));
   mWinHTTP.Open('GET','http://ftp.kingtony.com.pl/stan_kt_all.csv');
   mWinHTTP.Send('');
   mString:=mWinHTTP.ResponseText;

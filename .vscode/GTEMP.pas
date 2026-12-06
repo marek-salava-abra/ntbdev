@@ -1,65 +1,167 @@
-function QuoteCsvField(const AValue: string): string;
+procedure  CheckCSV(OS: TNxCustomObjectSpace; var ProcessContinue: Boolean; Directory: string; FileName: string);
+var
+ mList, mMailList:TStringList;
+ i:Integer;
+ mSSCBO, mMailBO:TNxCustomBusinessObject;
+ mCode, mStoreCard_ID, mSSC_ID, mBalast:string;
+ mQuantity:Extended;
 begin
-  Result := '"' + NxSearchReplace(AValue, '"', '""', [srAll]) + '"';
+  mList:=TStringList.create;
+  mList.LoadFromFile(Directory + '\' + FileName);
+  //os.SQLExecute('update storesubcards set quantity=0 where store_id='+Quotedstr('1420000101'));
+  if mlist.Count>0 then begin
+    for i:=0 to mlist.count-1 do begin
+      mCode:=NxTrapStr(mList.Strings[i],';');
+      //mBalast:=NxTrapStr(mList.Strings[i],';');
+      mQuantity:=NxIBStrToFloat(NxTrapStr(mList.Strings[i],';'));
+      mStoreCard_ID:=GetStoreCard_ID(OS,mCode);
+      if not(NxIsEmptyOID(mStoreCard_ID)) then begin
+       try
+         mSSC_ID:=GetStoreSubCard_ID(OS, mStoreCard_ID);
+         mSSCBO:=os.CreateObject(Class_StoreSubCard);
+         if NxIsEmptyOID(mSSC_ID) then begin
+           mSSCBO.New;
+           mSSCBO.Prefill;
+           mSSCBO.SetFieldValueAsString('StoreCard_ID',mStoreCard_ID);
+           mSSCBO.SetFieldValueAsString('Store_ID','1420000101');
+           mSSCBO.SetFieldValueAsFloat('Quantity',mQuantity);
+         end else begin
+           mSSCBO.Load(mSSC_ID,nil);
+           mSSCBO.SetFieldValueAsFloat('Quantity',mQuantity);
+         end;
+         mSSCBO.save;
+         mSSCBO.Free;
+        except
+         //potlačení chyby
+        end;
+      end;
+    end;
+  end;
+  mList.free;
+  {mMailList:=TStringList.create;
+  OS.SQLSelect('Select id from emailsreceived where processed=''A'' and subject=''DataExchange'' ',mMailList);
+  if mMailList.count>0 then begin
+     for i:=0 to mMailList.count-1 do begin
+       mMailBO:=os.CreateObject(Class_EmailsReceived);
+       mMailBO.Load(mMailList.Strings[i],nil);
+       mMailBO.Delete;
+     end;
+  end;
+   try
+     os.SQLExecute('delete from datachangeslogs where createdby_id=''SUPER00000'' ');
+   except
+   end; }
+  ProcessContinue := True;
+
 end;
 
-procedure SaveListToFile(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
-const
-  cFileName = 'c:\abragen\filelist_promos.csv';
-  cSql =
-    'select distinct SC.ID as Card_ID, SC.Code as CardCode, P.ID as Image_ID, P.PathAndFileName ' +
-    'from StoreCards SC ' +
-    'join StoreCardPictures SCP on SCP.Parent_ID = SC.ID ' +
-    'join Pictures P on P.ID = SCP.Picture_ID ' +
-    'where SC.Hidden = ''N'' ' +
-    'and SC.X_Card_B2B = ''A'' ' +
-    'order by SC.Code, SC.ID, P.ID';
+
+
+
+procedure SaveAttachCSV(OS: TNxCustomObjectSpace; var ProcessContinue: Boolean;
+  Email, EmailAttachment: TNxCustomBusinessObject);
 var
-  mDataSet: TMemoryDataset;
-  mFileList: TStringList;
-  mImageName: string;
-  mSkippedCount: Integer;
+  mContent, mBO: TNxCustomBusinessObject;
+  mM: TMemoryStream;
+  mFile, mFileName, mArchive, mCheckResult: String;
+  mLogWindow: TForm;
+
 begin
-  Success := False;
-  LogInfoStr := '';
-  mSkippedCount := 0;
-  try
-    mFileList := TStringList.Create;
+  // Uložíme CSV soubor z přílohy
+  ProcessContinue := True;
+  // Pokud se nejedná o přílohu v CSV, tak není co dělat
+  if Assigned(EmailAttachment) then begin
+  mFile := EmailAttachment.GetFieldValueAsString('FileName');
+  if UpperCase(NxRight(EmailAttachment.GetFieldValueAsString('FileName'),4)) <> '.CSV' then
+    exit
+  else
+  begin
+    mM:= TMemoryStream.Create;
     try
-      mDataSet := TMemoryDataset.Create(nil);
-      try
-        OS.SQLSelect2(cSql, mDataSet);
-        if not mDataSet.Active then
-          RaiseException('Dotaz na obrázky skladových karet nevrátil otevřený dataset.');
+      // Uložím CSV soubor z přílohy emailu do složky
 
-        mFileList.Add('ID_karty;Kod_karty;Soubor');
-        mDataSet.First;
-        while not mDataSet.Eof do begin
-          mImageName := ExtractFileName(mDataSet.FieldByName('PathAndFileName').AsString);
-          if not NxIsBlank(Trim(mImageName)) then
-            mFileList.Add(
-              QuoteCsvField(Trim(mDataSet.FieldByName('Card_ID').AsString)) + ';' +
-              QuoteCsvField(mDataSet.FieldByName('CardCode').AsString) + ';' +
-              QuoteCsvField(mImageName))
-          else
-            mSkippedCount := mSkippedCount + 1;
-          mDataSet.Next;
-        end;
-
-        mFileList.SaveToFile(cFileName);
-        LogInfoStr := 'Uloženo do ' + cFileName + ': ' + IntToStr(mFileList.Count - 1) +
-          ' obrázků. Bez uloženého názvu souboru: ' + IntToStr(mSkippedCount) + '.';
-        Success := True;
-      finally
-        mDataSet.Free;
-      end;
+      mFileName := 'C:\ABRA_EXPORT\' + mFile;
+      mM.SetBytes(EmailAttachment.GetFieldValueAsBytes('BlobData'));
+      mM.SaveToFile(mFileName);
     finally
-      mFileList.Free;
+      mM.Free;
     end;
-  except
-    LogInfoStr := 'Export seznamu obrázků selhal: ' + ExceptionMessage;
+   end;
   end;
 end;
+
+procedure DownloadCSV(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+ mFileName:string;
+ mWinHTTP:Variant;
+ mString:string;
+ mList:TStringList;
+begin
+  mFileName := 'C:\ABRA_EXPORT\stock.csv';
+  mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
+  mWinHTTP.Open('GET','http://ftp.kingtony.com.pl/stan_kt_all.csv');
+  mWinHTTP.Send('');
+  mString:=mWinHTTP.ResponseText;
+  mList:=TStringList.Create;
+  mList.add(mString);
+  mList.SaveToFile(mFileName);
+
+  Success := True;
+  LogInfoStr := '';
+end;
+
+
+function BasicAuth(const User, Pass: string): string;
+var
+  S: string;   // v D7 = ANSI
+  B: TBytes;
+  i: Integer;
+begin
+  S := User + ':' + Pass;
+
+  SetLength(B, Length(S));
+  for i := 1 to Length(S) do
+    B[i-1] := Ord(S[i]);   // přímý převod ANSI → byte
+
+  Result := 'Basic ' + EncodeBase64(B);
+end;
+
+function GetStoreCard_ID(AOS : TNxCustomObjectSpace; aCode : string) : String;
+const
+  cSQL = 'SELECT id FROM StoreCards WHERE Code=''%s'' and hidden=''N'' ';
+var
+  mList : TStringList;
+begin
+  mList := TStringList.Create;
+  try
+    Result:='';
+    AOS.SQLSelect(Format(cSQL, [aCode]), mList);
+    if mList.Count > 0 then
+      Result := (mList.Strings[0]);
+  finally
+    mList.Free;
+  end;
+end;
+
+
+function GetStoreSubCard_ID(AOS : TNxCustomObjectSpace; aStoreCard_ID : string) : String;
+const
+  cSQL = 'SELECT id FROM StoreSubCards WHERE StoreCard_ID=''%s'' and Store_ID=''1420000101'' ';
+var
+  mList : TStringList;
+begin
+  mList := TStringList.Create;
+  try
+    Result:='';
+    AOS.SQLSelect(Format(cSQL, [aStoreCard_ID]), mList);
+    if mList.Count > 0 then
+      Result := (mList.Strings[0]);
+  finally
+    mList.Free;
+  end;
+end;
+
+
 
 begin
 end.
