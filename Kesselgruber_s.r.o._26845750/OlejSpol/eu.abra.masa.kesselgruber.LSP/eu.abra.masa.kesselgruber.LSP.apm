@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "33D0000101",
+    "name": "eu.abra.masa.kesselgruber.LSP",
+    "license_holder": "Kesselgruber_s.r.o._26845750",
+    "objversion": 29,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "C3DLAMUSDJNOLDWCDBSBM2GAI0",
+      "filename": "BO_Prijemhotovychvyrobku_C3DLAMUSDJNOLDWCDBSBM2GAI0.pas",
+      "scriptkind": 1,
+      "objversion": 20,
+      "posindex": 1
+    },
+    {
+      "scriptid": "2MV0SHPYLFJOL3D4WN02HCPX5S",
+      "filename": "BO_Vydejmaterialudovyroby_2MV0SHPYLFJOL3D4WN02HCPX5S.pas",
+      "scriptkind": 1,
+      "objversion": 17,
+      "posindex": 2
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 20,
+      "posindex": 3
+    }
+  ]
+}

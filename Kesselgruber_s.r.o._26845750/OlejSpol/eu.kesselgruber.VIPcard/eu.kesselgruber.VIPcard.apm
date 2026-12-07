@@ -1,0 +1,45 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1100000101",
+    "name": "eu.kesselgruber.VIPcard",
+    "license_holder": "Kesselgruber_s.r.o._26845750",
+    "objversion": 16,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 8,
+      "posindex": 1
+    },
+    {
+      "scriptid": "Insert",
+      "filename": "Insert.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 2
+    },
+    {
+      "scriptid": "TabVipCard",
+      "filename": "TabVipCard.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 3
+    },
+    {
+      "scriptid": "AKOBC4TC4GM43DMRKS3MTQATXK",
+      "filename": "AM_ObchodniKasa_AKOBC4TC4GM43DMRKS3MTQATXK.pas",
+      "scriptkind": 5,
+      "objversion": 10,
+      "posindex": 4
+    }
+  ]
+}

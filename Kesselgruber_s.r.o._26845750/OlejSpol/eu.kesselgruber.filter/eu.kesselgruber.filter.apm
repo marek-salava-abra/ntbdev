@@ -1,0 +1,38 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1000000101",
+    "name": "eu.kesselgruber.filter",
+    "license_holder": "Kesselgruber_s.r.o._26845750",
+    "objversion": 9,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O3OWQQYWYJCL3J0B01K0LEIOE0",
+      "filename": "RL_Adresarfirem_O3OWQQYWYJCL3J0B01K0LEIOE0.pas",
+      "scriptkind": 3,
+      "objversion": 8,
+      "posindex": 1
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 2
+    },
+    {
+      "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
+      "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 3
+    }
+  ]
+}

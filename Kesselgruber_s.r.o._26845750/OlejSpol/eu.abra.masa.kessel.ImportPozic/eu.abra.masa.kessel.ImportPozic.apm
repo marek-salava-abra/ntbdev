@@ -1,0 +1,31 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "13B0000101",
+    "name": "eu.abra.masa.kessel.ImportPozic",
+    "license_holder": "Kesselgruber_s.r.o._26845750",
+    "objversion": 23,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "VQL23RLXWQM4XGN2I0S5VXCAPC",
+      "filename": "AG_Naskladnenidopozic_VQL23RLXWQM4XGN2I0S5VXCAPC.pas",
+      "scriptkind": 2,
+      "objversion": 17,
+      "posindex": 1
+    },
+    {
+      "scriptid": "VBZQNX5M0OCOZ2JYXQ4OHME1EC",
+      "filename": "AG_Vyskladnenizpozic_VBZQNX5M0OCOZ2JYXQ4OHME1EC.pas",
+      "scriptkind": 2,
+      "objversion": 14,
+      "posindex": 2
+    }
+  ]
+}

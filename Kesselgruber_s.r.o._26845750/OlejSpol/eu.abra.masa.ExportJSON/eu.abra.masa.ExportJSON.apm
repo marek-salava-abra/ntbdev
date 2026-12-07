@@ -1,0 +1,59 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "13R0000101",
+    "name": "eu.abra.masa.ExportJSON",
+    "license_holder": "Kesselgruber_s.r.o._26845750",
+    "objversion": 77,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "dlg",
+      "filename": "dlg.pas",
+      "scriptkind": 0,
+      "objversion": 31,
+      "posindex": 1
+    },
+    {
+      "scriptid": "05O2XT2S23E13HBT00C5OG4NF4",
+      "filename": "AG_Skladovepohyby_05O2XT2S23E13HBT00C5OG4NF4.pas",
+      "scriptkind": 2,
+      "objversion": 63,
+      "posindex": 2
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 20,
+      "posindex": 3
+    },
+    {
+      "scriptid": "M5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Ucetnidenik_M5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 22,
+      "posindex": 4
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 23,
+      "posindex": 5
+    },
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 6
+    }
+  ]
+}
