@@ -254,7 +254,7 @@ begin
     for j := 0 to mRows.Count - 1 do begin
       mRowBO := mRows.BusinessObject[j];
       if mRowBO.GetFieldValueAsString('Price_ID') = '4000000101' then begin
-        mRowBO.SetFieldValueAsFloat('Amount', APrice);
+        mRowBO.SetFieldValueAsFloat('Amount', NxRoundByValue(APrice, ctUp, 1));
         Result := True;
       end;
     end;
@@ -302,7 +302,7 @@ begin
           mSheet := mWorkbook.Worksheets[1];
           mLastRow := mSheet.UsedRange.Row + mSheet.UsedRange.Rows.Count - 1;
           if mLastRow >= 3 then begin
-            WaitWin.StartProgress('Import ceníku GreenSpot', '', mLastRow - 2);
+            WaitWin.Start('Import ceníku GreenSpot', 'Načítám ceny…');
             try
               for i := 3 to mLastRow do begin
                 mCode := Trim(VarToStr(mSheet.Cells[i, 1].Value2));
@@ -323,6 +323,7 @@ begin
                       Inc(mSkipped);
                   end;
                 end;
+                WaitWin.ChangeText(IntToStr(i - 2) + ' / ' + IntToStr(mLastRow - 2));
                 WaitWin.StepIt;
               end;
             finally
