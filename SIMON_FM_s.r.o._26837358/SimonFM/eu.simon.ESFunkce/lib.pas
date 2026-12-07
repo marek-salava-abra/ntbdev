@@ -66,11 +66,12 @@ begin
                                      NxGetTempdir+'\'+fName,'',mPDMBO.GetFieldValueAsString('Firm_ID'),mPDMBO.GetFieldValueAsString('Division_ID'),mPDMBO.GetFieldValueAsString('BusOrder_ID'),'1300000101', mROBO.OID);
                  DeleteFile(NxGetTempdir+'\'+fName);
                  //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
+                 mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
                  mROBO.free;
                  mPrintList.free;
                end;
 
-               if (mIIBO.GetFieldValueAsString('Paymenttype_id.code') in ['D1','D2','D3']) and not(miibo.GetFieldValueAsString('TransportationType_ID')='00000O1000') then begin
+               if (mIIBO.GetFieldValueAsString('Paymenttype_id.code') in ['D1','D2','D3','D4','D5']) and (mPDMBO.GetFieldvalueAsDateTime('X_LP_DeliveredAt')>0) then begin
                  mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
                  mROBO:=OS.CreateObject(Class_ReceivedOrder);
                  mROBO.Load(mRO_ID,nil);
@@ -98,11 +99,9 @@ begin
                  //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
                  mROBO.free;
                  mPrintList.free;
+                 mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
                end;
-               mIIBO.Free;
-
-
-               mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
+               mIIBO.Free;               
                mPDMBO.save;
                mPDMBO.free;
            end;

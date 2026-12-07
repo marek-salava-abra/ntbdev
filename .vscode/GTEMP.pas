@@ -1,251 +1,320 @@
-uses '.fce';
-//kontrola objednávek řada OPV, stav VO Vyřízeno tvorba převodky výdej do PVCT s cílovým skladem 01-VO
+uses 'eu.simon.ESFunkce.mail';
 
+procedure GenMailLP (OS: TNxCustomObjectSpace;
+  var Success: Boolean; var LogInfoStr: String);
 
-procedure AddTransferRowIfMissing(AList: TStringList; AStore_ID, AStoreCard_ID: string; AQuantity: Extended);
 var
-  i: Integer;
-  mTempStr, mExistingStore_ID, mExistingStoreCard_ID: string;
+ mMailList, mPrintList, mInvList:TStringList;
+ mFirmMail,mDivisionMail, mDateString, mReplyTo, mReminderEmail:String;
+ mSQL:String;
+ mIIBO,mPDMBO, mTextBO, mROBO:TNxCustomBusinessObject;
+ mIIRow:TNxCustomBusinessMonikerCollection;
+ mBusOrder_id, mDivision_ID, mRO_ID:String;
+ i,j,k :Integer;
+ fName, mText_ID:String;
+ mIDList, mTextList:TStringList;
+ mMailText, mMena, mForm_ID, mSubject:string;
 begin
-  for i := 0 to AList.Count - 1 do begin
-    mTempStr := AList.Strings[i];
-    mExistingStore_ID := NxTrapStrTrim(mTempStr, ';');
-    mExistingStoreCard_ID := NxTrapStrTrim(mTempStr, ';');
-    if (mExistingStore_ID <> '') and (mExistingStoreCard_ID = AStoreCard_ID) then
-      Exit;
-  end;
-  AList.Add(AStore_ID + ';' + AStoreCard_ID + ';' + FloatToStr(AQuantity));
-end;
+      mTextBO:=OS.CreateObject('PKVPDHXNS3L4DE0DC0XUE1FP2K');
+      mTextBO.Load('8C92000101',nil);
+      mIDList:=TStringList.Create;
+        OS.SQLSelect('SELECT A.ID FROM PDMIssuedDocs A '+
+                            'left join PDMPostProviders B on b.id=a.PostProvider_ID '+
+                            'WHERE a.X_MailSent='+Quotedstr('N')+' and A.X_LP_State_ID = '
+                            +QuotedStr('A0S5000101')+' and a.X_LP_IsInClosingDay=''A'' and a.X_LP_SourceCLSID='
+                            +QuotedStr('050I5SAOS3DL3ACU03KIU0CLP4'),mIDList);
+        for i:=0 to mIDList.count-1 do begin
+           mPrintList:=TStringList.Create;
+           mDivision_ID:='';
+           mDivisionMail:='';
+           mBusOrder_id:='';
+           mReminderEmail:='Prázdný';
+           mPDMBO:= OS.CreateObject(Class_PDMIssuedDoc);
+           mMailText:=mTextBO.GetFieldValueAsString('X_note');
+           mPDMBO.Load(mIDList.Strings[i],nil);
+           //mForm_ID:='4N70000101';
+           mInvList:=TStringList.create;
+           os.SQLSelect(format('select first 1 ii2.parent_id from issuedinvoices2 ii2 left join storedocuments2 sd2 on sd2.id=ii2.providerow_id where sd2.parent_id=''%s'' ',[mPDMBO.GetFieldValueAsString('X_LP_Source_ID')]),mInvList);
+           if mInvList.count=0 then os.SQLSelect(format('select id from issuedinvoices where id=''%s'' ',[mPDMBO.GetFieldValueAsString('X_LP_Source_ID')]),mInvList);
+           if mInvList.Count=1 then begin
+               mIIBO:=os.CreateObject(Class_IssuedInvoice);
+               mIIBO.Load(mInvList.strings[0],nil);
 
-procedure CreateDL03(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
- var
-  mList, mLogs:TStringList;
-  i,j,k:integer;
-  mAvailableQuantity,mOrderedQuantity, mQuantityMO, mQuantity05, mQuantityLogStore,mDodano, mRowQ, mQuantity, mUnpaidAmount, mQuantityRO:Extended;
-  mOrderBO, mRowBO, mOrderBOForPMState:TNxCustomBusinessObject;
-  mRows:TNxCustomBusinessMonikerCollection;
-  mNotOnStore, mRowAdded, mNextStore, mUnpaidZLV:Boolean;
-  mNotLogisticStoreList, mLogisticStoreList:TStringList;
-  mResult, mDestinationStore_ID, mDivision_ID,mHorizontalSplitter:String;
-  mImportMan:TNxDocumentImportManager;
-  mInputParams:TNxParameters;
-  mParam:TNxParameter;
-  mLog_ID, mTempResult:String;
-  mLogBO:TNxCustomBusinessObject;
-begin
-  mResult:='';
-  mList:=TStringList.Create;
-  OS.SQLSelect('select id from receivedorders where docqueue_id=''7RQ0000101'' and ((pmstate_id=''2060000101'') or (pmstate_id=''8060000101'') or (pmstate_id=''3060000101'')) '+
-               ' and Closed=''N'' and IsAvailableForDelivery=''A'' order by CreatedAt$Date ',mList);
-  if mList.Count>0 then begin
-    for i:=0 to mList.Count-1 do begin
-      // vnitřek listu
-        mDestinationStore_ID:='';
-        mDivision_ID:='';
-        mNotOnStore:=False;
-        mLogisticStoreList:=TStringList.Create;
-        mNotLogisticStoreList:=TStringList.create;
-        mLogisticStoreList.Clear;
-        mNotLogisticStoreList.Clear;
-        mUnpaidZLV:=False;
-        mUnpaidAmount:=0;
-        mLogs:=TStringList.Create;
-        mTempResult:='';
-        mHorizontalSplitter:=GetHorizontalSplitter(50);
-        mOrderBO:=OS.CreateObject(Class_ReceivedOrder);
-        mOrderBO.Load(mlist.Strings[i],nil);
-        mRows:=mOrderBO.GetLoadedCollectionMonikerForFieldCode(mOrderBO.GetFieldCode('Rows'));
-            for j:=0 to mrows.Count-1 do begin
-              mRowBO:=mRows.BusinessObject[j];
-               if mRowBO.GetFieldValueAsInteger('RowType')=3 then begin
-                if NxIsEmptyOID(mDestinationStore_ID) then mDestinationStore_ID:=mRowBO.GetFieldValueAsString('Store_ID');
-                if NxIsEmptyOID(mDivision_ID) then mDivision_ID:=mRowBO.GetFieldValueAsString('Division_ID');
-                mAvailableQuantity:=GetAvailableQuantity(OS,mRowBO.GetFieldValueAsString('Store_ID'), mRowBO.GetFieldValueAsString('StoreCard_ID'));
-                mquantityRO:=OS.sqlselectFirstAsExtended('select sum(quantity) from receivedorders2 where parent_id='+
-                                            Quotedstr(mOrderBO.OID)+' and storecard_id='+QuotedStr(mRowBO.GetFieldValueAsString('StoreCard_ID')));
-                mQuantity:=GetQuantity(OS,mRowBO.GetFieldValueAsString('Store_ID'), mRowBO.GetFieldValueAsString('StoreCard_ID'));
-                mOrderedQuantity:=GetOrderedQuantity(OS,mRowBO.GetFieldValueAsString('StoreCard_ID'), mRowBO.OID,mRowBO.GetFieldValueAsString('Store_ID'),
-                                  mOrderBO.GetFieldValueAsDateTime('CreatedAt$DATE'));
-                if (mAvailableQuantity-mOrderedQuantity-mQuantityRO)<0 then begin
-                  mRowQ:=mQuantityRO;
-                  mNotOnStore:=True;
-                  if mRowQ>mQuantity then begin
-                      mQuantity05:=GetAvailableQuantity(OS,'2D00000101', mRowBO.GetFieldValueAsString('StoreCard_ID')) //sklad 05
-                      -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('2D00000101')+')',0);
-                      mQuantityMO:=GetAvailableQuantity(OS,'1E00000101', mRowBO.GetFieldValueAsString('StoreCard_ID')) //sklad MO
-                      -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1E00000101')+')',0);
-                      mQuantityLogStore:=GetAvailableQuantity(OS,'1L00000101', mRowBO.GetFieldValueAsString('StoreCard_ID'))//sklad 555
-                      -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1L00000101')+')',0);
-                      mLogs.add(mHorizontalSplitter);
-                      mLogs.add(dateTimeToStr(Now)+'  '+mOrderBO.DisplayName+'  '+mRowBO.GetFieldValueAsString('StoreCard_ID.code')+' '+ mRowBO.GetFieldValueAsString('StoreCard_ID.Name'));
-                      mLogs.add(mRowBO.GetFieldValueAsString('StoreCard_ID.code')+' '+ mRowBO.GetFieldValueAsString('StoreCard_ID.Name')+#13#10+
-                                                                                         'mQuantity05 '+FloatToStr(mQuantity05)+#13#10+
-                                                                                         'mQuantityMO '+FloatToStr(mQuantityMO)+#13#10+
-                                                                                         'mQuantityLogStore '+FloatToStr(mQuantityLogStore)+#13#10+
-                                                                                         'bez rezervace '+FloatToStr(GetAvailableQuantity(OS,'1L00000101', mRowBO.GetFieldValueAsString('StoreCard_ID')))+#13#10+
-                                                                                         'rezervace '+FloatToStr(NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1L00000101')+')',0)));
-                      if ((mQuantity05+mQuantityMO+mQuantityLogStore)>0)  and ((mRowQ-mQuantity)<=(mQuantity05+mQuantityMO+mQuantityLogStore)) then begin
-                         mDodano:=0;
-                         mNextStore:=True;
-                       if (mQuantity05>0) and (mRowQ-mQuantity-mDodano>0) and mNextStore then begin
-                            if mQuantity05>=(mRowQ-mDodano) then begin
-                                 AddTransferRowIfMissing(mNotLogisticStoreList,'2D00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mRowQ-mQuantity-mDodano);
-                                 mNextStore:=false;
-                                 mDodano:=mDodano+(mRowQ-mDodano);
-                            end else begin
-                                 AddTransferRowIfMissing(mNotLogisticStoreList,'2D00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mQuantity05);
-                                 mNextStore:=True;
-                                 mDodano:=mDodano+mQuantity05;
-                            end;
-                            mLogs.add('Dodáno :'+FloatToStr(mDodano)+'       ze skladu 05');
-                            mLogs.add(mHorizontalSplitter);
-                         end;
-                         if (mQuantityMO>0) and (mRowQ-mQuantity-mDodano>0) and mNextStore then begin
-                            if mQuantityMO>=(mRowQ-mDodano) then begin
-                                 AddTransferRowIfMissing(mNotLogisticStoreList,'1E00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mRowQ-mQuantity-mDodano);
-                                 mNextStore:=false;
-                                 mDodano:=mDodano+(mRowQ-mDodano);
-                            end else begin
-                                 AddTransferRowIfMissing(mNotLogisticStoreList,'1E00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mQuantityMO);
-                                 mNextStore:=True;
-                                 mDodano:=mDodano+mQuantityMO;
-                            end;
-                            mLogs.add('Dodáno :'+FloatToStr(mDodano)+'       ze skladu MO-II');
-                            mLogs.add(mHorizontalSplitter);
-                         end;
-                         if (mQuantityLogStore>0) and (mRowQ-mQuantity-mDodano>0) and mNextStore then begin
-                            if mQuantityLogStore>=(mRowQ-mDodano) then begin
-                                 AddTransferRowIfMissing(mLogisticStoreList,'1L00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mRowQ-mQuantity-mDodano);
-                                 mNextStore:=false;
-                                 mDodano:=mDodano+(mRowQ-mDodano);
-                            end else begin
-                                 AddTransferRowIfMissing(mLogisticStoreList,'1L00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mQuantityLogStore);
-                                 mNextStore:=True;
-                                 mDodano:=mDodano+mQuantityLogStore;
-                            end;
-                            mLogs.add('Dodáno :'+FloatToStr(mDodano)+'       ze skladu 555');
-                            mLogs.add(mHorizontalSplitter);
-                         end;
-                      end;
-                   end;
-                end;
-              end;
-            end;
-        if (mNotOnStore) then begin
-          if mOrderBO.GetFieldValueAsBoolean('Firm_ID.U_blackList') then begin
-            mResult:=mResult+#13#10+'firma je na černé listině:  '+mOrderBO.GetFieldValueAsString('Firm_ID.Name');
-            if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('2070000101');
-          end else begin
-           if mOrderBO.GetFieldValueAsBoolean('U_NotCreateTransfer') then begin
-              mResult:=mResult+#13#10+'Zboží nebylo skladem, a netvoříme převody '+mOrderBO.DisplayName;
-              if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('3060000101');
-           end else begin
-            mResult:=mResult+#13#10+'Zboží nebylo skladem, kontrola jestli něco spadlo do převodů '+mOrderBO.DisplayName;
-            if ((mNotLogisticStoreList.Count+mLogisticStoreList.Count)=0) then begin
-               if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('3060000101');
-            end;
-            if mNotLogisticStoreList.count>0 then begin
-              mNotLogisticStoreList.SaveToFile('f:\logy\OutgoingTransfers\'+NxSearchReplace(mOrderBO.DisplayName,'/','-',[srAll])+'_nonlog.txt');
-              mResult:=mResult+#13#10+'Výdej z nepolohovaných skladů '+mOrderBO.DisplayName;
-              for k:=0 to mNotLogisticStoreList.Count-1 do begin
-                mResult:=mResult+#13#10+mNotLogisticStoreList.Strings[k];
-              end;
-              mtempresult:=CreateTransfer(OS,mOrderBO,mNotLogisticStoreList,'6RB0000101',mDestinationStore_ID, mDivision_ID);
-              mResult:=mResult+#13#10+mtempResult;
-            end;
-            if mLogisticStoreList.count>0 then begin
-              mResult:=mResult+#13#10+'Výdej z polohovaného skladů '+mOrderBO.DisplayName;
-              mLogisticStoreList.SaveToFile('f:\logy\OutgoingTransfers\'+NxSearchReplace(mOrderBO.DisplayName,'/','-',[srAll])+'_log.txt');
-              for k:=0 to mLogisticStoreList.Count-1 do begin
-                mResult:=mResult+#13#10+mLogisticStoreList.Strings[k];
-              end;
-              mTempResult:=CreateTransfer(OS,mOrderBO,mLogisticStoreList,'6RC0000101',mDestinationStore_ID, mDivision_ID);
-              mResult:=mResult+#13#10+mtempresult;
-            end;
+               if (mIIBO.GetFieldValueAsString('Paymenttype_id.code') in ['PK','U1','Z1']) and not(miibo.GetFieldValueAsString('TransportationType_ID')='00000O1000') then begin
+                 mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
+                 mROBO:=OS.CreateObject(Class_ReceivedOrder);
+                 mROBO.Load(mRO_ID,nil);
+                 mPrintList.Add(mIIBO.OID);
+                     if mIIBO.GetFieldValueAsString('Currency_ID.Code')='CZK' then mMena:='Kč' else mMena:=mIIBO.GetFieldValueAsString('Currency_ID.Code');
+                     mMailText:=NxSearchReplace(mMailText,'#CISLOFAKTURY#',mIIBO.DisplayName,[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CISOBJ#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#URL#',mPDMBO.GetFieldValueAsString('X_LP_Tracking_URL'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#TrackingNumber#',mPDMBO.GetFieldValueAsString('X_LP_BarCode'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CASTKA_MENA#',NxFormatNumeric('0.00,',mIIBO.GetFieldValueAsFloat('Amount'))+' '+mMena,[srAll]);
+                 mFirmMail:=mPDMBO.GetFieldValueAsString('TargetAddress_ID.Email');
+                 //mMailText:=NxSearchReplace(mMailText,'#TEMP#','email by byl odeslán na adresu :'+mFirmMail,[srall]);
+                 //mSubject:=NxSearchReplace(mTextBO.GetFieldValueAsString('X_Subject'),'#CISLO#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                 mSubject:='Objednávka '+mPDMBO.GetFieldValueAsString('X_LP_OrderNumber')+' odeslána - faktura v příloze';
+                 if not(NxIsValidEMail(mFirmMail,false)) then mFirmMail:='eshop@naradi-simon.cz';
+                 fname:=NxSearchReplace(mIIBO.DisplayName,'/','-',[srall])+'.pdf';
+                 CFxReportManager.PrintByIDs(NxCreateContext_1(mIIBO),mPrintList,GetDynSource(os,'4N70000101'),'4N70000101',rtoFile,pekPDF,NxGetTempDir,fName);
+                 mROBO.SetFieldValueAsString('U_OrderState_ID','8C92000101');
+                 mROBO.SetFieldValueAsString('PMState_ID','6010000101');
+                 mROBO.save;
+                 SendInternalMail(OS, {'jana.novotna@naradi-simon.cz'} mFirmMail,'','',
+                                     mSubject{+' email by byl odeslán na '+mFirmMail},mMailText,
+                                     NxGetTempdir+'\'+fName,'',mPDMBO.GetFieldValueAsString('Firm_ID'),mPDMBO.GetFieldValueAsString('Division_ID'),mPDMBO.GetFieldValueAsString('BusOrder_ID'),'1300000101', mROBO.OID);
+                 DeleteFile(NxGetTempdir+'\'+fName);
+                 //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
+                 mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
+                 mROBO.free;
+                 mPrintList.free;
+               end;
+
+               if (mIIBO.GetFieldValueAsString('Paymenttype_id.code') in ['D1','D2','D3','D4','D5']) and (mPDMBO.GetFieldvalueAsDateTime('X_LP_DeliveredAt')>0) then begin
+                 mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
+                 mROBO:=OS.CreateObject(Class_ReceivedOrder);
+                 mROBO.Load(mRO_ID,nil);
+                 mPrintList.Add(mROBO.OID);
+                     if mIIBO.GetFieldValueAsString('Currency_ID.Code')='CZK' then mMena:='Kč' else mMena:=mIIBO.GetFieldValueAsString('Currency_ID.Code');
+                     mMailText:=NxSearchReplace(mMailText,'#CISLOFAKTURY#',mIIBO.DisplayName,[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CISOBJ#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#URL#',mPDMBO.GetFieldValueAsString('X_LP_Tracking_URL'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#TrackingNumber#',mPDMBO.GetFieldValueAsString('X_LP_BarCode'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CASTKA_MENA#',NxFormatNumeric('0.00,',mIIBO.GetFieldValueAsFloat('Amount'))+' '+mMena,[srAll]);
+                 mFirmMail:=mPDMBO.GetFieldValueAsString('TargetAddress_ID.Email');
+                 //mMailText:=NxSearchReplace(mMailText,'#TEMP#','email by byl odeslán na adresu :'+mFirmMail,[srall]);
+                 //mSubject:=NxSearchReplace(mTextBO.GetFieldValueAsString('X_Subject'),'#CISLO#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                 mSubject:='Objednávka '+mPDMBO.GetFieldValueAsString('X_LP_OrderNumber')+' odeslána';
+                 if not(NxIsValidEMail(mFirmMail,false)) then mFirmMail:='eshop@naradi-simon.cz';
+                 fname:=NxSearchReplace(mROBO.DisplayName,'/','-',[srall])+'.pdf';
+                 CFxReportManager.PrintByIDs(NxCreateContext_1(mIIBO),mPrintList,GetDynSource(os,'4VD0000101'),'4VD0000101',rtoFile,pekPDF,NxGetTempDir,fName);
+                 mROBO.SetFieldValueAsString('U_OrderState_ID','8C92000101');
+                 mROBO.SetFieldValueAsString('PMState_ID','6010000101');
+                 mROBO.save;
+                 SendInternalMail(OS, {'jana.novotna@naradi-simon.cz'} mFirmMail,'','',
+                                     mSubject{+' email by byl odeslán na '+mFirmMail},mMailText,
+                                     NxGetTempdir+'\'+fName,'',mPDMBO.GetFieldValueAsString('Firm_ID'),mPDMBO.GetFieldValueAsString('Division_ID'),mPDMBO.GetFieldValueAsString('BusOrder_ID'),'1300000101', mROBO.OID);
+                 DeleteFile(NxGetTempdir+'\'+fName);
+                 //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
+                 mROBO.free;
+                 mPrintList.free;
+                 mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
+               end;
+               mIIBO.Free;               
+               mPDMBO.save;
+               mPDMBO.free;
            end;
-          end;
-         mlogs.add('Výsledek: '+#13#10+mTempResult);
-        end else begin
-          mUnpaidAmount:=OS.SQLSelectFirstAsExtended('Select amount-paidamount from issueddinvoices where amount>0 and receivedorder_id='+QuotedStr(mOrderBO.OID),0);
-          if mUnpaidAmount>0 then mUnpaidZLV:=True;
-          if mOrderBO.GetFieldValueAsBoolean('Firm_ID.U_blackList') or mOrderBO.GetFieldValueAsBoolean('Firm_ID.U_stop_fakturace') or mUnpaidZLV then begin
-            mResult:=mResult+#13#10+'firma je na černé listině nebo má stop fakturace :  '+mOrderBO.GetFieldValueAsString('Firm_ID.Name');
-            if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('2070000101');
-          end else begin
-            mResult:=mResult+#13#10+'Máme všechno děláme DL  '+mOrderBO.DisplayName;
-            try
-                        mInputParams := TNxParameters.Create;
-                        mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
-                        mParam.AsString := 'U200000101';
-                        mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
-                        mParam.AsString := mOrderBO.OID;
-                        mImportMan:=NxCreateDocumentImportManager(OS,Class_ReceivedOrder,Class_BillOfDelivery);
-                        mImportMan.AddInputDocument(mOrderBO.OID);
-                        mImportMan.LoadParams(mInputParams);
-                        mImportMan.Execute;
-                        mImportMan.OutputDocument.SetFieldValueAsString('DocQueue_ID', 'U200000101');
-                        mImportMan.OutputDocument.SetFieldValueAsString('Firm_ID',mOrderBO.GetFieldValueAsString('Firm_ID'));
-                        mImportMan.OutputDocument.SetFieldValueAsString('FirmOffice_ID',mOrderBO.GetFieldValueAsString('FirmOffice_ID'));
-                        mImportMan.OutputDocument.save;
-                        mResult:=mResult+#13#10+'Nový DL '+mImportMan.OutputDocument.DisplayName;
-                        mOrderBOForPMState:=OS.CreateObject(Class_ReceivedOrder);
-                        mOrderBOForPMState.Load(mOrderBO.OID,nil);
-                        mOrderBOForPMState.PMChangeState('5060000101');
-            Except
-              mResult:=mResult+#13#10+'##################'+#13#10+ExceptionMessage;
-            end;
+           mInvList.free;
 
-          end;
-        end;
-       if mlogs.Count>0 then begin
-         mLog_ID:=OS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('6RW0000101')+' and pl.code='+QuotedStr('Převod k '+morderBO.DisplayName),'');
-         if NxIsEmptyOID(mLog_ID) then
-          CFxLog.SaveLog(NxCreateContext(OS),'LPV', 'Převod k '+mOrderBO.DisplayName, mLogs.text,ltScripting,now)
-         else begin
-           mLogBO:=OS.CreateObject(Class_PRFLog);
-           mLogBO.Load(mLog_ID,nil);
-           mLogBO.SetFieldValueAsString('Note',mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
-           mLogBO.save;
-           mLogBO.free;
-         end; 
-        //CFxLog.SaveLog(NxCreateContext(OS),'LPV', 'Převod k '+mOrderBO.DisplayName, mLogs.text,ltScripting,now);
-        mLogs.free;
-       end;
-      //konec vnitřku
-    end;
-  end;
-  Success := True;
-  LogInfoStr := 'Počet záznamů '+IntToStr(mlist.Count)+#13#10+mResult;
+
+      end;
+     LogInfoStr:='Zpracoval jsem '+IntToStr(mIDList.count)+' záznamů odeslané pošty';
+     mIDList.free;
 end;
 
-procedure CheckVOStop(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+procedure GenMailLPOrder (OS: TNxCustomObjectSpace;
+  var Success: Boolean; var LogInfoStr: String);
+
 var
- mList:TStringList;
- mOrderBO:TNxCustomBusinessObject;
- mUnpaidAmount:Extended;
- i:integer;
+ mMailList, mPrintList, mInvList:TStringList;
+ mFirmMail,mDivisionMail, mDateString, mReplyTo, mReminderEmail:String;
+ mSQL:String;
+ mIIBO,mPDMBO, mTextBO, mROBO:TNxCustomBusinessObject;
+ mIIRow:TNxCustomBusinessMonikerCollection;
+ mBusOrder_id, mDivision_ID, mRO_ID:String;
+ i,j,k :Integer;
+ fName, mText_ID:String;
+ mIDList, mTextList:TStringList;
+ mMailText, mMena, mForm_ID, mSubject:string;
 begin
- mList:=TStringList.create;
- OS.SQLSelect('select id from receivedorders where docqueue_id=''7RQ0000101'' and (pmstate_id=''2070000101'') '+
-               ' and Closed=''N'' and IsAvailableForDelivery=''A'' order by CreatedAt$Date ',mList);
-  if mList.Count>0 then begin
-    for i:=0 to mList.Count-1 do begin
-        mOrderBO:=OS.CreateObject(Class_ReceivedOrder);
-        mOrderBO.Load(mlist.Strings[i],nil);
-        mUnpaidAmount:=OS.SQLSelectFirstAsExtended('Select amount-paidamount from issueddinvoices where amount>0 and receivedorder_id='+QuotedStr(mOrderBO.OID),1);
-        if mUnpaidAmount=0 then mOrderBO.PMChangeState('2060000101');
-    end;
-  end;
+      mTextBO:=OS.CreateObject('PKVPDHXNS3L4DE0DC0XUE1FP2K');
+      mTextBO.Load('8C92000101',nil);
+      mIDList:=TStringList.Create;
+        OS.SQLSelect('SELECT A.ID FROM PDMIssuedDocs A '+
+                            'left join PDMPostProviders B on b.id=a.PostProvider_ID '+
+                            'WHERE a.X_MailSent='+Quotedstr('N')+' and A.X_LP_State_ID = '
+                            +QuotedStr('A0S5000101')+' and a.X_LP_IsInClosingDay=''A'' and a.X_LP_SourceCLSID='
+                            +QuotedStr('01CPMINJW3DL342X01C0CX3FCC'),mIDList);
+        for i:=0 to mIDList.count-1 do begin
+           mPrintList:=TStringList.Create;
+           mDivision_ID:='';
+           mDivisionMail:='';
+           mBusOrder_id:='';
+           mReminderEmail:='Prázdný';
+           mPDMBO:= OS.CreateObject(Class_PDMIssuedDoc);
+           mMailText:=mTextBO.GetFieldValueAsString('X_note');
+           mPDMBO.Load(mIDList.Strings[i],nil);
+           //mForm_ID:='4N70000101';
+           mInvList:=TStringList.create;
+           os.SQLSelect(format('select first 1 ii2.parent_id from issuedinvoices2 ii2 left join storedocuments2 sd2 on sd2.id=ii2.providerow_id where sd2.provide_id=''%s'' ',[mPDMBO.GetFieldValueAsString('X_LP_Source_ID')]),mInvList);
+           if mInvList.count=0 then os.SQLSelect(format('select id from issuedinvoices where id=''%s'' ',[mPDMBO.GetFieldValueAsString('X_LP_Source_ID')]),mInvList);
+           if mInvList.Count=1 then begin
+               mIIBO:=os.CreateObject(Class_IssuedInvoice);
+               mIIBO.Load(mInvList.strings[0],nil);
+
+               if mIIBO.GetFieldValueAsString('Paymenttype_id.code') in ['PK','U1','Z1']  then begin
+                 mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
+                 mROBO:=OS.CreateObject(Class_ReceivedOrder);
+                 mROBO.Load(mRO_ID,nil);
+                 mPrintList.Add(mIIBO.OID);
+                     if mIIBO.GetFieldValueAsString('Currency_ID.Code')='CZK' then mMena:='Kč' else mMena:=mIIBO.GetFieldValueAsString('Currency_ID.Code');
+                     mMailText:=NxSearchReplace(mMailText,'#CISLOFAKTURY#',mIIBO.DisplayName,[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CISOBJ#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#URL#',mPDMBO.GetFieldValueAsString('X_LP_Tracking_URL'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#TrackingNumber#',mPDMBO.GetFieldValueAsString('X_LP_BarCode'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CASTKA_MENA#',NxFormatNumeric('0.00,',mIIBO.GetFieldValueAsFloat('Amount'))+' '+mMena,[srAll]);
+                 mFirmMail:=mPDMBO.GetFieldValueAsString('TargetAddress_ID.Email');
+                 //mMailText:=NxSearchReplace(mMailText,'#TEMP#','email by byl odeslán na adresu :'+mFirmMail,[srall]);
+                 //mSubject:=NxSearchReplace(mTextBO.GetFieldValueAsString('X_Subject'),'#CISLO#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                 mSubject:='Objednávka '+mPDMBO.GetFieldValueAsString('X_LP_OrderNumber')+' odeslána - faktura v příloze';
+                 if not(NxIsValidEMail(mFirmMail,false)) then mFirmMail:='eshop@naradi-simon.cz';
+                 fname:=NxSearchReplace(mIIBO.DisplayName,'/','-',[srall])+'.pdf';
+                 CFxReportManager.PrintByIDs(NxCreateContext_1(mIIBO),mPrintList,GetDynSource(os,'4N70000101'),'4N70000101',rtoFile,pekPDF,NxGetTempDir,fName);
+                 mROBO.SetFieldValueAsString('U_OrderState_ID','8C92000101');
+                 mROBO.save;
+                 SendInternalMail(OS, {'jana.novotna@naradi-simon.cz'} mFirmMail,'','',
+                                     mSubject{+' email by byl odeslán na '+mFirmMail},mMailText,
+                                     NxGetTempdir+'\'+fName,'',mPDMBO.GetFieldValueAsString('Firm_ID'),mPDMBO.GetFieldValueAsString('Division_ID'),mPDMBO.GetFieldValueAsString('BusOrder_ID'),'1300000101',mROBO.OID);
+                 DeleteFile(NxGetTempdir+'\'+fName);
+                 //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
+
+                 mROBO.free;
+                 mPrintList.free;
+               end;
+
+               if mIIBO.GetFieldValueAsString('Paymenttype_id.code') in ['D1','D2','D3']  then begin
+                 mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
+                 mROBO:=OS.CreateObject(Class_ReceivedOrder);
+                 mROBO.Load(mRO_ID,nil);
+                 mPrintList.Add(mROBO.OID);
+                     if mIIBO.GetFieldValueAsString('Currency_ID.Code')='CZK' then mMena:='Kč' else mMena:=mIIBO.GetFieldValueAsString('Currency_ID.Code');
+                     mMailText:=NxSearchReplace(mMailText,'#CISLOFAKTURY#',mIIBO.DisplayName,[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CISOBJ#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#URL#',mPDMBO.GetFieldValueAsString('X_LP_Tracking_URL'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#TrackingNumber#',mPDMBO.GetFieldValueAsString('X_LP_BarCode'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CASTKA_MENA#',NxFormatNumeric('0.00,',mIIBO.GetFieldValueAsFloat('Amount'))+' '+mMena,[srAll]);
+                 mFirmMail:=mPDMBO.GetFieldValueAsString('TargetAddress_ID.Email');
+                 //mMailText:=NxSearchReplace(mMailText,'#TEMP#','email by byl odeslán na adresu :'+mFirmMail,[srall]);
+                 //mSubject:=NxSearchReplace(mTextBO.GetFieldValueAsString('X_Subject'),'#CISLO#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                 mSubject:='Objednávka '+mPDMBO.GetFieldValueAsString('X_LP_OrderNumber')+' odeslána';
+                 if not(NxIsValidEMail(mFirmMail,false)) then mFirmMail:='eshop@naradi-simon.cz';
+                 fname:=NxSearchReplace(mROBO.DisplayName,'/','-',[srall])+'.pdf';
+                 CFxReportManager.PrintByIDs(NxCreateContext_1(mIIBO),mPrintList,GetDynSource(os,'4VD0000101'),'4VD0000101',rtoFile,pekPDF,NxGetTempDir,fName);
+                 mROBO.SetFieldValueAsString('U_OrderState_ID','8C92000101');
+                 mROBO.save;
+                 SendInternalMail(OS, {'jana.novotna@naradi-simon.cz'} mFirmMail,'','',
+                                     mSubject{+' email by byl odeslán na '+mFirmMail},mMailText,
+                                     NxGetTempdir+'\'+fName,'',mPDMBO.GetFieldValueAsString('Firm_ID'),mPDMBO.GetFieldValueAsString('Division_ID'),mPDMBO.GetFieldValueAsString('BusOrder_ID'),'1300000101',mROBO.OID);
+                 DeleteFile(NxGetTempdir+'\'+fName);
+                 //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
+                 mROBO.free;
+                 mPrintList.free;
+               end;
+               mIIBO.Free;
+
+
+               mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
+               mPDMBO.save;
+               mPDMBO.free;
+           end;
+           mInvList.free;
+
+
+      end;
+     LogInfoStr:='Zpracoval jsem '+IntToStr(mIDList.count)+' záznamů odeslané pošty';
+     mIDList.free;
 end;
 
-function GetHorizontalSplitter(aLength: Integer): string;
+
+procedure GenMailLPInvoice (OS: TNxCustomObjectSpace;
+  var Success: Boolean; var LogInfoStr: String);
+
 var
-  i: Integer;
+ mMailList, mPrintList, mInvList:TStringList;
+ mFirmMail,mDivisionMail, mDateString, mReplyTo, mReminderEmail:String;
+ mSQL:String;
+ mIIBO,mPDMBO, mTextBO, mROBO:TNxCustomBusinessObject;
+ mIIRow:TNxCustomBusinessMonikerCollection;
+ mBusOrder_id, mDivision_ID, mRO_ID:String;
+ i,j,k :Integer;
+ fName, mText_ID:String;
+ mIDList, mTextList:TStringList;
+ mMailText, mMena, mForm_ID, mSubject:string;
 begin
-  Result := '';
-  for i := 1 to aLength do
-    Result := Result + '─';
+      mTextBO:=OS.CreateObject('PKVPDHXNS3L4DE0DC0XUE1FP2K');
+      mTextBO.Load('8C92000101',nil);
+      mIDList:=TStringList.Create;
+        OS.SQLSelect('SELECT A.ID FROM PDMIssuedDocs A '+
+                            'left join PDMPostProviders B on b.id=a.PostProvider_ID '+
+                            'WHERE a.X_MailSent='+Quotedstr('N')+' and A.X_LP_State_ID = '
+                            +QuotedStr('A0S5000101')+' and a.X_LP_IsInClosingDay=''A'' and a.X_LP_SourceCLSID='
+                            +QuotedStr('O3BDOKTWEFD13ACM03KIU0CLP4'),mIDList);
+        for i:=0 to mIDList.count-1 do begin
+           mPrintList:=TStringList.Create;
+           mDivision_ID:='';
+           mDivisionMail:='';
+           mBusOrder_id:='';
+           mReminderEmail:='Prázdný';
+           mPDMBO:= OS.CreateObject(Class_PDMIssuedDoc);
+           mMailText:=mTextBO.GetFieldValueAsString('X_note');
+           mPDMBO.Load(mIDList.Strings[i],nil);
+           //mForm_ID:='4N70000101';
+           //mInvList:=TStringList.create;
+           //os.SQLSelect(format('select first 1 ii2.parent_id from issuedinvoices2 ii2 left join storedocuments2 sd2 on sd2.id=ii2.providerow_id where sd2.provide_id=''%s'' ',[mPDMBO.GetFieldValueAsString('X_LP_Source_ID')]),mInvList);
+           //if mInvList.count=0 then os.SQLSelect(format('select id from issuedinvoices where id=''%s'' ',[mPDMBO.GetFieldValueAsString('X_LP_Source_ID')]),mInvList);
+           if true then begin
+               mIIBO:=os.CreateObject(Class_IssuedInvoice);
+               mIIBO.Load(mPDMBO.GetFieldValueAsString('X_LP_Source_ID'),nil);
+
+               if true  then begin
+                 mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
+                if not(NxIsEmptyOID(mRO_ID)) then begin
+                 mROBO:=OS.CreateObject(Class_ReceivedOrder);
+                 mROBO.Load(mRO_ID,nil);
+                 mPrintList.Add(mIIBO.OID);
+                     if mIIBO.GetFieldValueAsString('Currency_ID.Code')='CZK' then mMena:='Kč' else mMena:=mIIBO.GetFieldValueAsString('Currency_ID.Code');
+                     mMailText:=NxSearchReplace(mMailText,'#CISLOFAKTURY#',mIIBO.DisplayName,[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CISOBJ#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#URL#',mPDMBO.GetFieldValueAsString('X_LP_Tracking_URL'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#TrackingNumber#',mPDMBO.GetFieldValueAsString('X_LP_BarCode'),[srAll]);
+                     mMailText:=NxSearchReplace(mMailText,'#CASTKA_MENA#',NxFormatNumeric('0.00,',mIIBO.GetFieldValueAsFloat('Amount'))+' '+mMena,[srAll]);
+                 mFirmMail:=mPDMBO.GetFieldValueAsString('TargetAddress_ID.Email');
+                 //mMailText:=NxSearchReplace(mMailText,'#TEMP#','email by byl odeslán na adresu :'+mFirmMail,[srall]);
+                 //mSubject:=NxSearchReplace(mTextBO.GetFieldValueAsString('X_Subject'),'#CISLO#',mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'),[srAll]);
+                 mSubject:='Faktura '+mPDMBO.GetFieldValueAsString('X_LP_OrderNumber')+' odeslána - faktura v příloze';
+                 if not(NxIsValidEMail(mFirmMail,false)) then mFirmMail:='eshop@naradi-simon.cz';
+                 fname:=NxSearchReplace(mIIBO.DisplayName,'/','-',[srall])+'.pdf';
+                 CFxReportManager.PrintByIDs(NxCreateContext_1(mIIBO),mPrintList,GetDynSource(os,'4N70000101'),'4N70000101',rtoFile,pekPDF,NxGetTempDir,fName);
+                 mRO_ID:=GetRO_ID(OS,mPDMBO.GetFieldValueAsString('X_LP_OrderNumber'));
+                 mROBO.SetFieldValueAsString('U_OrderState_ID','8C92000101');
+                 mROBO.save;
+                 SendInternalMail(OS, {'jana.novotna@naradi-simon.cz'} mFirmMail,'','',
+                                     mSubject{+' email by byl odeslán na '+mFirmMail},mMailText,
+                                     NxGetTempdir+'\'+fName,'',mPDMBO.GetFieldValueAsString('Firm_ID'),mPDMBO.GetFieldValueAsString('Division_ID'),mPDMBO.GetFieldValueAsString('BusOrder_ID'),'1300000101', mRO_ID);
+                 DeleteFile(NxGetTempdir+'\'+fName);
+                 //LogInfoStr:=LogInfoStr+'Doklad '+Miibo.DisplayName+' '+ mIIBO.GetFieldValueAsString('Firm_ID.name')+' email pro upomínky '+mFirmMail+Chr(10)+Chr(13);
+
+                 mROBO.free;
+                 mPrintList.free;
+                end;
+               end;
+
+              mIIBO.Free;
+
+
+               mPDMBO.SetFieldValueAsBoolean('X_MailSent',True);
+               mPDMBO.save;
+               mPDMBO.free;
+           end;
+           mInvList.free;
+
+
+      end;
+     LogInfoStr:='Zpracoval jsem '+IntToStr(mIDList.count)+' záznamů odeslané pošty';
+     mIDList.free;
 end;
+
 
 begin
 end.
