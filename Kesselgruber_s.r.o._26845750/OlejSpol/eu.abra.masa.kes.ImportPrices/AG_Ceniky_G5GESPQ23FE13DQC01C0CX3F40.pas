@@ -20,6 +20,15 @@ begin
   mAction.Hint := 'Naimportuje ceny Castrol';
   mAction.Category := 'tabList';
   mAction.OnExecute := @ImportCastrol;
+
+  mAction := Self.GetNewAction;
+  mAction.ShowControl := True;
+  mAction.ShowMenuItem := True;
+  mAction.Name := 'actImportGreenSpot';
+  mAction.Caption := 'Import GreenSpot';
+  mAction.Hint := 'Naimportuje ceny GreenSpot';
+  mAction.Category := 'tabList';
+  mAction.OnExecute := @ImportGreenSpot;
 end;
 
 Procedure ImportData(sender:TComponent);
@@ -222,6 +231,134 @@ begin
            NxShowSimpleMessage('Nemám koeficient.',mSite);
          end;
        end;
+end;
+
+function SetGreenSpotPrice(AOS: TNxCustomObjectSpace; APriceListID, AStoreCardID: String;
+  APrice: Extended): Boolean;
+var
+  mPriceBO, mRowBO: TNxCustomBusinessObject;
+  mRows: TNxCustomBusinessMonikerCollection;
+  mPriceID: String;
+  j: Integer;
+begin
+  Result := False;
+  mPriceID := AOS.SQLSelectFirstAsString('select ID from StorePrices where PriceList_ID='
+    + QuotedStr(APriceListID) + ' and StoreCard_ID=' + QuotedStr(AStoreCardID)
+    + ' and DeletedFromPriceList=''N''', '');
+  if NxIsEmptyOID(mPriceID) then Exit;
+
+  mPriceBO := AOS.CreateObject(Class_StorePrice);
+  try
+    mPriceBO.Load(mPriceID, nil);
+    mRows := mPriceBO.GetLoadedCollectionMonikerForFieldCode(mPriceBO.GetFieldCode('PriceRows'));
+    for j := 0 to mRows.Count - 1 do begin
+      mRowBO := mRows.BusinessObject[j];
+      if mRowBO.GetFieldValueAsString('Price_ID') = '4000000101' then begin
+        mRowBO.SetFieldValueAsFloat('Amount', APrice);
+        Result := True;
+      end;
+    end;
+    if mPriceBO.NeedSave then mPriceBO.Save;
+  finally
+    mPriceBO.Free;
+  end;
+end;
+
+procedure ImportGreenSpot(Sender: TComponent);
+var
+  mSite: TSiteForm;
+  mOS: TNxCustomObjectSpace;
+  mPriceListBO: TNxCustomBusinessObject;
+  mOpenDlg: TOpenDialog;
+  mSaveDlg: TFileSaveDialog;
+  mNotFoundList: TStringList;
+  mExcel, mWorkbook, mSheet, mCellPrice: Variant;
+  mCode, mStoreCardID, mPriceListID: String;
+  mPrice: Extended;
+  i, mLastRow, mImported, mSkipped: Integer;
+begin
+  mSite := TComponent(Sender).BusRollSite;
+  mPriceListBO := TBusRollSiteForm(mSite).CurrentObject;
+  if mPriceListBO = nil then Exit;
+  if NxMessageBox('Dotaz', 'Přejete si nahrát ceny do ' + mPriceListBO.DisplayName + '?',
+    mdConfirm, mdbYesNo, 0, 0, False, mSite) <> mrYes then Exit;
+
+  mOS := TBusRollSiteForm(mSite).BaseObjectSpace;
+  mPriceListID := mPriceListBO.OID;
+  mOpenDlg := TOpenDialog.Create(Sender);
+  try
+    mOpenDlg.Title := 'Import ceníku GreenSpot';
+    mOpenDlg.Filter := 'Soubory aplikace Excel (*.xls, *.xlsx)|*.xls;*.xlsx';
+    if not mOpenDlg.Execute then Exit;
+
+    mNotFoundList := TStringList.Create;
+    try
+      mImported := 0;
+      mSkipped := 0;
+      mExcel := CreateOleObject('Excel.Application');
+      try
+        mWorkbook := mExcel.Workbooks.Open(mOpenDlg.FileName, 0, True);
+        try
+          mSheet := mWorkbook.Worksheets[1];
+          mLastRow := mSheet.UsedRange.Row + mSheet.UsedRange.Rows.Count - 1;
+          if mLastRow >= 3 then begin
+            WaitWin.StartProgress('Import ceníku GreenSpot', '', mLastRow - 2);
+            try
+              for i := 3 to mLastRow do begin
+                mCode := Trim(VarToStr(mSheet.Cells[i, 1].Value2));
+                if mCode <> '' then begin
+                  mStoreCardID := mOS.SQLSelectFirstAsString('select ID from StoreCards where Code='
+                    + QuotedStr(mCode) + ' and Hidden=''N''', '');
+                  if NxIsEmptyOID(mStoreCardID) then
+                    mNotFoundList.Add(AnsiQuotedStr(mCode, '"'))
+                  else begin
+                    mCellPrice := mSheet.Cells[i, 10].Value2;
+                    mPrice := 0;
+                    if VarIsNumeric(mCellPrice) then mPrice := mCellPrice;
+                    if mPrice <= 0 then
+                      Inc(mSkipped)
+                    else if SetGreenSpotPrice(mOS, mPriceListID, mStoreCardID, mPrice) then
+                      Inc(mImported)
+                    else
+                      Inc(mSkipped);
+                  end;
+                end;
+                WaitWin.StepIt;
+              end;
+            finally
+              WaitWin.Stop;
+            end;
+          end;
+        finally
+          mWorkbook.Close(False);
+        end;
+      finally
+        mExcel.Quit;
+      end;
+
+      NxShowSimpleMessage('Import GreenSpot dokončen. Načtené ceny: ' + IntToStr(mImported)
+        + '. Nenalezené karty: ' + IntToStr(mNotFoundList.Count)
+        + '. Přeskočené ceny: ' + IntToStr(mSkipped) + '.', mSite);
+      if mNotFoundList.Count > 0 then begin
+        mNotFoundList.Insert(0, 'Kod_karty');
+        mSaveDlg := TFileSaveDialog.Create(mSite);
+        try
+          mSaveDlg.Filter := 'CSV soubory (*.csv)|*.csv';
+          mSaveDlg.DefaultExtension := 'csv';
+          mSaveDlg.FileName := 'GreenSpot_nenalezene_karty.csv';
+          mSaveDlg.DefaultFolder := GetEnvironmentVariable('USERPROFILE') + '\Documents';
+          if mSaveDlg.Execute then
+            mNotFoundList.SaveToFile(mSaveDlg.FileName);
+        finally
+          mSaveDlg.Free;
+        end;
+      end;
+    finally
+      mNotFoundList.Free;
+    end;
+  finally
+    mOpenDlg.Free;
+  end;
 end;
 
 Function GetKoef(var ASite : TSiteform; var aKoeficient:Extended):Boolean;
