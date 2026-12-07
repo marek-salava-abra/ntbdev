@@ -206,7 +206,8 @@ begin
                 mRowBO.SetFieldValueAsFloat('Quantity',NxIBStrToFloat(mXMLHead.GetElementAsString('Orders.Order[' + IntToStr(i) + '].Items.Item[' + IntToStr(j) + '].Amount')));
                 mRowBO.SetFieldValueAsString('Qunit','ks');
                 mRowBO.SetFieldValueAsFloat('UnitPrice',NxIBStrToFloat(mXMLHead.GetElementAsString('Orders.Order[' + IntToStr(i) + '].Items.Item[' + IntToStr(j) + '].UnitPrice')));
-                mRowBO.SetFieldValueAsString('VatRate_ID','02100X0000');
+                if mBO.GetfieldvalueasInteger('TradeType')=0 then mRowBO.SetfieldvalueasString('VatRate_ID','00000X0000') else
+                 mRowBO.SetFieldValueAsString('VatRate_ID','02100X0000');
                 mRowBO.SetFieldValueAsString('Division_ID','1000000101');
                 mRowBO.SetFieldValueAsString('U_B2BID', mXMLHead.GetElementAsString('Orders.Order[' + IntToStr(i) + '].Items.Item[' + IntToStr(j) + '].ID'));
                end;

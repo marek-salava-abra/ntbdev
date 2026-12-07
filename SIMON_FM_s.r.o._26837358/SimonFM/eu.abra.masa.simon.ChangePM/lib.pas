@@ -1,11 +1,141 @@
 ﻿procedure SendDocuments(OS: TNxCustomObjectSpace;
   var Success: Boolean; var LogInfoStr: String);
+const
+  cOrderQueue_ID = '1W10000101'; // OPES
+  cOrderState_ID = '76CD000101'; // STOBJ11
+  cInvoiceReport_ID = '4N70000101';
+var
+  mOrders, mInvoices, mLogs: TStringList;
+  mOrder: TNxCustomBusinessObject;
+  mContext: TNxContext;
+  mInvoiceDataSource, mOrderID, mOrderNumber, mEmail, mBody: String;
+  mTempDir, mFileName, mFilePath, mMailCondition: String;
+  i: Integer;
 begin
-  {
-   najít OP ve stavu STOBJ11 bez emailu z tohoto stavu a poslat  DZV FV pokud existuje text mmailu ze stavu objednávky
-  }
   Success := True;
   LogInfoStr := '';
+  mOrders := nil;
+  mInvoices := nil;
+  mOrder := nil;
+  mContext := nil;
+  mTempDir := '';
+  mInvoiceDataSource := '';
+  mLogs := TStringList.Create;
+  try
+    try
+      mOrders := TStringList.Create;
+      mInvoices := TStringList.Create;
+      mOrder := OS.CreateObject(Class_ReceivedOrder);
+      mMailCondition := ' AND E.X_OrderState_ID = ' + QuotedStr(cOrderState_ID);
+      OS.SQLSelect(
+        'SELECT A.ID FROM ReceivedOrders A' +
+        ' WHERE A.DocQueue_ID = ' + QuotedStr(cOrderQueue_ID) +
+        ' AND A.Revided_ID IS NULL' +
+        ' AND EXISTS (SELECT 1 FROM UserData U WHERE U.ID = A.ID' +
+        ' AND U.CLSID = ' + QuotedStr(Class_ReceivedOrder) +
+        ' AND U.FieldCode = ' + IntToStr(mOrder.GetFieldCode('U_OrderState_ID')) +
+        ' AND U.StringFieldValue = ' + QuotedStr(cOrderState_ID) + ')' +
+        ' AND NOT EXISTS (SELECT 1 FROM EmailsSent E WHERE E.X_ReceivedOrderID = A.ID' +
+        mMailCondition + ')', mOrders);
+      mLogs.Add('Počet objednávek OPES ve stavu STOBJ11 bez e-mailu: ' + IntToStr(mOrders.Count));
+
+      for i := 0 to mOrders.Count - 1 do
+      begin
+        mOrderID := mOrders.Strings[i];
+        try
+          mOrder.Load(mOrderID, nil);
+          if mOrder.GetFieldValueAsString('U_OrderState_ID') <> cOrderState_ID then
+            Continue;
+
+          mBody := mOrder.GetFieldValueAsString('U_OrderState_ID.X_Note');
+          if Trim(mBody) = '' then
+          begin
+            mLogs.Add(mOrder.DisplayName + ' má prázdnou šablonu e-mailu.');
+            Continue;
+          end;
+          mEmail := Trim(mOrder.GetFieldValueAsString('FirmOffice_ID.Address_ID.Email'));
+          if mEmail = '' then
+          begin
+            mLogs.Add(mOrder.DisplayName + ' nemá e-mail provozovny.');
+            Continue;
+          end;
+
+          mInvoices.Clear;
+          OS.SQLSelect(
+            'SELECT R.Parent_ID FROM IssuedInvoices2 R WHERE R.Provide_ID = ' + QuotedStr(mOrderID) +
+            ' UNION SELECT R.Parent_ID FROM IssuedInvoices2 R' +
+            ' JOIN StoreDocuments2 D ON D.ID = R.ProvideRow_ID AND D.Parent_ID = R.Provide_ID' +
+            ' JOIN StoreDocuments H ON H.ID = D.Parent_ID' +
+            ' WHERE H.DocumentType = ''21'' AND D.Provide_ID = ' + QuotedStr(mOrderID),
+            mInvoices);
+          if mInvoices.Count = 0 then
+          begin
+            mLogs.Add(mOrder.DisplayName + ' zatím nemá navázanou fakturu.');
+            Continue;
+          end;
+
+          if mInvoiceDataSource = '' then
+          begin
+            mInvoiceDataSource := Trim(OS.SQLSelectFirstAsString(
+              'SELECT DataSource FROM Reports WHERE ID = ' + QuotedStr(cInvoiceReport_ID), ''));
+            if mInvoiceDataSource = '' then
+              RaiseException('Chybí zdroj tiskové sestavy FV ' + cInvoiceReport_ID + '.');
+          end;
+          if mTempDir = '' then
+          begin
+            if not NxCreateTempDir(mTempDir) then
+            begin
+              mTempDir := '';
+              RaiseException('Nelze vytvořit dočasný adresář pro faktury.');
+            end;
+          end;
+          if mContext = nil then
+            mContext := NxCreateContext(OS);
+          mFileName := 'FV-' + NxSearchReplace(mOrder.DisplayName, '/', '-', [srAll]) + '.pdf';
+          mFilePath := mTempDir + '\' + mFileName;
+          try
+            CFxReportManager.PrintByIDs(mContext, mInvoices, mInvoiceDataSource,
+              cInvoiceReport_ID, rtoFile, pekPDF, mTempDir, mFileName);
+            if not FileExists(mFilePath) then
+              RaiseException('Tisková sestava nevytvořila PDF s fakturami.');
+
+            if OS.SQLSelectFirstAsInteger(
+              'SELECT COUNT(E.ID) FROM EmailsSent E WHERE E.X_ReceivedOrderID = ' +
+              QuotedStr(mOrderID) + mMailCondition, 0) > 0 then
+              Continue;
+
+            mOrderNumber := mOrder.GetFieldValueAsString('ExternalNumber');
+            if Trim(mOrderNumber) = '' then
+              mOrderNumber := mOrder.DisplayName;
+            mBody := NxSearchReplace(mBody, '#CISOBJ#', mOrderNumber, [srAll]);
+            SendInternalMail(OS, mEmail, '', '',
+              mOrderNumber + ' ' + mOrder.GetFieldValueAsString('U_OrderState_ID.Name'),
+              mBody, mFilePath, '', mOrder.GetFieldValueAsString('Firm_ID'),
+              '1400000101', '', '1300000101', mOrderID, cOrderState_ID);
+            mLogs.Add(mOrder.DisplayName + ' má e-mail s FV připravený k odeslání.');
+          finally
+            if FileExists(mFilePath) then
+              DeleteFile(mFilePath);
+          end;
+        except
+          Success := False;
+          mLogs.Add('Objednávka ' + mOrderID + ': ' + ExceptionMessage);
+        end;
+      end;
+    except
+      Success := False;
+      mLogs.Add(ExceptionMessage);
+    end;
+  finally
+    if mTempDir <> '' then
+      RemoveDir(mTempDir);
+    mContext.Free;
+    mOrder.Free;
+    mInvoices.Free;
+    mOrders.Free;
+    LogInfoStr := mLogs.Text;
+    mLogs.Free;
+  end;
 end;
 
 procedure  FormalnePrijato(OS: TNxCustomObjectSpace;

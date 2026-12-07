@@ -76,6 +76,8 @@ begin
                       -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1E00000101')+')',0);
                       mQuantityLogStore:=GetAvailableQuantity(OS,'1L00000101', mRowBO.GetFieldValueAsString('StoreCard_ID'))//sklad 555
                       -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1L00000101')+')',0);
+                      mLogs.add(mHorizontalSplitter);
+                      mLogs.add(dateTimeToStr(Now)+'  '+mOrderBO.DisplayName+'  '+mRowBO.GetFieldValueAsString('StoreCard_ID.code')+' '+ mRowBO.GetFieldValueAsString('StoreCard_ID.Name'));
                       mLogs.add(mRowBO.GetFieldValueAsString('StoreCard_ID.code')+' '+ mRowBO.GetFieldValueAsString('StoreCard_ID.Name')+#13#10+
                                                                                          'mQuantity05 '+FloatToStr(mQuantity05)+#13#10+
                                                                                          'mQuantityMO '+FloatToStr(mQuantityMO)+#13#10+

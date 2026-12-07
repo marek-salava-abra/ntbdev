@@ -1,255 +1,242 @@
-const
- cURLGoPay = 'https://gate.gopay.cz/api';
- cMQ_RO_DocQueue_ID_OPDS = '~S00000F01';
+uses '.fce';
+//kontrola objednávek řada OPV, stav VO Vyřízeno tvorba převodky výdej do PVCT s cílovým skladem 01-VO
 
-procedure GetStatement(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+
+procedure AddTransferRowIfMissing(AList: TStringList; AStore_ID, AStoreCard_ID: string; AQuantity: Extended);
 var
-  mHorizontalSplitter, mToken: string;
-  mList, mLogs: TStringList;
-  mPostJSON: TJSONSuperObject;
-  mWinHTTP: Variant;
-  mStream: TMemoryStream;
-  mDateTo, mDateFrom:Extended;
-  l:integer;
+  i: Integer;
+  mTempStr, mExistingStore_ID, mExistingStoreCard_ID: string;
 begin
-  mHorizontalSplitter := GetHorizontalSplitter(50);
-  mToken := GetToken(OS);
-  mList := TStringList.Create;
-  mLogs := TStringList.Create;
-  mLogs.Add(mHorizontalSplitter);
-  mLogs.Add(DateTimeToStr(Now) + ' Start of action');
-  mLogs.Add(mHorizontalSplitter);
-  mLogs.Add(mToken);
-   for l:=trunc(date-1) to trunc(date) do begin
-   //for l:=46346 to trunc(date)-1 do begin
-      mDateFrom:=l;
-      mDateTo:=l;
-      mPostJSON := TJSONSuperObject.Create;
-      try
-        mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
-        mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
-        mPostJSON.S['goid'] := '8306609223';
-        mPostJSON.S['currency'] := 'CZK';
-        mPostJSON.S['format'] := 'CSV_A';
-
-        mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
-        mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
-        mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
-        mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
-        mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
-        mWinHTTP.Send(mPostJSON.AsJson);
-
-        mStream := TMemoryStream.Create;
-        try
-          mStream.SetBytes(mWinHTTP.ResponseBody);
-          mStream.Position := 0;
-          mList.LoadFromStream(mStream);
-          if mList.Count>1 then CreateStatement(OS, mList, mDateTo,'~000000B01');
-          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
-        finally
-          mStream.Free;
-        end;
-      finally
-        mPostJSON.Free;
-      end;
-    end;
-  mLogs.Add(mHorizontalSplitter);
-  mLogs.Add(DateTimeToStr(Now) + ' End of action');
-  mLogs.Add(mHorizontalSplitter);
-  Success := True;
-  LogInfoStr := '' + NxCrLf + mLogs.Text;
+  for i := 0 to AList.Count - 1 do begin
+    mTempStr := AList.Strings[i];
+    mExistingStore_ID := NxTrapStrTrim(mTempStr, ';');
+    mExistingStoreCard_ID := NxTrapStrTrim(mTempStr, ';');
+    if (mExistingStore_ID <> '') and (mExistingStoreCard_ID = AStoreCard_ID) then
+      Exit;
+  end;
+  AList.Add(AStore_ID + ';' + AStoreCard_ID + ';' + FloatToStr(AQuantity));
 end;
 
-function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
-var
- i, j:integer;
- mBO, mRowBO, mExternalIDBO, mLogBO:TNxCustomBusinessObject;
- mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
- mRowList, mLogs:TStringList;
- mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID:String;
- mDate, mAmount:Extended;
+procedure CreateDL03(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+ var
+  mList, mLogs:TStringList;
+  i,j,k:integer;
+  mAvailableQuantity,mOrderedQuantity, mQuantityMO, mQuantity05, mQuantityLogStore,mDodano, mRowQ, mQuantity, mUnpaidAmount, mQuantityRO:Extended;
+  mOrderBO, mRowBO, mOrderBOForPMState:TNxCustomBusinessObject;
+  mRows:TNxCustomBusinessMonikerCollection;
+  mNotOnStore, mRowAdded, mNextStore, mUnpaidZLV:Boolean;
+  mNotLogisticStoreList, mLogisticStoreList:TStringList;
+  mResult, mDestinationStore_ID, mDivision_ID,mHorizontalSplitter:String;
+  mImportMan:TNxDocumentImportManager;
+  mInputParams:TNxParameters;
+  mParam:TNxParameter;
+  mLog_ID, mTempResult:String;
+  mLogBO:TNxCustomBusinessObject;
 begin
- mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('26730804'),'');
- mRowList:=TStringList.create;
- mRowList.Delimiter:=';';
- mLogs:=TStringList.Create;
- mBankStatement_ID:=aOS.SQLSelectFirstAsString('Select id from bankstatements where BankAccount_id='+QuotedStr(aBankAccount_ID)+' and docdate$date='+IntToStr(Trunc(aDate)),'');
- mBO:=aOS.CreateObject(Class_BankStatement);
- if NxIsEmptyOID(mBankStatement_ID) then begin
-  mBO.new;
-  mBO.Prefill;
-  mBO.SetFieldValueAsString('BankAccount_ID',aBankAccount_ID);
-  mBO.SetFieldValueAsDateTime('DocDate$Date', aDate);
- end else mBO.Load(mBankStatement_ID);
- mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('Rows'));
- for i:=1 to aList.count-1 do begin
-    mRowList.Clear;
-    mRowList.DelimitedText:=aList.Strings[i];
-    mIDPohybu:=NxSearchReplace(mRowList.Strings[0],'"','',[srAll]);
-    mDate:=ISODateTimeToDateTime(NxSearchReplace(mRowList.Strings[1],'"','',[srAll]));
-    mTyp:=NxSearchReplace(mRowList.Strings[2],'"','',[srAll]);
-    mAccountText:=NxSearchReplace(mRowList.Strings[3],'"','',[srAll]);
-    mVarSymbol:=NxSearchReplace(mRowList.Strings[4],'"','',[srAll]);
-    mAmount:=NxIBStrToFloat(NxSearchReplace(mRowList.Strings[5],'"','',[srAll]));
-    mBSRow_ID:=aOS.SQLSelectFirstAsString('Select bs2.id from bankstatements2 bs2 join BankStatementRowEIDS bseid on bs2.id=bseid.parent_id where bseid.ExternalID='
-                                          +QuotedStr(mIDPohybu)+' and bs2.parent_id='+QuotedStr(mBankStatement_ID),'');
-    if not(mAmount=0) and NxIsEmptyOID(mBSRow_ID) then begin
-       mRowBO:=mRows.AddNewObject;
-       mRowBO.Prefill;
-       if mAmount>0 then
-       mRowBO.SetFieldValueAsBoolean('Credit',true) else mRowBO.SetFieldValueAsBoolean('Credit',false);
-       mRowBO.SetFieldValueAsString('Division_ID',mbo.GetFieldValueAsString('BankAccount_ID.Division_ID'));
-       if mAmount>0 then
-       mRowBO.SetFieldValueAsFloat('Amount',mAmount) else mRowBO.SetFieldValueAsFloat('Amount',-mAmount);
-       mRowBO.SetFieldValueAsString('VarSymbol',mVarSymbol);
-       mRowBO.SetFieldValueAsString('BankAccount', AnsiLeftStr(mAccountText,42));
-       mRowBO.SetFieldValueAsString('Text', mTyp+' '+mIDPohybu);
-       mRowBO.SetFieldValueAsDateTime('DocDate$DATE',mDate);
-       if mtyp='GOPAY-popl' then mrowbo.setfieldvalueasstring('accpresetdef_id','W101000000');
-       mExternalIDs:=mRowBO.GetLoadedCollectionMonikerForFieldCode(mRowBO.GetFieldCode('ExternalIDs'));
-       mExternalIDBO:=mExternalIDs.AddNewObject;
-       mExternalIDBO.Prefill;
-       mExternalIDBO.SetFieldValueAsString('ExternalID', mIDPohybu);
-       if NxIsEmptyOID(mRowBO.GetFieldValueAsString('Firm_ID')) then mRowBO.SetFieldValueAsString('Firm_ID',mDefaultFirm_ID);
-       mText:='nový';
-    end else begin
-       mText:='existující';
-       for j:=0 to mRows.count-1 do begin
-         mRowBO:=mRows.BusinessObject[j];
-         if mRowBO.OID=mBSRow_ID then begin
-           if NxIsEmptyOID(mRowBO.GetFieldValueAsString('PDocument_ID')) then begin
-             mZLV_ID:=aOS.SQLSelectFirstAsString('Select id from issueddinvoices where paidamount=0 and varsymbol='+QuotedStr(mVarSymbol),'');
-             if not(NxIsEmptyOID(mZLV_ID)) then begin
-               mRowBO.SetFieldValueAsString('PDocumentType','10');
-               mRowBO.SetFieldValueAsString('PDocument_ID', mZLV_ID);
-             end;
+  mResult:='';
+  mList:=TStringList.Create;
+  OS.SQLSelect('select id from receivedorders where docqueue_id=''7RQ0000101'' and ((pmstate_id=''2060000101'') or (pmstate_id=''8060000101'') or (pmstate_id=''3060000101'')) '+
+               ' and Closed=''N'' and IsAvailableForDelivery=''A'' order by CreatedAt$Date ',mList);
+  if mList.Count>0 then begin
+    for i:=0 to mList.Count-1 do begin
+      // vnitřek listu
+        mDestinationStore_ID:='';
+        mDivision_ID:='';
+        mNotOnStore:=False;
+        mLogisticStoreList:=TStringList.Create;
+        mNotLogisticStoreList:=TStringList.create;
+        mLogisticStoreList.Clear;
+        mNotLogisticStoreList.Clear;
+        mUnpaidZLV:=False;
+        mUnpaidAmount:=0;
+        mLogs:=TStringList.Create;
+        mTempResult:='';
+        mHorizontalSplitter:=GetHorizontalSplitter(50);
+        mOrderBO:=OS.CreateObject(Class_ReceivedOrder);
+        mOrderBO.Load(mlist.Strings[i],nil);
+        mRows:=mOrderBO.GetLoadedCollectionMonikerForFieldCode(mOrderBO.GetFieldCode('Rows'));
+            for j:=0 to mrows.Count-1 do begin
+              mRowBO:=mRows.BusinessObject[j];
+               if mRowBO.GetFieldValueAsInteger('RowType')=3 then begin
+                if NxIsEmptyOID(mDestinationStore_ID) then mDestinationStore_ID:=mRowBO.GetFieldValueAsString('Store_ID');
+                if NxIsEmptyOID(mDivision_ID) then mDivision_ID:=mRowBO.GetFieldValueAsString('Division_ID');
+                mAvailableQuantity:=GetAvailableQuantity(OS,mRowBO.GetFieldValueAsString('Store_ID'), mRowBO.GetFieldValueAsString('StoreCard_ID'));
+                mquantityRO:=OS.sqlselectFirstAsExtended('select sum(quantity) from receivedorders2 where parent_id='+
+                                            Quotedstr(mOrderBO.OID)+' and storecard_id='+QuotedStr(mRowBO.GetFieldValueAsString('StoreCard_ID')));
+                mQuantity:=GetQuantity(OS,mRowBO.GetFieldValueAsString('Store_ID'), mRowBO.GetFieldValueAsString('StoreCard_ID'));
+                mOrderedQuantity:=GetOrderedQuantity(OS,mRowBO.GetFieldValueAsString('StoreCard_ID'), mRowBO.OID,mRowBO.GetFieldValueAsString('Store_ID'),
+                                  mOrderBO.GetFieldValueAsDateTime('CreatedAt$DATE'));
+                if (mAvailableQuantity-mOrderedQuantity-mQuantityRO)<0 then begin
+                  mRowQ:=mQuantityRO;
+                  mNotOnStore:=True;
+                  if mRowQ>mQuantity then begin
+                      mQuantity05:=GetAvailableQuantity(OS,'2D00000101', mRowBO.GetFieldValueAsString('StoreCard_ID')) //sklad 05
+                      -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('2D00000101')+')',0);
+                      mQuantityMO:=GetAvailableQuantity(OS,'1E00000101', mRowBO.GetFieldValueAsString('StoreCard_ID')) //sklad MO
+                      -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1E00000101')+')',0);
+                      mQuantityLogStore:=GetAvailableQuantity(OS,'1L00000101', mRowBO.GetFieldValueAsString('StoreCard_ID'))//sklad 555
+                      -NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1L00000101')+')',0);
+                      mLogs.add(mHorizontalSplitter);
+                      mLogs.add(dateTimeToStr(Now)+'  '+mOrderBO.DisplayName+'  '+mRowBO.GetFieldValueAsString('StoreCard_ID.code')+' '+ mRowBO.GetFieldValueAsString('StoreCard_ID.Name'));
+                      mLogs.add(mRowBO.GetFieldValueAsString('StoreCard_ID.code')+' '+ mRowBO.GetFieldValueAsString('StoreCard_ID.Name')+#13#10+
+                                                                                         'mQuantity05 '+FloatToStr(mQuantity05)+#13#10+
+                                                                                         'mQuantityMO '+FloatToStr(mQuantityMO)+#13#10+
+                                                                                         'mQuantityLogStore '+FloatToStr(mQuantityLogStore)+#13#10+
+                                                                                         'bez rezervace '+FloatToStr(GetAvailableQuantity(OS,'1L00000101', mRowBO.GetFieldValueAsString('StoreCard_ID')))+#13#10+
+                                                                                         'rezervace '+FloatToStr(NxEvalObjectExprAsFloatDef(mRowBO,'NxGetReservedQuantity('+Quotedstr(mRowBO.GetFieldValueAsString('StoreCard_ID'))+','+QuotedStr('1L00000101')+')',0)));
+                      if ((mQuantity05+mQuantityMO+mQuantityLogStore)>0)  and ((mRowQ-mQuantity)<=(mQuantity05+mQuantityMO+mQuantityLogStore)) then begin
+                         mDodano:=0;
+                         mNextStore:=True;
+                       if (mQuantity05>0) and (mRowQ-mQuantity-mDodano>0) and mNextStore then begin
+                            if mQuantity05>=(mRowQ-mDodano) then begin
+                                 AddTransferRowIfMissing(mNotLogisticStoreList,'2D00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mRowQ-mQuantity-mDodano);
+                                 mNextStore:=false;
+                                 mDodano:=mDodano+(mRowQ-mDodano);
+                            end else begin
+                                 AddTransferRowIfMissing(mNotLogisticStoreList,'2D00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mQuantity05);
+                                 mNextStore:=True;
+                                 mDodano:=mDodano+mQuantity05;
+                            end;
+                            mLogs.add('Dodáno :'+FloatToStr(mDodano)+'       ze skladu 05');
+                            mLogs.add(mHorizontalSplitter);
+                         end;
+                         if (mQuantityMO>0) and (mRowQ-mQuantity-mDodano>0) and mNextStore then begin
+                            if mQuantityMO>=(mRowQ-mDodano) then begin
+                                 AddTransferRowIfMissing(mNotLogisticStoreList,'1E00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mRowQ-mQuantity-mDodano);
+                                 mNextStore:=false;
+                                 mDodano:=mDodano+(mRowQ-mDodano);
+                            end else begin
+                                 AddTransferRowIfMissing(mNotLogisticStoreList,'1E00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mQuantityMO);
+                                 mNextStore:=True;
+                                 mDodano:=mDodano+mQuantityMO;
+                            end;
+                            mLogs.add('Dodáno :'+FloatToStr(mDodano)+'       ze skladu MO-II');
+                            mLogs.add(mHorizontalSplitter);
+                         end;
+                         if (mQuantityLogStore>0) and (mRowQ-mQuantity-mDodano>0) and mNextStore then begin
+                            if mQuantityLogStore>=(mRowQ-mDodano) then begin
+                                 AddTransferRowIfMissing(mLogisticStoreList,'1L00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mRowQ-mQuantity-mDodano);
+                                 mNextStore:=false;
+                                 mDodano:=mDodano+(mRowQ-mDodano);
+                            end else begin
+                                 AddTransferRowIfMissing(mLogisticStoreList,'1L00000101',mRowBO.GetFieldValueAsString('StoreCard_ID'),mQuantityLogStore);
+                                 mNextStore:=True;
+                                 mDodano:=mDodano+mQuantityLogStore;
+                            end;
+                            mLogs.add('Dodáno :'+FloatToStr(mDodano)+'       ze skladu 555');
+                            mLogs.add(mHorizontalSplitter);
+                         end;
+                      end;
+                   end;
+                end;
+              end;
+            end;
+        if (mNotOnStore) then begin
+          if mOrderBO.GetFieldValueAsBoolean('Firm_ID.U_blackList') then begin
+            mResult:=mResult+#13#10+'firma je na černé listině:  '+mOrderBO.GetFieldValueAsString('Firm_ID.Name');
+            if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('2070000101');
+          end else begin
+           if mOrderBO.GetFieldValueAsBoolean('U_NotCreateTransfer') then begin
+              mResult:=mResult+#13#10+'Zboží nebylo skladem, a netvoříme převody '+mOrderBO.DisplayName;
+              if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('3060000101');
+           end else begin
+            mResult:=mResult+#13#10+'Zboží nebylo skladem, kontrola jestli něco spadlo do převodů '+mOrderBO.DisplayName;
+            if ((mNotLogisticStoreList.Count+mLogisticStoreList.Count)=0) then begin
+               if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('3060000101');
+            end;
+            if mNotLogisticStoreList.count>0 then begin
+              mNotLogisticStoreList.SaveToFile('f:\logy\OutgoingTransfers\'+NxSearchReplace(mOrderBO.DisplayName,'/','-',[srAll])+'_nonlog.txt');
+              mResult:=mResult+#13#10+'Výdej z nepolohovaných skladů '+mOrderBO.DisplayName;
+              for k:=0 to mNotLogisticStoreList.Count-1 do begin
+                mResult:=mResult+#13#10+mNotLogisticStoreList.Strings[k];
+              end;
+              mtempresult:=CreateTransfer(OS,mOrderBO,mNotLogisticStoreList,'6RB0000101',mDestinationStore_ID, mDivision_ID);
+              mResult:=mResult+#13#10+mtempResult;
+            end;
+            if mLogisticStoreList.count>0 then begin
+              mResult:=mResult+#13#10+'Výdej z polohovaného skladů '+mOrderBO.DisplayName;
+              mLogisticStoreList.SaveToFile('f:\logy\OutgoingTransfers\'+NxSearchReplace(mOrderBO.DisplayName,'/','-',[srAll])+'_log.txt');
+              for k:=0 to mLogisticStoreList.Count-1 do begin
+                mResult:=mResult+#13#10+mLogisticStoreList.Strings[k];
+              end;
+              mTempResult:=CreateTransfer(OS,mOrderBO,mLogisticStoreList,'6RC0000101',mDestinationStore_ID, mDivision_ID);
+              mResult:=mResult+#13#10+mtempresult;
+            end;
            end;
-         end;
+          end;
+         mlogs.add('Výsledek: '+#13#10+mTempResult);
+        end else begin
+          mUnpaidAmount:=OS.SQLSelectFirstAsExtended('Select amount-paidamount from issueddinvoices where amount>0 and receivedorder_id='+QuotedStr(mOrderBO.OID),0);
+          if mUnpaidAmount>0 then mUnpaidZLV:=True;
+          if mOrderBO.GetFieldValueAsBoolean('Firm_ID.U_blackList') or mOrderBO.GetFieldValueAsBoolean('Firm_ID.U_stop_fakturace') or mUnpaidZLV then begin
+            mResult:=mResult+#13#10+'firma je na černé listině nebo má stop fakturace :  '+mOrderBO.GetFieldValueAsString('Firm_ID.Name');
+            if not (osSaving in mOrderBO.InternalState) then mOrderBO.PMChangeState('2070000101');
+          end else begin
+            mResult:=mResult+#13#10+'Máme všechno děláme DL  '+mOrderBO.DisplayName;
+            try
+                        mInputParams := TNxParameters.Create;
+                        mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
+                        mParam.AsString := 'U200000101';
+                        mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
+                        mParam.AsString := mOrderBO.OID;
+                        mImportMan:=NxCreateDocumentImportManager(OS,Class_ReceivedOrder,Class_BillOfDelivery);
+                        mImportMan.AddInputDocument(mOrderBO.OID);
+                        mImportMan.LoadParams(mInputParams);
+                        mImportMan.Execute;
+                        mImportMan.OutputDocument.SetFieldValueAsString('DocQueue_ID', 'U200000101');
+                        mImportMan.OutputDocument.SetFieldValueAsString('Firm_ID',mOrderBO.GetFieldValueAsString('Firm_ID'));
+                        mImportMan.OutputDocument.SetFieldValueAsString('FirmOffice_ID',mOrderBO.GetFieldValueAsString('FirmOffice_ID'));
+                        mImportMan.OutputDocument.save;
+                        mResult:=mResult+#13#10+'Nový DL '+mImportMan.OutputDocument.DisplayName;
+                        mOrderBOForPMState:=OS.CreateObject(Class_ReceivedOrder);
+                        mOrderBOForPMState.Load(mOrderBO.OID,nil);
+                        mOrderBOForPMState.PMChangeState('5060000101');
+            Except
+              mResult:=mResult+#13#10+'##################'+#13#10+ExceptionMessage;
+            end;
+
+          end;
+        end;
+       if mlogs.Count>0 then begin
+         mLog_ID:=OS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('6RW0000101')+' and pl.code='+QuotedStr('Převod k '+morderBO.DisplayName),'');
+         if NxIsEmptyOID(mLog_ID) then
+          CFxLog.SaveLog(NxCreateContext(OS),'LPV', 'Převod k '+mOrderBO.DisplayName, mLogs.text,ltScripting,now)
+         else begin
+           mLogBO:=OS.CreateObject(Class_PRFLog);
+           mLogBO.Load(mLog_ID,nil);
+           mLogBO.SetFieldValueAsString('Note',mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
+           mLogBO.save;
+           mLogBO.free;
+         end; 
+        //CFxLog.SaveLog(NxCreateContext(OS),'LPV', 'Převod k '+mOrderBO.DisplayName, mLogs.text,ltScripting,now);
+        mLogs.free;
        end;
+      //konec vnitřku
     end;
-    mLogs.add(DateTimeToStr(Now)+' '+ansirightstr('000'+IntToStr(i),4)+'   pohyb:  '+mIDPohybu+'  datum:  '+DateTimeToStr(mDate)+'   var symbol: '+mVarSymbol+'  částka: '+FloatToStr(mAmount)+'   '+mTyp+'    '+mText);
- end;
- mbo.save;
- mLogs.add(GetHorizontalSplitter(50));
-  mLog_ID:=aOS.SQLSelectFirstAsString('select pl.id from prflogs pl where pl.docqueue_id='+QuotedStr('~000000B02')+' and pl.code='+QuotedStr('Banka '+mBO.DisplayName),'');
-   if NxIsEmptyOID(mLog_ID) then
-    CFxLog.SaveLog(NxCreateContext(aOS),'LA','Banka '+mBO.DisplayName,mLogs.Text,ltScripting,Now)
-   else begin
-     mLogBO:=aOS.CreateObject(Class_PRFLog);
-     mLogBO.Load(mLog_ID,nil);
-     mLogBO.SetFieldValueAsString('Note', mLogBO.GetFieldValueAsString('Note')+nxCrLf+mLogs.Text);
-     mLogBO.save;
-     mLogBO.free;
-   end;
-
- mbo.free;
-end;
-
-function ISODateTimeToDateTime(AISODateTime: string): TDateTime;
-var
-  mY, mM, mD, mHH, mMM, mSS: Integer;
-begin;
-  mY := StrToInt(Copy(AISODateTime, 1, 4));
-  mM := StrToInt(Copy(AISODateTime, 6, 2));
-  mD := StrToInt(Copy(AISODateTime, 9, 2));
-  mHH := StrToInt(Copy(AISODateTime, 12, 2));
-  mMM := StrToInt(Copy(AISODateTime, 15, 2));
-  mSS := StrToInt(Copy(AISODateTime, 18, 2));
-  Result := EncodeDateTime(mY, mM, mD, mHH, mMM, mSS, 0);
-end;
-
-procedure CheckOrderPayment(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
-var
- mHorizontalSplitter, mToken:string;
- mList, mLogs:TStringList;
- i:integer;
- mBO:TNxCustomBusinessObject;
- mPaymentJSON:TJSONSuperObject;
-begin
-  mHorizontalSplitter:=GetHorizontalSplitter(50);
-  mToken:=GetToken(OS);
-  mList:=TStringList.Create;
-  mLogs:=TStringList.Create;
-  mLogs.add(mHorizontalSplitter);
-  mLogs.Add(DateTimeToStr(now)+' Start of action');
-  mLogs.add(mHorizontalSplitter);
-  mLogs.add(mToken);
-  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')', mList);
-  if mList.count>0 then begin
-    mBO:=OS.CreateObject(Class_ReceivedOrder);
-    for i:=0 to mList.count-1 do begin
-     try
-      mBO.Load(mlist.Strings[i],nil);
-      mLogs.Add(DateTimeToStr(now)+' '+mBO.DisplayName);
-      mPaymentJSON:=API_GET(OS,'/payments/payment/'+mBo.GetFieldValueAsString('X_paymentid'),mToken);
-      mLogs.add(DateTimeToStr(now)+
-                ' GoPay Amount: '+NxFloatToIBStr(mPaymentJSON.D['amount']/100)+
-                '   AbraGen Amount: '+NxFloatToIBStr(mbo.GetFieldValueAsFloat('Amount'))+
-                '   Status: '+mPaymentJSON.S['state']);
-      if mPaymentJSON.S['state']='PAID' then begin
-       if ((mPaymentJSON.D['amount']/100)=mbo.GetFieldValueAsFloat('Amount')) then
-         mbo.SetFieldValueAsInteger('X_PaymentState',1) else
-         mbo.SetFieldValueAsInteger('X_PaymentState',2);
-       if mBO.NeedSave then mBo.save;
-      end;
-     except
-      CFxLog.SaveLog(NxCreateContext(OS), 'MQ_Log', 'Except Platba '+mBo.DisplayName, ExceptionMessage , ltScripting, Now);
-     end;
-    end;
-    mBO.free;
   end;
-  mLogs.add(mHorizontalSplitter);
-  mLogs.Add(DateTimeToStr(now)+' End of action');
-  mLogs.add(mHorizontalSplitter);
   Success := True;
-  LogInfoStr := ''+NxCrLf+mLogs.Text;
+  LogInfoStr := 'Počet záznamů '+IntToStr(mlist.Count)+#13#10+mResult;
 end;
 
-procedure CheckMollieOrderPayment(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+procedure CheckVOStop(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
- mHorizontalSplitter, mToken:string;
- mList, mLogs:TStringList;
+ mList:TStringList;
+ mOrderBO:TNxCustomBusinessObject;
+ mUnpaidAmount:Extended;
  i:integer;
- mBO:TNxCustomBusinessObject;
- mPaymentJSON:TJSONSuperObject;
 begin
-  mHorizontalSplitter:=GetHorizontalSplitter(50);
-  mList:=TStringList.Create;
-  mLogs:=TStringList.Create;
-  mLogs.add(mHorizontalSplitter);
-  mLogs.Add(DateTimeToStr(now)+' Start of action');
-  mLogs.add(mHorizontalSplitter);
-  OS.SQLSelect('Select id from receivedorders where docqueue_id='+QuotedStr(cMQ_RO_DocQueue_ID_OPDS)+' and X_PaymentState=0 and not(X_paymentid='+Quotedstr('')+')', mList);
-  if mList.count>0 then begin
-    mBO:=OS.CreateObject(Class_ReceivedOrder);
-    for i:=0 to mList.count-1 do begin
-     try
-      mBO.Load(mlist.Strings[i],nil);
-      mLogs.Add(DateTimeToStr(now)+' '+mBO.DisplayName);
-      mPaymentJSON:=API_GET_Mollie(OS,mBo.GetFieldValueAsString('X_paymentid'));
-      mLogs.add(DateTimeToStr(now)+
-                ' Mollie Amount: '+NxFloatToIBStr(mPaymentJSON.D['amount.value']/100)+
-                '   AbraGen Amount: '+NxFloatToIBStr(mbo.GetFieldValueAsFloat('Amount'))+
-                '   Status: '+mPaymentJSON.S['status']);
-      if mPaymentJSON.S['status']='paid' then begin
-       if ((mPaymentJSON.D['amount.value']/100)=mbo.GetFieldValueAsFloat('Amount')) then
-         mbo.SetFieldValueAsInteger('X_PaymentState',1) else
-         mbo.SetFieldValueAsInteger('X_PaymentState',2);
-       if mBO.NeedSave then mBo.save;
-      end;
-     except
-      CFxLog.SaveLog(NxCreateContext(OS), 'MQ_Log', 'Except Platba '+mBo.DisplayName, ExceptionMessage , ltScripting, Now);
-     end;
+ mList:=TStringList.create;
+ OS.SQLSelect('select id from receivedorders where docqueue_id=''7RQ0000101'' and (pmstate_id=''2070000101'') '+
+               ' and Closed=''N'' and IsAvailableForDelivery=''A'' order by CreatedAt$Date ',mList);
+  if mList.Count>0 then begin
+    for i:=0 to mList.Count-1 do begin
+        mOrderBO:=OS.CreateObject(Class_ReceivedOrder);
+        mOrderBO.Load(mlist.Strings[i],nil);
+        mUnpaidAmount:=OS.SQLSelectFirstAsExtended('Select amount-paidamount from issueddinvoices where amount>0 and receivedorder_id='+QuotedStr(mOrderBO.OID),1);
+        if mUnpaidAmount=0 then mOrderBO.PMChangeState('2060000101');
     end;
-    mBO.free;
   end;
-  mLogs.add(mHorizontalSplitter);
-  mLogs.Add(DateTimeToStr(now)+' End of action');
-  mLogs.add(mHorizontalSplitter);
-  Success := True;
-  LogInfoStr := ''+NxCrLf+mLogs.Text;
 end;
-
 
 function GetHorizontalSplitter(aLength: Integer): string;
 var
@@ -259,81 +246,6 @@ begin
   for i := 1 to aLength do
     Result := Result + '─';
 end;
-
-function API_GET_Mollie(var aOS:TNxCustomObjectSpace;var aURL:string): TJSONSuperObject;
-var
-  mWinHTTP: Variant;
-  mToken: string;
-begin
-  try
-    if not AOS.ReadFromSecureStore('Mollie_Token', mToken) then
-     RaiseException('V bezpečném úložišti nebyl nalezen klíč Mollie_Token.');
-    mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open('GET', cURLMollie + AURL);
-    mWinHTTP.SetRequestHeader('Accept', 'application/json');
-    mWinHTTP.SetRequestHeader('Authorization', 'Bearer '+mToken);
-    mWinHTTP.Send();
-    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
-  except
-    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Při GET dotazu do Mollie nastala neočekávaná chyba: '+ExceptionMessage);
-  end;
-end;
-
-
-function API_GET(var aOS:TNxCustomObjectSpace;var aURL, aToken:string): TJSONSuperObject;
-var
-  mWinHTTP: Variant;
-  mRequest: string;
-begin
-  try
-
-    if NxIsBlank(aToken) then
-      exit;
-    mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open('GET', cURLGoPay + AURL);
-    mWinHTTP.SetRequestHeader('Accept', 'application/json');
-    mWinHTTP.SetRequestHeader('Authorization', 'Bearer '+aToken);
-    mWinHTTP.Send();
-    Result := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
-  except
-    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Při GET dotazu do GoPay nastala neočekávaná chyba: '+ExceptionMessage);
-  end;
-end;
-
-function GetToken(var aOS:TNxCustomObjectSpace;): string;
-var
-  mWinHTTP: Variant;
-  mJson: TJSONSuperObject;
-  mToken,mRequest, mLogin, mPass, mAuthorization: string;
-begin
-  try
-    if not AOS.ReadFromSecureStore('GoPay_ClientID', mLogin) then
-     RaiseException('V bezpečném úložišti nebyl nalezen klíč GoPay_ClientID.');
-    if not AOS.ReadFromSecureStore('GoPay_ClientSecret', mPass) then
-     RaiseException('V bezpečném úložišti nebyl nalezen klíč GoPay_ClientSecret.');
-    mAuthorization:=EncodeBase64(TEncoding.UTF8.GetBytes(mLogin+':'+mPass));
-    mWinHTTP:= CreateOleObject('WinHttp.WinHttpRequest.5.1');
-    mWinHTTP.Open('POST', cURLGoPay + '/oauth2/token');
-    mWinHTTP.SetRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    mWinHTTP.SetRequestHeader('Accept', 'application/json');
-    mWinHTTP.SetRequestHeader('Authorization','Basic '+mAuthorization);
-    mRequest := mRequest + 'grant_type=' + 'client_credentials' + '&';
-    mRequest := mRequest + 'scope=' + 'payment-all';
-    mWinHTTP.Send(mRequest);
-    if mWinHTTP.Status <> 200 then begin    //kód <> 200 = dotaz vůbec neprošel
-      //CFxLog.SaveLog(NxCreateContext(aOS), 'MQ_Log', 'pokus', 'Nebylo možné vygenerovat přístupový token: ' + IntToStr(mWinHTTP.Status) +': '+ mWinHTTP.StatusText + ' '+mWinHTTP.ResponseText+NxCrLf+mAuthorization+NxCrLf+mLogin+':'+mPass, ltScripting, Now);
-      if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Nebylo možné vygenerovat přístupový token: ' + IntToStr(mWinHTTP.Status) +': '+ mWinHTTP.StatusText + ' '+mWinHTTP.ResponseText);
-    end
-    else begin
-      mJson := TJSONSuperObject.ParseString(mWinHTTP.ResponseText, True);
-      mToken := mJSon.S['access_token'];
-      Result:= mToken;
-    end;
-  except
-    if CFxNxRuntime.NxGetEnvironmentType = reRuntimeExe then ShowMessage('Nastala neočekávaná chyba při získávání tokenu: '+ExceptionMessage);
-  end;
-end;
-
 
 begin
 end.
