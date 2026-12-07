@@ -15,8 +15,11 @@ end;
 procedure MoveAndMail(OS: TNxCustomObjectSpace; var ProcessContinue: Boolean; Directory: string; FileName: string);
 var
  mCode, mOrdnumber, mPeriodCode, mTempFileName, mObject_ID:string;
- mBO, mTextBO:TNxCustomBusinessObject;
+ mBO, mTextBO, mOrderBO:TNxCustomBusinessObject;
  mSubject, mMailText, mTo, mNote, mOrigPMState_ID:string;
+ mOrderIDs:TStringList;
+ mIsDL03:Boolean;
+ i:Integer;
 begin
  try
   ProcessContinue := True;
@@ -51,13 +54,37 @@ begin
                                        mbo.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('BusTransaction_ID'), '2300000101');
         mBO.SetFieldValueAsBoolean('U_PDFSigned',True);
 
-        //pokud bude procesní stav v expedici a osobní odběr, změnit stav na dodáno a najít objednávku a změnit stav na dodáno
-        if (mbo.GetFieldValueAsString('DocQueue_ID.Code')='DL03') then begin
-         mbo.GetOriginalValue('PMState_ID',mOrigPMState_ID);
-         if mOrigPMState_ID='5080000101' then
-          mBO.SetFieldValueAsString('PMState_ID','8080000101');
+        mIsDL03 := mBO.GetFieldValueAsString('DocQueue_ID.Code') = 'DL03';
+        if mIsDL03 then begin
+          mBO.GetOriginalValue('PMState_ID', mOrigPMState_ID);
+          if mOrigPMState_ID = '5080000101' then
+            mBO.SetFieldValueAsString('PMState_ID', '8080000101');
         end;
         mBO.Save;
+        if mIsDL03 then begin
+          mOrderIDs := TStringList.Create;
+          try
+            OS.SQLSelect(
+              'SELECT DISTINCT O.ID FROM StoreDocuments2 D' +
+              ' JOIN ReceivedOrders O ON O.ID = D.Provide_ID' +
+              ' JOIN DocQueues Q ON Q.ID = O.DocQueue_ID' +
+              ' WHERE D.Parent_ID = ' + QuotedStr(mBO.OID) +
+              ' AND Q.Code = ''OPV'' AND O.Revided_ID IS NULL',
+              mOrderIDs);
+            for i := 0 to mOrderIDs.Count - 1 do begin
+              mOrderBO := OS.CreateObject(Class_ReceivedOrder);
+              try
+                mOrderBO.Load(mOrderIDs.Strings[i], nil);
+                if mOrderBO.GetFieldValueAsString('PMState_ID') <> '2080000101' then
+                  mOrderBO.PMChangeState('2080000101');
+              finally
+                mOrderBO.Free;
+              end;
+            end;
+          finally
+            mOrderIDs.Free;
+          end;
+        end;
         mbo.free;
     end;
   end;
