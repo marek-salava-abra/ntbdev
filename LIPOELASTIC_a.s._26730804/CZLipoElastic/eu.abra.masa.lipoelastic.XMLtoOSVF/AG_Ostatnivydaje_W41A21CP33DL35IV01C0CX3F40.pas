@@ -51,6 +51,7 @@ Var
  mBO, mRowBO, mExternalIDBO:TNxCustomBusinessObject;
  mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
  mFirm_ID, mOtherExpense_ID, mOtherExpenseRow_ID, mExpenseID, mDateStr, mPeriodCode, mVatRate_ID, mVATCode:string;
+ mCostCenterCode, mDivision_ID:string;
  mDate, mDocDate, mVATTAmount:Extended;
 begin
  mSite:=TComponent(sender).DynSite;
@@ -79,12 +80,12 @@ begin
                                               mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','firstName'),
                                               mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','lastName'));
            mOtherExpense_ID:=mOS.SQLSelectFirstAsString('Select id from otherexpenses where firm_id='+QuotedStr(mFirm_ID)+
-                                                        ' and X_YearMonth='+QuotedStr(mDateStr)+' and docqueue_id='+QuotedStr('30F0000101'),'');
+                                                        ' and X_YearMonth='+QuotedStr(mDateStr)+' and docqueue_id='+QuotedStr('~000000W01'),'');
            mBO:=mOS.CreateObject(Class_OtherExpense);
            if NxIsEmptyOID(mOtherExpense_ID) then begin
              mBO.New;
              mBO.Prefill;
-             mBO.SetFieldValueAsString('DocQueue_ID','30F0000101');
+             mBO.SetFieldValueAsString('DocQueue_ID','~000000W01');
              mBO.SetFieldValueAsString('Firm_ID',mFirm_ID);
              mbo.SetFieldValueAsString('Period_ID',mOS.SQLSelectFirstAsString('Select id from periods where code='+QuotedStr(mPeriodCode),''));
              mbo.SetFieldValueAsDateTime('DocDate$Date',mDocDate);
@@ -121,7 +122,18 @@ begin
              mExternalIDBO.Prefill;
              mExternalIDBO.SetFieldValueAsString('ExternalID',mExpenseID);
              mRowBO.SetFieldValueAsString('X_DocDateStr',DateTimeToStr(mDate));
-             mRowBO.SetFieldValueAsString('Division_ID','1000000101');
+             try
+               mCostCenterCode:=Trim(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].costCenters.costCenter'));
+             except
+               mCostCenterCode:='';
+             end;
+             mDivision_ID:='';
+             if mCostCenterCode<>'' then
+               mDivision_ID:=mOS.SQLSelectFirstAsString('Select ID from Divisions where Hidden=''N'' and Code='+
+                                                        QuotedStr(mCostCenterCode),'');
+             if NxIsEmptyOID(mDivision_ID) then
+               mDivision_ID:='5O10000101';
+             mRowBO.SetFieldValueAsString('Division_ID',mDivision_ID);
              mBO.save;
              mBO.free;
              l:=l+1;
@@ -158,6 +170,7 @@ begin
     mFirmBO.New;
     mFirmBO.Prefill;
     mFirmBO.SetFieldValueAsString('name', afirstname+' '+alastname);
+    mFirmBO.SetFieldValueAsString('ResidenceAddress_ID.CountryCode','CZ');
     mExternalIDs:=mFirmBO.GetLoadedCollectionMonikerForFieldCode(mFirmBO.GetFieldCode('ExternalIDs'));
     mExternalIDBO:=mExternalIDs.AddNewObject;
     mExternalIDBO.Prefill;
