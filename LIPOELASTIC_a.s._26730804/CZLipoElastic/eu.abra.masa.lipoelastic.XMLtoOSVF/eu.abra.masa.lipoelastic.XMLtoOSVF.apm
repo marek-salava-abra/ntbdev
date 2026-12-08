@@ -1,0 +1,24 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~000001501",
+    "name": "eu.abra.masa.lipoelastic.XMLtoOSVF",
+    "license_holder": "LIPOELASTIC_a.s._26730804",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W41A21CP33DL35IV01C0CX3F40",
+      "filename": "AG_Ostatnivydaje_W41A21CP33DL35IV01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 1
+    }
+  ]
+}
