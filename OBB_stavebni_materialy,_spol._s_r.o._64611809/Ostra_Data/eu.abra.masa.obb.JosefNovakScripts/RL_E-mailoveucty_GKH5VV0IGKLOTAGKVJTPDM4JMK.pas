@@ -14,7 +14,7 @@ begin
       mString:=AnsiUpperCase(AParams.Params[I].Name)+'='+AParams.Params[i].AsString;
    end;
    //CFxLog.SaveLog(NxCreateContext(self.ObjectSpace),'LS','OnSQL Novák',mString+NxCrLf+NxCrLf+inttostr(AKind),ltScripting,Now);
-   ADSQL.Where.Add('A.ID='+QuotedStr('3000000101'));
+   ADSQL.Where.Add('A.ID IN ('+QuotedStr('3000000101')+', '+QuotedStr('~000001101')+')');
 
   end;
 end;
