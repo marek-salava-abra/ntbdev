@@ -51,7 +51,7 @@ Var
  mBO, mRowBO, mExternalIDBO:TNxCustomBusinessObject;
  mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
  mFirm_ID, mOtherExpense_ID, mOtherExpenseRow_ID, mExpenseID, mDateStr, mPeriodCode, mVatRate_ID, mVATCode:string;
- mCostCenterCode, mDivision_ID:string;
+ mCostCenterCode, mDivision_ID, mCurrencyCode, mCurrency_ID:string;
  mDate, mDocDate, mVATTAmount:Extended;
 begin
  mSite:=TComponent(sender).DynSite;
@@ -66,6 +66,7 @@ begin
     if mXMLHead.getElementsCountInArray('expense')>0 then begin
        k:=mXMLHead.getElementsCountInArray('expense');
        WaitWin.StartProgress('Čekejte, prosím ...', '', k);
+      try
        for i:=0 to mXMLHead.getElementsCountInArray('expense')-1 do begin
          mExpenseID:=mXMLHead.getElementAsString('expense['+IntToStr(i)+'].expenseId');
          mOtherExpenseRow_ID:=mOS.SQLSelectFirstAsString('Select Parent_ID from OtherExpenseRowEIDS where ExternalID='+
@@ -76,11 +77,24 @@ begin
            mDocDate:=NxIncMonth(StrToDate('1.'+(IntToStr(NxExtractMonth(mDate)))+'.'+IntToStr(NxExtractYear(mDate))),1)-1;
            mPeriodCode:=IntToStr(NxExtractYear(mDocDate));
            mDateStr:=mPeriodCode+AnsiRightStr('0'+IntToStr(NxExtractMonth(mDocDate)),2);
+           try
+             mCurrencyCode:=UpperCase(Trim(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].currency')));
+           except
+             mCurrencyCode:='';
+           end;
+           if mCurrencyCode='' then
+             mCurrencyCode:='CZK';
+           mCurrency_ID:=mOS.SQLSelectFirstAsString('Select ID from Currencies where Hidden=''N'' and Code='+
+                                                     QuotedStr(mCurrencyCode),'');
+           if NxIsEmptyOID(mCurrency_ID) then
+             RaiseException('Výdaj '+mExpenseID+' má neplatnou nebo skrytou měnu '+mCurrencyCode+'.');
            mFirm_ID:=GetOrCreateFirmFidoo(mOS,mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','idUser'),
                                               mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','firstName'),
                                               mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','lastName'));
            mOtherExpense_ID:=mOS.SQLSelectFirstAsString('Select id from otherexpenses where firm_id='+QuotedStr(mFirm_ID)+
-                                                        ' and X_YearMonth='+QuotedStr(mDateStr)+' and docqueue_id='+QuotedStr('~000000W01'),'');
+                                                        ' and X_YearMonth='+QuotedStr(mDateStr)+
+                                                        ' and docqueue_id='+QuotedStr('~000000W01')+
+                                                        ' and Currency_ID='+QuotedStr(mCurrency_ID),'');
            mBO:=mOS.CreateObject(Class_OtherExpense);
            if NxIsEmptyOID(mOtherExpense_ID) then begin
              mBO.New;
@@ -89,6 +103,7 @@ begin
              mBO.SetFieldValueAsString('Firm_ID',mFirm_ID);
              mbo.SetFieldValueAsString('Period_ID',mOS.SQLSelectFirstAsString('Select id from periods where code='+QuotedStr(mPeriodCode),''));
              mbo.SetFieldValueAsDateTime('DocDate$Date',mDocDate);
+             mBO.SetFieldValueAsString('Currency_ID',mCurrency_ID);
              mbo.SetFieldValueAsBoolean('VATDocument',true);
              mBO.SetFieldValueAsInteger('DataEntryKind',0);
              mBO.SetFieldValueAsString('X_YearMonth',mDateStr);
@@ -110,9 +125,9 @@ begin
              mRowBO.SetFieldValueAsString('VatRate_ID',mVatRate_ID);
              mRowBO.SetFieldValueAsFloat('TAmountWithoutVAT',NxIBStrToFloat(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].taxBase')));
              mRowBO.SetFieldValueAsFloat('VATTAmount',mVATTAmount);
-             if ElementExists(mXMLHead,'expense['+IntToStr(i)+'].accountingCategories.accountingCategoryCode') then
+             if ElementExists(mXMLHead,'expense['+IntToStr(i)+'].accountAssignmentCode') then
              mRowBO.SetFieldValueAsString('ExpenseType_ID',mos.SQLSelectFirstAsString('Select id from expensetypes where hidden=''N'' and code='+
-                     QuotedStr(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].accountingCategories.accountingCategoryCode')),''));
+                     QuotedStr(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].accountAssignmentCode')),''));
              mRowBO.SetFieldValueAsString('Text',AnsiLeftStr(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].note'),160));
              mRowBO.SetFieldValueAsDateTime('X_DocDate$Date',mDate);
              if mXMLHead.getElementAsString('expense['+IntToStr(i)+'].receiptPresent')='true' then
@@ -141,7 +156,9 @@ begin
          WaitWin.ChangeText(IntToStr(i+1) + ' / ' + IntToStr(k));
          WaitWin.StepIt;
       end;
-     WaitWin.Stop;
+      finally
+       WaitWin.Stop;
+      end;
      NxShowSimpleMessage('Zpracováno '+IntToStr(k)+' záznamů, založeno '+inttostr(l)+' řádků.',mSite);
     end;
  end;
