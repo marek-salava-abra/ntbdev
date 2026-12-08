@@ -18,35 +18,40 @@
       "filename": "WS.pas",
       "scriptkind": 0,
       "objversion": 104,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "28ab89a1bc543ce8d9d9d2f5dc2d8f2ab788d0aa"
     },
     {
       "scriptid": "QOKMKIQUJF34L3DUICTBWEDQJC",
       "filename": "BO_Projekt_QOKMKIQUJF34L3DUICTBWEDQJC.pas",
       "scriptkind": 1,
       "objversion": 32,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "adaf441ab5d048552da3b309359c83646ea9bb3f"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 52,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "026053532264d77e304420808bb9417ab178fc07"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 32,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "824ad130432b437de3bfc62a42802edc7c6b206c"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 24,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "70fa6f49c389619953aaf3c7b1a501a3e158d44b"
     }
   ]
 }

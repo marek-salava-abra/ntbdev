@@ -18,63 +18,72 @@
       "filename": "Common.pas",
       "scriptkind": 0,
       "objversion": 24,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5853c5394e70783aea7feda08ab3c50f4fe70b1f"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0236ec8184614edd9f66891150a5d6fc02cb4400"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 12,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9523207c58886f0e6fcf66896ffa60609480bda1"
     },
     {
       "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
       "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "58645948c05360f82656feff4126f87e8e75c27a"
     },
     {
       "scriptid": "42P1E2VUANDL342Q01C0CX3FCC",
       "filename": "BO_Skladovemenu_42P1E2VUANDL342Q01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "9c25f36ddc0cfe932b1321e14fab14e5cb304327"
     },
     {
       "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
       "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "ee2888545cfb6e570fb594c9f7ae801caa8aa99d"
     },
     {
       "scriptid": "WEC02QYERNCL35CH000ILPWJF4",
       "filename": "BO_Osoba_WEC02QYERNCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f625eaf3ccdaaaade2697f02486e7f2f8dca8c25"
     },
     {
       "scriptid": "2MV1EAYNMBW4RAH1W01CWIIWC0",
       "filename": "BO_Eshop-Prislusenstvikeskladovymkartam_2MV1EAYNMBW4RAH1W01CWIIWC0.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "8c8ede6af9e0ccb4d2e35282c3e54b2e4aa49592"
     },
     {
       "scriptid": "I1ULWKJ0G1K4RHJRMMPRTA5QC4",
       "filename": "AG_Eshop-Prislusenstvikeskladovymkartam_I1ULWKJ0G1K4RHJRMMPRTA5QC4.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "3ed716d52d512fe12dd9e7d8389897bfc754e312"
     }
   ]
 }

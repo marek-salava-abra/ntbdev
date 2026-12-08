@@ -18,14 +18,16 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 1,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5bb31a3846d4a123b5d5d0f0459d565072c3c5e4"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 1,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "891219dd8ed03f4834d708b37b9bd6b70cc54fb9"
     }
   ]
 }

@@ -18,28 +18,32 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 16,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a6b8e9292f8b01b8d5c7af894378e6bd02f3dbf4"
     },
     {
       "scriptid": "ParseData",
       "filename": "ParseData.pas",
       "scriptkind": 0,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1914e9101000c7df05ef50bd0f45cf688782ca72"
     },
     {
       "scriptid": "Progress",
       "filename": "Progress.pas",
       "scriptkind": 0,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "d2d5e8fba567510447dd1a9d150e47c29b8acd1b"
     }
   ]
 }

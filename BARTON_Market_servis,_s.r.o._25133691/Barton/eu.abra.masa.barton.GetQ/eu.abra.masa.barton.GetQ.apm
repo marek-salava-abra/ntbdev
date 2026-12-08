@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10K0000101",
+    "name": "eu.abra.masa.barton.GetQ",
+    "license_holder": "BARTON_Market_servis,_s.r.o._25133691",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "8a21ddd9969e859e80fb0479611717253e8d62ab"
+    }
+  ]
+}

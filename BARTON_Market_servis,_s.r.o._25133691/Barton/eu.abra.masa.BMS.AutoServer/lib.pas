@@ -16,7 +16,7 @@
 procedure CreateBOD (OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
  mList,mValidateErrors, mLogs:TStringList;
- i:integer;
+ i, mDLCount:integer;
  mBO, mBoDBO:TNxCustomBusinessObject;
  mImportMan, mImportMan2:TNxDocumentImportManager;
  mInputParams, mInputParams2:TNxParameters;
@@ -30,7 +30,11 @@ begin
    for i:=0 to mList.count-1 do begin
       mBO:=OS.CreateObject(Class_ReceivedOrder);
       mBO.Load(mlist.Strings[i],nil);
+         //pokud existuje jeden DL tak další negenerovat
             mLogs.add('Objednávka '+mbo.DisplayName);
+            mDLCount:=OS.SQLSelectFirstAsInteger('Select count(distinct(parent_id)) from storedocuments2 where flowtype='+QuotedStr('21')+' and provide_id='+QuotedStr(mBO.OID),0);
+            mLogs.Add('Počet dodacích listů: '+IntToStr(mDLCount));
+            if mDLCount=0 then begin
             try
               mImportMan := NxCreateDocumentImportManager(OS, Class_ReceivedOrder, Class_BillOfDelivery);
               mImportMan.AddInputDocument(mBO.OID);
@@ -77,6 +81,7 @@ begin
               mLogs.add('Výjimka '+ExceptionMessage);
             end;
             mLogs.Add('Dodací list '+mImportMan.OutputDocument.DisplayName);
+           end;
    end;
   end;
   Success := True;
@@ -90,7 +95,7 @@ var
  mBO, mRowBO:TNxCustomBusinessObject;
  mRows:TNxCustomBusinessMonikerCollection;
  mHeaderJSON, mRowJSON, mResultJSON:TJSONSuperObject;
- mPrice:Extended;
+ mPrice,mTotalPrice:Extended;
 begin
   mList:=TStringList.Create;
   mlogs:=TStringList.Create;
@@ -110,7 +115,8 @@ begin
         mRowJSON.S['StoreCardCode']:=mRowBO.GetFieldValueAsString('StoreCard_ID.Code');
         mRowJSON.S['StoreCardName']:=mRowBO.GetFieldValueAsString('StoreCard_ID.Name');
         mRowJSON.D['Quantity']:=mRowBO.GetFieldValueAsFloat('Quantity');
-        mRowJson.D['TotalPrice']:=OS.SQLSelectFirstAsExtended('Select TotalPrice from receivedorders2 where id='+QuotedStr(mRowBO.GetFieldValueAsString('ProvideRow_ID')),0);
+        mTotalPrice:=OS.SQLSelectFirstAsExtended('Select TotalPrice/Quantity from receivedorders2 where id='+QuotedStr(mRowBO.GetFieldValueAsString('ProvideRow_ID')),0);
+        mRowJson.D['TotalPrice']:=mTotalPrice*mRowBO.GetFieldValueAsFloat('Quantity');
         mRowJSON.S['IssuedOrderRow_ID']:=OS.SQLSelectFirstAsString('Select X_IssuedOrderRowID from receivedorders2 where id='+QuotedStr(mRowBO.GetFieldValueAsString('ProvideRow_ID')),'');
         mHeaderJSON.A['Rows'].Add(mRowJSON);
       end;

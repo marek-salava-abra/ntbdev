@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1020000101",
+    "name": "eu.abra.masa.SM.ISDOC",
+    "license_holder": "BARTON_Market_servis,_s.r.o._25133691",
+    "objversion": 9,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 9,
+      "posindex": 1,
+      "contenthash": "3758c00b831a114a65ba878734d31c757a790f13"
+    }
+  ]
+}

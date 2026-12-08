@@ -18,14 +18,16 @@
       "filename": "AG_Normykompletace_ZXS4WRJWL2BO3HHEI4VUA3K3FW.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "edcb82d9be49e0aa2e95ec9a017b68b5e9f55560"
     },
     {
       "scriptid": "dlg",
       "filename": "dlg.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2a60ce1f9871270de57306436734a8df721ec6a5"
     }
   ]
 }

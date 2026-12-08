@@ -18,91 +18,104 @@
       "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
       "scriptkind": 2,
       "objversion": 76,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7607456d27a52570e4afddb1a0e22de4a16abba4"
     },
     {
       "scriptid": "tabPujcovna",
       "filename": "tabPujcovna.pas",
       "scriptkind": 0,
       "objversion": 96,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "d24d5f8cc57f809d440edd8a09e1b440fbb94427"
     },
     {
       "scriptid": "Print",
       "filename": "Print.pas",
       "scriptkind": 0,
       "objversion": 74,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "d6cd3f934ef6d0a39a6da11e36a76142cbb4c368"
     },
     {
       "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
       "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
       "scriptkind": 1,
       "objversion": 79,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "efd80271d80c61bb852a735d9629ff39f22f5104"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 90,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "35e2d3d3e46d6a1575ab17f7e4667b168deb9b10"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 68,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "985af0a2328bb717a14db6affca5fda911ac4e2a"
     },
     {
       "scriptid": "VIYABDSJIN04RBJHJIL3OI54J0",
       "filename": "AG_Agendazarizenipujcovny_VIYABDSJIN04RBJHJIL3OI54J0.pas",
       "scriptkind": 2,
       "objversion": 72,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "b282ba21d5b9a5aac30573bfd25835d8445942da"
     },
     {
       "scriptid": "S0ODIDCD1NEL314Z00C5PPZRR4",
       "filename": "BO_Kartamajetku_S0ODIDCD1NEL314Z00C5PPZRR4.pas",
       "scriptkind": 1,
       "objversion": 55,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "ffec95f4f2063e40f2cb0021bcd88507d2e5f801"
     },
     {
       "scriptid": "4E4R1JFNBREL31ME00C5PPBIWO",
       "filename": "BO_Kartadrobnehomajetku_4E4R1JFNBREL31ME00C5PPBIWO.pas",
       "scriptkind": 1,
       "objversion": 55,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "d7f869c4f1c8309699497332ee98044395104e80"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 44,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "b06ee57434d65e2e7b12f6a967bbf597e3308dac"
     },
     {
       "scriptid": "mail",
       "filename": "mail.pas",
       "scriptkind": 0,
       "objversion": 28,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "3d5e8c4c5d8030adbe07f9a049798f6b604bde43"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 32,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "1b9aa623dd3ddff8c707a766031ef6aae631ca9b"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "8df422c4d86475fe407a1089ebf7ea79b44c97cd"
     }
   ]
 }

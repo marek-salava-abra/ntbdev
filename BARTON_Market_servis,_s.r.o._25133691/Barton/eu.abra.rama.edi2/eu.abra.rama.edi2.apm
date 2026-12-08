@@ -18,168 +18,192 @@
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "47dde9df9db3a205f2476e3f9c5c03b677dc9b5d"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "363f11e7bbf708499aeb54a23bf1b7e4a0cb234d"
     },
     {
       "scriptid": "import",
       "filename": "import.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "f50f5753edd637a27d89cf79281dcd3e3dd4144e"
     },
     {
       "scriptid": "export",
       "filename": "export.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "459b6c92b899ffb6255431d4ee5c025e9758e126"
     },
     {
       "scriptid": "settings",
       "filename": "settings.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "2dec4d415442e384a1dd33819d53ba95f6e9c17b"
     },
     {
       "scriptid": "automat",
       "filename": "automat.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a19e6adb2ec7ce6744d1688fe23c77b4cd893501"
     },
     {
       "scriptid": "impm_common",
       "filename": "impm_common.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "a2715d5669319999c4eb7696f574ad25fe7ff080"
     },
     {
       "scriptid": "qr",
       "filename": "qr.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "657a05d753b4378e3afd2674bc3ce6548f46d4b8"
     },
     {
       "scriptid": "4IS5X5MK2BH4TASDZ1GM0PDASS",
       "filename": "AG_EDISubstituceEANu_4IS5X5MK2BH4TASDZ1GM0PDASS.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "be08ae6cad4569f75611d98be20280905f0bf1f9"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "1b37c8e8a660a6acb67e6069caa42f8eb888e67b"
     },
     {
       "scriptid": "X23MN50XW0KORHXEP3TLJJBIZW",
       "filename": "AG_EDIPolozkyimportu_X23MN50XW0KORHXEP3TLJJBIZW.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "48ebc48682f99ef25d6be1759c67541ebb22b387"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "7506df8eb398575c21636370bc33f44b916fcd5e"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "d0f62028ffddc66207ff6634887afb0ceb487cca"
     },
     {
       "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
       "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
       "scriptkind": 4,
       "objversion": 5,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "0909e0b92690168a6d414b399be2f6015d9b2e83"
     },
     {
       "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 5,
-      "posindex": 15
+      "posindex": 15,
+      "contenthash": "ff7723c27b404be6fe46457f9007aaf7cb4ba57c"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 16
+      "posindex": 16,
+      "contenthash": "abd0213874a25623ef81f382715852c77e404f11"
     },
     {
       "scriptid": "agendy",
       "filename": "agendy.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 18
+      "posindex": 18,
+      "contenthash": "9906b1b8a0500385cbbfbfabc2a1ec764bd2548a"
     },
     {
       "scriptid": "xml_importy",
       "filename": "xml_importy.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 19
+      "posindex": 19,
+      "contenthash": "a89712cda656ecc54758fdc68258a7221350f6cf"
     },
     {
       "scriptid": "X0LZE0HIE5WOJBPFVQRNNNVAP0",
       "filename": "AG_DefinovatelneB2Bimporty_X0LZE0HIE5WOJBPFVQRNNNVAP0.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 20
+      "posindex": 20,
+      "contenthash": "c5157f35345bcd4651c048de12497e1418a27818"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 21
+      "posindex": 21,
+      "contenthash": "2134f7441ccd2f4a2981b9a48d236d4c9038fe62"
     },
     {
       "scriptid": "ZUMBGNJTXF44H4YIMBETLJJRQ0",
       "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
       "scriptkind": 4,
       "objversion": 5,
-      "posindex": 22
+      "posindex": 22,
+      "contenthash": "d3cc3421b72c1a4eef41ea97a7f42ee3e7a59276"
     },
     {
       "scriptid": "libscommon",
       "filename": "libscommon.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 23
+      "posindex": 23,
+      "contenthash": "416452180aa63e7bd4cb0dfeceb6e868394a55ac"
     },
     {
       "scriptid": "libsrolls",
       "filename": "libsrolls.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 24
+      "posindex": 24,
+      "contenthash": "f0df53f8786b160360e332aa827c18be5f5719bd"
     },
     {
       "scriptid": "uLicence",
       "filename": "uLicence.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 25
+      "posindex": 25,
+      "contenthash": "d53120e5905da97dbdcd2ceb6635b61af77be67d"
     }
   ]
 }

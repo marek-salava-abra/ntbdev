@@ -18,56 +18,64 @@
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     },
     {
       "scriptid": "S5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "7d0ab13541312108a8036bded0baf1b50f933a27"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     },
     {
       "scriptid": "SXC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Vracenipokladnichprijmu_SXC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "976fae5ff211ea6a77c041995ced5250bf13c3e8"
     }
   ]
 }

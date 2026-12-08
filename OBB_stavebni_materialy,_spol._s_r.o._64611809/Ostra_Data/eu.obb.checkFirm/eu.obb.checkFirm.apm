@@ -18,21 +18,24 @@
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "76e943707167c92334c0b9e0f546e86ab719afe0"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "76e943707167c92334c0b9e0f546e86ab719afe0"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "93e15b48299a7ae9648dceca9d965e6a4bc650ba"
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2010000101",
+    "name": "eu.abra.masa.bms.qr",
+    "license_holder": "BARTON_Market_servis,_s.r.o._25133691",
+    "objversion": 8,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 1,
+      "contenthash": "ced9076c8c5fb6d61cf9375058923f8bb0aac66d"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     "id": "10J0000101",
     "name": "eu.abra.masa.BMS.API",
     "license_holder": "BARTON_Market_servis,_s.r.o._25133691",
-    "objversion": 107,
+    "objversion": 125,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,22 +17,25 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 83,
-      "posindex": 1
+      "objversion": 95,
+      "posindex": 1,
+      "contenthash": "40f9d7dfd01a795f233dfe1d3e574a24c07fc9c4"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 55,
-      "posindex": 2
+      "objversion": 65,
+      "posindex": 2,
+      "contenthash": "2dbbe8ca6945809f9d9ab18a02a7a07dff4bd7bf"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 16,
-      "posindex": 3
+      "objversion": 32,
+      "posindex": 3,
+      "contenthash": "6be0791b51fe8a16b3d1cefd9a2cfe84cc33aa5a"
     }
   ]
 }

@@ -18,14 +18,16 @@
       "filename": "extras.pas",
       "scriptkind": 0,
       "objversion": 2,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "4e702e9344e79e2ca549d4143fb1b169f29bf515"
     },
     {
       "scriptid": "example",
       "filename": "example.pas",
       "scriptkind": 0,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "81e73cefeb9a3e9669b141dca8ccd84c3f152b8f"
     }
   ]
 }

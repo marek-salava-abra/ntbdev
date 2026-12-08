@@ -18,42 +18,48 @@
       "filename": "StockReset.pas",
       "scriptkind": 0,
       "objversion": 89,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "27c743d27cf890ed93dbe007d3b2284ac90ea290"
     },
     {
       "scriptid": "GAWVAN4GFNDL342T01C0CX3FCC",
       "filename": "BO_Dilciskladovakarta_GAWVAN4GFNDL342T01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 14,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "18ea319c8dc9b0b59cca8ffe3f95299bf2bbb5c0"
     },
     {
       "scriptid": "GHYLVQXQ3FE13DQC01C0CX3F40",
       "filename": "BO_Cenikovacena_GHYLVQXQ3FE13DQC01C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 19,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "00257d40e5cc26c5a71bbf740adf29c1f36d9412"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 18,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "ba90d9efd47a62207df8418546d5938e591058f4"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 30,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "0b40351b164313d6479f34c45c9d1c3a4333220a"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "5265f99cab0adbef529a498b2537d3557092c281"
     }
   ]
 }

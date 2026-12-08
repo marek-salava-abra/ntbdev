@@ -18,49 +18,56 @@
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "05e7c95bb5032b256516cecb6bf4a30d2efcad39"
     },
     {
       "scriptid": "DAZQPMWSTFG4H4HRVX5WUYQGNO",
       "filename": "BO_Lisari_DAZQPMWSTFG4H4HRVX5WUYQGNO.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "cd1a90f9f6aea56290b24d021a5090223fa2751a"
     },
     {
       "scriptid": "LEP0CTIXI4TOT13KHRUQSLF44C",
       "filename": "BO_BOBalik-nataveni_LEP0CTIXI4TOT13KHRUQSLF44C.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "cd1a90f9f6aea56290b24d021a5090223fa2751a"
     },
     {
       "scriptid": "BRAY1KKZDNKODCEGNFDZ3EPK0G",
       "filename": "BO_Typystroju_BRAY1KKZDNKODCEGNFDZ3EPK0G.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "cd1a90f9f6aea56290b24d021a5090223fa2751a"
     },
     {
       "scriptid": "S51JBCXTAWA4H1024E5BQC5HJ4",
       "filename": "BO_Typypridavnychzarizeni_S51JBCXTAWA4H1024E5BQC5HJ4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "cd1a90f9f6aea56290b24d021a5090223fa2751a"
     },
     {
       "scriptid": "34SBI400CVQO3EC0LOLIAUEMZG",
       "filename": "BO_BOznackypridavnychzarizeni_34SBI400CVQO3EC0LOLIAUEMZG.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "cd1a90f9f6aea56290b24d021a5090223fa2751a"
     },
     {
       "scriptid": "DK4IQ0V3L5EORHQYMUBJLYHF0O",
       "filename": "BO_BOMachines_DK4IQ0V3L5EORHQYMUBJLYHF0O.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "cd1a90f9f6aea56290b24d021a5090223fa2751a"
     }
   ]
 }

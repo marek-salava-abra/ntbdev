@@ -18,14 +18,16 @@
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ec32e371e54555783ba97a971e87f737edf5f849"
     },
     {
       "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
       "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
       "scriptkind": 4,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ec32e371e54555783ba97a971e87f737edf5f849"
     }
   ]
 }

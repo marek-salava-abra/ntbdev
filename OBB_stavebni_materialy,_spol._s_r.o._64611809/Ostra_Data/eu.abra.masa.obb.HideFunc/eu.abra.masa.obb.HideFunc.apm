@@ -18,14 +18,16 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "bde2c597e2e624445e495a299d83640a711e5f21"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2d41d55cee644142f42bc8c57b3e7e3a98f6ef9b"
     }
   ]
 }

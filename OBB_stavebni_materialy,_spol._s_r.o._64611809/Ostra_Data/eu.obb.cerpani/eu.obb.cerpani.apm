@@ -18,14 +18,16 @@
       "filename": "IM_Import_SGN1QXTSL2TO5GWRESQPQF3Z3K_SGN1QXTSL2TO5GWRESQPQF3Z3K.pas",
       "scriptkind": 4,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2185b6328fda7a7e96f2a3235ce7c71de353522a"
     },
     {
       "scriptid": "3RNTOODOZBWOH1QSR15YBLIDBW",
       "filename": "IM_Import_3RNTOODOZBWOH1QSR15YBLIDBW_3RNTOODOZBWOH1QSR15YBLIDBW.pas",
       "scriptkind": 4,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0859d7da429daddd7f1fc6a2f11e8f54ac943f0f"
     }
   ]
 }

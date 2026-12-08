@@ -18,42 +18,48 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 67,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "1ee95414442e13cf9d79f40dd2dedd41cfa2911f"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 58,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "89ee01afe41610f4b939b3be8649c2ba91b2273b"
     },
     {
       "scriptid": "Autoserver",
       "filename": "Autoserver.pas",
       "scriptkind": 0,
       "objversion": 39,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "30a105de1c277b56b4d1e81cb0dffd20b57b3c3c"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 28,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "6717b5a42c749c3d18a7934c59e4134375eab0cf"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 31,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "15a80174427051c1ce8342d916ab161e40e38588"
     },
     {
       "scriptid": "GHYLVQXQ3FE13DQC01C0CX3F40",
       "filename": "BO_Cenikovacena_GHYLVQXQ3FE13DQC01C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 12,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "ca4a5c38058976b2ef540b844e7ded4ae2564cbd"
     }
   ]
 }

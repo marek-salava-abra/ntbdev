@@ -18,14 +18,16 @@
       "filename": "GenMail.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f302d151e36ed8b405b3cc809d53d3509aa4d76b"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ef9dec22df92a7722386e02dc30b73a0d720dbe1"
     }
   ]
 }

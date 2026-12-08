@@ -18,28 +18,32 @@
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "3eb62e02658732a76814e82edd70c6aab2e42adf"
     },
     {
       "scriptid": "KH3SX0HB4NDL3BLX00C5OG4NF4",
       "filename": "BO_Platebniprikaz-radek_KH3SX0HB4NDL3BLX00C5OG4NF4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2eb72e82585629ab3d188edc87b1f36083ce3a5d"
     },
     {
       "scriptid": "4AHE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata-radek_4AHE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "70220fcf70b6a7553cdf77ddd16bf3ab8124195e"
     },
     {
       "scriptid": "42HE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata_42HE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "c05bb07264e617a35841bb247d11d4f2eedbd115"
     }
   ]
 }

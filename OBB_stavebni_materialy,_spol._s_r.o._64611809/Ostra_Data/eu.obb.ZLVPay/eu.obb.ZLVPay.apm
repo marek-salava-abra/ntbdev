@@ -18,14 +18,16 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 36,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "0a0ce65d88c0a1348d27f54ba638b6e744321890"
     },
     {
       "scriptid": "OBSCO4S1BRD13FY1010DELDFKK",
       "filename": "BO_Bankovnivypis-radek_OBSCO4S1BRD13FY1010DELDFKK.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4b90ca249721b838ff423deaa9b3f17bc6dda27c"
     }
   ]
 }

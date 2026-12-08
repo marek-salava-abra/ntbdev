@@ -18,28 +18,32 @@
       "filename": "IM_Import_ZCYYYNQCDLA4L3L33VUB3EHOC4_ZCYYYNQCDLA4L3L33VUB3EHOC4.pas",
       "scriptkind": 4,
       "objversion": 9,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7c96bddc1b5681d88d7026485fdfa8ab8484d844"
     },
     {
       "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b23393fe1d4ba798f954aac7f9181339ccbe72e1"
     },
     {
       "scriptid": "RSX0H254BT04NBP4VX4PY2WDSC",
       "filename": "IM_Import_RSX0H254BT04NBP4VX4PY2WDSC_RSX0H254BT04NBP4VX4PY2WDSC.pas",
       "scriptkind": 4,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "59cb81c53d83ecbd3b1b7b43f2f29e29e5ce6aa1"
     },
     {
       "scriptid": "X002MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Vracenipokladnihoprijmu-radek_X002MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "15edf0c4ee74040e06b93f4c92916a1bd90e7ab0"
     }
   ]
 }

@@ -18,14 +18,16 @@
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d25616014f8912e3b1127bab7e48bf2a31d8c9c3"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "db34418ac18c06edfe9d21f890337c2d7015664f"
     }
   ]
 }

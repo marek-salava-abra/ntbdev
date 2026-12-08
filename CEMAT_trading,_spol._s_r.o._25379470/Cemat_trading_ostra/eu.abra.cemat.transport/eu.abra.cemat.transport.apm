@@ -18,14 +18,16 @@
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "1d2c671132b15fd4a367ff657a65afbc20410c94"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 14,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c1fc601a8a2dae7964a8df36e6652be657a6e111"
     }
   ]
 }

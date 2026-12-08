@@ -5,7 +5,7 @@
     "id": "20J0000101",
     "name": "eu.abra.masa.BMS.AutoServer",
     "license_holder": "BARTON_Market_servis,_s.r.o._25133691",
-    "objversion": 43,
+    "objversion": 54,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,8 +17,9 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 39,
-      "posindex": 1
+      "objversion": 50,
+      "posindex": 1,
+      "contenthash": "4ef44913b90c79c386cdc0cb1094f3947f173cd0"
     }
   ]
 }

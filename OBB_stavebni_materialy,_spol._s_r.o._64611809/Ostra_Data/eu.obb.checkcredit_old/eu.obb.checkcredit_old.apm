@@ -18,35 +18,40 @@
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 19,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7fdbdced3c9e7f535be799cd5b072cdc41027647"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "abc57df2ff0de55a3f0069c970e594d5997b5ae9"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "f1c388874f93cdbb27952aedee1d511cab3710d9"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "1936e94df4ab0c286d7637cc691c410efc541b22"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "971458468ac3b8b3db8a744e8bd84eb651045cbe"
     }
   ]
 }

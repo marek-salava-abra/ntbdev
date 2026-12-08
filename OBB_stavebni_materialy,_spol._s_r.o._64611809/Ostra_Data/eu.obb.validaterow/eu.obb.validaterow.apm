@@ -18,21 +18,24 @@
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "275db3a7951c458c9500547df58f9f1e6ba435b9"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "275db3a7951c458c9500547df58f9f1e6ba435b9"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "cd04eb9a03231c5f9679ca6cc29898d93eb145ca"
     }
   ]
 }

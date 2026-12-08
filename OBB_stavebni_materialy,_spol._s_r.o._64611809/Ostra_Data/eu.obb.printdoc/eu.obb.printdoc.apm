@@ -18,35 +18,40 @@
       "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 39,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7524b92ae6e7b43c2c758475d292d60e06199abe"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 25,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "12ae5149032015e4ee50fa709ba831a5804ac8be"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 20,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "8423b3606e342fb47ac477a02df712fcf7683a97"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 22,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "4419ffa588b6cc8ea7dab08757ff84e1d65d61be"
     },
     {
       "scriptid": "fce2",
       "filename": "fce2.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "4f37f12a01818a025d156a35aca3f0f8ffa4d968"
     }
   ]
 }

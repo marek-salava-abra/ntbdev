@@ -18,14 +18,16 @@
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 16,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d5ffd2925c3f9265d84557c1edc4f5db2b8ee162"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "23308ee8c3e4a5938817cbc7618dc8441ca8e787"
     }
   ]
 }

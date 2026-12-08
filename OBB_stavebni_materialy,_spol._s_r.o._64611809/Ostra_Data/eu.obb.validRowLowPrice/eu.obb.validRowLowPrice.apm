@@ -18,28 +18,32 @@
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "146630860b219c027d4ee8bab153715d7d7d1dc5"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "09dc35edd56468ef3da608dfc89738e69ea1fc24"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "3b130097c7a551c8442cf6f0c287df6c4eaf803d"
     },
     {
       "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
       "filename": "BO_Nabidkavydana-radek_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "3b130097c7a551c8442cf6f0c287df6c4eaf803d"
     }
   ]
 }

@@ -18,35 +18,40 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "96ec9bcd9ceaf5fdb18fa6fa0f3a7146e2bafe5c"
     },
     {
       "scriptid": "ImportFile",
       "filename": "ImportFile.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "df43c8d548f44243d4ec8e153fc1e1e40c90a480"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "78d817745bba8893f5f4b5dc97f71193813b10d2"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
     },
     {
       "scriptid": "InputPanel",
       "filename": "InputPanel.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "f1c8e8b078a5355ec92551428464f3641aad7e89"
     }
   ]
 }

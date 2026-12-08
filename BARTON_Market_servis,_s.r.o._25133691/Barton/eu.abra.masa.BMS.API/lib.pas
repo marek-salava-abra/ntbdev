@@ -1,4 +1,42 @@
-﻿function POST_StoreCards(AContext: TNXContext; AInput: TJSONSuperObject; APath: String): TJSONSuperObject;
+﻿function POST_RC(AContext: TNXContext; AInput: TJSONSuperObject; APath: String): TJSONSuperObject;
+var
+    mOS: TNxCustomObjectSpace;
+    mCode, mStoreCard_ID, mBOD_ID, mDQCode, mOrdNumber, mPCode, mDLNumber:string;
+    mBO, mRowBO:TNxCustomBusinessObject;
+    mRows:TNxCustomBusinessMonikerCollection;
+    i:integer;
+    mTotalPrice:Extended;
+begin
+  Result := TJSONSuperObject.Create;
+  mOS := AContext.GetObjectSpace;
+  mCode:=AInput.S['Code'];
+  mDLNumber:=AInput.S['DocNumber'];
+  mDQCode:=NxTrapStrTrim(mDLNumber,'-');
+  mOrdNumber:=NxTrapStrTrim(mDLNumber,'/');
+  mPCode:=NxTrapStrTrim(mDLNumber,'/');
+  Result.B['found']:=false;
+  Result.D['price']:=0;
+  mStoreCard_ID:=mOS.SQLSelectFirstAsString('Select id from storecards where hidden=''N'' and code='+QuotedStr(mCode),'');
+  mBOD_ID:=mOS.SQLSelectFirstAsString('Select sd.id from storedocuments sd left join docqueues dq on dq.id=sd.docqueue_id '+
+                                      'left join periods p on p.id=sd.period_id where dq.code='+QuotedStr(mDQCode)+
+                                      ' and sd.ordnumber='+mOrdNumber +' and p.code='+QuotedStr(mPCode),'');
+  if not(NxIsEmptyOID(mBOD_ID)) then begin
+    mBO:=mOS.CreateObject(Class_BillOfDelivery);
+    mBO.Load(mBOD_ID,nil);
+    mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows'));
+    for i:=0 to mRows.Count-1 do begin
+      mRowBO:=mrows.BusinessObject[i];
+      if mRowBO.GetFieldValueAsString('StoreCard_ID')=mStoreCard_ID then begin
+        mTotalPrice:=mOS.SQLSelectFirstAsExtended('Select TotalPrice/Quantity from receivedorders2 where id='+QuotedStr(mRowBO.GetFieldValueAsString('ProvideRow_ID')),0);
+        Result.D['price']:=mTotalPrice*mRowBO.GetFieldValueAsFloat('Quantity');
+        Result.B['found']:=True;
+      end;
+    end;
+    mbo.free;
+  end;
+end;
+
+function POST_StoreCards(AContext: TNXContext; AInput: TJSONSuperObject; APath: String): TJSONSuperObject;
 var
     mOS: TNxCustomObjectSpace;
     mCode, mName, mErrorMessage: string;

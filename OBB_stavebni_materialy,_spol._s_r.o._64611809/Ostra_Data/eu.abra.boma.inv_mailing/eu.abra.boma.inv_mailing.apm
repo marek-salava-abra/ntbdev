@@ -18,14 +18,16 @@
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 20,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "e7c11c0f14533d0f4a3bc6dda8c9f2e39f9a4bdd"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "e89e7de58e7451bded114ea0f787a9b2f7a6a693"
     }
   ]
 }

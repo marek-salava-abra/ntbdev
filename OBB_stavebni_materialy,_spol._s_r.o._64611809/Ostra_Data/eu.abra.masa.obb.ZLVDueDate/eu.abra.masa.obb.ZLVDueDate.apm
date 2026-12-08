@@ -18,14 +18,16 @@
       "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2ea1c7f3a271c437d2680a17980539a6b036fa6d"
     },
     {
       "scriptid": "QSGQOA2NYGF4L1Q5KKKU5MTPJK",
       "filename": "IM_Import_QSGQOA2NYGF4L1Q5KKKU5MTPJK_QSGQOA2NYGF4L1Q5KKKU5MTPJK.pas",
       "scriptkind": 4,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "e5d6a77fc4760558eff98f99a972a0d0dd3f5efd"
     }
   ]
 }

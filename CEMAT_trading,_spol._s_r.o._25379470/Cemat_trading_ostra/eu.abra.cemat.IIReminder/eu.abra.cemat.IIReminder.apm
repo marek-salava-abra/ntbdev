@@ -18,14 +18,16 @@
       "filename": "reminder.pas",
       "scriptkind": 0,
       "objversion": 17,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "e37d32d750df3c7fb142ac8c36ae31b611133c55"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "23fee97fb6dc94735f3aed7a6c4da10ecb744be2"
     }
   ]
 }

@@ -18,28 +18,32 @@
       "filename": "uLib.pas",
       "scriptkind": 0,
       "objversion": 72,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "c3007088cc4bca60d2dc22ad8c54709152f1322c"
     },
     {
       "scriptid": "uConst",
       "filename": "uConst.pas",
       "scriptkind": 0,
       "objversion": 39,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "76337914a6f596943b0be7543f038762fec59c3e"
     },
     {
       "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 37,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "25208f84b79d05c8faa75941ab7d1efe1ad8f759"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 37,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "27c90fa41df0ff858392d1ef1bc7f3dd9c4892d7"
     }
   ]
 }

@@ -18,14 +18,16 @@
       "filename": "BO_Pokladniprijem_WG02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 23,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "599112ac1d3d2a48e310ec34384dbcf52428c81d"
     },
     {
       "scriptid": "WW02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Vracenipokladnihoprijmu_WW02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ee46c9d42a233410a7cb7e9b159c4066e2fbe6a6"
     }
   ]
 }

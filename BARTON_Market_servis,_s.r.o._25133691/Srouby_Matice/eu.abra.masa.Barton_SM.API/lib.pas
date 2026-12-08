@@ -181,7 +181,8 @@ begin
 
   except
       Result.S['ID']:='';
-      Result.S['Code']:=ExceptionMessage+nxCrLf+'Nenalezené karty:'+NxCrlF+mNotFoundCard;
+      Result.S['Code']:=ExceptionMessage;
+      Result.S['NotFound']:='Nenalezené karty:'+NxCrlF+mNotFoundCard;
       Result.S['Status']:='Error';
       mHeaderBO.Free;
   end;

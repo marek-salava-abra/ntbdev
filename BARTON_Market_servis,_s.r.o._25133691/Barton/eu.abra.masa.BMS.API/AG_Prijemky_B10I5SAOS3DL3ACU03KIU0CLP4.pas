@@ -137,11 +137,14 @@ begin
    end;
    mResultJSON:= TJSONSuperObject.Create;
    mResultJSON:= API_POST(mHeaderJSON, 'IssuedOrders');  // Parametr 'IssuedOrders' přizpůsobte
+   mErrorMessage:='';
+   if mResultJSON.S['Status']='Error' then
+   mErrorMessage:=mResultJSON.S['NotFound']+NxCrlF+NxCrlf+'Chyba Abra'+NxCrlf+NxCrlf+mResultJSON.S['Code'];
    TDynSiteForm(mSite).RefreshData;
 
 end;
     if mErrorMessage <> '' then
-      NxShowSimpleMessage('Chyby při synchronizaci:'+#13#10+mErrorMessage, mSite)
+      NxShowSimpleMessage('Chyby při synchronizaci:'+#13#10+#13#10+mErrorMessage, mSite)
     else
       NxShowSimpleMessage('Synchronizace dokladů byla dokončena.', mSite);
 end;

@@ -18,35 +18,40 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "55833f9676dabf54e87ccf68fc77bf704979c405"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "92a602781a55a7fae20181084020c70716de63e4"
     },
     {
       "scriptid": "S5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 19,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "ad472da7e31451049ca9cd6d76ac079205af143a"
     },
     {
       "scriptid": "dlg",
       "filename": "dlg.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "755f77430af597715cbb58d8f6a5af0c24c8486d"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "697a9c8dd9b3e36f19a6c47a7c3c2fc0e5fc29b6"
     }
   ]
 }

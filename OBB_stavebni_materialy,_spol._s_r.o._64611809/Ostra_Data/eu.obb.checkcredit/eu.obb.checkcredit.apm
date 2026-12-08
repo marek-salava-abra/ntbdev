@@ -18,63 +18,72 @@
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ab1acda1a8e30014d67cec1e740b66b75b702958"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "14034142fd753b45a4f6bd9a715902615fc7ce30"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "f1c388874f93cdbb27952aedee1d511cab3710d9"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "f13764b28050fe65761169f65deeeccea63a2873"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "4fbcdcdc2f39c2e9b9d8c5b35a4e30b203e6e2c7"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "5f7e2dc3e5654e01c886a548f83c2d077bf8ecae"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f64c57a4045040b02c55ccce4caafdeec1673a20"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "3f27f63324f8a199e49c949dbc45a534875f117e"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "d8c283ab1f66231ea16999d1c96d6228a32de6d2"
     }
   ]
 }

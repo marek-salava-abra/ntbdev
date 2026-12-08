@@ -18,21 +18,24 @@
       "filename": "Common.pas",
       "scriptkind": 0,
       "objversion": 13,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ee9e1831bbf439863303a418e903535bde93f2b8"
     },
     {
       "scriptid": "QRF",
       "filename": "QRF.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "f942a1a3479f628f9e0fbb2ef605c117778ae662"
     },
     {
       "scriptid": "Example",
       "filename": "Example.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "70b0725ccc7b981139f38fbd7c9218bbfcde2a36"
     }
   ]
 }

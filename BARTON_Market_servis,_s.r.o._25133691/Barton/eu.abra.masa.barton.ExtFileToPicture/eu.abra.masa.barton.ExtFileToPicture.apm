@@ -18,14 +18,16 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 38,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "292f72b012e8607df08f9091f44f082e18ccfe01"
     },
     {
       "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
       "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "bd56332594794a66e24e993c82e32657194408a1"
     }
   ]
 }

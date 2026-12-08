@@ -18,14 +18,16 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 33,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "6c145fd38807503597399fbb525858220c01ce6b"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 33,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "7f4ea9acfe60bdfa979eb9646c79a08e0dfd1292"
     }
   ]
 }

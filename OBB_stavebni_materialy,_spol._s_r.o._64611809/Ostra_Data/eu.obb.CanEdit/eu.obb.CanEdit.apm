@@ -18,56 +18,64 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 23,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "31b53edbd2c921d0b5dce4407dff136a3a1c4c0c"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 17,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c5d9b9231b07227abebef9405d11f6465af208c8"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 25,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "70b9f5465965b885ae4b953ae460a5fe75df4999"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 16,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "9aa0da4951055df1f83d32a7da4817ed8077a2fe"
     },
     {
       "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Vratkydodacichlistu_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "4af77d2d4099180ba57f61f2aa58ce56d1748029"
     },
     {
       "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-vydeje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "5499ba65a0831c21d90cec523db10513a0385a24"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f1b6f64cccffb0dfee204e5c300bee10526f9827"
     },
     {
       "scriptid": "NN20CW0TDQSODH2FPC5IVSYIKW",
       "filename": "AG_Vratkyprijemek_NN20CW0TDQSODH2FPC5IVSYIKW.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "16665a90be27f1b782890ac30647e9227cc946bc"
     }
   ]
 }
