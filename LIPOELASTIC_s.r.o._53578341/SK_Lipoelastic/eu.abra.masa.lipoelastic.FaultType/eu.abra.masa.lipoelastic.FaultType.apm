@@ -18,21 +18,24 @@
       "filename": "AG_Prevodky-vydaje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "6c6f9efe878fdff1ab6eb9a05e39624bf089da8e"
     },
     {
       "scriptid": "BH0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-prijmy_BH0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6c6f9efe878fdff1ab6eb9a05e39624bf089da8e"
     },
     {
       "scriptid": "ZOABC3UMJZMOX0DVIFUCDX5LRW",
       "filename": "AG_Nezhody_ZOABC3UMJZMOX0DVIFUCDX5LRW.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "7baf88c62c241f7f8c724420afa5eb0641486c27"
     }
   ]
 }

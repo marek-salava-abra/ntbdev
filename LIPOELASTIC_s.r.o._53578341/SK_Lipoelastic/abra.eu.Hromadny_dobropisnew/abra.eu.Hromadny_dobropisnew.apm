@@ -18,14 +18,16 @@
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 40,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "3594387550ed6d06df5a8543544232cd3e99e450"
     },
     {
       "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Vratkydodacichlistov_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "f573a2ce68fb06ab7d2b7e5cac83de7d41f865fc"
     }
   ]
 }

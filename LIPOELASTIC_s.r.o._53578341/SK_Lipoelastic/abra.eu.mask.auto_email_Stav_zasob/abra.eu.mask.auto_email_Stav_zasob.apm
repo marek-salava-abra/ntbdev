@@ -18,14 +18,16 @@
       "filename": "AG_Ciastkoveskl.karty_S24RE20IPZDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "50f3713e1b2878065d11d09002953ab45d8b669b"
     },
     {
       "scriptid": "Auto_email",
       "filename": "Auto_email.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "44268c8a7c0efc7fbdc0fc4cacdab14cc7362b87"
     }
   ]
 }

@@ -18,21 +18,24 @@
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 296,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "0ddb952eea324914bca65d41507155f8d9769716"
     },
     {
       "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
       "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
       "scriptkind": 2,
       "objversion": 57,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4fbcd684e176a9d1de1cb5747e615518df0267bd"
     },
     {
       "scriptid": "Libs",
       "filename": "Libs.pas",
       "scriptkind": 0,
       "objversion": 23,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "a6bbb62b9f7b75caa8ce9ee0f12fdb9b88f4e68d"
     }
   ]
 }

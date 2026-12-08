@@ -18,14 +18,16 @@
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 21,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "945420e4a3fcd17052f2ff49815de55e2aa54b8d"
     },
     {
       "scriptid": "Auto_email",
       "filename": "Auto_email.pas",
       "scriptkind": 0,
       "objversion": 24,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "d65512aeaa965a5ae1bda07b5968ed85dcb2c1a1"
     }
   ]
 }

@@ -18,84 +18,96 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 29,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "9b73191829df5e8cb43e37f95177da53cb486be2"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 36,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1933732872b4536808444d7f54e15ff17bb11b26"
     },
     {
       "scriptid": "ZOY0JTCO1OA4VCQKX3EE1QNC0G",
       "filename": "IM_Import_ZOY0JTCO1OA4VCQKX3EE1QNC0G_ZOY0JTCO1OA4VCQKX3EE1QNC0G.pas",
       "scriptkind": 4,
       "objversion": 22,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "e946f73713fff57e1195147e2aa7318a19f1273c"
     },
     {
       "scriptid": "A1TAS3OJNGU4HE5WCEMWHOQDFO",
       "filename": "AG_Ciastkovesarze-seriovecisla_A1TAS3OJNGU4HE5WCEMWHOQDFO.pas",
       "scriptkind": 2,
       "objversion": 22,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "74c088c44f8b347b3fb1fa124976e494832b9f70"
     },
     {
       "scriptid": "005WXDGLTVDL342W01C0CX3FCC",
       "filename": "AG_Sarze-seriovecisla_005WXDGLTVDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 23,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "f5f6dc83efbe754df2f3b3c098b0463614971d5f"
     },
     {
       "scriptid": "0N1032APU4LO340XVHN3PYW5SS",
       "filename": "BO_Batches_0N1032APU4LO340XVHN3PYW5SS.pas",
       "scriptkind": 1,
       "objversion": 22,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "340f3539b0ecb3d8850969866e9c871e579f88cf"
     },
     {
       "scriptid": "FJFZPKZ3TVMOV00YPT2WI34V34",
       "filename": "AG_PohybysarzinaOV_FJFZPKZ3TVMOV00YPT2WI34V34.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "862dbef786b5ed0c19270430740d9520f559a95c"
     },
     {
       "scriptid": "EC2R2HSFK5UOZ5MYVJWJOHUC4S",
       "filename": "BO_PohybysarzinaOV_EC2R2HSFK5UOZ5MYVJWJOHUC4S.pas",
       "scriptkind": 1,
       "objversion": 22,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "ad90b4cfa36d21e8ad8f7dba3deb7f7f9d09f137"
     },
     {
       "scriptid": "D42ABO5BCI3O1CC4PH21RIL2OW",
       "filename": "AG_Pohybynaobjednavkachvydanych_D42ABO5BCI3O1CC4PH21RIL2OW.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "da0b014336fd11b0ef6b46b944ecce04c9e72e07"
     },
     {
       "scriptid": "K3TH0HR5TZDL342W01C0CX3FCC",
       "filename": "BO_Skladovydoklad-pohybsarze-seriovehocisla_K3TH0HR5TZDL342W01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 16,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "62d28f749f3b968d1552599176168ac4e0137aed"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "96a34f6adfea8a070c4ca054de685b5c7b0b00ae"
     },
     {
       "scriptid": "CDMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana_CDMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "c2fed238962ad89e34a983022fcb9419cd31bf93"
     }
   ]
 }

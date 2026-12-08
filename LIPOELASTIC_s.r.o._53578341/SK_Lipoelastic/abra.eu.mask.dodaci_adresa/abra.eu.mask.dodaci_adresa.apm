@@ -18,28 +18,32 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "814b8cb56790999b159ce84126e14566305d7195"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0de4327a53ac4c57affb746907ff8f421b808aca"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "0de4327a53ac4c57affb746907ff8f421b808aca"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "0de4327a53ac4c57affb746907ff8f421b808aca"
     }
   ]
 }

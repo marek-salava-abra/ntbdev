@@ -18,14 +18,16 @@
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 12,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8feaa1ad3030660b3f84de9b13b6087bf6a67c7e"
     },
     {
       "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-vydaje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "729db6b0cab2a584ee131f8620223431eafef32c"
     }
   ]
 }

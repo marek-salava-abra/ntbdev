@@ -18,56 +18,64 @@
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f418dabd37867bece07c2aec0f875e7f2da067bd"
     },
     {
       "scriptid": "42HE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata_42HE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "10a958681e78be41f4f44df86367c368369a6a0c"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "bb4c0f79a75b23d17d2694a372829075e8820474"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "1f7e846cc016227923d542c10e1d3ef082a5cb47"
     },
     {
       "scriptid": "CDMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana_CDMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "a5a9b338ab5fd8bd940f73e6c9013487f99a587e"
     },
     {
       "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "118055efa3526006c6d93e48847fcdff9e744862"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-riadok_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f62c327ca0bb4eafe266cfb1bffda9591b7bcf2a"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-riadok_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "6f01bbda549fe8fc5bbbe74c6dfd86d287cf657b"
     }
   ]
 }

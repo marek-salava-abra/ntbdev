@@ -18,49 +18,56 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "0fc84049d0e260934844366106d2875e4619a872"
     },
     {
       "scriptid": "T2FWDKF0NSSOBC2KLELLUBPBXW",
       "filename": "AG_Pohybynaobjednavkachprijatych_T2FWDKF0NSSOBC2KLELLUBPBXW.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ecc9a83bc9ae701c1fe7de19789d917ef5d5564c"
     },
     {
       "scriptid": "Base_function",
       "filename": "Base_function.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "6249cbbac8c12bb81e00cef20a78f88deb1514a4"
     },
     {
       "scriptid": "LIBS",
       "filename": "LIBS.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "98e4fc5b01346637d3d566c19e3174263a1a255c"
     },
     {
       "scriptid": "Forms",
       "filename": "Forms.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "ae3fb1d800a93cc5cb266b9d2f1eb95ca6ebcac5"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-riadok_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a4f11974f6ac6aac46f8e9a66adf023eb05976e8"
     },
     {
       "scriptid": "5JXY100I12P4TITWSNE0LD1IKS",
       "filename": "IM_Import_5JXY100I12P4TITWSNE0LD1IKS_5JXY100I12P4TITWSNE0LD1IKS.pas",
       "scriptkind": 4,
       "objversion": 6,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "7e687ae5b812dc3f2b87272e09e2efbbebba23f9"
     }
   ]
 }

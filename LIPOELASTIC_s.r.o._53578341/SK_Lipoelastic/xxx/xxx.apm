@@ -18,14 +18,16 @@
       "filename": "AG_Vratkyprijemiek_NN20CW0TDQSODH2FPC5IVSYIKW.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8db7e1a758e0df82d19acc74d5b1c179adcac700"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "ac79e8fd3b3dfa88cea09e156e342d41e4b189e0"
     }
   ]
 }

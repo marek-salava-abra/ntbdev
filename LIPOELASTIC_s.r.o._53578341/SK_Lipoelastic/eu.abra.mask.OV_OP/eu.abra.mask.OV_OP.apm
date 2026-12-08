@@ -18,14 +18,16 @@
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "74493e1b98ae3041b461bed32d69f9bf0cba97fe"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "246db61f5beece70621d782216aaafd0cf7e7e19"
     }
   ]
 }

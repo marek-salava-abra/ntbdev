@@ -18,14 +18,16 @@
       "filename": "AG_Messagequeue-Frontazprav_SAS0LLLPLK0OXGE3FILDONHRHC.pas",
       "scriptkind": 2,
       "objversion": 2,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d5be6adb1f6ffdfecad182abd128b70b439acd95"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "77bf039eef10590b788c0d5b735d48502a2daab2"
     }
   ]
 }

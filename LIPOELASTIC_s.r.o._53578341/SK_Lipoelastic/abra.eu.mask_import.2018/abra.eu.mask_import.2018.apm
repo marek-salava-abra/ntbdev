@@ -18,49 +18,56 @@
       "filename": "Objednavka_prijata.pas",
       "scriptkind": 0,
       "objversion": 237,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "6a786e31113950280c9fe064119489ad7817e720"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 188,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "439bb6fa804b646779014979fafafbc410a440dc"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 113,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "a794d1d951ad0b3750eb2f91201acdc14af0d631"
     },
     {
       "scriptid": "QSGQOA2NYGF4L1Q5KKKU5MTPJK",
       "filename": "IM_Import_QSGQOA2NYGF4L1Q5KKKU5MTPJK_QSGQOA2NYGF4L1Q5KKKU5MTPJK.pas",
       "scriptkind": 4,
       "objversion": 99,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "da7a36465dbc8b390753c3a19bd1959aa112f1d9"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 102,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "408de7f3816ff6628e0da187aa0f2d53bf4b4d7d"
     },
     {
       "scriptid": "WEN033MLM3DL35J301C0CX3F40",
       "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 97,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "d2a06ddf921a1b8f4f61debf5aea2264a31c645e"
     },
     {
       "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
       "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
       "scriptkind": 4,
       "objversion": 102,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "a8114c6bf201964ebb7cdb8dcd23c8583fdb01d2"
     }
   ]
 }

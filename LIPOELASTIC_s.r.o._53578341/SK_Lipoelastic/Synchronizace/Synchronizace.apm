@@ -18,42 +18,48 @@
       "filename": "API.pas",
       "scriptkind": 0,
       "objversion": 659,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "62508c5e90574e496037cd37302f0895fc49ab06"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 92,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8053678c23dc08c223942644936beb91e04fd708"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 75,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "81519161c9068e16bcf5ee4ac0c04d288a4a2987"
     },
     {
       "scriptid": "OFZO2K155FDL3CL100C4RHECN0",
       "filename": "AG_Sklady_OFZO2K155FDL3CL100C4RHECN0.pas",
       "scriptkind": 2,
       "objversion": 67,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "be8e5034ea233bf42b29c59039b9f2ff9ed4150f"
     },
     {
       "scriptid": "BGNME5QQIEQ4LIEDG1ZR4TU31G",
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 46,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "4c24dfc8e18df6c44d605d68be5fa4f55b355cfa"
     },
     {
       "scriptid": "Query_DefrollData",
       "filename": "Query_DefrollData.pas",
       "scriptkind": 0,
       "objversion": 43,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "dba6ff28b01680459d0c020f3f3c55ca1e0ce974"
     }
   ]
 }

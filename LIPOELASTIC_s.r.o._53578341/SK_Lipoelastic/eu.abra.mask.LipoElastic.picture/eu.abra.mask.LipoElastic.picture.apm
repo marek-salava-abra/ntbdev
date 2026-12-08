@@ -18,21 +18,24 @@
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 27,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "44c937df3d901def183052c94f0664dc3bc9800f"
     },
     {
       "scriptid": "J5O4HSHO3RY4HACKL1G0D0Y404",
       "filename": "AG_Obrazkytechnologickychpostupov_J5O4HSHO3RY4HACKL1G0D0Y404.pas",
       "scriptkind": 2,
       "objversion": 17,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "062ca5cbdf7cc58212d66df53474d11f8f132485"
     },
     {
       "scriptid": "TEMCU0UVB5J4VC0LJO3GXGSCXK",
       "filename": "AG_Obrazky_TEMCU0UVB5J4VC0LJO3GXGSCXK.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "f1aa83b26d860d199b2fa699f036e7893a4ef234"
     }
   ]
 }

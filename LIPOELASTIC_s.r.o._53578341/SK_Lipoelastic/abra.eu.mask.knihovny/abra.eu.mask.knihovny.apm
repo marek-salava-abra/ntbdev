@@ -18,35 +18,40 @@
       "filename": "Print_document.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "428932927ba0efb98f50232478851264d7d7aac3"
     },
     {
       "scriptid": "SendCRM",
       "filename": "SendCRM.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a9c4424127aea8295ac332c2afd97bbdd00f57a1"
     },
     {
       "scriptid": "SendEmail",
       "filename": "SendEmail.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "f4b00c9e67834937a0c67da32fdb298db1ebe17f"
     },
     {
       "scriptid": "SendEmail_BLAT",
       "filename": "SendEmail_BLAT.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "98888fea7ae5ec3f2756c2dd0f7297d8ddb2cd56"
     },
     {
       "scriptid": "Sendmsg",
       "filename": "Sendmsg.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "43846cda1dce954f6413183362ea38dd4a2383a0"
     }
   ]
 }

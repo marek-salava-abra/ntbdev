@@ -18,21 +18,24 @@
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 1,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "09bdd3708cdfca9073be3d5e92d06dde790c61a3"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 1,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "d85dcbdce188911996259c8ddaeb17bd4213bfe9"
     },
     {
       "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Vratkydodacichlistov_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 1,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "09bdd3708cdfca9073be3d5e92d06dde790c61a3"
     }
   ]
 }

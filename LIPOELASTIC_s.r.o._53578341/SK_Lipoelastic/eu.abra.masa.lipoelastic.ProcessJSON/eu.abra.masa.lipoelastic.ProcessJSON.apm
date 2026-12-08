@@ -18,28 +18,32 @@
       "filename": "AG_FrontafakturzSK_NXFEVXVBFRX4ZFMFP4E4ED1GVS.pas",
       "scriptkind": 2,
       "objversion": 35,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "64f2ecbbac9c4f2c95adf792faed0f008d22dd93"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 57,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "97e05513bd5d6d5cca2af1a0e28d3eae02543ae4"
     },
     {
       "scriptid": "auto",
       "filename": "auto.pas",
       "scriptkind": 0,
       "objversion": 55,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "d717df90c83a86387f0e652af50250eb6f20a950"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 37,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "4bf114f2c0eda9e7d794f5c547bc4ddfbb86240c"
     }
   ]
 }

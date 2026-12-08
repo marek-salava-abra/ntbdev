@@ -18,35 +18,40 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "6a6639906e581a1a12f48342d32e34b21a8e9403"
     },
     {
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "92a8bc2405032443414460af351d885451f2454d"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a01d8794dcc3028b9ae83c262751c704537eaf75"
     },
     {
       "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
       "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "a6dce7543ef13498a1914d73607ad270a9c901d3"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "84307ebeacecdd7a3af32530182c4ba5e3a9c0f6"
     }
   ]
 }

@@ -18,91 +18,104 @@
       "filename": "BO_Dodacilist-riadok_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a685bbbb29affd2c96b3da1e66ba2720dee7dd04"
     },
     {
       "scriptid": "210I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Vratkadodacichlistov-riadok_210I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b3b1a131ace0110d3fe2017ac9f0f9efeecc7ff6"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-riadok_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "162ec5c06304d75ee1324b86d6541acb649aa178"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-riadok_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "162ec5c06304d75ee1324b86d6541acb649aa178"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "1600c069e028559bd344dfe8f35c70779b0808da"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-riadok_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "6ec41c247d9ce915f77a9957b7706b69001d83dd"
     },
     {
       "scriptid": "S42ZNF1B4S0OPJSA1QUDXB4VQS",
       "filename": "BO_Vratkaprijemiek-riadok_S42ZNF1B4S0OPJSA1QUDXB4VQS.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "c79747ce616df7383466c83ab9787a8f3bd59981"
     },
     {
       "scriptid": "110I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydaj-riadok_110I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "9a94b0d9d5633e7d6ebffd3cfc79934b13fdf3ef"
     },
     {
       "scriptid": "1L0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkaprijem-riadok_1L0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "c79747ce616df7383466c83ab9787a8f3bd59981"
     },
     {
       "scriptid": "EOL2QZRMNU5ONEYHJAZ2D3BGNC",
       "filename": "BO_Vrateniematerialuzvyroby-riadok_EOL2QZRMNU5ONEYHJAZ2D3BGNC.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "67eabf46a2b826abcd9185d588650649a0123f97"
     },
     {
       "scriptid": "YMPR5ATH032O1H3R4VWVLDLY4S",
       "filename": "BO_Vydajmaterialudovyroby-riadok_YMPR5ATH032O1H3R4VWVLDLY4S.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "4e146c5064310bb4f787e0e9f331846b37f56fb7"
     },
     {
       "scriptid": "GJU2P1XJKZF41IBONBO5OUXCX4",
       "filename": "BO_Prijemhotovychvyrobkov-riadok_GJU2P1XJKZF41IBONBO5OUXCX4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "6ed6c6984ecc068cd2f481fc8d3a06e7cc5625d0"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "8c6113d8db4b52d248bdb056b9e0f6bf5a8101b3"
     }
   ]
 }

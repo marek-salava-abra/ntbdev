@@ -18,14 +18,16 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 31,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "405512b43296a27754ad55de02849730bac10752"
     },
     {
       "scriptid": "QSNMTCUOXEO4J54SH11XNYRA3C",
       "filename": "IM_Import_QSNMTCUOXEO4J54SH11XNYRA3C_QSNMTCUOXEO4J54SH11XNYRA3C.pas",
       "scriptkind": 4,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "740a45a4a9411b8ed8823cb4e847828d7d37d9f1"
     }
   ]
 }

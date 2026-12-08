@@ -18,77 +18,88 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 193,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "3eb3a8be9cf04fd89c28e6af09dabb06b5e82862"
     },
     {
       "scriptid": "HTI3OTLGNRPO32EEISEPC0XZ0K",
       "filename": "BO_Vyrobnyprikaz_HTI3OTLGNRPO32EEISEPC0XZ0K.pas",
       "scriptkind": 1,
       "objversion": 150,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "09b08c8f5c85533692405f3e0d185101f681b3ac"
     },
     {
       "scriptid": "NWWNX02WFV2ORFJOXIW4BHBLWG",
       "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
       "scriptkind": 2,
       "objversion": 125,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "37b235d47ae65daaca4bf58e8be24a94549150dc"
     },
     {
       "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
       "filename": "AG_Vyrobneprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
       "scriptkind": 2,
       "objversion": 123,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "70746fcb0f68d04654c46072b518eb97c78e2dc3"
     },
     {
       "scriptid": "ONWLBO0DUPX4B400AJEI4YETD4",
       "filename": "AG_Poziadavkynavyrobu_ONWLBO0DUPX4B400AJEI4YETD4.pas",
       "scriptkind": 2,
       "objversion": 124,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "89d314fba973a5591effd55f4b15a04c20a214cd"
     },
     {
       "scriptid": "YSUQ5LVE4YW4NB0WVYPECNYQR4",
       "filename": "AG_Pracovnelistky_YSUQ5LVE4YW4NB0WVYPECNYQR4.pas",
       "scriptkind": 2,
       "objversion": 137,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "9730051d2f4c4155679cb44ad018c39ba86a49f7"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 121,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "2010bdb1d59ab27cb0fa14e142d2154c38e499df"
     },
     {
       "scriptid": "XTVGL0IK2F14PDPCEHMYNWX4T4",
       "filename": "BO_Pracovnylistok_XTVGL0IK2F14PDPCEHMYNWX4T4.pas",
       "scriptkind": 1,
       "objversion": 116,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "3f1dafb03c39a85ce4f0456e542c73b7d06310ee"
     },
     {
       "scriptid": "BAT0KH5TA0Z4F5CFHKEVXBDOVC",
       "filename": "BO_Uzolstromupoziadavkynavyrobu_BAT0KH5TA0Z4F5CFHKEVXBDOVC.pas",
       "scriptkind": 1,
       "objversion": 69,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "3488271bc6f744197ee4738c5564c82d47d387c4"
     },
     {
       "scriptid": "2MV0SHPYLFJOL3D4WN02HCPX5S",
       "filename": "BO_Vydajmaterialudovyroby_2MV0SHPYLFJOL3D4WN02HCPX5S.pas",
       "scriptkind": 1,
       "objversion": 34,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "f6cb49cf0c5d767dacc4e6c6e54b3d869ea635c2"
     },
     {
       "scriptid": "EY1VHUCFUEW455OMM2KXYUWR4K",
       "filename": "AG_Technologickepostupy_EY1VHUCFUEW455OMM2KXYUWR4K.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "045567ba35653b3537ba93e1b50533c3dae8c7da"
     }
   ]
 }

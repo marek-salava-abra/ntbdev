@@ -18,63 +18,72 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 257,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "3f9fb498eb9f90b659bb8bf5a69e31ed67d3d816"
     },
     {
       "scriptid": "Objednavka_prijata",
       "filename": "Objednavka_prijata.pas",
       "scriptkind": 0,
       "objversion": 107,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "19138536827908430d81e84ed73a8ff949cc2e9e"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 114,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "007d91776b935711c7438eee35b7906d77574c3b"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 102,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "aacccfcb53f975fdfde7cba31c595ef8eca716c6"
     },
     {
       "scriptid": "5JXY100I12P4TITWSNE0LD1IKS",
       "filename": "IM_Import_5JXY100I12P4TITWSNE0LD1IKS_5JXY100I12P4TITWSNE0LD1IKS.pas",
       "scriptkind": 4,
       "objversion": 107,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "6d44b4b0e80254b7faa8bf7f991b1ea9c827284f"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 103,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "78a4e012e654a02d99950f6468aad7a0080e6b4c"
     },
     {
       "scriptid": "KD1M2C1MDJP4ZIQXARBUQXROU0",
       "filename": "IM_Import_KD1M2C1MDJP4ZIQXARBUQXROU0_KD1M2C1MDJP4ZIQXARBUQXROU0.pas",
       "scriptkind": 4,
       "objversion": 102,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "06f2e9efcf84bf123059d87eb5675f063d19ed8b"
     },
     {
       "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
       "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
       "scriptkind": 4,
       "objversion": 106,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "261b9e222634b4f86a4710e4a36e22f96ff315c4"
     },
     {
       "scriptid": "ZCYYYNQCDLA4L3L33VUB3EHOC4",
       "filename": "IM_Import_ZCYYYNQCDLA4L3L33VUB3EHOC4_ZCYYYNQCDLA4L3L33VUB3EHOC4.pas",
       "scriptkind": 4,
       "objversion": 6,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "444d12fc89f90297f8d690cf483cdc247c6610a4"
     }
   ]
 }

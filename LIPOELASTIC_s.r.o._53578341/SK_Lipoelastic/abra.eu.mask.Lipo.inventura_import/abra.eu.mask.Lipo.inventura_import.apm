@@ -18,63 +18,72 @@
       "filename": "Rows_RO.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "25758ffd41035a4b161101dd4cd4f0301e9d9a2c"
     },
     {
       "scriptid": "ZFQNOUBQ4NEO5APLFIS5352F2O",
       "filename": "AG_Ciastkoveinventarneprotokoly_ZFQNOUBQ4NEO5APLFIS5352F2O.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b720b658bffb10403f3aba061d3e9e3e05d6bfb4"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "4cd3b90993605fac050ef553e3bd1a9ef82b7e92"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "37a39e9dd69db4a8907d088dcae96de6fe50505b"
     },
     {
       "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-vydaje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "e02166efd752d3eced289688bffb84fecd08cf08"
     },
     {
       "scriptid": "G3TEDAJFKTB4ZG1ZXPSCAIIWO4",
       "filename": "AG_Hlavneinventarneprotokoly_G3TEDAJFKTB4ZG1ZXPSCAIIWO4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "7d5ad6e4cad25c8ea4c58a397167cec5dd1899f4"
     },
     {
       "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Vratkydodacichlistov_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "0f5a958232fab990bf34a000d6f4ed74e93d95e1"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "884901be563ccfd17c6a843aaf8d0c4908a45b62"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "c5d08517e9fcba5a6ebc1d137a2b6e0ddb4b8191"
     }
   ]
 }

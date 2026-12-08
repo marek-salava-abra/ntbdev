@@ -18,35 +18,40 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2378e2d4ad8f8982a730e7dd57c0fb5cf78288b2"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4f72dd68cc620a56f3d56243f336e9ffd5d6c799"
     },
     {
       "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Adresarfiriem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "86e349f7922939295f86a0c6b431c95e74eb01b3"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "af5210d247cc5112ac5209257e81e291865568e9"
     },
     {
       "scriptid": "S1X0KZC0NJE13C5U00CA141B44",
       "filename": "AG_Pohybysarzi-seriovychcisel_S1X0KZC0NJE13C5U00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "fd3996ec9be1c4959125427697d1fded51b8affd"
     }
   ]
 }

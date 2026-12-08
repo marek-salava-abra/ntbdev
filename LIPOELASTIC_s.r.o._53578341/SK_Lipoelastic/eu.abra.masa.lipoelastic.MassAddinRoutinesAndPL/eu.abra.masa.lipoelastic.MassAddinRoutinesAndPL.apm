@@ -18,21 +18,24 @@
       "filename": "AG_Technologickepostupy_EY1VHUCFUEW455OMM2KXYUWR4K.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a16e96dfc8c5fc78cf6e993a1b976a6140dfa5ad"
     },
     {
       "scriptid": "NWWNX02WFV2ORFJOXIW4BHBLWG",
       "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "affa3522b2125d1181e60f402680eb490344278f"
     },
     {
       "scriptid": "dlg",
       "filename": "dlg.pas",
       "scriptkind": 0,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "647c1d38324fc415918082559593394436339107"
     }
   ]
 }

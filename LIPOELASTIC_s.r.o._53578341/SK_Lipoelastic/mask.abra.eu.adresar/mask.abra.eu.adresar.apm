@@ -18,14 +18,16 @@
       "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "352ed31d9f1ea99b2a4268379c9e07813d14fb98"
     },
     {
       "scriptid": "4C3EXM5PQBCL35CH000ILPWJF4",
       "filename": "BO_Adresa_4C3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "77bf651dc4dfa76a612aebaa44b750732ce594de"
     }
   ]
 }

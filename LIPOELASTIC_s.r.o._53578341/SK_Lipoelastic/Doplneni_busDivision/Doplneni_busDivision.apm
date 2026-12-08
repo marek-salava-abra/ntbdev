@@ -18,56 +18,64 @@
       "filename": "BO_Prijemka-riadok_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f5bfcb9fb49caccb96eae1be12a93810446a2edf"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-riadok_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "66bf724cabec4e7fa70e6765fbf4741120898e39"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-riadok_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "56f82bff488df96a123c9724dc3b9662f1292592"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-riadok_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "a0e47b3f12a71557836c5301830a3d1f8b177279"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "60f30f797a8103481de30e03ac536cb5bc57a505"
     },
     {
       "scriptid": "110I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydaj-riadok_110I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "08cf428f0843d295e3e0849bc45efb70b83e41bc"
     },
     {
       "scriptid": "1L0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkaprijem-riadok_1L0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "08cf428f0843d295e3e0849bc45efb70b83e41bc"
     },
     {
       "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana-riadok_CHMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "1c479519fafe2172b308db1e7ddb1694d26fe3de"
     }
   ]
 }

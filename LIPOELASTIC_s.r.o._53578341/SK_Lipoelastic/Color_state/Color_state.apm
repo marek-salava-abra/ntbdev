@@ -18,56 +18,64 @@
       "filename": "AG_TEMP_TCKW1IYPS4SO1CZB5ROVXUKODC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "89d01ac56883c3ab310e024b45d10eff6836c1f8"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b60044efc347c2ede86b8d75cace7be8ed865986"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "111a6e13530dc43d3955e31a455c0b5ee329fe49"
     },
     {
       "scriptid": "LIB",
       "filename": "LIB.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "e3bbe79b1cd7a0f01f0f1bb3af95bdcac19b40b1"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "fbd594297f14ccda85734954ad68b05e15325215"
     },
     {
       "scriptid": "FJFZPKZ3TVMOV00YPT2WI34V34",
       "filename": "AG_PohybysarzinaOV_FJFZPKZ3TVMOV00YPT2WI34V34.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "18be9af60fa46d62df7eafabd10e62f61f8f6660"
     },
     {
       "scriptid": "RFGU0E1AJ5OOBEZCAPI2CPRHDS",
       "filename": "AG_PohybysarzinaOP_RFGU0E1AJ5OOBEZCAPI2CPRHDS.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "37dcd3c261ed208506eb5c8458c797c7980f1244"
     },
     {
       "scriptid": "005WXDGLTVDL342W01C0CX3FCC",
       "filename": "AG_Sarze-seriovecisla_005WXDGLTVDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "6181fcf7149107da86679a5152cce362a9cce106"
     }
   ]
 }

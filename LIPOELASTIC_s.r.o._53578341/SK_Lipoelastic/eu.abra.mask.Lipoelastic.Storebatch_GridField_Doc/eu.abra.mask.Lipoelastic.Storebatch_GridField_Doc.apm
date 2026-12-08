@@ -18,154 +18,176 @@
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "37a39e9dd69db4a8907d088dcae96de6fe50505b"
     },
     {
       "scriptid": "C2BQY04KTVDL342W01C0CX3FCC",
       "filename": "RL_Sarze-seriovecisla_C2BQY04KTVDL342W01C0CX3FCC.pas",
       "scriptkind": 3,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "aa427628d70fa1efd6d93c5917d557d883648ada"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Ponukyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "f5fa75325ce0e7d4ebd80e36810a52317a549795"
     },
     {
       "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
       "filename": "BO_Ponukavydana-riadok_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "2314571ca665d8b88c04b5652c3440fff936718b"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 33,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "eade3deb9a2ab1967ba556f2f68fc5757bef8109"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "37eeea63300050a66608680af6dba0273c4a405d"
     },
     {
       "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana-riadok_CHMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "e0a62401060884fd6761de324f513b233302b885"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "0951e5636b190a07fefacb691a193857f94010c3"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-riadok_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "912f8f63f407438c2fc3c8887d97f4a5c57b26d9"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "ae95fb3fe4714853b1ab8dcedad3441eebdce56d"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-riadok_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "1ef4d5838e2e038cc75b1bb9c608c18ba558533a"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "fa114a508533b79bce51073f169714147198a382"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-riadok_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "2beb1d89d008421b28c4292712692ce838153874"
     },
     {
       "scriptid": "ZYVE2RJ0SDJ4NHIE44CH4FEUT4",
       "filename": "AG_Dopytovanepolozky_ZYVE2RJ0SDJ4NHIE44CH4FEUT4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "6c352a38607f84866b1c1d944abbdf7c036143ba"
     },
     {
       "scriptid": "NNFCS5ZRZKN4PE3K2BYR2MQK1O",
       "filename": "AG_Dopytovelisty_NNFCS5ZRZKN4PE3K2BYR2MQK1O.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 15
+      "posindex": 15,
+      "contenthash": "87d95ce375a285480d3b6596db0a6b6331c3fa7c"
     },
     {
       "scriptid": "Y4EEPPMY430O1GSOJUKFEVXPAS",
       "filename": "BO_Dopytvydany-riadok_Y4EEPPMY430O1GSOJUKFEVXPAS.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 16
+      "posindex": 16,
+      "contenthash": "ded06eb54878a8a67674fba9b939f4ea4d8b0af2"
     },
     {
       "scriptid": "UL111W0UZE3OHHIXREO0SDASXC",
       "filename": "BO_Dopytovylist-riadok_UL111W0UZE3OHHIXREO0SDASXC.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 17
+      "posindex": 17,
+      "contenthash": "5cd5de7acb70795efcf11c5b3f2f9528dd5ca3ba"
     },
     {
       "scriptid": "2G2NF000OAW453RLXBYYSGPGAS",
       "filename": "AG_Vydajmaterialudovyroby_2G2NF000OAW453RLXBYYSGPGAS.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 18
+      "posindex": 18,
+      "contenthash": "bc681b1ccb6a78ca896f856e52d23b2e8eb876d1"
     },
     {
       "scriptid": "YMPR5ATH032O1H3R4VWVLDLY4S",
       "filename": "BO_Vydajmaterialudovyroby-riadok_YMPR5ATH032O1H3R4VWVLDLY4S.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 19
+      "posindex": 19,
+      "contenthash": "4f1df9b753aca7ef097211b6f0e705823e91517b"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 20
+      "posindex": 20,
+      "contenthash": "7f378bb2201e75439d1817d6a04a2d3ded3d9b14"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 21
+      "posindex": 21,
+      "contenthash": "9835b103ebc6d9d46be1d7a140d448ce94661c33"
     },
     {
       "scriptid": "ZFQNOUBQ4NEO5APLFIS5352F2O",
       "filename": "AG_Ciastkoveinventarneprotokoly_ZFQNOUBQ4NEO5APLFIS5352F2O.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 22
+      "posindex": 22,
+      "contenthash": "06d9b3c20e4a6e3e98d180790e389d08ab97736c"
     }
   ]
 }

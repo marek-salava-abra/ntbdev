@@ -18,14 +18,16 @@
       "filename": "AG_Sarze-seriovecisla_005WXDGLTVDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 2,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "eb4f47fb8a40624bf78fa35ae8b56ca485968818"
     },
     {
       "scriptid": "HEXW4ANPOVOONHN5GTAHG4KKHC",
       "filename": "AG_Premeny-prijmy_HEXW4ANPOVOONHN5GTAHG4KKHC.pas",
       "scriptkind": 2,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a4b78a484a4b53d02486642e954819db98464b16"
     }
   ]
 }

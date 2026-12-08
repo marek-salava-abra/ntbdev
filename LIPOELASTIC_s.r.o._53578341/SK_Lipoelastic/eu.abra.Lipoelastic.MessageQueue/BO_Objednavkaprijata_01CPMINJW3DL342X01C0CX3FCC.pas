@@ -1,5 +1,63 @@
 ﻿uses '.IssuedOrders', '.const', '.MQLog', '.API';
 
+procedure Cancel_Order_In_CZ(AOrder: TNxCustomBusinessObject);
+var
+  mOS: TNxCustomObjectSpace;
+  mIDs: TStringList;
+  mRequest, mResponse, mIssuedOrder: TJSONSuperObject;
+  mTargetID, mResult, mMessage: String;
+  i: Integer;
+begin
+  mOS := AOrder.ObjectSpace;
+  mTargetID := AOrder.GetFieldValueAsString('X_MQ_External_ID');
+  mIDs := TStringList.Create;
+  mRequest := nil;
+  mResponse := nil;
+  try
+    mOS.SQLSelect('SELECT DISTINCT TargetHeader_ID FROM ReceivedOrdersToIssuedOrders' +
+      ' WHERE SourceHeader_ID = ' + QuotedStr(AOrder.OID), mIDs);
+    if (mIDs.Count = 0) and NxIsEmptyOID(mTargetID) then
+      Exit;
+
+    mRequest := TJSONSuperObject.Create;
+    mRequest.S['ReceivedOrder_ID'] := mTargetID;
+    mRequest.S['SourceVATIdentNumber'] := NxCreateContext(mOS).GetCompanyCache.VATIdentNumber;
+    for i := 0 to mIDs.Count - 1 do begin
+      mIssuedOrder := TJSONSuperObject.Create;
+      try
+        mIssuedOrder.S['ID'] := mIDs.Strings[i];
+        mRequest.A['IssuedOrders'].Add(mIssuedOrder);
+        mIssuedOrder := nil;
+      finally
+        mIssuedOrder.Free;
+      end;
+    end;
+    mResponse := API_POST(mOS, mRequest,
+      'script/eu.abra.lipoelastic.MessageQueue/receivedOrder/CancelReceivedOrder', False);
+    if not Assigned(mResponse) then
+      RaiseException('Storno nelze uložit. CZ neposkytlo výsledek kontroly.');
+
+    mResult := mResponse.S['cancellation'];
+    if mResult = 'delivery_exists' then begin
+      mMessage := 'Storno nelze uložit. K české objednávce je vystaven dodací list ' +
+        mResponse.S['BillOfDelivery'] + '.';
+      MQ_SaveTechnicalLog(NxCreateContext(mOS), 'order.cancel.delivery_exists', 'RO', AOrder.OID,
+        'CancelReceivedOrder', '', mResponse.AsString, mMessage, Now);
+      RaiseException(mMessage);
+    end;
+    if (mResult <> 'cancelled') and (mResult <> 'not_created') then
+      RaiseException('Storno nelze uložit. Ověření české objednávky selhalo. ' +
+        Get_API_Response_ErrorMessage(mResponse));
+    MQ_AppendLog(AOrder, cMQ_LOG_LEVEL_INFO, 'ORDER', 'CANCEL',
+      'Výsledek storna v CZ', mResult + ' ' + mResponse.S['ReceivedOrder_ID']);
+  finally
+    mResponse.Free;
+    mRequest.Free;
+    mIDs.Free;
+  end;
+end;
+
+
 procedure MQ_ZeroDepositInvoices(AOrder: TNxCustomBusinessObject);
 var
   mIDs: TStringList;
@@ -334,12 +392,17 @@ begin
   if Self.GetFieldValueAsString('DocQueue_ID') <> cMQ_RO_DocQueue_ID_OPDS then
     Exit;
 
-  if Self.GetFieldValueAsString('PMState_ID') = cMQ_RO_PMState_ID_STORNOVANA then begin
-    Self.GetOriginalValue('PMState_ID', mOriginalState);
-    if mOriginalState <> cMQ_RO_PMState_ID_STORNOVANA then begin
-      Self.SetFieldValueAsBoolean('Closed', True);
-      Self.SetFieldValueAsBoolean('X_canceled', True);
-    end;
+  mState := Self.GetFieldValueAsString('PMState_ID');
+  Self.GetOriginalValue('PMState_ID', mOriginalState);
+  if (mOriginalState = cMQ_RO_PMState_ID_STORNOVANA) and
+     ((mState = cMQ_RO_PMState_ID_OBJEDNANA_V_CZ) or (mState = cMQ_RO_PMState_ID_ZPRACOVAVA_SE)) then
+    RaiseException('order.cancel.source_already_cancelled id=' + Self.OID);
+  if (mState = cMQ_RO_PMState_ID_STORNOVANA) and
+     (mOriginalState <> cMQ_RO_PMState_ID_STORNOVANA) then begin
+    Cancel_Order_In_CZ(Self);
+    Self.SetFieldValueAsBoolean('Closed', True);
+    Self.SetFieldValueAsBoolean('X_canceled', True);
+    Exit;
   end;
 
   mAddressField := Get_DeliveryAddressField(Self.GetFieldValueAsInteger('DeliveryType'));

@@ -18,42 +18,48 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 18,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5e9837719148c90c8fcad8f78edced2e4d3d1f77"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "64079c8c7fb589477aaed52c3b77a2507249e454"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacielisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 41,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "8d900f626c6ea9bec0bfb9b7c46164764515c7d0"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "59553d83b82a4ca44bbcff9ab8ff489374fd34f5"
     },
     {
       "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-vydaje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "ad1a2a8adc27fdc7697d21d16dababf77306bb87"
     },
     {
       "scriptid": "Lib",
       "filename": "Lib.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "39d8c34f602a05cdcecf4f09dadead0e304bee75"
     }
   ]
 }

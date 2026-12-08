@@ -18,14 +18,16 @@
       "filename": "Reporting.pas",
       "scriptkind": 0,
       "objversion": 45,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f33d0b4549efcf346a6add2996340576ed546b1a"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 28,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0e604e89889625821d4ae0135f3250aafb7c60cc"
     }
   ]
 }

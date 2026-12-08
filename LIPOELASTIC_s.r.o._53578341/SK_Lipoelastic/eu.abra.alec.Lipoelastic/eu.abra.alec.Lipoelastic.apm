@@ -18,21 +18,24 @@
       "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
       "scriptkind": 4,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "51a0f5191cb1d60fd0814bd9aea0397c967577ed"
     },
     {
       "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
       "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a1e17319605e86110eb092c2be38df2e3da138a9"
     },
     {
       "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 21,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9f7abc530bfe6a40bf6f32e09a9f1829f0de1bf6"
     }
   ]
 }
