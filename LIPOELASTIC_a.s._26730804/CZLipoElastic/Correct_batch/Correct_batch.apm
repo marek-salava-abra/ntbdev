@@ -18,42 +18,48 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 37,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "36032aff75556f2b2ba71cc7def7d9fd762830c6"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "900ac386907d41299e17d0318640d747e52b2e22"
     },
     {
       "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-vydeje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "900ac386907d41299e17d0318640d747e52b2e22"
     },
     {
       "scriptid": "BH0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-prijmy_BH0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "900ac386907d41299e17d0318640d747e52b2e22"
     },
     {
       "scriptid": "RQE0MPXTACU4B2B5HGG053P44C",
       "filename": "AG_Zameny-vydeje_RQE0MPXTACU4B2B5HGG053P44C.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "900ac386907d41299e17d0318640d747e52b2e22"
     },
     {
       "scriptid": "EGVDANSIQWY4V2Y52YRUPRHAK4",
       "filename": "AG_Zameny-prijmy_EGVDANSIQWY4V2Y52YRUPRHAK4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "9f51763d1475671cfd6448a256c7e0aa1090e736"
     }
   ]
 }

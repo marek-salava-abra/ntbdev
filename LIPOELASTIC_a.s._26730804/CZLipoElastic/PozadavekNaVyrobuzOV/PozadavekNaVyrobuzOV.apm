@@ -18,21 +18,24 @@
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 51,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "108c2ef83b163e024f6a3df72496118394eaca54"
     },
     {
       "scriptid": "DD3OXGVXSJNOJCXRAAK2OGT1UC",
       "filename": "AG_Bilance_DD3OXGVXSJNOJCXRAAK2OGT1UC.pas",
       "scriptkind": 2,
       "objversion": 74,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "07d436930589d25889f20c4cd3b85ebd1f0ee7a6"
     },
     {
       "scriptid": "Libs",
       "filename": "Libs.pas",
       "scriptkind": 0,
       "objversion": 28,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "11e6ca2c37ec78f35a30aa7056024ec0fa97b3ac"
     }
   ]
 }

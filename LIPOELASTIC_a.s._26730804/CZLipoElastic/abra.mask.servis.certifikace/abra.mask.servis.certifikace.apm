@@ -18,21 +18,24 @@
       "filename": "AG_AgendaCertifikacezbozi_EGMJZ1SA5KO410TMWEZXONIKOS.pas",
       "scriptkind": 2,
       "objversion": 61,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "94ae5484a242abf020dbef7c4bc772bb82ce4840"
     },
     {
       "scriptid": "GXP1GR0NJ5J4RG5WYUM2IBRC2O",
       "filename": "AG_Certifikaceosob_GXP1GR0NJ5J4RG5WYUM2IBRC2O.pas",
       "scriptkind": 2,
       "objversion": 51,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "efad0a311ca10af3d833b9b65f91c3fd8dc570b5"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 97,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "07a25744cb94ca917f92a54e4267e473904c877f"
     }
   ]
 }

@@ -18,42 +18,48 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 132,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "72b8f0561d6426fdfce903d0f0e6f62be6011635"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 93,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "edd2df349ac52d05cb326bb7cc651da4661ec1ee"
     },
     {
       "scriptid": "05O2XT2S23E13HBT00C5OG4NF4",
       "filename": "AG_Skladovepohyby_05O2XT2S23E13HBT00C5OG4NF4.pas",
       "scriptkind": 2,
       "objversion": 107,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "467c0c9c1f23796a35f4498391382af2bc973788"
     },
     {
       "scriptid": "RQE0MPXTACU4B2B5HGG053P44C",
       "filename": "AG_Zameny-vydeje_RQE0MPXTACU4B2B5HGG053P44C.pas",
       "scriptkind": 2,
       "objversion": 29,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "d0847366e441460b65634083a31558130da2bed1"
     },
     {
       "scriptid": "EGVDANSIQWY4V2Y52YRUPRHAK4",
       "filename": "AG_Zameny-prijmy_EGVDANSIQWY4V2Y52YRUPRHAK4.pas",
       "scriptkind": 2,
       "objversion": 28,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "978cda62733de576b23a4659a582cb5cd1da6cf6"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "d668d059d883f248ad8be1adaf0b877009c13dd2"
     }
   ]
 }

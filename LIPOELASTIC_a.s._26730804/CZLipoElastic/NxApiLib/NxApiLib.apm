@@ -18,14 +18,16 @@
       "filename": "Lib.pas",
       "scriptkind": 0,
       "objversion": 420,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "bc7c46aa17e91940e8a9cbf24126b714644ba9a0"
     },
     {
       "scriptid": "new",
       "filename": "new.pas",
       "scriptkind": 0,
       "objversion": 53,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0548aba6b5acf300d32b0aba057f5ff761a46da7"
     }
   ]
 }

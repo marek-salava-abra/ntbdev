@@ -18,42 +18,48 @@
       "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 188,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7e04feef1def49e28c95ed91f0eb4b1ae8227bd0"
     },
     {
       "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 96,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "62658b930954f91e1bcc75116b4fa07e22168ad2"
     },
     {
       "scriptid": "BT0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Inventarnimanka_BT0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 111,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "ec86f96d71132b759b22da7d513d5ae52c4497b1"
     },
     {
       "scriptid": "OFZO2K155FDL3CL100C4RHECN0",
       "filename": "AG_Sklady_OFZO2K155FDL3CL100C4RHECN0.pas",
       "scriptkind": 2,
       "objversion": 108,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "408201cdfd1c3ae2a65a34a953a80d7eab0f1a46"
     },
     {
       "scriptid": "BP0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 66,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a319cb66319f5a2d42cde431b2fe22e63e48a079"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 78,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "ad535c83d927a308548f91c3fff88e25ec1170a0"
     }
   ]
 }

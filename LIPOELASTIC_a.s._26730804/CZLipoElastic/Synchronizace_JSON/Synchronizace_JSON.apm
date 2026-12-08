@@ -18,49 +18,56 @@
       "filename": "Lib.pas",
       "scriptkind": 0,
       "objversion": 20,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "9f51763d1475671cfd6448a256c7e0aa1090e736"
     },
     {
       "scriptid": "CHEISZBA2CYO14WNOFGIQHYVPK",
       "filename": "AG_Sortimentniskupiny_CHEISZBA2CYO14WNOFGIQHYVPK.pas",
       "scriptkind": 2,
       "objversion": 34,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "adfa98d5f097a579b04d1f9ddd2fa039b53dd2ac"
     },
     {
       "scriptid": "0AJDJBKJ5VDL342P01C0CX3FCC",
       "filename": "AG_Skladovetypy_0AJDJBKJ5VDL342P01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "b743d040710a62c5c601f553c8b86cdf281cd6c8"
     },
     {
       "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
       "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "c8604f097d0c9e78674cc2e6646cc639e89daca9"
     },
     {
       "scriptid": "J5O4HSHO3RY4HACKL1G0D0Y404",
       "filename": "AG_Obrazkytechnologickychpostupu_J5O4HSHO3RY4HACKL1G0D0Y404.pas",
       "scriptkind": 2,
       "objversion": 24,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "e8ba91744bad42465dff333716ae6a1682ae5585"
     },
     {
       "scriptid": "TEMCU0UVB5J4VC0LJO3GXGSCXK",
       "filename": "AG_Obrazky_TEMCU0UVB5J4VC0LJO3GXGSCXK.pas",
       "scriptkind": 2,
       "objversion": 26,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a4293946d4a37f53a0a90ca1e157647519e3a3dc"
     },
     {
       "scriptid": "KCBDEFEPAYUOZ3D0GK3URSGKIO",
       "filename": "BO_Obrazektechnologickychpostupu_KCBDEFEPAYUOZ3D0GK3URSGKIO.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "be98c5def467e498b55f2595c850340fb71e2cc8"
     }
   ]
 }

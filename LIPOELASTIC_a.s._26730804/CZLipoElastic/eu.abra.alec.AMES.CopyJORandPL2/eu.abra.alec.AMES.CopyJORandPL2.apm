@@ -18,28 +18,32 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "75b5b6069e97c97a8f041293adff9a6a4ddb50d8"
     },
     {
       "scriptid": "NWWNX02WFV2ORFJOXIW4BHBLWG",
       "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
       "scriptkind": 2,
       "objversion": 24,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1a6b8c607c695998e7324024ad0339a1431e5888"
     },
     {
       "scriptid": "EY1VHUCFUEW455OMM2KXYUWR4K",
       "filename": "AG_Technologickepostupy_EY1VHUCFUEW455OMM2KXYUWR4K.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "809e22d61e74bc27b5cb0c423e7276a3b2fd2856"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 2,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "df654119fd0fa875ebb9213f29d3c42c1ee595ce"
     }
   ]
 }

@@ -18,21 +18,24 @@
       "filename": "Objednavka_prijata.pas",
       "scriptkind": 0,
       "objversion": 345,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a87564e0046abef71e845f08b2a2935b47e3ad7e"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 228,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "f05407a0ee18ff3447639e9582bc3a0e13b579f6"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 200,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "00dee3f9e14af41b633c7ff32124789d29ed36a1"
     }
   ]
 }

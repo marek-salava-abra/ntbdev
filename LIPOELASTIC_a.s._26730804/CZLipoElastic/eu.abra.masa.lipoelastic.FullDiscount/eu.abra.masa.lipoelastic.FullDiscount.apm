@@ -18,21 +18,24 @@
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 32,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "6aadd68012ec5d79482c52203554b012c6e01e68"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 40,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8c79002649572a7103e531f19decd93b2d5c0e22"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 28,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "ecef59f201e4e09119c6a7227922e306158b91c1"
     }
   ]
 }

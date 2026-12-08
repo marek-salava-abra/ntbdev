@@ -18,49 +18,56 @@
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 220,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ec41e95e09d1a3232df362ccfd90147f7ab67769"
     },
     {
       "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
       "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
       "scriptkind": 2,
       "objversion": 51,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4fbcd684e176a9d1de1cb5747e615518df0267bd"
     },
     {
       "scriptid": "W402MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane_W402MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 50,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "db7ae6c9f873f64d53491cf746bd250560391cd5"
     },
     {
       "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 53,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "f3adceaa8c53d7989dc51713dce64efa8b9a5823"
     },
     {
       "scriptid": "Libs",
       "filename": "Libs.pas",
       "scriptkind": 0,
       "objversion": 54,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "0318b17832e14a398be257801272c788647fcb59"
     },
     {
       "scriptid": "NN20CW0TDQSODH2FPC5IVSYIKW",
       "filename": "AG_Vratkyprijemek_NN20CW0TDQSODH2FPC5IVSYIKW.pas",
       "scriptkind": 2,
       "objversion": 27,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "97414e3a518db59a6a0dc398cf0c1fbaa58a0d02"
     },
     {
       "scriptid": "agenda požadavky backup",
       "filename": "agendapozadavkybackup_agenda požadavky backup.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "3110cc1286e3da7264963294090fa558fd8fe3c1"
     }
   ]
 }

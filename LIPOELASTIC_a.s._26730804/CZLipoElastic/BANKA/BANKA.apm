@@ -18,14 +18,16 @@
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "4cdc61e56416053601bb0a26805d93d4940f9fbf"
     },
     {
       "scriptid": "GSOF0GVELBCO50DTXAWJRL5K1W",
       "filename": "BO_Naplanovanauloha_GSOF0GVELBCO50DTXAWJRL5K1W.pas",
       "scriptkind": 1,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0c79fb616e0d032fb2bbde01fbfd459006debc24"
     }
   ]
 }

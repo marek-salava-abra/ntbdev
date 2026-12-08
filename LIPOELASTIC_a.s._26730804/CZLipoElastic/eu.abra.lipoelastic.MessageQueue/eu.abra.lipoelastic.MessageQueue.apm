@@ -5,7 +5,7 @@
     "id": "~000001401",
     "name": "eu.abra.lipoelastic.MessageQueue",
     "license_holder": "LIPOELASTIC_a.s._26730804",
-    "objversion": 36,
+    "objversion": 38,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,71 +17,81 @@
       "scriptid": "SKXUTU2T1EYOF13NYPA2CREU4G",
       "filename": "BO_Messagequeue-Frontazprav_SKXUTU2T1EYOF13NYPA2CREU4G.pas",
       "scriptkind": 1,
-      "objversion": 19,
-      "posindex": 1
+      "objversion": 20,
+      "posindex": 1,
+      "contenthash": "eb48907ea24b158e145e0f4dd70e711fdb0f4f06"
     },
     {
       "scriptid": "AutoServer",
       "filename": "AutoServer.pas",
       "scriptkind": 0,
-      "objversion": 24,
-      "posindex": 2
+      "objversion": 25,
+      "posindex": 2,
+      "contenthash": "b2ab930bb711f1dd0ee92c8f17e40c5514295cad"
     },
     {
       "scriptid": "API",
       "filename": "API.pas",
       "scriptkind": 0,
-      "objversion": 23,
-      "posindex": 3
+      "objversion": 24,
+      "posindex": 3,
+      "contenthash": "b33fcb3a1dc5b7add75c597d9d00c85af1d44f31"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
-      "objversion": 26,
-      "posindex": 4
+      "objversion": 28,
+      "posindex": 4,
+      "contenthash": "8a1d87ac06386d8e75bd248c3bc2f9900175a58c"
     },
     {
       "scriptid": "receivedOrder",
       "filename": "receivedOrder.pas",
       "scriptkind": 0,
-      "objversion": 19,
-      "posindex": 5
+      "objversion": 21,
+      "posindex": 5,
+      "contenthash": "1ff03600f888b9c707bcc43a6bdd69254900f993"
     },
     {
       "scriptid": "EVC2INUZZLWOJ3PLP2ZCBEOSSO",
       "filename": "AG_Messagequeue-Frontazprav_EVC2INUZZLWOJ3PLP2ZCBEOSSO.pas",
       "scriptkind": 2,
-      "objversion": 19,
-      "posindex": 6
+      "objversion": 20,
+      "posindex": 6,
+      "contenthash": "1320f43de6783e18fd8f0c0f424bbc48cc1e2eb5"
     },
     {
       "scriptid": "BillOfDelivery_JSON",
       "filename": "BillOfDelivery_JSON.pas",
       "scriptkind": 0,
-      "objversion": 19,
-      "posindex": 7
+      "objversion": 20,
+      "posindex": 7,
+      "contenthash": "c9e8aa38246006a77b31095d54e7bcaab3927d10"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 19,
-      "posindex": 8
+      "objversion": 20,
+      "posindex": 8,
+      "contenthash": "b4133670368b06274fc4ef822999f60364cbe6e0"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
-      "objversion": 19,
-      "posindex": 9
+      "objversion": 20,
+      "posindex": 9,
+      "contenthash": "f958ea870308c54b0b4904c032fd73aacd349bae"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
-      "objversion": 20,
-      "posindex": 10
+      "objversion": 22,
+      "posindex": 10,
+      "contenthash": "ab0ee982bd414f8804eeefb98563cc32b4d0b3ae"
     }
   ]
 }

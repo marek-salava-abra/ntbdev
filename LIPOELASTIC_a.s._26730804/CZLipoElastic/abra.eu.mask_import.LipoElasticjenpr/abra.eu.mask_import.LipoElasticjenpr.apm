@@ -18,21 +18,24 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 68,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d2fb4610762d24ee003916a0e01c28169592e839"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 38,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "aacccfcb53f975fdfde7cba31c595ef8eca716c6"
     },
     {
       "scriptid": "Prijemka",
       "filename": "Prijemka.pas",
       "scriptkind": 0,
       "objversion": 65,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "8edb0110d30540ec77ad09c2655e04cf91a1e023"
     }
   ]
 }

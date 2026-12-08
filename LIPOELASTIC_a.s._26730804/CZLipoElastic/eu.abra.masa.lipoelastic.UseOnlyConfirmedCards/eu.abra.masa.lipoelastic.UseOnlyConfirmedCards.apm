@@ -18,70 +18,80 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 9,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "33882d5b1f109803d3d39af8c743b42f2167713e"
     },
     {
       "scriptid": "S3WZQKDB5FDL342M01C0CX3FCC",
       "filename": "RL_Skladovekarty_S3WZQKDB5FDL342M01C0CX3FCC.pas",
       "scriptkind": 3,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ae68785b9d3ca3c7acb1ffd17f39910c9779a686"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana-radek_CHMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "1L0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkaprijem-radek_1L0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "110I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydej-radek_110I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "GD3TIXIXYZYOLEF0E50WT0OCHG",
       "filename": "BO_Zamenaprijem-radek_GD3TIXIXYZYOLEF0E50WT0OCHG.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     },
     {
       "scriptid": "2JJLNTOOPL0OZE4DJJNNOQI0WW",
       "filename": "BO_Zamenavydej-radek_2JJLNTOOPL0OZE4DJJNNOQI0WW.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "3af67f3f41b11287a8c6122ecac63f98f8ea9300"
     }
   ]
 }

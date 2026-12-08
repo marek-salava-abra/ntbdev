@@ -18,21 +18,24 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 55,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "0973c17cb77dc8096d910e09ada9972bb3c7734a"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 38,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "cf09f054882efcd4093ae0b7229bcad33dc44541"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9587e36a6c593e0524df7a426212d456110da69b"
     }
   ]
 }

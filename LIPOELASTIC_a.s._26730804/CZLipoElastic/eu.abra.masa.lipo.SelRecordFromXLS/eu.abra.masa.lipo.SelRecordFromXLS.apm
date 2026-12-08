@@ -18,14 +18,16 @@
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2df0281f5928b2a49731cbd3de6b905e5d104d83"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c6ac77ba2beb0a3e8c5f9faa989ccbd00f58f36d"
     }
   ]
 }

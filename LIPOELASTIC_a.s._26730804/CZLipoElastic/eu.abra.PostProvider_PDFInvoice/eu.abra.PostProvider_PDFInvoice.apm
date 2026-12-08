@@ -18,21 +18,24 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "904e55eb16a844c34854f4495a62cf845daa9220"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2c657ec7ddd60e2c05e28969fa7f6402249c00d4"
     },
     {
       "scriptid": "uLib",
       "filename": "uLib.pas",
       "scriptkind": 0,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "b664761f86552049c6429302c033ee1488a2fb7b"
     }
   ]
 }

@@ -18,42 +18,48 @@
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 217,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a4d9234bf7f4bc9ed582240c3425db7a00acdf96"
     },
     {
       "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
       "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
       "scriptkind": 2,
       "objversion": 64,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4fbcd684e176a9d1de1cb5747e615518df0267bd"
     },
     {
       "scriptid": "45D1XVW5EY24JBXTOE01EHYRSG",
       "filename": "BO_Pozadavkynadobropisy(TMP)_45D1XVW5EY24JBXTOE01EHYRSG.pas",
       "scriptkind": 1,
       "objversion": 29,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "fd1c3def986865f8452188de74db080e9d887323"
     },
     {
       "scriptid": "W402MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane_W402MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 23,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "db7ae6c9f873f64d53491cf746bd250560391cd5"
     },
     {
       "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 23,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "52b1efa630f63b9e2f9631cc5c0cca05ddf2e253"
     },
     {
       "scriptid": "Libs",
       "filename": "Libs.pas",
       "scriptkind": 0,
       "objversion": 22,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a6bbb62b9f7b75caa8ce9ee0f12fdb9b88f4e68d"
     }
   ]
 }

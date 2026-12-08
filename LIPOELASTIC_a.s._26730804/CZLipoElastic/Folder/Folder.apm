@@ -18,21 +18,24 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 116,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "6b368da6ccf9b2316e3d2e62a920112194a8af14"
     },
     {
       "scriptid": "BR2XLG155WN430DRGDVWWXUAVW",
       "filename": "AG_Smlouvy_BR2XLG155WN430DRGDVWWXUAVW.pas",
       "scriptkind": 2,
       "objversion": 78,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2e6d57686568c766a01f9ed672704e907f5c3d79"
     },
     {
       "scriptid": "Lib",
       "filename": "Lib.pas",
       "scriptkind": 0,
       "objversion": 116,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "3139a343c44a3cd7c451a4b36d995f40a3cb4a11"
     }
   ]
 }

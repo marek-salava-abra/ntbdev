@@ -18,49 +18,56 @@
       "filename": "AG_Pozadavkynavyrobu_ONWLBO0DUPX4B400AJEI4YETD4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "1593fa2d13e62e72269d5a15617c2b03d242a821"
     },
     {
       "scriptid": "YSUQ5LVE4YW4NB0WVYPECNYQR4",
       "filename": "AG_Pracovnilistky_YSUQ5LVE4YW4NB0WVYPECNYQR4.pas",
       "scriptkind": 2,
       "objversion": 20,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "653226d1f9615df6b511402dd40ff783d382a854"
     },
     {
       "scriptid": "NWWNX02WFV2ORFJOXIW4BHBLWG",
       "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
       "scriptkind": 2,
       "objversion": 18,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "d0c1e2144605b8dd5e3a4c525a4e11cfe6925538"
     },
     {
       "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
       "filename": "AG_Vyrobniprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
       "scriptkind": 2,
       "objversion": 16,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "1fb61a24efefdf52e60c758278092042852e943f"
     },
     {
       "scriptid": "BAT0KH5TA0Z4F5CFHKEVXBDOVC",
       "filename": "BO_Uzelstromupozadavkunavyrobu_BAT0KH5TA0Z4F5CFHKEVXBDOVC.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "3488271bc6f744197ee4738c5564c82d47d387c4"
     },
     {
       "scriptid": "EY1VHUCFUEW455OMM2KXYUWR4K",
       "filename": "AG_Technologickepostupy_EY1VHUCFUEW455OMM2KXYUWR4K.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "4b7dc02e2310f1f3d3269e61dd5c75ed90190a05"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 8,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "d8c3ac5db6e96428f876ad89d9288b5cba19fdbd"
     }
   ]
 }

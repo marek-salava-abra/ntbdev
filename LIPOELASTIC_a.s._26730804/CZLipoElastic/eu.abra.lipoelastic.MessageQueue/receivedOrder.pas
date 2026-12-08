@@ -59,6 +59,138 @@ begin
 end;
 
 
+function Is_Source_Order_Cancelled(AOS: TNxCustomObjectSpace; AOrderID: String; var AWarning: String): Boolean;
+var
+  mResponse: TJSONSuperObject;
+  mState: String;
+begin
+  Result := False;
+  mResponse := nil;
+  try
+    try
+      mResponse := API_GET(AOS, cRO_SourceInstanceKey,
+        cRO_SourceObjectName + '/' + AOrderID + '?select=ID,PMState_ID');
+      if not Is_API_PUT_Response_Successful(mResponse) then
+        RaiseException(Get_API_PUT_Response_ErrorMessage(mResponse));
+      if (mResponse.S['id'] <> AOrderID) and (mResponse.S['ID'] <> AOrderID) then
+        RaiseException('order.cancel.source_id_mismatch');
+      mState := mResponse.S['pmstate_id'];
+      if NxIsEmptyOID(mState) then
+        mState := mResponse.S['PMState_ID'];
+      if NxIsEmptyOID(mState) then
+        RaiseException('order.cancel.source_state_missing');
+      Result := mState = cMQ_SK_RO_PMState_ID_STORNOVANA;
+    except
+      AWarning := ' | order.cancel.source_state_unverified id=' + AOrderID +
+        ' error=' + ExceptionMessage;
+    end;
+  finally
+    mResponse.Free;
+  end;
+end;
+
+
+function Cancel_CZ_ReceivedOrder(AOrder: TNxCustomBusinessObject): String;
+var
+  mDeliveryID: String;
+  mDelivery: TNxCustomBusinessObject;
+begin
+  Result := '';
+  mDeliveryID := AOrder.ObjectSpace.SQLSelectFirstAsString(
+    'SELECT SD.ID FROM StoreDocuments SD JOIN StoreDocuments2 SD2 ON SD2.Parent_ID = SD.ID' +
+    ' JOIN ReceivedOrders2 RO2 ON RO2.ID = SD2.ProvideRow_ID' +
+    ' WHERE SD.DocumentType = ''21'' AND RO2.Parent_ID = ' + QuotedStr(AOrder.OID) +
+    ' ORDER BY SD.ID', '');
+  if not NxIsEmptyOID(mDeliveryID) then begin
+    mDelivery := AOrder.ObjectSpace.CreateObject(Class_BillOfDelivery);
+    try
+      mDelivery.Load(mDeliveryID, nil);
+      Result := mDelivery.DisplayName;
+    finally
+      mDelivery.Free;
+    end;
+    Exit;
+  end;
+
+  if AOrder.GetFieldValueAsString('PMState_ID') <> cMQ_RO_PMState_ID_STORNOVANA then
+    AOrder.PMChangeState(cMQ_RO_PMState_ID_STORNOVANA);
+  if AOrder.GetFieldValueAsString('PMState_ID') <> cMQ_RO_PMState_ID_STORNOVANA then
+    RaiseException('order.cancel.target_transition_failed id=' + AOrder.OID);
+end;
+
+
+procedure POST_CancelReceivedOrder(AContext: TNxContext; ARequest: TAPIRequest; AResponse: TAPIResponse);
+var
+  mOS: TNxCustomObjectSpace;
+  mInput, mOutput: TJSONSuperObject;
+  mIssuedOrders: TJSONSuperObjectArray;
+  mIDs: TStringList;
+  mOrder: TNxCustomBusinessObject;
+  mIssuedIDs, mTargetID, mID, mVAT, mDelivery: String;
+  i: Integer;
+begin
+  mInput := nil;
+  mOrder := nil;
+  mOutput := TJSONSuperObject.Create;
+  mIDs := TStringList.Create;
+  try
+    mInput := TJSONSuperObject.ParseString(ARequest.Body, True);
+    if not Assigned(mInput) then
+      RaiseException('order.cancel.invalid_request');
+    mTargetID := mInput.S['ReceivedOrder_ID'];
+    mVAT := mInput.S['SourceVATIdentNumber'];
+    mIssuedOrders := mInput.A['IssuedOrders'];
+    mIssuedIDs := '';
+    if Assigned(mIssuedOrders) then begin
+      for i := 0 to mIssuedOrders.Length - 1 do begin
+        mID := mIssuedOrders.O[i].S['ID'];
+        if NxIsEmptyOID(mID) then
+          RaiseException('order.cancel.missing_issued_order');
+        if mIssuedIDs <> '' then
+          mIssuedIDs := mIssuedIDs + ',';
+        mIssuedIDs := mIssuedIDs + QuotedStr(mID);
+      end;
+    end;
+    if NxIsBlank(mVAT) or (NxIsEmptyOID(mTargetID) and (mIssuedIDs = '')) then
+      RaiseException('order.cancel.missing_source_identity');
+
+    mOS := AContext.GetObjectSpace;
+    if mIssuedIDs <> '' then
+      mOS.SQLSelect('SELECT ID FROM ReceivedOrders WHERE DocQueue_ID = ' +
+        QuotedStr(cRO_DocQueue_ID_OPDS) + ' AND X_MQ_External_ID IN (' + mIssuedIDs + ')', mIDs);
+    if not NxIsEmptyOID(mTargetID) and (mIDs.IndexOf(mTargetID) < 0) then
+      mIDs.Add(mTargetID);
+    if mIDs.Count > 1 then
+      RaiseException('order.cancel.target_ambiguous');
+
+    mOutput.S['cancellation'] := 'not_created';
+    if mIDs.Count = 1 then begin
+      mOrder := mOS.CreateObject(Class_ReceivedOrder);
+      mOrder.Load(mIDs.Strings[0], nil);
+      if (mOrder.GetFieldValueAsString('DocQueue_ID') <> cRO_DocQueue_ID_OPDS) or
+         (mOrder.GetFieldValueAsString('Firm_ID.VATIdentNumber') <> mVAT) then
+        RaiseException('order.cancel.target_mismatch id=' + mOrder.OID);
+      mDelivery := Cancel_CZ_ReceivedOrder(mOrder);
+      mOutput.S['ReceivedOrder_ID'] := mOrder.OID;
+      if mDelivery = '' then
+        mOutput.S['cancellation'] := 'cancelled'
+      else begin
+        mOutput.S['cancellation'] := 'delivery_exists';
+        mOutput.S['BillOfDelivery'] := mDelivery;
+      end;
+    end;
+    AResponse.SetHeader('Content-Type', 'application/json');
+    AResponse.Body := mOutput.AsString;
+    AResponse.Status := 200;
+  finally
+    mOrder.Free;
+    mIDs.Free;
+    mOutput.Free;
+    mInput.Free;
+  end;
+end;
+
+
 procedure Sync_ReceivedOrder_ProcessingToSource(AOrder: TNxCustomBusinessObject);
 var
   mInstanceKey, mSourceOrder_ID: String;
@@ -335,12 +467,14 @@ var
   mRows: TNxCustomBusinessMonikerCollection;
   mSourceIssuedOrder_ID, mSourceReceivedOrder_ID, mExistingOrder_ID: String;
   mFirm_ID, mCountry_ID, mVATCountry_ID, mCurrency_ID: String;
-  mOrderCreated: Boolean;
+  mWarning, mDelivery, mCallbackError: String;
+  mOrderCreated, mSourceCancelled: Boolean;
   i: Integer;
 begin
   mJSON := nil;
   mOrderBO := nil;
   mOrderCreated := False;
+  mWarning := '';
   try
     try
       if NxIsBlank(AMQBO.GetFieldValueAsString('X_MQ_JSON')) then begin
@@ -435,25 +569,49 @@ begin
         end;
 
         mOrderBO.SetFieldValueAsBoolean('Confirmed', True);
+        if Is_Source_Order_Cancelled(AOS, mSourceReceivedOrder_ID, mWarning) then begin
+          Set_ReceivedOrder_MessageQueue_Result(AMQBO, cRO_MQ_State_Done,
+            'received_order.skipped source_cancelled id=' + mSourceReceivedOrder_ID);
+          Exit;
+        end;
         mOrderBO.Save;
         mOrderCreated := True;
       end;
 
-      Update_Source_ReceivedOrder(AOS, mSourceReceivedOrder_ID, mOrderBO);
+      mSourceCancelled := Is_Source_Order_Cancelled(AOS, mSourceReceivedOrder_ID, mWarning);
+      if not mSourceCancelled then begin
+        try
+          Update_Source_ReceivedOrder(AOS, mSourceReceivedOrder_ID, mOrderBO);
+        except
+          mCallbackError := ExceptionMessage;
+          mSourceCancelled := Is_Source_Order_Cancelled(AOS, mSourceReceivedOrder_ID, mWarning);
+          if not mSourceCancelled then
+            RaiseException(mCallbackError);
+        end;
+      end;
+
+      if mSourceCancelled then begin
+        mDelivery := Cancel_CZ_ReceivedOrder(mOrderBO);
+        if mDelivery <> '' then
+          RaiseException('order.cancel.delivery_exists id=' + mOrderBO.OID + ' bill_of_delivery=' + mDelivery);
+        Set_ReceivedOrder_MessageQueue_Result(AMQBO, cRO_MQ_State_Done,
+          'received_order.cancelled id=' + mOrderBO.OID + ' source_cancelled id=' + mSourceReceivedOrder_ID + mWarning);
+        Exit;
+      end;
 
       if mOrderCreated then begin
         Set_ReceivedOrder_MessageQueue_Result(AMQBO, cRO_MQ_State_Done,
           'received_order.created id=' + mOrderBO.OID +
           ' display_name=' + mOrderBO.DisplayName +
-          ' source_updated id=' + mSourceReceivedOrder_ID);
+          ' source_updated id=' + mSourceReceivedOrder_ID + mWarning);
       end else begin
         Set_ReceivedOrder_MessageQueue_Result(AMQBO, cRO_MQ_State_Done,
           'received_order.exists id=' + mOrderBO.OID +
           ' display_name=' + mOrderBO.DisplayName +
-          ' source_updated id=' + mSourceReceivedOrder_ID);
+          ' source_updated id=' + mSourceReceivedOrder_ID + mWarning);
       end;
     except
-      Set_ReceivedOrder_MessageQueue_Result(AMQBO, cRO_MQ_State_Error, ExceptionMessage);
+      Set_ReceivedOrder_MessageQueue_Result(AMQBO, cRO_MQ_State_Error, ExceptionMessage + mWarning);
     end;
   finally
     if Assigned(mOrderBO) then

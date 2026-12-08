@@ -18,14 +18,16 @@
       "filename": "AG_Pruvodcezajistenimzdroju_ZUO1PXHTFQCOHHFTUDNE4GBYMK.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "442fa9230bd45116f4aa88e3f2a6642e37b1ddc1"
     },
     {
       "scriptid": "DD3OXGVXSJNOJCXRAAK2OGT1UC",
       "filename": "AG_Bilance_DD3OXGVXSJNOJCXRAAK2OGT1UC.pas",
       "scriptkind": 2,
       "objversion": 18,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "36be81ec8a5a5a0181fa0c905ff00bbd537d330b"
     }
   ]
 }

@@ -18,56 +18,64 @@
       "filename": "uLib.pas",
       "scriptkind": 0,
       "objversion": 37,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "13a462121b1fb6a05379f94e8f6de7f1e7e47238"
     },
     {
       "scriptid": "uConst",
       "filename": "uConst.pas",
       "scriptkind": 0,
       "objversion": 31,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "181ef651ef993feb6cb285dd6a46159a09aba2f3"
     },
     {
       "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 31,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "25208f84b79d05c8faa75941ab7d1efe1ad8f759"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 31,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "86ea10ef607c386f313a04c5b82ebc52b463d3e5"
     },
     {
       "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
       "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
       "scriptkind": 2,
       "objversion": 31,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "8675303e57bde35a66e6bce819c73fd4a073670a"
     },
     {
       "scriptid": "uImportManager",
       "filename": "uImportManager.pas",
       "scriptkind": 0,
       "objversion": 31,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "773bbb48a510e677cfb842c0656011183c158cbf"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 31,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f807b5164e548d98c9635b31dada6670d89bb9e4"
     },
     {
       "scriptid": "uForm",
       "filename": "uForm.pas",
       "scriptkind": 0,
       "objversion": 31,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "01e3b2c18ce575c2e0322fed53878aee6c570eb3"
     }
   ]
 }

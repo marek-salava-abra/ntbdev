@@ -18,14 +18,16 @@
       "filename": "AG_Skladovetypy_0AJDJBKJ5VDL342P01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 46,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "fa3a2348cc4a4fd48223029205f2dee9f616a0c1"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 73,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b2dc16a6b0167045b1501f5d4de2e8240136f995"
     }
   ]
 }

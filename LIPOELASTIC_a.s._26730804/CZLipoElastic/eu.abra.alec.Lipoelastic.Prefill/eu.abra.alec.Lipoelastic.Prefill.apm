@@ -18,21 +18,24 @@
       "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
       "scriptkind": 4,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "51a0f5191cb1d60fd0814bd9aea0397c967577ed"
     },
     {
       "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
       "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a1e17319605e86110eb092c2be38df2e3da138a9"
     },
     {
       "scriptid": "CDMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana_CDMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 12,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "b5f7bc8a44e33369a0e2980176de60a58f14631b"
     }
   ]
 }

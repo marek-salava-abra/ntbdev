@@ -18,63 +18,72 @@
       "filename": "Query_DefrollData.pas",
       "scriptkind": 0,
       "objversion": 101,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "1d6963b820425e066a2f27b386d42bd62dade660"
     },
     {
       "scriptid": "API",
       "filename": "API.pas",
       "scriptkind": 0,
       "objversion": 123,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "134f19cb8cc7c1edc3f1b3998982fbc689918378"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 104,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "79b4f0e2f45e2c8e9871bec412f5d7fba8296dc7"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 180,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "d20751435a1e770778da087e2854100abd3a4b0f"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 140,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "69a10a3d22b4f36e231fa4a362b41f86e83e382c"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 100,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "bcddffe2b0eb94b92d53a26b9f973340c8c8df06"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 99,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "54768458a219f8f24ff1d0cd727f15b4910f327a"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 90,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "6a001b5d617b079c0a075d76e5fbd1eabb25c771"
     },
     {
       "scriptid": "S24RE20IPZDL342W01C0CX3FCC",
       "filename": "AG_Dilciskl.karty_S24RE20IPZDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 101,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "867b1bd942dcd28b049c15a7c4394071b0c96273"
     }
   ]
 }

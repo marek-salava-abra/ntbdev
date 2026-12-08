@@ -18,42 +18,48 @@
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 33,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2c146ad0833439088fb13d7a1ad8398514b1c31a"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 26,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b9b1797d91aba168d2829ec762e215d4a9dc2e3c"
     },
     {
       "scriptid": "core",
       "filename": "core.pas",
       "scriptkind": 0,
       "objversion": 39,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9abd632050198b3cf32dba0ba01195da614fadc9"
     },
     {
       "scriptid": "W01A21CP33DL35IV01C0CX3F40",
       "filename": "AG_Ostatniprijmy_W01A21CP33DL35IV01C0CX3F40.pas",
       "scriptkind": 2,
       "objversion": 53,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "6731c080183fe22845f3135d48cf1e55238e9fd7"
     },
     {
       "scriptid": "bankvypis",
       "filename": "bankvypis.pas",
       "scriptkind": 0,
       "objversion": 13,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "bc34e8163ec6cfd660485e70ca3bb10e2913f713"
     },
     {
       "scriptid": "5C1HWDQDR3J4NAAYZRO5PWHLWK",
       "filename": "BO_Odeslanye-mail_5C1HWDQDR3J4NAAYZRO5PWHLWK.pas",
       "scriptkind": 1,
       "objversion": 30,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "374146a4f4ef664ce9c17ae8027eebdd96582dae"
     }
   ]
 }

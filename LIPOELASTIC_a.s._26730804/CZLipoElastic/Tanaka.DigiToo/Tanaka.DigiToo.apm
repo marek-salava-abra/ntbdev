@@ -18,161 +18,184 @@
       "filename": "AG_Digitoo.ai_CSYC3ULUW3R4PCPPYIETE43NGW.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "43c47cb771fb3140ef9b5fe7ba3eeb02631d1f8a"
     },
     {
       "scriptid": "Main",
       "filename": "Main.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "71f37e9a37787693de424f4e805a99f0e36ffbfb"
     },
     {
       "scriptid": "Constants",
       "filename": "Constants.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "1edbdc8e483be0e58153c2bdc6f252d4b0c1aff0"
     },
     {
       "scriptid": "OFTMKVQH3ZD13ACL03KIU0CLP4",
       "filename": "BO_Radadokladu_OFTMKVQH3ZD13ACL03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "e0ae2feb42699e280b6bb318939c4919f06a3ff5"
     },
     {
       "scriptid": "O1X54EUXPZCL35CH000ILPWJF4",
       "filename": "BO_Stredisko_O1X54EUXPZCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "02e6641cbce8a052324b90d69bc5d017de01ab89"
     },
     {
       "scriptid": "K2WTYL304VD13ACL03KIU0CLP4",
       "filename": "BO_Zakazka_K2WTYL304VD13ACL03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "478138333177183d54548703da2aaeb38dd9b627"
     },
     {
       "scriptid": "0AVVSAICKNDL3ACT03KIU0CLP4",
       "filename": "BO_Typvydaje_0AVVSAICKNDL3ACT03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "6de147ffc1e63ffedea733638632a5cd6099428b"
     },
     {
       "scriptid": "Tasks",
       "filename": "Tasks.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "80f71303bd427d0146d47059de4f5eb4225a55bf"
     },
     {
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "44d8de64e6d74015bca4efdfd71279cd2c26f7f2"
     },
     {
       "scriptid": "Common",
       "filename": "Common.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "00e220075acbc6c1770027ab6fc9ad5b5c08b977"
     },
     {
       "scriptid": "T5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Zalohovelistyprijate_T5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "c7552d1e09bdf75ca3cbe6d70f6f3bfda5231cea"
     },
     {
       "scriptid": "UYQKGUQWDC3OD2XUW0334DG5PC",
       "filename": "AG_Danovezalohovelistyprijate_UYQKGUQWDC3OD2XUW0334DG5PC.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "c7552d1e09bdf75ca3cbe6d70f6f3bfda5231cea"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "35537a4118a6c56ae8771971540e58aa3f2358db"
     },
     {
       "scriptid": "W41A21CP33DL35IV01C0CX3F40",
       "filename": "AG_Ostatnivydaje_W41A21CP33DL35IV01C0CX3F40.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "b634ffcf282169e8c6b1e0e01f665ae9c79c5665"
     },
     {
       "scriptid": "S1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Pokladnivydeje_S1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 15
+      "posindex": 15,
+      "contenthash": "b634ffcf282169e8c6b1e0e01f665ae9c79c5665"
     },
     {
       "scriptid": "DoimportPriloh",
       "filename": "DoimportPriloh.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 16
+      "posindex": 16,
+      "contenthash": "7c090dab9e62badc84b8186f60cff13a53d1408b"
     },
     {
       "scriptid": "42HE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata_42HE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 1,
-      "posindex": 17
+      "posindex": 17,
+      "contenthash": "cbea5d774c7e7da53467ab7e0d7fe6a666c0ae67"
     },
     {
       "scriptid": "5424DE5KKZDL35J301C0CX3F40",
       "filename": "BO_Zalohovylistprijaty_5424DE5KKZDL35J301C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 1,
-      "posindex": 18
+      "posindex": 18,
+      "contenthash": "10aa5eceaee37489bede2ee02d58620f09f7cfe3"
     },
     {
       "scriptid": "ZJYWUH5I34J4VAAIHOB0ZA1FIO",
       "filename": "BO_Danovyzalohovylistprijaty_ZJYWUH5I34J4VAAIHOB0ZA1FIO.pas",
       "scriptkind": 1,
       "objversion": 1,
-      "posindex": 19
+      "posindex": 19,
+      "contenthash": "10aa5eceaee37489bede2ee02d58620f09f7cfe3"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 1,
-      "posindex": 20
+      "posindex": 20,
+      "contenthash": "10aa5eceaee37489bede2ee02d58620f09f7cfe3"
     },
     {
       "scriptid": "1DHHWWVMXVD13ACQ03KIU0CLP4",
       "filename": "BO_Ostatnivydaj_1DHHWWVMXVD13ACQ03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 1,
-      "posindex": 21
+      "posindex": 21,
+      "contenthash": "10aa5eceaee37489bede2ee02d58620f09f7cfe3"
     },
     {
       "scriptid": "4AHE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata-radek_4AHE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 1,
-      "posindex": 22
+      "posindex": 22,
+      "contenthash": "ab3d182ecf7bcf64cd1c59b4f2155c838ae56c2c"
     },
     {
       "scriptid": "DoimportCasovychRazitek",
       "filename": "DoimportCasovychRazitek.pas",
       "scriptkind": 0,
       "objversion": 1,
-      "posindex": 23
+      "posindex": 23,
+      "contenthash": "9dbf4abd08ad2fa7efe85f66d2134b817f5f5aec"
     }
   ]
 }

@@ -18,21 +18,24 @@
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 39,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "56ceb40e69991b3cfad210d29918c8d4671312e0"
     },
     {
       "scriptid": "W402MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane_W402MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 24,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "d90cab92dd6390c0c55abb25addd536bc4b27be2"
     },
     {
       "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "6cab3222e7fd8f23b28957ba65d165b1c86a7525"
     }
   ]
 }

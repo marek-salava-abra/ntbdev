@@ -18,91 +18,104 @@
       "filename": "BO_ObalEKOKOM_3DROIEGQRFMOH4ZT4I53BZCXKO.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "1136f0977925208725992e6c004a14aaa95abf9f"
     },
     {
       "scriptid": "YNDO524TCAO4Z0EIWTI2XMGIS4",
       "filename": "AG_ObalyEKO-KOM_YNDO524TCAO4Z0EIWTI2XMGIS4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b00a15d98ded610cef68f782561d96dd457102c3"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "8e0fb8b9ebaeb9c8e1425e6554ea9456c04585f8"
     },
     {
       "scriptid": "Report",
       "filename": "Report.pas",
       "scriptkind": 0,
       "objversion": 20,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "033872b1d6e03994b59b2f7bda5d6a07ede59909"
     },
     {
       "scriptid": "Convert",
       "filename": "Convert.pas",
       "scriptkind": 0,
       "objversion": 15,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "be06af66f2eee3517e76070ca7b4668c5d4c2587"
     },
     {
       "scriptid": "Settings",
       "filename": "Settings.pas",
       "scriptkind": 0,
       "objversion": 15,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "fd24ce10b6c31d8e24ad7ada44474b1a64747b31"
     },
     {
       "scriptid": "Progress",
       "filename": "Progress.pas",
       "scriptkind": 0,
       "objversion": 15,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "2b8c4742bcc267e81d0372fbb269e018b3c2ea13"
     },
     {
       "scriptid": "TabEkoKom",
       "filename": "TabEkoKom.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "1d9dac02f0cf31af9e40a97d2986954a9917097d"
     },
     {
       "scriptid": "Lib",
       "filename": "Lib.pas",
       "scriptkind": 0,
       "objversion": 15,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "99ef5fd71cbc930791f709fdb25603fc7edc2f90"
     },
     {
       "scriptid": "uLicence",
       "filename": "uLicence.pas",
       "scriptkind": 0,
       "objversion": 15,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "a1bd28153af110f33667fb347d4aaf98b2d039a6"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "5c15a85dd227a7bbc1b10b97f6e176f780345aab"
     },
     {
       "scriptid": "1T0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Vratkadodacichlistu_1T0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "5c15a85dd227a7bbc1b10b97f6e176f780345aab"
     },
     {
       "scriptid": "2T0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Inventarnimanko_2T0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "5c15a85dd227a7bbc1b10b97f6e176f780345aab"
     }
   ]
 }

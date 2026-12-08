@@ -18,49 +18,56 @@
       "filename": "consts.pas",
       "scriptkind": 0,
       "objversion": 18,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ebcf6a62d4061329fd2d00e64df71ef68062d4fc"
     },
     {
       "scriptid": "xml",
       "filename": "xml.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6aa541d0f514d9bace44e4760e27a52383328a9c"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 27,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "d7eee8c74e4502a1c2c9f71788a6ef77248ee9b4"
     },
     {
       "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 19,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "91b3247abb16d8bd1608ba02bf68a0e68d6ff78e"
     },
     {
       "scriptid": "rolls",
       "filename": "rolls.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "ad684d50ae42ace28ccc5ea6f2aa0b2dded68af5"
     },
     {
       "scriptid": "libs",
       "filename": "libs.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "2c75f37be9c05bc7fe7987f714a006cb135365ed"
     },
     {
       "scriptid": "uLicence",
       "filename": "uLicence.pas",
       "scriptkind": 0,
       "objversion": 18,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "340d256773f4460de49ec28c8f39fd1e859474c1"
     }
   ]
 }

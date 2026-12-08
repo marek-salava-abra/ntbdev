@@ -18,14 +18,16 @@
       "filename": "BO_Sarze-seriovecislo_C32QXZWCTVDL342W01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "3d8156989622ba393b30d62d86c1cea8c9387f6c"
     },
     {
       "scriptid": "42QPPHD3TZDL342W01C0CX3FCC",
       "filename": "BO_Dilcisarze-seriovecislo_42QPPHD3TZDL342W01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8c01ee1cb372715116d079ea49d8e84e280c8de5"
     }
   ]
 }

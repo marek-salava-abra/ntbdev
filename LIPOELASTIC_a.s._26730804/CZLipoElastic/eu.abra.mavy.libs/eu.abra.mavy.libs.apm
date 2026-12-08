@@ -18,28 +18,32 @@
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "0e01e8818c3528fff62fa5fd65a84679b7d6b8ff"
     },
     {
       "scriptid": "konstanty",
       "filename": "konstanty.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "bec4716778ee943fe33149fadb298c8863e76d84"
     },
     {
       "scriptid": "Forms",
       "filename": "Forms.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "5ec13e05e362f13a5db285faa0dd35db0284e599"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "0aaf89d51a81871ec93fed42c19d4262aa748ea4"
     }
   ]
 }

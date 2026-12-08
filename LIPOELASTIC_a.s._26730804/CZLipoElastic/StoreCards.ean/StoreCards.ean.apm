@@ -18,14 +18,16 @@
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2101f2dd888a5f1794c9f56bace9f113a080a00f"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a9b8c63eee91e809d5a3e66bc4996e6e19015a46"
     }
   ]
 }

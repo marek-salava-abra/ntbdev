@@ -18,28 +18,32 @@
       "filename": "BO_BusinessobjektPrepravek_TOKRQPFRTHA4ZAYQRXGRQKHED0.pas",
       "scriptkind": 1,
       "objversion": 100,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2130f3685984dcf0588c7c4971c488e7ad02d665"
     },
     {
       "scriptid": "dlg",
       "filename": "dlg.pas",
       "scriptkind": 0,
       "objversion": 95,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "49ed1c37f0a14015e088f8a6115cd4bfa59bc3c5"
     },
     {
       "scriptid": "AOYIJMG4OAEOR1T1ELKKGVSMB0",
       "filename": "AG_Prepravky_AOYIJMG4OAEOR1T1ELKKGVSMB0.pas",
       "scriptkind": 2,
       "objversion": 129,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "b7e4f72b79a279e21d16e9066f549393c6f36050"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 87,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "33bad6b567a3bd3f1fdabe25e14da905fe2a89eb"
     }
   ]
 }

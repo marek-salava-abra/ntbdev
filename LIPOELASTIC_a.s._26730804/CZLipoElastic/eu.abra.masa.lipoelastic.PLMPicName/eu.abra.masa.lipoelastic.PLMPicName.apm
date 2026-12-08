@@ -18,14 +18,16 @@
       "filename": "BO_Obrazektechnologickychpostupu_KCBDEFEPAYUOZ3D0GK3URSGKIO.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f7608244c5b30d3b10e4357ad4f5327e016998ed"
     },
     {
       "scriptid": "J5O4HSHO3RY4HACKL1G0D0Y404",
       "filename": "AG_Obrazkytechnologickychpostupu_J5O4HSHO3RY4HACKL1G0D0Y404.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ebdc352acfe0b676dff2af618deb9c8564271ff3"
     }
   ]
 }

@@ -18,21 +18,24 @@
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 172,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8a13f6cde6c1850468b4eec772f0a445b463b170"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 210,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "cd3704b793ee3d71ee0cb36f5fc6473f8f2cf6a9"
     },
     {
       "scriptid": "COAUTOW5YRDL3C5P00CA141B44",
       "filename": "AG_Zpusobydopravy_COAUTOW5YRDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 55,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "4c42b6ce5edc83ad4576ba82ea6c9cc729caef0a"
     }
   ]
 }

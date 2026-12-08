@@ -18,21 +18,24 @@
       "filename": "AG_Pracoviste_MHMY3UH1D3Z4T1DKS4XLO3HHKC.pas",
       "scriptkind": 2,
       "objversion": 51,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "99c6be566ee2f148342593dc62ee1a49b4c05ce3"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 30,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "7b80d22ba421fe20a01a804bf1e266c01cab0d2e"
     },
     {
       "scriptid": "VH3WKPYC3I2OXG3HABTIUQSKA4",
       "filename": "AG_Ciselnikstroju_VH3WKPYC3I2OXG3HABTIUQSKA4.pas",
       "scriptkind": 2,
       "objversion": 35,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "4ff102189fc5df43606539819564045cbe2cb897"
     }
   ]
 }

@@ -3,7 +3,28 @@
 procedure BeforeSave_Hook(Self: TNxCustomBusinessObject);
 var
   mOriginalExternalID, mExternalID, mOriginalPMState_ID: String;
+  mSourceRowID, mCancelledOrderID: String;
+  mRows: TNxCustomBusinessMonikerCollection;
+  i: Integer;
 begin
+  mRows := Self.GetLoadedCollectionMonikerForFieldCode(Self.GetFieldCode('Rows'));
+  try
+    for i := 0 to mRows.Count - 1 do begin
+      mSourceRowID := mRows.BusinessObject[i].GetFieldValueAsString('ProvideRow_ID');
+      if not NxIsEmptyOID(mSourceRowID) then begin
+        mCancelledOrderID := Self.ObjectSpace.SQLSelectFirstAsString(
+          'SELECT RO.ID FROM ReceivedOrders RO JOIN ReceivedOrders2 RO2 ON RO2.Parent_ID = RO.ID' +
+          ' WHERE RO2.ID = ' + QuotedStr(mSourceRowID) + ' AND RO.DocQueue_ID = ' +
+          QuotedStr(cRO_DocQueue_ID_OPDS) + ' AND RO.PMState_ID = ' +
+          QuotedStr(cMQ_RO_PMState_ID_STORNOVANA), '');
+        if not NxIsEmptyOID(mCancelledOrderID) then
+          RaiseException('Dodací list nelze uložit ke stornované objednávce ' + mCancelledOrderID + '.');
+      end;
+    end;
+  finally
+    mRows.Free;
+  end;
+
   if (Self.GetFieldValueAsString('DocQueue_ID') = cMQ_BOD_DocQueue_ID_DLDS) and
      not (osNew in Self.State) then begin
     Self.GetOriginalValue('X_ExternalID', mOriginalExternalID);

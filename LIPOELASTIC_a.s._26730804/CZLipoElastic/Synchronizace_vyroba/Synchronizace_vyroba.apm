@@ -18,56 +18,64 @@
       "filename": "AG_Pracoviste_MHMY3UH1D3Z4T1DKS4XLO3HHKC.pas",
       "scriptkind": 2,
       "objversion": 97,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "83cf96af95718582c41aabca99052bd8c18d232c"
     },
     {
       "scriptid": "T4L4RJJDHP4O5J4ZGRDCMAVLZK",
       "filename": "AG_Etapytechnologickychpostupu_T4L4RJJDHP4O5J4ZGRDCMAVLZK.pas",
       "scriptkind": 2,
       "objversion": 84,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "da6ad5acb95650668ec6bc2daec81d5c98e7becc"
     },
     {
       "scriptid": "PKEQXR2D3DB4XEHRILIGPKZLLK",
       "filename": "AG_Typytechnologickychpostupu_PKEQXR2D3DB4XEHRILIGPKZLLK.pas",
       "scriptkind": 2,
       "objversion": 82,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "5d4cdc27641ab45fa6a742b75fda092c17357953"
     },
     {
       "scriptid": "VRF4WYCZRVO41HXUCTAMRA5L1K",
       "filename": "AG_Rezijnisazby_VRF4WYCZRVO41HXUCTAMRA5L1K.pas",
       "scriptkind": 2,
       "objversion": 83,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "6a3e8c27fa3d1d9247df91ea138b40d863aaac10"
     },
     {
       "scriptid": "0MRATHIJ3ZPOPCFD2FG4R4GJA4",
       "filename": "AG_Tarifnitridy_0MRATHIJ3ZPOPCFD2FG4R4GJA4.pas",
       "scriptkind": 2,
       "objversion": 80,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "694bc9aaeda7a3ce61ef0629e17af6d6b33a54aa"
     },
     {
       "scriptid": "BTQOB2M3Z5Y4ZFNAP03YLYA0RK",
       "filename": "AG_Kompetence_BTQOB2M3Z5Y4ZFNAP03YLYA0RK.pas",
       "scriptkind": 2,
       "objversion": 53,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "04092f1170de01e60e8c67ea9811345404ab735f"
     },
     {
       "scriptid": "F0YCECZYIKV4PFN4FWJXNGXGLO",
       "filename": "AG_Kategoriekompetenci_F0YCECZYIKV4PFN4FWJXNGXGLO.pas",
       "scriptkind": 2,
       "objversion": 53,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "1c9f6b7e73acf1d94aea9fe3e8e353a8f27c4bba"
     },
     {
       "scriptid": "TEMCU0UVB5J4VC0LJO3GXGSCXK",
       "filename": "AG_Obrazky_TEMCU0UVB5J4VC0LJO3GXGSCXK.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "ca45c7215c07b47a94413cd9ce60244b59edbfd8"
     }
   ]
 }

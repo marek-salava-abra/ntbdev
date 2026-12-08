@@ -18,56 +18,64 @@
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "790a1115491310b68c62551c2fa07dce23bf369a"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2f3f0f5fcc2deeb7a59ef8da96161179cd55e5e8"
     },
     {
       "scriptid": "1T0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Vratkadodacichlistu_1T0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "8a9acbddd00eeffb08c1903b4f811968ce73f2a9"
     },
     {
       "scriptid": "3OKSI2XXYK2OB2JRPZ3U4UXTGK",
       "filename": "BO_Vratkaprijemek_3OKSI2XXYK2OB2JRPZ3U4UXTGK.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "8a9acbddd00eeffb08c1903b4f811968ce73f2a9"
     },
     {
       "scriptid": "1D0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkaprijem_1D0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "2f3f0f5fcc2deeb7a59ef8da96161179cd55e5e8"
     },
     {
       "scriptid": "0P0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydej_0P0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "2f3f0f5fcc2deeb7a59ef8da96161179cd55e5e8"
     },
     {
       "scriptid": "2T0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Inventarnimanko_2T0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "8a9acbddd00eeffb08c1903b4f811968ce73f2a9"
     },
     {
       "scriptid": "2D0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Inventarniprebytek_2D0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "8a9acbddd00eeffb08c1903b4f811968ce73f2a9"
     }
   ]
 }

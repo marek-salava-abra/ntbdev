@@ -18,14 +18,16 @@
       "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
       "scriptkind": 4,
       "objversion": 77,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a7fe0853699347ddd4fc63881f712f62928c9423"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 19,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8a818405c6dd43ecb717970cef5a1a7133493fbf"
     }
   ]
 }

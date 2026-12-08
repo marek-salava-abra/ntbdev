@@ -18,91 +18,104 @@
       "filename": "Commons.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "70ac7c4bbfdd040ea42f5fef5e2e8a81b52df7a1"
     },
     {
       "scriptid": "NRPXNW12EMY4J2CCKSNJHAUUSC",
       "filename": "AG_Insolvencnirejstrik_NRPXNW12EMY4J2CCKSNJHAUUSC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "268eb13f9a0a740133e82cf4c0d6c8b2dfc3af93"
     },
     {
       "scriptid": "IBRZISKSINOOH4ZRQMWHQ5DSSC",
       "filename": "AG_Insolvencnirejstrik-nastaveni_IBRZISKSINOOH4ZRQMWHQ5DSSC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "24a9d0d00f5a09611d65ba70672d00c8b925186c"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "784574ceeac6b79cf31b7185f957b383853515f0"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "784574ceeac6b79cf31b7185f957b383853515f0"
     },
     {
       "scriptid": "LN2RG42OWZVODHSAIXNA5PY1PS",
       "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "784574ceeac6b79cf31b7185f957b383853515f0"
     },
     {
       "scriptid": "WEN033MLM3DL35J301C0CX3F40",
       "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "784574ceeac6b79cf31b7185f957b383853515f0"
     },
     {
       "scriptid": "S3YFE5QQNYQORJXLJWXDL3QV0K",
       "filename": "BO_Danovyzalohovylistvydany_S3YFE5QQNYQORJXLJWXDL3QV0K.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "784574ceeac6b79cf31b7185f957b383853515f0"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "7aa3e5e52d98201962cc0675ac772972054b6e55"
     },
     {
       "scriptid": "WDRPQOEXWZWO540K4B4MBNGWUS",
       "filename": "BO_BOInsolvencnirejstrik-nastaveni_WDRPQOEXWZWO540K4B4MBNGWUS.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "7a4b0cf2526bf29ac7005815d64a28dfda36d60b"
     },
     {
       "scriptid": "uLicence",
       "filename": "uLicence.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "a513c117ee382e025bb26a13f474724d0e2dadaf"
     },
     {
       "scriptid": "uProgressForm",
       "filename": "uProgressForm.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "20301f800a74a2be1c08819136617d423043f8b9"
     },
     {
       "scriptid": "uTransactions",
       "filename": "uTransactions.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "7fc3a122b8904edfd7f6214f31b79dc987fda836"
     }
   ]
 }

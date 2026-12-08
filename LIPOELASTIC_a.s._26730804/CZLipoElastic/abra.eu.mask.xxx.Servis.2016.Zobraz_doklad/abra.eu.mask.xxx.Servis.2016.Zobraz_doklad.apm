@@ -18,49 +18,56 @@
       "filename": "AG_Montaznilisty_5H5Q1YT0BNE45EFK3SPKR4AD4S.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "9f2e3547117f27c729806cb97ef28b4ea2cc7c8d"
     },
     {
       "scriptid": "NHT5Z3GSFFQ4F024JRFLUNOS30",
       "filename": "AG_Servisnilisty_NHT5Z3GSFFQ4F024JRFLUNOS30.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "dc65879911355bfc19ef8977346518c1e7c54089"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "b22fdb2f39be1f2a892141abd4cbbe5c598464f3"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "878780529bdf053ae72ebcc09f457b8897fbf989"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "b5c40016e0f9613704174b5ff53b244360d98aec"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "2a8e4ea9b5906ab65d5e49f52bb52565f0c30c01"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "7f17ed73ff1f0e0886c7c017652818a073d4df24"
     }
   ]
 }

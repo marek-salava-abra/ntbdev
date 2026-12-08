@@ -18,28 +18,32 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 146,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "0be375b16388d5e861c80c43e0c4aaefdbc29b5f"
     },
     {
       "scriptid": "auto",
       "filename": "auto.pas",
       "scriptkind": 0,
       "objversion": 87,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "e2394d77cd7e4dcff8e3c53748d056a3b7e91195"
     },
     {
       "scriptid": "dataMatrix",
       "filename": "dataMatrix.pas",
       "scriptkind": 0,
       "objversion": 88,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "30b327cba03b53b46f6a59b099ab5824386ae542"
     },
     {
       "scriptid": "VNJGDP5MU4K4V5GWUFOHULYHVG",
       "filename": "AG_Servisniknizka_VNJGDP5MU4K4V5GWUFOHULYHVG.pas",
       "scriptkind": 2,
       "objversion": 83,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "cb15af61af109051f9ae7ce2ccc65014da124fd7"
     }
   ]
 }

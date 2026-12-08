@@ -18,14 +18,16 @@
       "filename": "AG_Pozadavkynadobropisy(TMP)_BGNME5QQIEQ4LIEDG1ZR4TU31G.pas",
       "scriptkind": 2,
       "objversion": 73,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "c99344ccd291983d269ce2ac75c2eaffd5b85732"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 28,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "7f17ed73ff1f0e0886c7c017652818a073d4df24"
     }
   ]
 }

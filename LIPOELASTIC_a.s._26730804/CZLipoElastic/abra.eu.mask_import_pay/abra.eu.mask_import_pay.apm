@@ -18,21 +18,24 @@
       "filename": "Pay.pas",
       "scriptkind": 0,
       "objversion": 200,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "b3bed6bf8477640b5116c5aa0cfe83b13de0a071"
     },
     {
       "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 317,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4cfc9a804dda2b47e27e79f8634db648b0fee293"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 110,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "bbd7be655716a3d55b74117279c7a9a9792f1530"
     }
   ]
 }

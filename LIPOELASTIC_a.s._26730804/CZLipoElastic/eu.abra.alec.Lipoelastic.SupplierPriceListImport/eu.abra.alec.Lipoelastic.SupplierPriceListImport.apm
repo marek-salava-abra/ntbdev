@@ -18,28 +18,32 @@
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 10,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "27f185e7502015693abfb71d656122933c625a13"
     },
     {
       "scriptid": "VNJGDP5MU4K4V5GWUFOHULYHVG",
       "filename": "AG_Servisniknizka_VNJGDP5MU4K4V5GWUFOHULYHVG.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8bd3c99ae9ff0753bf4efdc077a7dfe2d5c564f0"
     },
     {
       "scriptid": "form",
       "filename": "form.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9c306e6fd02d2eb94ffa61a57609126a1ea489e4"
     },
     {
       "scriptid": "OCV4S3AZGJ34N24NPT2U3RAXG0",
       "filename": "AG_Dodavatelskeceniky_OCV4S3AZGJ34N24NPT2U3RAXG0.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "48ce8c92496f0a1ecdaa73c8b0afd45d19bfb81e"
     }
   ]
 }

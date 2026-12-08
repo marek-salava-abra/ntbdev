@@ -18,28 +18,32 @@
       "filename": "AG_Pracenaoperacich_DQTZF3V3XIC4B1WR3ERGIXKXDO.pas",
       "scriptkind": 2,
       "objversion": 102,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "525b690aedd831f94940e4bb8d8d9045f3a5ead7"
     },
     {
       "scriptid": "3KHZXPR1T5145JROOCIYSV00OO",
       "filename": "BO_Technologickypostup-radek_3KHZXPR1T5145JROOCIYSV00OO.pas",
       "scriptkind": 1,
       "objversion": 53,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "864f2fd58f34b3463e0f319f5bbb61bb654a479e"
     },
     {
       "scriptid": "RMBJ1K5KJKJOVGZZPKYSUS5N3O",
       "filename": "BO_Pozadaveknavyrobu-technologickypostup_RMBJ1K5KJKJOVGZZPKYSUS5N3O.pas",
       "scriptkind": 1,
       "objversion": 54,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "d0aaccce8726126dc9340a259436740465008e7d"
     },
     {
       "scriptid": "DLUH2Z5HXIN4LGIZR5BHPE4CY4",
       "filename": "RL_Pracoviste_DLUH2Z5HXIN4LGIZR5BHPE4CY4.pas",
       "scriptkind": 3,
       "objversion": 7,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "3616370e4c4dd21e284f25e036797b99a758d587"
     }
   ]
 }

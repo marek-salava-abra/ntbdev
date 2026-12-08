@@ -18,21 +18,24 @@
       "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "a0ab7acf1d211f118b275c0250b2228f7d40f414"
     },
     {
       "scriptid": "031N4GRZ4OT4TC5LYFK2WV1IFS",
       "filename": "BO_Kusovnik_031N4GRZ4OT4TC5LYFK2WV1IFS.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "440fbe87c327e797c99a4b979b5e53dbb304c1a9"
     },
     {
       "scriptid": "RW2YIIHUHP3OZCQ5RQR5SJQWI4",
       "filename": "BO_Technologickypostup_RW2YIIHUHP3OZCQ5RQR5SJQWI4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9f51763d1475671cfd6448a256c7e0aa1090e736"
     }
   ]
 }

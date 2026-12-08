@@ -18,84 +18,96 @@
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5aaa624096c0b7dfe977be2c2a932312f2df8edf"
     },
     {
       "scriptid": "GSFEWM0E4NNO1E3MDXZ3R4D5JS",
       "filename": "AG_Barva_GSFEWM0E4NNO1E3MDXZ3R4D5JS.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "e734ad80b7de83900c297af907a69dd5d320801b"
     },
     {
       "scriptid": "KVITULWXNIFOHAFO2AVOQIEJ2S",
       "filename": "AG_NDDruh_KVITULWXNIFOHAFO2AVOQIEJ2S.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "79d689a0021b9a27c4886fa38a069d9f2e0f45c2"
     },
     {
       "scriptid": "PIM1KTNUG4I45FYMBWCNPH3N1O",
       "filename": "AG_NDTyp_PIM1KTNUG4I45FYMBWCNPH3N1O.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "79d689a0021b9a27c4886fa38a069d9f2e0f45c2"
     },
     {
       "scriptid": "BXDSPKZ31SB4VIIEJKZBSBCNES",
       "filename": "AG_NDProvedeni_BXDSPKZ31SB4VIIEJKZBSBCNES.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "79d689a0021b9a27c4886fa38a069d9f2e0f45c2"
     },
     {
       "scriptid": "1PUJDOBT20TODCRXQRSXYBQZH4",
       "filename": "AG_NDVelikost_1PUJDOBT20TODCRXQRSXYBQZH4.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "79d689a0021b9a27c4886fa38a069d9f2e0f45c2"
     },
     {
       "scriptid": "5G0QUHN5U5Y4FCIRS1XNBSQF5C",
       "filename": "AG_NDKolekce_5G0QUHN5U5Y4FCIRS1XNBSQF5C.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "79d689a0021b9a27c4886fa38a069d9f2e0f45c2"
     },
     {
       "scriptid": "RLJXEDVJRBBONBDFZFQ5W51MTC",
       "filename": "AG_NDBarva_RLJXEDVJRBBONBDFZFQ5W51MTC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "e734ad80b7de83900c297af907a69dd5d320801b"
     },
     {
       "scriptid": "PC5STVEYY22O302QPNIE2Q5HD0",
       "filename": "AG_NDSkupina_PC5STVEYY22O302QPNIE2Q5HD0.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "e734ad80b7de83900c297af907a69dd5d320801b"
     },
     {
       "scriptid": "40RAYODHLKE4DJREZYJYJTWORO",
       "filename": "AG_NDKomprese_40RAYODHLKE4DJREZYJYJTWORO.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "e734ad80b7de83900c297af907a69dd5d320801b"
     },
     {
       "scriptid": "3KY4LXGNLCQOJJVXWVNT4Q24VK",
       "filename": "AG_NDPocetksvbaleni_3KY4LXGNLCQOJJVXWVNT4Q24VK.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "e734ad80b7de83900c297af907a69dd5d320801b"
     },
     {
       "scriptid": "MZHR5P02Z2T4HFEEA204SY4NA0",
       "filename": "AG_NDMaterialy_MZHR5P02Z2T4HFEEA204SY4NA0.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "e734ad80b7de83900c297af907a69dd5d320801b"
     }
   ]
 }
