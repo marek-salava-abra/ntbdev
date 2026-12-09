@@ -60,7 +60,6 @@ end;
 
 function ImportPayroll(ASite: TDynSiteForm; Sender: TComponent): string;
 const
-  cInitialDir = 'D:\firmy\ElisDesign\mzdy';
   cDebitAccount = 0;
   cCreditAccount = 1;
   cDivision = 2;
@@ -106,8 +105,6 @@ begin
   try
     mOpenDialog.Title := 'Import mezd';
     mOpenDialog.Filter := 'Soubory XML (*.xml)|*.xml';
-    if DirectoryExists(cInitialDir) then
-      mOpenDialog.InitialDir := cInitialDir;
     mOpenDialog.FileName := 'UCTO_MZD.XML';
     if not mOpenDialog.Execute then
       Exit;
