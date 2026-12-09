@@ -22,7 +22,7 @@ begin
            if not(NxIsEmptyOID(mReservation_ID)) then begin
               mResBO:=mOS.CreateObject(Class_Reservation);
               mresbo.Load(mReservation_ID,nil);
-              mResBO.SetFieldValueAsFloat('Reserved',0);
+              mResBO.SetFieldValueAsFloat('Reserved',mResBO.GetFieldValueAsFloat('Supplied'));
               mresbo.save;
               mresbo.Free;
            end;
