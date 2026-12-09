@@ -5,7 +5,7 @@
     "id": "30R1000101",
     "name": "eu.abra.masa.ed.mzdy",
     "license_holder": "ELIS_design_a.s._19134479",
-    "objversion": 18,
+    "objversion": 20,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,17 @@
       "scriptid": "MDC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Internidoklady_MDC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 18,
+      "objversion": 19,
       "posindex": 1,
       "contenthash": "f769bec76791ed34d2dac9b158c0cf2fba92c664"
+    },
+    {
+      "scriptid": "W41A21CP33DL35IV01C0CX3F40",
+      "filename": "AG_Ostatnivydaje_W41A21CP33DL35IV01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "e790219921139b3c646d924bab2ebbfad66cb4af"
     }
   ]
 }
