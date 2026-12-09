@@ -5,7 +5,7 @@
     "id": "1P20000101",
     "name": "eu.simon.eshop",
     "license_holder": "SIMON_FM_s.r.o._26837358",
-    "objversion": 86,
+    "objversion": 88,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,43 +17,49 @@
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 43,
-      "posindex": 1
+      "objversion": 44,
+      "posindex": 1,
+      "contenthash": "375ddeb426b3a9b1f294f4503c59faea630d41cd"
     },
     {
       "scriptid": "Mail",
       "filename": "Mail.pas",
       "scriptkind": 0,
-      "objversion": 40,
-      "posindex": 2
+      "objversion": 41,
+      "posindex": 2,
+      "contenthash": "3b2ec4a48fb90083936f56f15e4abe841863cb4e"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 52,
-      "posindex": 3
+      "objversion": 54,
+      "posindex": 3,
+      "contenthash": "c51db47a1bf37dde6eb0e26409ac68b27eeeee8d"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 23,
-      "posindex": 4
+      "objversion": 24,
+      "posindex": 4,
+      "contenthash": "b11a0606ef3445f1c9782a46d602b146cda05e9c"
     },
     {
       "scriptid": "WEN033MLM3DL35J301C0CX3F40",
       "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
       "scriptkind": 1,
-      "objversion": 31,
-      "posindex": 5
+      "objversion": 32,
+      "posindex": 5,
+      "contenthash": "029c74efc4dcabc2dad0bf3f063ed5062013f3a7"
     },
     {
       "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
-      "objversion": 10,
-      "posindex": 6
+      "objversion": 11,
+      "posindex": 6,
+      "contenthash": "a43b358d671621c786ec043a38293a5a96684388"
     }
   ]
 }

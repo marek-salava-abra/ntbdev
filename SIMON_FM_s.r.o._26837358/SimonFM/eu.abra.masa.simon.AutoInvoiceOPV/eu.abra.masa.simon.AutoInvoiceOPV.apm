@@ -5,7 +5,7 @@
     "id": "4S52000101",
     "name": "eu.abra.masa.simon.AutoInvoiceOPV",
     "license_holder": "SIMON_FM_s.r.o._26837358",
-    "objversion": 18,
+    "objversion": 22,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,22 +17,25 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 17,
-      "posindex": 1
+      "objversion": 21,
+      "posindex": 1,
+      "contenthash": "ab30a1edc14fa2af4d42953d30750344d64da3b9"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
-      "objversion": 3,
-      "posindex": 2
+      "objversion": 5,
+      "posindex": 2,
+      "contenthash": "c6480114f7988ab200c8756d418afca58cc2003d"
     },
     {
       "scriptid": "PF4TQ3LG5DW4DH5PGK2NVO3MZW",
       "filename": "IM_Import_PF4TQ3LG5DW4DH5PGK2NVO3MZW_PF4TQ3LG5DW4DH5PGK2NVO3MZW.pas",
       "scriptkind": 4,
-      "objversion": 3,
-      "posindex": 3
+      "objversion": 5,
+      "posindex": 3,
+      "contenthash": "df4b9561a8476dcbe96d303eaeca3be04e040a0b"
     }
   ]
 }

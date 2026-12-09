@@ -1,255 +1,334 @@
+uses 'eu.simon.eshop.mail';
+
 procedure InitSite_Hook(Self: TSiteForm);
 var
-  mAction, mAction2: TBasicAction;
+  mAction: TAction;
+  mUser : TNxCustomBusinessObject;
+  mCAction: TBasicAction;
+  mAList: TActionList;
+  i : integer;
 begin
+  mAList := Self.GetMainActionList;
+  if not Assigned(Self.BaseObjectSpace) then
+    exit;
+   for i := 0 to mAList.ActionCount-1 do begin
+    mCAction := mALIst.Actions[i];
+    if (mCAction.Name = 'actBarCodeReader') then
+      TBasicAction(mCAction).ShortCut :=  TextToShortCut ('Ctrl+Q');
+  end;
+   mUser := Self.BaseObjectSpace.CreateObject('22AHIVDVAVE13C5S00CA141B44');
+   mUser.Load(Self.CompanyCache.GetUserID, nil);
+   if (mUser.GetFieldCode('U_PPL')>0) and mUser.GetFieldValueAsBoolean('U_PPL') then begin
+    mAction := Self.GetNewAction;
+    mAction.ShowControl := True;
+    mAction.ShowMenuItem := True;
+    mAction.Caption := 'Číslo PPL';
+    mAction.Hint := 'Provede zadání čísla PPL do faktury';
+    mAction.Category := 'tabList';
+    mAction.OnExecute := @SetPPL;
+    mAction := Self.GetNewAction;
+    mAction.ShowControl := True;
+    mAction.ShowMenuItem := True;
+    mAction.Caption := 'Odeslat PPL';
+    mAction.Hint := 'Odešle označené PPL zakázky';
+    mAction.Category := 'tabList';
+    mAction.OnExecute := @ExecutePPL;
+     mAList := Self.GetMainActionList;
+
+
   mAction := Self.GetNewAction;
   mAction.ShowControl := True;
   mAction.ShowMenuItem := True;
-  mAction.Name := 'actImportOSV';
-  mAction.Caption := 'Import dat z XML do OSVF';
-  mAction.Hint := 'Naimportuje data z XML';
+  mAction.Caption := 'PPL EAN';
+  mAction.ShortCut := TextToShortCut('Ctrl+B'); //16450;
+  mAction.Hint := 'Označí dle PPL EAN';
   mAction.Category := 'tabList';
-  mAction.OnExecute := @ImportXML;
-
-  mAction := Self.GetNewAction;
-  mAction.ShowControl := True;
-  mAction.ShowMenuItem := True;
-  mAction.Name := 'actShowReceipt';
-  mAction.Caption := 'Zobrazí účtenku';
-  mAction.Hint := 'Z aktuálního řádku zobrazí účtenku';
-  mAction.Category := 'tabDetail';
-  mAction.OnExecute := @ShowReceipt;
+  mAction.OnExecute := @BarCodeOnExecute;
+    //mAction.OnUpdate := @ImportOnUpdate;
+  end;
 end;
 
-Procedure ShowReceipt(Sender:TComponent);
+procedure SetPPL(Sender:TComponent);
 var
- mSite:TSiteForm;
+ mSite:TsiteForm;
+ mCurrentBO:TNxCustomBusinessObject;
+ mNumber:String;
+ mDialog:Boolean;
+begin
+  msite:=TComponent(Sender).DynSite;
+  mCurrentBO:=TDynSiteForm(mSite).CurrentObject;
+  if Assigned(mCurrentBO) then begin
+    mNumber:='';
+    PPLNumber(mSite, mNumber,mDialog);
+    if not(mDialog) then exit;
+    //NxShowSimpleMessage(mNumber,mSite);
+    mCurrentBO.SetFieldValueAsString('X_PPLNumber',mNumber);
+    mCurrentBO.Save;
+    TDynSiteForm(mSite).RefreshData;
+  end;
+end;
+
+procedure ExecutePPL(Sender:TComponent);
+var
+ mSite:TsiteForm;
+ mList:TStringList;
+ i:Integer;
  mBO:TNxCustomBusinessObject;
- mControl: TControl;
- mDataset: TNxRowsObjectDataSet;
- mCurrRowBO:TNxCustomBusinessObject;
-begin
- mSite:=TComponent(sender).DynSite;
- mBO:=TDynSiteForm(mSite).CurrentObject;
- if Assigned(mBO) then begin
-    mControl:= mSite.FindChildControl('tabRows.grdRows');
-    mDataset := TNxRowsObjectDataSet(TMultiGrid(mControl).DataSource.DataSet);
-    mCurrRowBO:=mDataset.CurrentObject;
-    if not(NxIsBlank(mCurrRowBO.GetFieldValueAsString('X_ReceiptURL'))) then
-     NxShellOpenFile(mCurrRowBO.GetFieldValueAsString('X_ReceiptURL'))
-     else NxShowSimpleMessage('Nebyla přiložena účtenka',mSite);
- end;
-end;
-
-Procedure ImportXML(sender:TComponent);
-Var
- mSite:TSiteForm;
  mOS:TNxCustomObjectSpace;
- mOpenDlg:TOpenDialog;
- i,j,k, l:integer;
- mXMLHead:TNxScriptingXMLWrapper;
- mBO, mRowBO, mExternalIDBO:TNxCustomBusinessObject;
- mRows, mExternalIDs:TNxCustomBusinessMonikerCollection;
- mFirm_ID, mOtherExpense_ID, mOtherExpenseRow_ID, mExpenseID, mDateStr, mPeriodCode, mVatRate_ID, mVATCode:string;
- mCostCenterCode, mDivision_ID:string;
- mDate, mDocDate, mVATTAmount:Extended;
+ aTo, ACC, ABCC, ASubject, ABody, AAtachement, AFirm_ID, ADivision_ID, ABusTransaction_ID:String;
 begin
- mSite:=TComponent(sender).DynSite;
- mOS:=mSite.BaseObjectSpace;
- mOpenDlg := TOpenDialog.Create(Sender);
- mOpenDlg.Title := 'Import dat z XML do OSVF';
- mOpenDlg.Filter := 'Soubory XML (*.xml)| *.xml';
- l:=0;
- if mOpenDlg.Execute then begin
-    mXMLHead:=TNxScriptingXMLWrapper.Create;
-    mXMLHead.loadFromFile(mOpenDlg.FileName);
-    if mXMLHead.getElementsCountInArray('expense')>0 then begin
-       k:=mXMLHead.getElementsCountInArray('expense');
-       WaitWin.StartProgress('Čekejte, prosím ...', '', k);
-       for i:=0 to mXMLHead.getElementsCountInArray('expense')-1 do begin
-         mExpenseID:=mXMLHead.getElementAsString('expense['+IntToStr(i)+'].expenseId');
-         mOtherExpenseRow_ID:=mOS.SQLSelectFirstAsString('Select Parent_ID from OtherExpenseRowEIDS where ExternalID='+
-                                                        QuotedStr(mExpenseID),'');
-          if NxIsEmptyOID(mOtherExpenseRow_ID) then begin
-           mDate:=iiCompileDateTime(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].createExpenseDate'));
-           //mDate:=mXMLHead.getElementAsDateTime('expense['+IntToStr(i)+'].createExpenseDate');
-           mDocDate:=NxIncMonth(StrToDate('1.'+(IntToStr(NxExtractMonth(mDate)))+'.'+IntToStr(NxExtractYear(mDate))),1)-1;
-           mPeriodCode:=IntToStr(NxExtractYear(mDocDate));
-           mDateStr:=mPeriodCode+AnsiRightStr('0'+IntToStr(NxExtractMonth(mDocDate)),2);
-           mFirm_ID:=GetOrCreateFirmFidoo(mOS,mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','idUser'),
-                                              mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','firstName'),
-                                              mXMLHead.getAttributeValue('expense['+IntToStr(i)+'].user','lastName'));
-           mOtherExpense_ID:=mOS.SQLSelectFirstAsString('Select id from otherexpenses where firm_id='+QuotedStr(mFirm_ID)+
-                                                        ' and X_YearMonth='+QuotedStr(mDateStr)+' and docqueue_id='+QuotedStr('~000000W01'),'');
-           mBO:=mOS.CreateObject(Class_OtherExpense);
-           if NxIsEmptyOID(mOtherExpense_ID) then begin
-             mBO.New;
-             mBO.Prefill;
-             mBO.SetFieldValueAsString('DocQueue_ID','~000000W01');
-             mBO.SetFieldValueAsString('Firm_ID',mFirm_ID);
-             mbo.SetFieldValueAsString('Period_ID',mOS.SQLSelectFirstAsString('Select id from periods where code='+QuotedStr(mPeriodCode),''));
-             mbo.SetFieldValueAsDateTime('DocDate$Date',mDocDate);
-             mbo.SetFieldValueAsBoolean('VATDocument',true);
-             mBO.SetFieldValueAsInteger('DataEntryKind',0);
-             mBO.SetFieldValueAsString('X_YearMonth',mDateStr);
-           end else begin
-             mBO.Load(mOtherExpense_ID,nil);
-           end;
-             mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('rows'));
-             mRowBO:=mRows.AddNewObject;
-             mVATTAmount:=NxIBStrToFloat(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].amountVat'));
-             mVATCode:='0';
-             if mVATTAmount>0 then begin
-               try
-                mVATCode:=NxFloatToIBStr(100*NxIBStrToFloat(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].vatRate')));
-               except
-                mVATCode:='0';
-               end;
-             end;
-             mVatRate_ID:=mOS.SQLSelectFirstAsString('Select id from vatrates where country_id='+QuotedStr('00000CZ000')+' and tariff='+mVATCode,'');
-             mRowBO.SetFieldValueAsString('VatRate_ID',mVatRate_ID);
-             mRowBO.SetFieldValueAsFloat('TAmountWithoutVAT',NxIBStrToFloat(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].taxBase')));
-             mRowBO.SetFieldValueAsFloat('VATTAmount',mVATTAmount);
-             if ElementExists(mXMLHead,'expense['+IntToStr(i)+'].accountingCategories.accountingCategoryCode') then
-             mRowBO.SetFieldValueAsString('ExpenseType_ID',mos.SQLSelectFirstAsString('Select id from expensetypes where hidden=''N'' and code='+
-                     QuotedStr(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].accountingCategories.accountingCategoryCode')),''));
-             mRowBO.SetFieldValueAsString('Text',AnsiLeftStr(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].note'),160));
-             mRowBO.SetFieldValueAsDateTime('X_DocDate$Date',mDate);
-             if mXMLHead.getElementAsString('expense['+IntToStr(i)+'].receiptPresent')='true' then
-              mRowBO.SetFieldValueAsString('X_ReceiptURL',mXMLHead.getElementAsString('expense['+IntToStr(i)+'].receiptLinks.link'));
-             mExternalIDs:=mRowBO.GetLoadedCollectionMonikerForFieldCode(mRowBO.GetFieldCode('ExternalIDs'));
-             mExternalIDBO:=mExternalIDs.AddNewObject;
-             mExternalIDBO.Prefill;
-             mExternalIDBO.SetFieldValueAsString('ExternalID',mExpenseID);
-             mRowBO.SetFieldValueAsString('X_DocDateStr',DateTimeToStr(mDate));
-             try
-               mCostCenterCode:=Trim(mXMLHead.getElementAsString('expense['+IntToStr(i)+'].costCenters.costCenter'));
-             except
-               mCostCenterCode:='';
-             end;
-             mDivision_ID:='';
-             if mCostCenterCode<>'' then
-               mDivision_ID:=mOS.SQLSelectFirstAsString('Select ID from Divisions where Hidden=''N'' and Code='+
-                                                        QuotedStr(mCostCenterCode),'');
-             if NxIsEmptyOID(mDivision_ID) then
-               mDivision_ID:='5O10000101';
-             mRowBO.SetFieldValueAsString('Division_ID',mDivision_ID);
-             mBO.save;
-             mBO.free;
-             l:=l+1;
-           end;
-         WaitWin.ChangeText(IntToStr(i+1) + ' / ' + IntToStr(k));
-         WaitWin.StepIt;
-      end;
-     WaitWin.Stop;
-     NxShowSimpleMessage('Zpracováno '+IntToStr(k)+' záznamů, založeno '+inttostr(l)+' řádků.',mSite);
-    end;
+ msite:=TComponent(Sender).DynSite;
+ mOS:=TDynSiteForm(mSite).CurrentObject.ObjectSpace;
+ mList:=Tstringlist.Create;
+ TDynSiteForm(mSite).FillListWithSelectedRows(mList);
+ for i:=0 to mlist.Count-1 do begin
+     mBO:=mOS.CreateObject(Class_IssuedInvoice);
+     mbo.Load(mList.Strings[i],nil);
+     mbo.SetFieldValueAsDateTime('U_expeditionPPL',Now);
+     mbo.SetFieldValueAsBoolean('U_pplsent',True);
+     if mbo.GetFieldValueAsString('TransportationType_ID.Code')='P2' then begin
+      ASubject:='Zakázka byla předána přepravci PPL';
+      aBody:='<br><br>Vážený zákazníku,<br><br>'+
+             'Vaše zásilka číslo: '+
+             '<a href="http://www.ppl.cz/main2.aspx?cls=Package&amp;idSearch='+mbo.GetFieldValueAsString('X_PPLNumber')+'" target="_blank">'+mbo.GetFieldValueAsString('X_PPLNumber')+'</a> byla předána dopravní společnosti<br>'+
+             '<br>'+
+             'Celková částka zásilky činí: <br>'+
+             FormatFloat('0.00,',mbo.GetFieldValueAsFloat('Amount'))+' CZK<br>'+
+             '<br>Děkujeme za Váš nákup.<br><br>Tým Simon FM</div><br></div>';
+      AAtachement:='';
+      AFirm_ID:=mbo.GetFieldValueAsString('Firm_ID');
+      ADivision_ID:='1400000101';
+      ABusTransaction_ID:='1900000101';
+      aTo:=GetEmail(mOS,mBO.OID);
+      if nxisblank(aTo) then ato:=mbo.GetFieldValueAsString('Firm_ID.ResidenceAddress_id.email');
+     if NxIsValidEMail(ato,false) then SendInternalMail2(mos,aTo, ACC, ABCC, ASubject, ABody, AAtachement, AFirm_ID, ADivision_ID, ABusTransaction_ID,'');
+     end;
+     if mbo.GetFieldValueAsString('TransportationType_ID.Code')='P1' then begin
+      ASubject:='Zakázka byla předána přepravci Česká pošta';
+      aBody:='<br><br>Vážený zákazníku,<br><br>'+
+             'Vaše zásilka číslo: '+
+             '<a href="https://www.postaonline.cz/trackandtrace/-/zasilka/cislo?parcelNumbers='+mbo.GetFieldValueAsString('X_PPLNumber')+'" target="_blank">'+mbo.GetFieldValueAsString('X_PPLNumber')+'</a> byla předána dopravní společnosti<br>'+
+             '<br>'+
+             'Celková částka zásilky činí: <br>'+
+             FormatFloat('0.00,',mbo.GetFieldValueAsFloat('Amount'))+' CZK<br>'+
+             '<br>Děkujeme za Váš nákup.<br><br>Tým Simon FM</div><br></div>';
+      AAtachement:='';
+      AFirm_ID:=mbo.GetFieldValueAsString('Firm_ID');
+      ADivision_ID:='1400000101';
+      ABusTransaction_ID:='1900000101';
+      aTo:=GetEmail(mOS,mBO.OID);
+      if nxisblank(aTo) then ato:=mbo.GetFieldValueAsString('Firm_ID.ResidenceAddress_id.email');
+     if NxIsValidEMail(ato,false) then SendInternalMail2(mos,aTo, ACC, ABCC, ASubject, ABody, AAtachement, AFirm_ID, ADivision_ID, ABusTransaction_ID,'');
+     end;
+     if mbo.GetFieldValueAsString('TransportationType_ID.Code')='01' then begin
+      ASubject:='Zakázka byla připravena k předání';
+      aBody:='<br><br>Vážený zákazníku,<br><br>'+
+             'Vaše zásilka je připravena k předání na naší maloobchodní prodejně<br><br>'+
+             'Celková částka zásilky činí: <br>'+
+             FormatFloat('0.00,',mbo.GetFieldValueAsFloat('Amount'))+' CZK<br>'+
+             '<br>Děkujeme za Váš nákup.<br><br>Tým Simon FM</div><br></div>';
+      AAtachement:='';
+      AFirm_ID:=mbo.GetFieldValueAsString('Firm_ID');
+      ADivision_ID:='1400000101';
+      ABusTransaction_ID:='1900000101';
+      aTo:=GetEmail(mOS,mBO.OID);
+      if nxisblank(aTo) then ato:=mbo.GetFieldValueAsString('Firm_ID.ResidenceAddress_id.email');
+     if NxIsValidEMail(ato,false) then SendInternalMail2(mos,aTo, ACC, ABCC, ASubject, ABody, AAtachement, AFirm_ID, ADivision_ID, ABusTransaction_ID,'');
+     end;
+     mbo.save;
+     mbo.free;
  end;
 end;
 
-function ElementExists(mHlavicka : TNxScriptingXMLWrapper; AName: string): Boolean;
-
+function GetEmail(AOS : TNxCustomObjectSpace; AOrderRow_ID : string) : string;
+const
+  cSQL = 'Select ro.X_AES_Email from issuedinvoices2 II2 '+
+  'left join storedocuments2 sd2 on ii2.providerow_id=sd2.id ' +
+  'left join receivedorders2 ro2 on sd2.providerow_id=ro2.id '  +
+  'left join receivedorders ro on ro.id=ro2.parent_ID '+
+  'where ii2.parent_id=''%s''  ';
+var
+  mList : TStringList;
 begin
+  mList := TStringList.create;
   try
-    if not(mHlavicka.getElementAsString(AName)='') then Result:= True;
-  except
-    Result:= False;
+    Result:='';
+    AOS.SQLSelect(Format(cSQL, [AOrderRow_ID]), mList);
+    if mList.Count > 0 then
+      Result := mList.Strings[0]
+  finally
+    mList.Free;
   end;
 end;
 
-function GetOrCreateFirmFidoo(aOS:TNxCustomObjectSpace; aID, afirstname, alastname:string):string;
+Procedure PPLNumber(var aSite:TSiteForm; var aNumber:String;var  aDialog:Boolean);
 var
- mFirmBO, mExternalIDBO:TNxCustomBusinessObject;
- mExternalIDs:TNxCustomBusinessMonikerCollection;
- mFirm_ID:string;
+ mEd:TEdit;
+ aResult:Integer;
+ aLabel:TLabel;
+ mForm:TForm;
+ mButOk, mButCancel : TButton;
+ mResult : integer;
 begin
-  mFirm_ID:=aOS.SQLSelectFirstAsString('Select f.ID from Firms f join FirmEIDS e on e.Parent_ID=f.ID'+
-                                      ' where f.Firm_ID is null and f.Hidden=''N'' and e.ExternalID='+QuotedStr(aID),'');
-  if NxIsEmptyOID(mFirm_ID) then begin
-    mFirmBO:=aOS.CreateObject(Class_Firm);
-    mFirmBO.New;
-    mFirmBO.Prefill;
-    mFirmBO.SetFieldValueAsString('name', afirstname+' '+alastname);
-    mExternalIDs:=mFirmBO.GetLoadedCollectionMonikerForFieldCode(mFirmBO.GetFieldCode('ExternalIDs'));
-    mExternalIDBO:=mExternalIDs.AddNewObject;
-    mExternalIDBO.Prefill;
-    mExternalIDBO.SetFieldValueAsString('ExternalID',aID);
-    mFirmBO.save;
-    mFirm_ID:=mFirmBO.OID;
-    mFirmBO.Free;
-  end;
-  Result:=mFirm_ID;
+  mForm:=TForm.Create(aSite);
+  mForm.Caption:='Zadejte číslo PPL';
+  mForm.Width := 350;
+  mForm.Height := 120;
+
+  aLabel := TLabel.Create(mForm);
+  aLabel.Parent := mForm;
+  aLabel.Caption := 'Číslo balíku';
+  aLabel.Top := 10;
+  aLabel.Left := 17;
+  aLabel.Height := 13;
+
+  mEd := TEdit.Create(mForm);
+  mEd.Left := 107;
+  mEd.Top := 10;
+  mEd.Width := 200;
+  mEd.Text := '';
+  mEd.Parent := mForm;
+
+  mButOk:= TButton.Create(mForm);
+  mButOk.Parent := mForm;
+  mButOk.Caption := 'Ok';
+  mButOk.Top := 39;
+  mButOk.Left := 152;
+  mButOk.Height := 24;
+  mButOk.Width := 62;
+  mButOk.ModalResult := 1;
+
+  mButCancel := TButton.Create(mForm);
+  mButCancel.Parent := mForm;
+  mButCancel.Caption := 'Cancel';
+  mButCancel.Top := 39;
+  mButCancel.Left := 220;
+  mButCancel.Height := 24;
+  mButCancel.Width := 62;
+  mButCancel.ModalResult := 2;
+
+
+  mResult := mForm.ShowModal(asite);
+   // if mButCancel.OnC
+    if mResult = 1 then begin
+
+        adialog:=true;
+        aNumber:=mEd.text;
+        end;
+    if mResult=2 then aDialog:=False;
+
+    //ShowMessage(mCb.DataText);
+    //Result := mCb.DataText;
+    mForm.free;
 end;
 
-function iiCompileDateTime(const AText : string) : TDate;
+function BarCodeDialog(var ABarCode : string; aSite:TSiteForm) : boolean;
 var
-  mYear, mMonth, mDay,mhour, mMin, mSec, a : string;
+  mForm : TForm;
+  mBtn : TButton;
+  mLbl : TLabel;
+  mBarCodeEdt : TEdit;
 begin
-  a := AText;
-  mYear := NxToken(a, '-');
-  mMonth  := NxToken(a, '-');
-  mDay  := NxToken(a, 'T');
-  mhour := NxToken(a, ':');
-  mMin := NxToken(a, ':');
-  mSec := NxToken(a, '+');
-  a := Format('%s.%s.%s %s:%s:%s', [mDay, mMonth, mYear, mHour, mMin, mSec]);
-  Result := StrToDateTime(a);
+  Result := False;
+  ABarCode := '';
+  mForm := TForm.Create(Application.MainForm);
+  mForm.BorderIcons := [biSystemMenu];
+  mForm.Left := 30;
+  mForm.Top := 50;
+  mForm.Width := 290;  // sirka
+  mForm.Height := 100; // vyska
+  mForm.Caption := 'Výběr faktury';
+
+  mLbl := TLabel.Create(mForm);
+  mLbl.Caption := 'PPL EAN:';
+  mLbl.Left := 10;
+  mLbl.Top := 10;
+  mLbl.Name := 'lblSerialNumber';
+  mForm.InsertControl(mLbl);
+
+  mBarCodeEdt := TEdit.Create(mForm);
+  mBarCodeEdt.Left := 90;
+  mBarCodeEdt.Top := 8;
+  mBarCodeEdt.Width := mForm.Width - mBarCodeEdt.Left - 22; //140;
+  mBarCodeEdt.Name := 'edtSerialNumber';
+  mBarCodeEdt.Text := '';
+  mForm.InsertControl(mBarCodeEdt);
+
+  mBtn := TButton.Create(mForm);
+  mBtn.Width := 75;
+  mBtn.Height := 25;
+  mBtn.Caption := 'OK';
+  mBtn.ModalResult := mrOk;
+  mBtn.Cancel := False;
+  mBtn.Default := True;
+  mBtn.Left :=  mForm.Width - 2*(mBtn.Width+2) - 20;
+  mBtn.Top := mForm.Height - mBtn.Height - 40;
+  mBtn.Name := 'btnOK';
+  mForm.InsertControl(mBtn);
+
+  mBtn := TButton.Create(mForm);
+  mBtn.Width := 75;
+  mBtn.Height := 25;
+  mBtn.Caption := 'Storno';
+  mBtn.ModalResult := mrCancel;
+  mBtn.Cancel := True;
+  mBtn.Left := mForm.Width - (mBtn.Width+2) - 20;;
+  mBtn.Top := mForm.Height - mBtn.Height - 40;
+  mBtn.Name := 'btnCancel';
+  mForm.InsertControl(mBtn);
+
+  Result := mForm.ShowModal(Asite)= mrOK;
+  if Result then
+    ABarCode := mBarCodeEdt.Text;
 end;
 
-procedure _InitSelf_PostHook(Self: TSiteForm);
+
+
+
+procedure BarCodeOnExecute(Sender : TComponent);
+const
+  cSQL_PPL = 'SELECT A.ID FROM IssuedInvoices A ' +
+            ' WHERE a.X_PPLNumber = ''%s'' ';
+
 var
-  mMG: TMultiGrid;
-  mFieldDef: TFieldDef;
-  i, mLayout, mLine, mOrder: Integer;
-  mMGCol: TNxMultiGridColumn;
-  mMGCol2: TNxMultiGridBooleanColumn;
-  mMGColRoll: TNxMultiGridObjectRollColumn;
-  b: Boolean;
-  mMGcol3:TNxMultiGridDateColumn;
-
-  procedure iPreparePosition(ALayout, ALine, ARequestPosition: Integer);
-  var
-    ii: Integer;
-  begin
-    for ii:=mMG.ColumnCount-1 downto 0 do
-      if (mMG.Columns[ii].Layout = ALayout) and (mMG.Columns[ii].Line = ALine) and
-        (mMG.Columns[ii].Order >= ARequestPosition) then
-        mMG.Columns[ii].Order := mMG.Columns[ii].Order + 1;
-  end;
-
+  mStrBatchCode, mOID : string;
+  mSite: TSiteForm;
+  mGrid : TDBGrid;
+  mActiveDataSet : TNxDataDataSet;
+  SL : TStringList;
+  i : integer;
 begin
-  mMG := TMultiGrid(NxFindChildControl(Self.GetSiteAppForm, 'grdRows'));
-  if Assigned(mMG) then begin
-    b := True;
-    for i:=mMG.ColumnCount-1 downto 0 do
-      if mMG.Columns[i].FieldName = 'X_DocDateStr' then
-        b := False;
-    if b then begin
-      mFieldDef := TFieldDef.Create(mMG.DataSource.DataSet.FieldDefs, 'X_DocDateStr', ftWideString, 0, False, 306);
-      with mFieldDef.CreateField(mMG.DataSource.DataSet, nil, 'X_DocDateStr', False) do begin
-        ReadOnly:= True;
-        FieldName:= 'X_DocDateStr';
-        FieldKind:= fkData;
+  mSite := tcomponent(Sender).DynSite;
+  if not BarCodeDialog(mStrBatchCode, mSite) then
+    exit;
+
+  mGrid := TDBGrid(NxFindChildControl(mSite.MainPanel, 'grdList'));
+  if not Assigned(mGrid) then begin
+    NxShowMessage('info','Nenalezen dbgrid řádků.',mdInformation,false,mSite);
+    exit;
+  end;
+  mActiveDataSet := TNxDataDataSet(mGrid.DataSource.DataSet);
+  mActiveDataSet.DisableControls;
+  try
+    SL := TstringList.Create;
+    try
+      mSite.GetFakeBusinessObject.ObjectSpace.SQLSelect(Format(cSQL_PPL, [mStrBatchCode]),  SL);
+
+      if SL.Count = 0 then begin
+        NxShowMessage('info','nenalezeno',mdInformation,false,mSite);
+        exit;
       end;
-      iPreparePosition(0, 0, 9);
-      mMGCol := TNxMultiGridColumn.Create(mMG.Owner);
-      mMGCol.FieldName := 'X_DocDateStr';
-      mMGCol.Caption := 'Datum Fidoo';
-      mMGCol.ReadOnly := True;
-      mMGCol.Kind := ckText;
-      mMGCol.Elastic := True;
-      mMGCol.Width := 160;
-      mMGCol.Layout := 0;
-      mMGCol.Line := 0;
-      mMGCol.Order := 9;
-      mMG.AddColumn(mMGCol);
+      for i := 0 to SL.Count - 1 do begin
+        mActiveDataSet.SeekID(SL.Strings[i]);
+        mGrid.SelectRows_1(SL.Strings[i]);
+      end;
+    finally
+      SL.Free;
     end;
-
-
-
+  finally
+    mActiveDataSet.EnableControls;
   end;
 end;
-
 
 begin
 end.

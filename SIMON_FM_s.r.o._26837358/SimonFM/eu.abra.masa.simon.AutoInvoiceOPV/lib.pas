@@ -1,11 +1,70 @@
-﻿procedure GenerateIIfromOPV(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+﻿const
+  cDeliveryRowsFrom =
+    ' FROM StoreDocuments2 SD2' +
+    ' JOIN StoreDocuments SD ON SD.ID = SD2.Parent_ID' +
+    ' WHERE SD.DocumentType = ''21''' +
+    ' AND SD.DocQueue_ID IN (''1100000101'', ''U200000101'')' +
+    ' AND SD.Finished = ''N''' +
+    ' AND SD.IsAvailableForDelivery = ''A''' +
+    ' AND ((SD2.Quantity > 0 AND SD2.DeliveredQuantity < SD2.Quantity)' +
+    '   OR (SD2.Quantity < 0 AND SD2.DeliveredQuantity > SD2.Quantity))';
+
+function ImportInvoiceFromDeliveryRows(OS: TNxCustomObjectSpace; AOrder: TNxCustomBusinessObject;
+  AInvoiceQueueID: string; ALogs: TStringList): string;
+var
+  mDeliveryRows: TStringList;
+  mImportMan: TNxDocumentImportManager;
+  mInputParams: TNxParameters;
+  mInvoice: TNxCustomBusinessObject;
+begin
+  Result := '';
+  mDeliveryRows := TStringList.Create;
+  try
+    OS.SQLSelect('SELECT SD2.ID' + cDeliveryRowsFrom +
+      ' AND SD2.Provide_ID = ' + QuotedStr(AOrder.OID) +
+      ' ORDER BY SD.ID, SD2.PosIndex', mDeliveryRows);
+    if mDeliveryRows.Count = 0 then
+      Exit;
+
+    mImportMan := NxCreateDocumentImportManager(OS, Class_ReceivedOrder, Class_IssuedInvoice);
+    mInputParams := TNxParameters.Create;
+    try
+      mImportMan.AddInputDocument(AOrder.OID);
+      mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID').AsString := AInvoiceQueueID;
+      mInputParams.GetOrCreateParam(dtString, 'SelectedHeader').AsString := AOrder.OID;
+      // Speciální import OPV → FV očekává v SelectedRows ID řádků dodacích listů.
+      mInputParams.GetOrCreateParam(dtString, 'SelectedRows').AsString := mDeliveryRows.Text;
+      mImportMan.LoadParams(mInputParams);
+      mImportMan.Execute;
+
+      mInvoice := mImportMan.OutputDocument;
+      if mInvoice = nil then
+        Exit;
+      if mInvoice.GetLoadedCollectionMonikerForFieldCode(mInvoice.GetFieldCode('Rows')).Count = 0 then
+        Exit;
+
+      mInvoice.SetFieldValueAsString('DocQueue_ID', AInvoiceQueueID);
+      mInvoice.SetFieldValueAsString('Firm_ID', AOrder.GetFieldValueAsString('Firm_ID'));
+      mInvoice.SetFieldValueAsString('FirmOffice_ID', AOrder.GetFieldValueAsString('FirmOffice_ID'));
+      mInvoice.SetFieldValueAsDateTime('VatDate$Date', Date);
+      mInvoice.SetFieldValueAsString('CreatedBy_ID', 'AUTO000000');
+      mInvoice.Save;
+      ALogs.Add(mInvoice.DisplayName);
+      Result := mInvoice.OID;
+    finally
+      mImportMan.Free;
+      mInputParams.Free;
+    end;
+  finally
+    mDeliveryRows.Free;
+  end;
+end;
+
+procedure GenerateIIfromOPV(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
  mList, mLogs, mPrintList:TStringList;
  mSQL, mFVDocQueue_ID, mHorizontalSplitter, mTO:String;
  i:integer;
- mImportMan:TNxDocumentImportManager;
- mInputParams:TNxParameters;
- mParam:TNxParameter;
  mBO, mInvoiceBO, mTextBO:TNxCustomBusinessObject;
  mFileName, mSubject, mMailText, mInvoice_ID, mMena, mCopyTO:string;
  //email do kopie Marek.zizka a tvůrce
@@ -24,16 +83,7 @@ begin
     '  AND RO.PMState_ID = ''2080000101'''#13#10 +
     '  AND RO.Revided_ID IS NULL'#13#10 +
     '  AND RO.X_BoolForAutoInvoice=''A'''#13#10 +
-    '  AND EXISTS ('#13#10 +
-    '    SELECT 1'#13#10 +
-    '    FROM StoreDocuments2 SD2'#13#10 +
-    '    JOIN StoreDocuments SD ON SD.ID = SD2.Parent_ID'#13#10 +
-    '    WHERE SD2.Provide_ID = RO.ID'#13#10 +
-    '      AND SD.DocumentType = ''21'''#13#10 +
-    '      AND SD.DocQueue_ID IN (''1100000101'', ''U200000101'')'#13#10 +
-    '      AND SD.Finished = ''N'''#13#10 +
-    '      AND SD.IsAvailableForDelivery = ''A'''#13#10 +
-    '  )';
+    '  AND EXISTS (SELECT 1' + cDeliveryRowsFrom + ' AND SD2.Provide_ID = RO.ID)';
   try
     OS.sqlselect(mSQL, mList);
     if mList.Count > 0 then begin
@@ -43,23 +93,12 @@ begin
                       mLogs.add('Objednávka '+mbo.DisplayName);
                       mTO:=mBO.GetFieldValueAsString('X_TargetEmail');
                       mCopyTO:=mBO.GetFieldValueAsString('CreatedBy_ID.Address_ID.Email');
-                      mInputParams := TNxParameters.Create;
-                      mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
-                      mParam.AsString := mFVDocQueue_ID;
-                      mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
-                      mParam.AsString := mBO.OID;
-                      mImportMan:=NxCreateDocumentImportManager(OS,Class_ReceivedOrder, Class_IssuedInvoice);
-                      mImportMan.AddInputDocument(mBO.OID);
-                      mImportMan.LoadParams(mInputParams);
-                      mImportMan.Execute;
-                      mImportMan.OutputDocument.SetFieldValueAsString('DocQueue_ID', mFVDocQueue_ID);
-                      mImportMan.OutputDocument.SetFieldValueAsString('Firm_ID',mBO.GetFieldValueAsString('Firm_ID'));
-                      mImportMan.OutputDocument.SetFieldValueAsString('FirmOffice_ID',mBO.GetFieldValueAsString('FirmOffice_ID'));
-                      mImportMan.OutputDocument.SetFieldValueAsDateTime('VatDate$Date',Date);
-                      mImportMan.OutputDocument.SetFieldValueAsString('CreatedBy_ID','AUTO000000');
-                      mimportman.OutputDocument.save;
-                      mLogs.add(mImportMan.OutputDocument.DisplayName);
-                      mInvoice_ID:=mImportMan.OutputDocument.OID;
+                      mInvoice_ID := ImportInvoiceFromDeliveryRows(OS, mBO, mFVDocQueue_ID, mLogs);
+                      if NxIsEmptyOID(mInvoice_ID) then begin
+                        mLogs.Add('Faktura přeskočena, žádný řádek dodacího listu k fakturaci.');
+                        mLogs.Add(mHorizontalSplitter);
+                        Continue;
+                      end;
                       mTextBO:=OS.CreateObject('DCHDUXZ0S3RO1DVWDVB0PD51U0');
                       mTextBO.Load('70JB000101',nil);
                       mSubject:=mTextBO.GetFieldValueAsString('X_Subject');

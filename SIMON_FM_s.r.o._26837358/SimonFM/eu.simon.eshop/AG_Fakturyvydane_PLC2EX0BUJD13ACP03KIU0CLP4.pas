@@ -8,6 +8,7 @@ var
   mAList: TActionList;
   i : integer;
 begin
+  mAList := Self.GetMainActionList;
   if not Assigned(Self.BaseObjectSpace) then
     exit;
    for i := 0 to mAList.ActionCount-1 do begin
