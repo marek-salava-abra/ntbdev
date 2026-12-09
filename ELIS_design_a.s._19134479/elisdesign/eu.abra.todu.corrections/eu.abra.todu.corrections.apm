@@ -18,21 +18,24 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "22d4986786c624c72ee674765c3d17506e97668a"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "dac9a76619b0cb8f258b2b66be44ca1dd79ca213"
     },
     {
       "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "4a05b5283a1977817fd3894182c6525b333901d3"
     }
   ]
 }

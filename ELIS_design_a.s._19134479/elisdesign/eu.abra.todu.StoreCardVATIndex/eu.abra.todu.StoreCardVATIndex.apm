@@ -18,63 +18,72 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "caef285c4a0406eb1cb9dba6ca5cee6a7fef974f"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4d033066e124f41f8f2021b4671aa06609e8a3dd"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "3c24ff6b2683ff9d8e49aba7564d6903578693c2"
     },
     {
       "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "21cac0b3e1e38e711f7ed0166f87b8c5d877c80b"
     },
     {
       "scriptid": "WIN033MLM3DL35J301C0CX3F40",
       "filename": "BO_Zalohovylistvydany-radek_WIN033MLM3DL35J301C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "1ac9295c2395b9ac825712940f32c0aaf05d2902"
     },
     {
       "scriptid": "1FC5XHSBZQR4J5GXADRSC2RYM4",
       "filename": "BO_Danovyzalohovylistvydany-radek_1FC5XHSBZQR4J5GXADRSC2RYM4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "bb4905179e32bdd171a7f68a584d82f1c88357e3"
     },
     {
       "scriptid": "11D54IKOQROOT2UK2UMDLNL1HG",
       "filename": "BO_Dobropisdan.zal.listuvydaneho-radek_11D54IKOQROOT2UK2UMDLNL1HG.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "fab4ec7f40a2437849466c26737d3a8528ba02de"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "e7440d086f31a3c49e5a567ea74b011a29d77f3d"
     },
     {
       "scriptid": "X002MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Vracenipokladnihoprijmu-radek_X002MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "c63ad16a906c73f16a91c1e7e0322403dc018140"
     }
   ]
 }

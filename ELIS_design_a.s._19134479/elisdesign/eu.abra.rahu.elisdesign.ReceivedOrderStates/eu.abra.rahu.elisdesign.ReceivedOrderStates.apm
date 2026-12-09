@@ -18,14 +18,16 @@
       "filename": "AutoServer.pas",
       "scriptkind": 0,
       "objversion": 40,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "edfc65802a871f31ba2363814aa49831e167059b"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 27,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "cf6bcc569ff0b894ab11f59d3423d71857625b48"
     }
   ]
 }

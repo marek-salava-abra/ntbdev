@@ -18,28 +18,32 @@
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 26,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8f4ce34e44110ee7e0ae3759f581959d4ee5fd54"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 31,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1d32796303f5a6231717c85b5f31d08f6ce10c55"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 26,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "a1f5c2578144c91d73b8c8eea6c824edd85cc703"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 26,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "ebce99125722aa6af40da61ce856335994de6396"
     }
   ]
 }

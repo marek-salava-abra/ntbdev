@@ -18,35 +18,40 @@
       "filename": "uLib.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "c7036b40eae51c49e79f5eb09463102a7f2c768d"
     },
     {
       "scriptid": "uConst",
       "filename": "uConst.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c9f939a0568457855f605abecb063c0299415d1b"
     },
     {
       "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "44e0b28f964c3edc05378e83d6f910643687c593"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "8bad9c082956ef157ffbc0088614102dba861fbe"
     },
     {
       "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
       "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "650fcfb1353d29c8220501cb06f37a0c143717e0"
     }
   ]
 }

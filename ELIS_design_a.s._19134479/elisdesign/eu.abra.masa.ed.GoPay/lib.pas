@@ -231,7 +231,7 @@ var
  mRowList, mLogs:TStringList;
  mIDPohybu, mVarSymbol, mDefaultFirm_ID, mTyp, mAccountText, mBankStatement_ID, mBSRow_ID, mText, mZLV_ID, mLog_ID, mReference:String;
  mDate, mAmount:Extended;
- mCreditNoteVarSymbol:string;
+ mCreditNoteVarSymbol, mOtherIncome_ID:string;
  mLogCode, mLogSQL, mUserXLink_ID:string;
 begin
  //mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('26730804'),'');
@@ -311,6 +311,17 @@ begin
        mRowBO.SetFieldValueAsString('BankAccount', AnsiLeftStr(mAccountText,42));
        mRowBO.SetFieldValueAsString('Text', mTyp+' '+mIDPohybu);
        mRowBO.SetFieldValueAsDateTime('DocDate$DATE',mDate);
+       if (mAmount>0) and NxIsBlank(mReference) and not NxIsBlank(mVarSymbol) then begin
+         mOtherIncome_ID:=aOS.SQLSelectFirstAsString(
+           'SELECT MIN(oi.ID) FROM OtherIncomes oi'+
+           ' JOIN DocQueues dq ON dq.ID = oi.DocQueue_ID'+
+           ' WHERE dq.Code = ''OSPS'' AND oi.VarSymbol = '+QuotedStr(mVarSymbol)+
+           ' HAVING COUNT(*) = 1','');
+         if not NxIsEmptyOID(mOtherIncome_ID) then begin
+           mRowBO.SetFieldValueAsString('PDocumentType','01');
+           mRowBO.SetFieldValueAsString('PDocument_ID',mOtherIncome_ID);
+         end;
+       end;
        mExternalIDs:=mRowBO.GetLoadedCollectionMonikerForFieldCode(mRowBO.GetFieldCode('ExternalIDs'));
        mExternalIDBO:=mExternalIDs.AddNewObject;
        mExternalIDBO.Prefill;

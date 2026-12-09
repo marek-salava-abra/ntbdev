@@ -18,14 +18,16 @@
       "filename": "AG_Dodavatelskeceniky_OCV4S3AZGJ34N24NPT2U3RAXG0.pas",
       "scriptkind": 2,
       "objversion": 29,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "6c676d08892dd14017d55fcdbe0c1677b90b3ff6"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 20,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "87d52666a48d4e051befb079acaa04cdc1088541"
     }
   ]
 }

@@ -18,35 +18,40 @@
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 134,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "28b48c27b9291ec767f98c36b7da52595f16a638"
     },
     {
       "scriptid": "Autoserver",
       "filename": "Autoserver.pas",
       "scriptkind": 0,
       "objversion": 151,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "f9c36ff02f3fb8ee824b3d0abd1c7752bf7a8d33"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 132,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "7221dbdcb5f8ee12c93671b34fde59ebe2230088"
     },
     {
       "scriptid": "T2FWDKF0NSSOBC2KLELLUBPBXW",
       "filename": "AG_Pohybynaobjednavkachprijatych_T2FWDKF0NSSOBC2KLELLUBPBXW.pas",
       "scriptkind": 2,
       "objversion": 36,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "1e4d72457132e41876135715f067d06d26ec5ba8"
     },
     {
       "scriptid": "O3SCO4S1BRD13FY1010DELDFKK",
       "filename": "BO_Bankovnivypis_O3SCO4S1BRD13FY1010DELDFKK.pas",
       "scriptkind": 1,
       "objversion": 20,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "da816c2bf9b874b098f8faf153cd002c09dd3245"
     }
   ]
 }

@@ -18,28 +18,32 @@
       "filename": "AG_Akcniceniky_SH3NMKUXA5CO1JCRFZKXPJMDMS.pas",
       "scriptkind": 2,
       "objversion": 39,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "e173839d967395c4e098936bfd6215a413459ed2"
     },
     {
       "scriptid": "GMD500MLAJEL3JY400C5PPZRN0",
       "filename": "AG_Uctenky_GMD500MLAJEL3JY400C5PPZRN0.pas",
       "scriptkind": 2,
       "objversion": 31,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "000434bc80167e807e2379d4e0c20833adf4f9df"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 30,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "8e50d2a69a0d2dff0a0d6dca66ec2e1750db5fc6"
     },
     {
       "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
       "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
       "scriptkind": 2,
       "objversion": 21,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "bf4a057ff16413267e6ce7969b0cf8cca159a8f7"
     }
   ]
 }

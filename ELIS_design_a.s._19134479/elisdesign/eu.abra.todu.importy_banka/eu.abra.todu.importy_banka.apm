@@ -18,28 +18,32 @@
       "filename": "Import.pas",
       "scriptkind": 0,
       "objversion": 94,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "cd34de3dfacd2563ecfa48bff82c90449c386236"
     },
     {
       "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 83,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "75b4c9a11d385f92a9f350165c8acd534cec40b2"
     },
     {
       "scriptid": "OBSCO4S1BRD13FY1010DELDFKK",
       "filename": "BO_Bankovnivypis-radek_OBSCO4S1BRD13FY1010DELDFKK.pas",
       "scriptkind": 1,
       "objversion": 83,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "c2a2a9b854e6978c295ea6009998a0b48ae02ae7"
     },
     {
       "scriptid": "AvizoGLS",
       "filename": "AvizoGLS.pas",
       "scriptkind": 0,
       "objversion": 47,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "f3fa16ccf19b5aa77245961d20487a881c76c85d"
     }
   ]
 }

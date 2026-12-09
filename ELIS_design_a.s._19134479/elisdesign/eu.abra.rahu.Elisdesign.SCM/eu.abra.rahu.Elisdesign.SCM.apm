@@ -18,14 +18,16 @@
       "filename": "Common.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d6ced57f3f56cf0646feb208cdd05b34f804797a"
     },
     {
       "scriptid": "CDMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana_CDMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6938e4e4ab7732ff0d001ac8616d752055516591"
     }
   ]
 }

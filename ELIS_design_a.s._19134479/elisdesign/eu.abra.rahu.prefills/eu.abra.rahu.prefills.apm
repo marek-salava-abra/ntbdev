@@ -18,105 +18,120 @@
       "filename": "BO_Ostatnivydaj-radek_1HHHWWVMXVD13ACQ03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 73,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "9a896287e60bfde27e3c8d65da2d0b7f658ce520"
     },
     {
       "scriptid": "4AHE04FZGJD13ACM03KIU0CLP4",
       "filename": "BO_Fakturaprijata-radek_4AHE04FZGJD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 56,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6f0ab2f7aec2907a085ccdbb4c4b70894cebd80f"
     },
     {
       "scriptid": "110I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydej-radek_110I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 58,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "18c6ff5e9c1600854c783be3dd904415a7b72e0c"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 63,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "04f9e077537cadff4c818695b50259fe8a53c326"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 54,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "40542042d88f9f34f762037c47d20f78e73a2173"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 47,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "486f19de972d3c9e05e7267f7e0c0d24ecfc2935"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 44,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "97973b39cebccea421afe7b383a1e4e099736b8e"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 60,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "bb9dec4e98ee752d7b0d4f695001873134e04a51"
     },
     {
       "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana-radek_CHMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 44,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "2638f6b8fe6d5ae3aaaa0cf53ed081584dfb457b"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 44,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "024e9031bb22b76d8f6e8f1b3b0d122b4259a593"
     },
     {
       "scriptid": "2JJLNTOOPL0OZE4DJJNNOQI0WW",
       "filename": "BO_Zamenavydej-radek_2JJLNTOOPL0OZE4DJJNNOQI0WW.pas",
       "scriptkind": 1,
       "objversion": 44,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "27b949585a9fcd82f401654f557e48a387c17c80"
     },
     {
       "scriptid": "DRV1A3VPRYWO50FVAIE3OHREX0",
       "filename": "BO_Premenavydej-radek_DRV1A3VPRYWO50FVAIE3OHREX0.pas",
       "scriptkind": 1,
       "objversion": 43,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "5ab4c3af987acbade454f5f225b7bde69d9f94f9"
     },
     {
       "scriptid": "2L0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Inventarniprebytek-radek_2L0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 45,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "eeefe242018597631b1adc44970d85d68e24ef1d"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 20,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "0921b44ff632cc3a0ab63ee1be8e2a071219496e"
     },
     {
       "scriptid": "WG02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem_WG02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 19,
-      "posindex": 15
+      "posindex": 15,
+      "contenthash": "c645830468c81b6c60e6ec818c5032c89a2e4c6e"
     }
   ]
 }

@@ -18,35 +18,40 @@
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 20,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "c53a1616d012cef09c7bde080e6842ad2c9144f5"
     },
     {
       "scriptid": "T5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Zalohovelistyprijate_T5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "42a2158e90f61a66f3a851d72f1dc4cabfd45f9f"
     },
     {
       "scriptid": "42VOLQXZBRDL3A2D01C0CSUFSG",
       "filename": "AG_Dobropisyfakturprijatych_42VOLQXZBRDL3A2D01C0CSUFSG.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "001eca47e8964c587ac2a18c969a80676fa1229b"
     },
     {
       "scriptid": "attachment",
       "filename": "attachment.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "530098bc7c193b516132a878b9d3e2f978eafd3b"
     },
     {
       "scriptid": "UYQKGUQWDC3OD2XUW0334DG5PC",
       "filename": "AG_Danovezalohovelistyprijate_UYQKGUQWDC3OD2XUW0334DG5PC.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "09c3ee2ddb61f740b08dde6690b189dfbd950429"
     }
   ]
 }

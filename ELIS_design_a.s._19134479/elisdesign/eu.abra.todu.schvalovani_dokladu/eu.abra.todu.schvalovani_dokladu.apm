@@ -18,35 +18,40 @@
       "filename": "AG_Schvalovanidokladu_H3BA3QQYSEQOTCQWPKM3DF1OPO.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "98cd8c28dd01b6fc4118eb3cf14e1092c1f13aa7"
     },
     {
       "scriptid": "33H4G5TW1HO4X50FMD550R0DQG",
       "filename": "AG_Role_33H4G5TW1HO4X50FMD550R0DQG.pas",
       "scriptkind": 2,
       "objversion": 12,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1a1028da49ec80de33473d953345b65122356811"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "c4aa08c7510daa148611341e75f19a2db53f751c"
     },
     {
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 12,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "b7842c5abc5139355e2c933812de3432264bcb2a"
     },
     {
       "scriptid": "T5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Zalohovelistyprijate_T5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 12,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "1cfa869dfd8e2f630038fd5c2c36e0926d2a66bc"
     }
   ]
 }

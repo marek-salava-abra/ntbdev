@@ -18,28 +18,32 @@
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 54,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "aff844a442151608ae4e6bc34635426124870851"
     },
     {
       "scriptid": "CDMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana_CDMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 40,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a7d45831b70b0008c001d9005f1deef43e3ccef2"
     },
     {
       "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana-radek_CHMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 7,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "2b7115db1e7449d089828ed9e566a2513afdc787"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "6fa483e8953401d3376bc3b89f6100947d66b7c4"
     }
   ]
 }

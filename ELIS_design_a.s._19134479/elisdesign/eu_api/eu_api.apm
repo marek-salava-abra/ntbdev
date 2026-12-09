@@ -18,28 +18,32 @@
       "filename": "api.pas",
       "scriptkind": 0,
       "objversion": 40,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "09e3ffa23a8f86b247aaa3e2b8fd29b12e867a35"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 25,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1e1179214fa932ece83260c469e0beb039978f17"
     },
     {
       "scriptid": "PostProviders",
       "filename": "PostProviders.pas",
       "scriptkind": 0,
       "objversion": 27,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "4b12c05caeeb34b293b73bb39c46cddd99ed8ed7"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 25,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "90cb04e619c10f9e3f5fc62e76d1ae56801df592"
     }
   ]
 }

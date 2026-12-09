@@ -18,14 +18,16 @@
       "filename": "Common.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "bdc6cb14f1d6edd67fac90b026931a093876177b"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "452d3065f793f53ebbbfa1f014a9e0323067ab4e"
     }
   ]
 }

@@ -18,70 +18,80 @@
       "filename": "uLib.pas",
       "scriptkind": 0,
       "objversion": 67,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "b57744a0f4d8b839ada55f1c54881db9ae04aad0"
     },
     {
       "scriptid": "uConst",
       "filename": "uConst.pas",
       "scriptkind": 0,
       "objversion": 54,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "0d3460682257f1512045075aef323fefc2eb37eb"
     },
     {
       "scriptid": "LGXLSSO10IROLAGTUXLIGORBK0",
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 54,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "ab01546815ab541aca43b2d779225b983a7b864a"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 54,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "9830ce1e31aaf2dd42fb92839bea603a79973337"
     },
     {
       "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
       "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
       "scriptkind": 2,
       "objversion": 54,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "ae784d67cbd482cdaddaf80b3f0ea5066cdf3fd7"
     },
     {
       "scriptid": "uImportManager",
       "filename": "uImportManager.pas",
       "scriptkind": 0,
       "objversion": 54,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "80a4799837a82070f08c07ad99b31ae60c8eddec"
     },
     {
       "scriptid": "MGL3OIVTAZL4VJ30UW4UMP3BPG",
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 54,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "a6cc417ae06c46483ab51dafa58f7e098fe08703"
     },
     {
       "scriptid": "uForm",
       "filename": "uForm.pas",
       "scriptkind": 0,
       "objversion": 54,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "22f66503126d11a899b94717d071c1710dbc0ddb"
     },
     {
       "scriptid": "uLibNew",
       "filename": "uLibNew.pas",
       "scriptkind": 0,
       "objversion": 41,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "2c13079e8bbcfd8cc043a124046c1f841b717681"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 32,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "23aec3781456051719b18e57d4b40c24f6c7dba3"
     }
   ]
 }

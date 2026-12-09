@@ -18,42 +18,48 @@
       "filename": "AG_Naplanovaneulohy_MGL3OIVTAZL4VJ30UW4UMP3BPG.pas",
       "scriptkind": 2,
       "objversion": 40,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7a93e04ff6be56ce2078f4620551afb035b5c125"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 23,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6183e80b5c81c392de8cb3f36f78a37e209f0d41"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 44,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "925544a6af3615c5c83f262b69143507ee3f2f6d"
     },
     {
       "scriptid": "apr",
       "filename": "apr.pas",
       "scriptkind": 0,
       "objversion": 41,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "0d440f79476fede456aaa1eb576cf2019c4712e4"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 50,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "6aba364fc6238781f8c7a3ce6b57bb11bf4f21a6"
     },
     {
       "scriptid": "autoserver",
       "filename": "autoserver.pas",
       "scriptkind": 0,
       "objversion": 40,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "c36d05e3b03b9849503d5b107928d4d06ee495a7"
     }
   ]
 }

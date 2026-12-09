@@ -18,154 +18,176 @@
       "filename": "BO_Eshop-Nastavenie-mailingu_1EM15VZKGXLONIBKTGPMJTAIFS.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "53371a79c6939f183925c2043726cea73609086a"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "98dd4ad7494f2cf9398df75ea109e2cf5d9d0b67"
     },
     {
       "scriptid": "WEN033MLM3DL35J301C0CX3F40",
       "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "5010c375010e65c0081bab9aa4b36c00281d2c65"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "9bdcaf2af55a646a24076a8957de54cb02030b3e"
     },
     {
       "scriptid": "JZ22ZRJ0NNU4B10XV5SWGOHYR4",
       "filename": "BO_Osobavefirme_JZ22ZRJ0NNU4B10XV5SWGOHYR4.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "11a2a1985fc3d0e86308a6d27671c103022f2b78"
     },
     {
       "scriptid": "ENOR1TF5WOFODJWGHWKOLF1BTC",
       "filename": "BO_TrzbaEET_ENOR1TF5WOFODJWGHWKOLF1BTC.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "1204daf02a0fc8f70a714ab9b468234923bde765"
     },
     {
       "scriptid": "LN2RG42OWZVODHSAIXNA5PY1PS",
       "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "ba7db00a8fa188358515c304ba0746d4f3bfe43f"
     },
     {
       "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
       "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "6d0be4dda384a227054dae55b64656780d48aed4"
     },
     {
       "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
       "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "bac2e81bb470441da5300e154259b9a7839a4f1b"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "05e539995905419c978a51c47a4cfa4fc4fdb48a"
     },
     {
       "scriptid": "X1FB0Z3MCNN4B53W20FQD2PDRC",
       "filename": "AG_Eshop-Nastavenie-mailingu_X1FB0Z3MCNN4B53W20FQD2PDRC.pas",
       "scriptkind": 2,
       "objversion": 16,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "9e5f214028352a611376950e8e4f138a4512ceed"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 14,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "7d4fcb7eee64bb3bad2dc935ef30b17a75f04c7c"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "e2f3ccdb42d3a8755ab0259a11fdd6d6e3547ca6"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "236599e40b2ad0f948692124fc00d2944c18fb3d"
     },
     {
       "scriptid": "S5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 15
+      "posindex": 15,
+      "contenthash": "e8b53a2c117ff6db950760c89db51bb7f93df4a4"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 16
+      "posindex": 16,
+      "contenthash": "bfef890a50ebad1d5555dd0a4a3db66fe919a753"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 17
+      "posindex": 17,
+      "contenthash": "7c1596f01ba57713ebeb18bfbb740cdecd3785ee"
     },
     {
       "scriptid": "ZSR1DT11PBWOJ3MELFAGIQ22QO",
       "filename": "AG_Danovezalohovelistyvydane_ZSR1DT11PBWOJ3MELFAGIQ22QO.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 18
+      "posindex": 18,
+      "contenthash": "76ac6babff87e1ab4ce90c3d2ed1d11382f8089a"
     },
     {
       "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
       "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 19
+      "posindex": 19,
+      "contenthash": "56aefa7253ce230afb5fe053b07026b6b7aaeb8b"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 13,
-      "posindex": 20
+      "posindex": 20,
+      "contenthash": "facbc2806f08bd5813ece78fed6fefa174f51de4"
     },
     {
       "scriptid": "EditorHTML",
       "filename": "EditorHTML.pas",
       "scriptkind": 0,
       "objversion": 13,
-      "posindex": 21
+      "posindex": 21,
+      "contenthash": "e98d5934cd1bd58851188312673134a2e0eaac7a"
     },
     {
       "scriptid": "constants",
       "filename": "constants.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 22
+      "posindex": 22,
+      "contenthash": "036caab51e91abacdcd41da972b06844b21e3ab9"
     }
   ]
 }
