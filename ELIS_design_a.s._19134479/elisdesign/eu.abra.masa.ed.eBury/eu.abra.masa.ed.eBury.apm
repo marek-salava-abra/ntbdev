@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "20R1000101",
+    "name": "eu.abra.masa.ed.eBury",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 7,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "81a9ecb6caf159b0430da098b228e6170a64b5aa"
+    }
+  ]
+}

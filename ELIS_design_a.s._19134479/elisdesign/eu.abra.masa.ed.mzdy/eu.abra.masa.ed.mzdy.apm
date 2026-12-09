@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "30R1000101",
+    "name": "eu.abra.masa.ed.mzdy",
+    "license_holder": "ELIS_design_a.s._19134479",
+    "objversion": 18,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "MDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Internidoklady_MDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 18,
+      "posindex": 1,
+      "contenthash": "f769bec76791ed34d2dac9b158c0cf2fba92c664"
+    }
+  ]
+}
