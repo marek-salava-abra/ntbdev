@@ -61,6 +61,7 @@ begin
                 mJSON.Free;
               end;
               if Assigned(mResultJSON) and not NxIsEmptyOID(mResultJSON.S['ID']) then begin
+               mBO.SetFieldValueAsString('Name', mResultJSON.S['Name']);
                munits:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('StoreUnits'));
                for i:=0 to munits.count-1 do begin
                   mUnitBO:=munits.BusinessObject[i];
