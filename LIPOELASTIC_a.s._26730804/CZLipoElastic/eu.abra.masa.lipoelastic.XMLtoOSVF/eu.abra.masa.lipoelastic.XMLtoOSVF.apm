@@ -5,7 +5,7 @@
     "id": "~000001501",
     "name": "eu.abra.masa.lipoelastic.XMLtoOSVF",
     "license_holder": "LIPOELASTIC_a.s._26730804",
-    "objversion": 14,
+    "objversion": 16,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "W41A21CP33DL35IV01C0CX3F40",
       "filename": "AG_Ostatnivydaje_W41A21CP33DL35IV01C0CX3F40.pas",
       "scriptkind": 2,
-      "objversion": 14,
+      "objversion": 16,
       "posindex": 1,
-      "contenthash": "c4237eb937273c9bf7bdd991317b80c5dd93f6c8"
+      "contenthash": "2d45c0de012d901a214f5446169aee21153bd074"
     }
   ]
 }

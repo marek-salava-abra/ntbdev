@@ -6,8 +6,8 @@ begin
   mAction.ShowControl := True;
   mAction.ShowMenuItem := True;
   mAction.Name := 'actImportOSV';
-  mAction.Caption := 'Import dat z XML do OSVF';
-  mAction.Hint := 'Naimportuje data z XML';
+  mAction.Caption := 'Import výdajů z XML nebo ZIP';
+  mAction.Hint := 'Naimportuje výdaje ze souboru XML nebo ZIP';
   mAction.Category := 'tabList';
   mAction.OnExecute := @ImportXML;
 
@@ -41,11 +41,51 @@ begin
  end;
 end;
 
+procedure LoadExpenseXML(AXML: TNxScriptingXMLWrapper; AFileName: string);
+var
+  mZip: TZipFile;
+  mStream: TMemoryStream;
+  i, mXMLIndex: Integer;
+begin
+  if SameText(ExtractFileExt(AFileName), '.xml') then begin
+    AXML.LoadFromFile(AFileName);
+    Exit;
+  end;
+  if not SameText(ExtractFileExt(AFileName), '.zip') then
+    RaiseException('Vyberte soubor XML nebo ZIP.');
+
+  mZip := TZipFile.Create;
+  try
+    mZip.Open(AFileName, zfomRead);
+    mXMLIndex := -1;
+    for i := 0 to mZip.FileCount - 1 do
+      if SameText(ExtractFileExt(mZip.FileName[i]), '.xml') then begin
+        if mXMLIndex >= 0 then
+          RaiseException('Archiv ZIP obsahuje více souborů XML. Vyberte přímo XML s výdaji.');
+        mXMLIndex := i;
+      end;
+    if mXMLIndex < 0 then
+      RaiseException('V archivu ZIP nebyl nalezen žádný soubor XML.');
+
+    mStream := TMemoryStream.Create;
+    try
+      mZip.ReadByFileIndex(mXMLIndex, mStream);
+      mStream.Position := 0;
+      AXML.LoadFromStream(mStream);
+    finally
+      mStream.Free;
+    end;
+  finally
+    mZip.Free;
+  end;
+end;
+
 Procedure ImportXML(sender:TComponent);
 Var
  mSite:TSiteForm;
  mOS:TNxCustomObjectSpace;
  mOpenDlg:TOpenDialog;
+ mFileName:string;
  i,j,k, l:integer;
  mXMLHead:TNxScriptingXMLWrapper;
  mBO, mRowBO, mExternalIDBO:TNxCustomBusinessObject;
@@ -57,12 +97,19 @@ begin
  mSite:=TComponent(sender).DynSite;
  mOS:=mSite.BaseObjectSpace;
  mOpenDlg := TOpenDialog.Create(Sender);
- mOpenDlg.Title := 'Import dat z XML do OSVF';
- mOpenDlg.Filter := 'Soubory XML (*.xml)| *.xml';
+ try
+   mOpenDlg.Title := 'Import výdajů z XML nebo ZIP';
+   mOpenDlg.Filter := 'Export výdajů (*.xml;*.zip)|*.xml;*.zip';
+   if not mOpenDlg.Execute then
+     Exit;
+   mFileName := mOpenDlg.FileName;
+ finally
+   mOpenDlg.Free;
+ end;
  l:=0;
- if mOpenDlg.Execute then begin
-    mXMLHead:=TNxScriptingXMLWrapper.Create;
-    mXMLHead.loadFromFile(mOpenDlg.FileName);
+ mXMLHead:=TNxScriptingXMLWrapper.Create;
+ try
+    LoadExpenseXML(mXMLHead, mFileName);
     if mXMLHead.getElementsCountInArray('expense')>0 then begin
        k:=mXMLHead.getElementsCountInArray('expense');
        WaitWin.StartProgress('Čekejte, prosím ...', '', k);
@@ -161,6 +208,8 @@ begin
       end;
      NxShowSimpleMessage('Zpracováno '+IntToStr(k)+' záznamů, založeno '+inttostr(l)+' řádků.',mSite);
     end;
+ finally
+    mXMLHead.Free;
  end;
 end;
 
