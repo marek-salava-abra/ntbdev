@@ -71,11 +71,12 @@ procedure ImportDecorTextilOrder(AOS: TNxCustomObjectSpace; AOrder, AResult: TJS
 var
   mOrder, mExternalID: TNxCustomBusinessObject;
   mRows: TNxCustomBusinessMonikerCollection;
-  mItems: TJSONSuperObjectArray;
-  mItem: TJSONSuperObject;
+  mItems, mDiscounts: TJSONSuperObjectArray;
+  mItem, mDiscount: TJSONSuperObject;
   mOrderID, mOrderNumber, mExternalIDValue, mOrder_ID, mFirm_ID, mIdent, mCreated: string;
   mCountry_ID, mCurrency_ID, mPaymentCode, mDeliveryCode, mPayment_ID, mDelivery_ID: string;
   mItemType, mItemName, mEAN, mStoreCard_ID: string;
+  mDiscountName: string;
   mDocDate: TDateTime;
   mQuantity, mPrice, mVatRate: Extended;
   i, mRowType: Integer;
@@ -109,8 +110,7 @@ begin
   mItems := AOrder.A['items'];
   if mItems.Length = 0 then
     RaiseException('Objednávka neobsahuje žádné položky.');
-  if AOrder.A['discounts'].Length > 0 then
-    RaiseException('Samostatné slevy v poli discounts vyžadují mapování.');
+  mDiscounts := AOrder.A['discounts'];
 
   mCreated := AOrder.S['created_at'];
   mDocDate := EncodeDate(StrToInt(Copy(mCreated, 1, 4)), StrToInt(Copy(mCreated, 6, 2)),
@@ -204,6 +204,17 @@ begin
       mPrice := DecorTextilRequiredNumber(mItem, 'price_with_vat');
       mVatRate := DecorTextilRequiredNumber(mItem, 'vat_rate');
       AddDecorTextilRow(AOS, mRows, mCountry_ID, mStoreCard_ID, mItemName, mRowType, mQuantity, mPrice, mVatRate);
+    end;
+
+    for i := 0 to mDiscounts.Length - 1 do begin
+      mDiscount := mDiscounts.O[i];
+      mDiscountName := mDiscount.S['name'];
+      mQuantity := DecorTextilRequiredNumber(mDiscount, 'quantity');
+      if mQuantity <= 0 then
+        RaiseException('Sleva ' + mDiscountName + ' nemá kladné množství.');
+      mPrice := DecorTextilRequiredNumber(mDiscount, 'price_with_vat');
+      mVatRate := DecorTextilRequiredNumber(mDiscount, 'vat_rate');
+      AddDecorTextilRow(AOS, mRows, mCountry_ID, '', mDiscountName, 2, mQuantity, mPrice, mVatRate);
     end;
 
     mPrice := DecorTextilRequiredNumber(AOrder, 'delivery.price_incl_payment_with_vat');
