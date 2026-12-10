@@ -222,6 +222,12 @@ begin
   end;
 end;
 
+procedure WriteDecorTextilOrdersResponse(AResponse: TAPIResponse; AOutputJSON: TJSONSuperObject);
+begin
+  AOutputJSON.DT8601['response_generated_at'] := Now;
+  AResponse.Body := AOutputJSON.AsString;
+end;
+
 procedure POST_DecorTextilOrders(AContext:TNxContext; ARequest: TAPIRequest; AResponse: TAPIResponse);
 var
   mInputJSON, mOutputJSON, mOrder, mResult: TJSONSuperObject;
@@ -245,7 +251,7 @@ begin
       mOrders := mInputJSON.A['orders'];
     except
       mOutputJSON.S['error'] := ExceptionMessage;
-      AResponse.Body := mOutputJSON.AsString;
+      WriteDecorTextilOrdersResponse(AResponse, mOutputJSON);
       Exit;
     end;
 
@@ -271,7 +277,7 @@ begin
       end;
       mOutputJSON.A['orders'].Add(mResult);
     end;
-    AResponse.Body := mOutputJSON.AsString;
+    WriteDecorTextilOrdersResponse(AResponse, mOutputJSON);
   finally
     if Assigned(mInputJSON) then
       mInputJSON.Free;
