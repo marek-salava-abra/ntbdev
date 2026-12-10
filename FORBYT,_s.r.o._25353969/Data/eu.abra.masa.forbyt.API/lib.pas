@@ -195,7 +195,7 @@ begin
         if NxIsEmptyOID(mStoreCard_ID) then
           RaiseException('Skladová karta s EAN ' + mEAN + ' nebyla nalezena.');
         mRowType := 3;
-      end else if mItemType <> 'addition' then
+      end else if (mItemType <> 'addition') and (mItemType <> 'forfreeto') then
         RaiseException('Neznámý typ položky: ' + mItemType);
       mQuantity := DecorTextilRequiredNumber(mItem, 'quantity');
       if mQuantity <= 0 then

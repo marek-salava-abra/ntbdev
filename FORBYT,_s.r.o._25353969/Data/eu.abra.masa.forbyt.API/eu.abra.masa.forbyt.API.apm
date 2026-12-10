@@ -5,7 +5,7 @@
     "id": "1JD0000101",
     "name": "eu.abra.masa.forbyt.API",
     "license_holder": "FORBYT,_s.r.o._25353969",
-    "objversion": 10,
+    "objversion": 12,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 10,
+      "objversion": 12,
       "posindex": 1,
-      "contenthash": "665960e60784dcaa60a32896c7b5da7f21fa5836"
+      "contenthash": "ad18a79343b59e8aefdb2f0f1dd1340ece3b49f9"
     }
   ]
 }
