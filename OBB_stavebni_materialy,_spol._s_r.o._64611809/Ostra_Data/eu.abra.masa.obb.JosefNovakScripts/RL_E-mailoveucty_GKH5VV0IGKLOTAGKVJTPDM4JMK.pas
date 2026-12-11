@@ -14,9 +14,19 @@ begin
       mString:=AnsiUpperCase(AParams.Params[I].Name)+'='+AParams.Params[i].AsString;
    end;
    //CFxLog.SaveLog(NxCreateContext(self.ObjectSpace),'LS','OnSQL Novák',mString+NxCrLf+NxCrLf+inttostr(AKind),ltScripting,Now);
-   ADSQL.Where.Add('A.ID IN ('+QuotedStr('3000000101')+', '+QuotedStr('~000001101')+')');
+   ADSQL.Where.Add('A.ID = '+QuotedStr('3000000101'));
 
   end;
+  {if (NxGetActualUserID(Self.ObjectSpace)='~000001Z03') and (CFxNxRuntime.NxGetEnvironmentType=reRuntimeExe) then begin
+   mString:='';
+   for i := 0 to AParams.Count - 1 do begin
+      mString:=AnsiUpperCase(AParams.Params[I].Name)+'='+AParams.Params[i].AsString;
+   end;
+   //CFxLog.SaveLog(NxCreateContext(self.ObjectSpace),'LS','OnSQL Alza',mString+NxCrLf+NxCrLf+inttostr(AKind),ltScripting,Now);
+   ADSQL.Where.Add('A.ID = '+QuotedStr('~000001101'));
+
+  end;}
+
 end;
 
 begin
