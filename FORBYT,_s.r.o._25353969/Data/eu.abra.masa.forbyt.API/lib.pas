@@ -176,6 +176,7 @@ begin
     mOrder.SetFieldValueAsString('X_city', AOrder.S['address.city']);
     mOrder.SetFieldValueAsString('X_PostCode', AOrder.S['address.zip']);
     mOrder.SetFieldValueAsString('X_LP_DeliveryPointID', AOrder.S['pickup_point.code']);
+    mOrder.SetFieldValueAsFloat('X_LP_Weight', 4.0);
     mOrder.SetFieldValueAsString('PaymentType_ID', mPayment_ID);
     mOrder.SetFieldValueAsString('TransportationType_ID', mDelivery_ID);
 
