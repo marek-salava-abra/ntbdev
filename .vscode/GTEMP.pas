@@ -60,8 +60,14 @@ begin
                    mscbo.SetFieldValueAsString('X_BMS_Obal_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_obal)+
                                                                                                ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 12])),''));
                   if not(NxIsBlank(VarToStr(mSheet.Cells[i, 23]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_Obal_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_obal)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells23])),''));                                                                             
+                   mscbo.SetFieldValueAsString('X_BMS_drazka_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_drazky)+
+                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 23])),''));
+                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 24]))) then
+                   mscbo.SetFieldValueAsString('X_BMS_nastavec_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_nastavec)+
+                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 24])),''));
+                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 25]))) then
+                   mscbo.SetFieldValueAsString('X_BMS_tvarhlava_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_tvar_hlavy)+
+                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 25])),''));
                   mscbo.SetFieldValueAsString('StoreMenuItem_ID',mOS.SQLSelectFirstAsString('Select id from storemenu where hidden=''N'' and parent_id is not null and text='+QuotedStr(VarToStr(mSheet.Cells[i, 9])),''));
                   mSCBO.SetFieldValueAsString('StoreAssortmentGroup_ID',mOS.SQLSelectFirstAsString('Select id from storeasSORTMENTGROUPs where hidden=''N'' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 10])),''));
                   mSCBO.SetFieldValueAsString('StoreCardCategory_ID',mOS.SQLSelectFirstAsString('select id from storecardcategories where code='+
@@ -73,9 +79,9 @@ begin
                   mUnitBO.SetFieldValueAsString('Code',VarToStr(mSheet.Cells[i, 3]));
                   mUnitBO.SetFieldValueAsString('EAN',VarToStr(mSheet.Cells[i, 8]));
                   mUnitBO.SetFieldValueAsInteger('PLU',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 22]))));
-                  mSCBO.SetfieldvalueasString('X_DIN',VarToStr(mSheet.Cells[i, 17]));
-                  mSCBO.SetFieldvalueasString('X_ISO',VarToStr(mSheet.Cells[i, 18]));
-                  mscbo.SetfieldvalueasString('X_CSN',VarToStr(mSheet.Cells[i, 19]));
+                  mSCBO.SetFieldValueAsString('X_DIN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 17]),12));
+                  mSCBO.SetFieldValueAsString('X_ISO',AnsiLeftStr(VarToStr(mSheet.Cells[i, 18]),12));
+                  mSCBO.SetFieldValueAsString('X_CSN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 19]),12));
                   mscbo.SetFieldvalueasInteger('X_PRUMER',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 20]))));
                   mSCBO.SetFieldvalueasInteger('X_DELKA',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 21]))));
 

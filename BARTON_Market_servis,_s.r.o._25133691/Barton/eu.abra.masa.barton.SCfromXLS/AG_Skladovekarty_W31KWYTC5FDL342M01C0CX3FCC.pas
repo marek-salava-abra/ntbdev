@@ -79,9 +79,9 @@ begin
                   mUnitBO.SetFieldValueAsString('Code',VarToStr(mSheet.Cells[i, 3]));
                   mUnitBO.SetFieldValueAsString('EAN',VarToStr(mSheet.Cells[i, 8]));
                   mUnitBO.SetFieldValueAsInteger('PLU',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 22]))));
-                  mSCBO.SetfieldvalueasString('X_DIN',VarToStr(mSheet.Cells[i, 17]));
-                  mSCBO.SetFieldvalueasString('X_ISO',VarToStr(mSheet.Cells[i, 18]));
-                  mscbo.SetfieldvalueasString('X_CSN',VarToStr(mSheet.Cells[i, 19]));
+                  mSCBO.SetFieldValueAsString('X_DIN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 17]),12));
+                  mSCBO.SetFieldValueAsString('X_ISO',AnsiLeftStr(VarToStr(mSheet.Cells[i, 18]),12));
+                  mSCBO.SetFieldValueAsString('X_CSN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 19]),12));
                   mscbo.SetFieldvalueasInteger('X_PRUMER',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 20]))));
                   mSCBO.SetFieldvalueasInteger('X_DELKA',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 21]))));
 
