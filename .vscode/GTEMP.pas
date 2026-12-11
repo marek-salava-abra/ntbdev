@@ -5,115 +5,363 @@ begin
   mAction := Self.GetNewAction;
   mAction.ShowControl := True;
   mAction.ShowMenuItem := True;
-  mAction.Name := 'actCreateSC';
-  mAction.Caption := '## Založí karty dle XLS ##';
-  mAction.Hint := 'založení karet dle XLS';
+  mAction.Name := 'actAddSupplier';
+  mAction.Caption := '## Import dodavatelských kódů ##';
+  mAction.Hint := 'Doplní dodavatelské údaje skladových karet ze souboru Excel';
   mAction.Category := 'tabList';
-  mAction.OnExecute := @CreateSC;
+  mAction.OnExecute := @UpdateSuppliers;
 end;
 
-Procedure CreateSC(Sender:TComponent);
+procedure AddImportLabel(AForm: TForm; const ACaption: string; ATop: Integer);
 var
- mSite:TSiteForm;
- mOpenDlg: TOpenDialog;
- mOS:TNxCustomObjectSpace;
- mExcel, mWB, mSheet: Variant;
- i,j,k,l: integer;
- mCode, mStoreCard_ID:string;
- mSCBO, mUnitBO, mStorePriceBO, mStorePriceRowBO:TNxCustomBusinessObject;
- mUnits, mStorePrices:TNxCustomBusinessMonikerCollection;
+  mLabel: TLabel;
 begin
-  mSite := TComponent(Sender).Site;
-  mOS:=msite.BaseObjectSpace;
-  mOpenDlg:=TOpenDialog.Create(sender);
-  mOpenDlg.Title := 'Import z Excelu';
-  mOpenDlg.Filter := 'Soubory aplikace Excel (*.xls, *.xlsx)| *.xls;*.xlsx';
-  if mOpenDlg.Execute then begin
-    try
-      mExcel := CreateOleObject('Excel.Application');
-      mWB := mExcel.Workbooks.Open(mOpenDlg.FileName);
-      mSheet := mWB.Sheets[1];
-      k:=mSheet.UsedRange.Rows.Count;
-      i:=2;
-          WaitWin.StartProgress('Čekejte, prosím ...', '', k);
-          While i<k+1 do begin
-               mCode:=VarToStr(mSheet.Cells[i, 1]);
-                 if not(NxIsBlank(mCode)) then begin
-                  mSCBO:=mOS.CreateObject(Class_StoreCard);
-                  mSCBO.new;
-                  mSCBO.prefill;
-                  mSCBO.SetFieldValueAsString('Code',mCode);
-                  mSCBO.SetFieldValueAsString('Name',VarToStr(mSheet.Cells[i, 2]));
-                  mSCBO.SetFieldValueAsString('Specification',VarToStr(mSheet.Cells[i, 16]));
-                  mSCBO.SetFieldValueAsString('X_Name_35',AnsiLeftStr(VarToStr(mSheet.Cells[i, 2]),35));
-                  mSCBO.SetFieldValueAsString('X_Rozmer',VarToStr(mSheet.Cells[i, 4]));
-                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 5]))) then
-                   mSCBO.SetFieldValueAsString('X_BMS_Material_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where hidden=''N'' and clsid='+QuotedStr(Class_BMS_material)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 5])),''));
-                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 6]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_Skupina_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where hidden=''N'' and clsid='+QuotedStr(Class_BMS_skupina)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 6])),''));
-                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 15]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_povrchUprava_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where hidden=''N'' and clsid='+QuotedStr(Class_BMS_povrch_uprava)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 15])),''));
-                   if not(NxIsBlank(VarToStr(mSheet.Cells[i, 12]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_Obal_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_obal)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 12])),''));
-                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 23]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_drazka_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_drazky)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 23])),''));
-                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 24]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_nastavec_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_nastavec)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 24])),''));
-                  if not(NxIsBlank(VarToStr(mSheet.Cells[i, 25]))) then
-                   mscbo.SetFieldValueAsString('X_BMS_tvarhlava_ID', mOS.SQLSelectFirstAsString('Select id from defrolldata where clsid='+QuotedStr(Class_BMS_tvar_hlavy)+
-                                                                                               ' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 25])),''));
-                  mscbo.SetFieldValueAsString('StoreMenuItem_ID',mOS.SQLSelectFirstAsString('Select id from storemenu where hidden=''N'' and parent_id is not null and text='+QuotedStr(VarToStr(mSheet.Cells[i, 9])),''));
-                  mSCBO.SetFieldValueAsString('StoreAssortmentGroup_ID',mOS.SQLSelectFirstAsString('Select id from storeasSORTMENTGROUPs where hidden=''N'' and code='+QuotedStr(VarToStr(mSheet.Cells[i, 10])),''));
-                  mSCBO.SetFieldValueAsString('StoreCardCategory_ID',mOS.SQLSelectFirstAsString('select id from storecardcategories where code='+
-                                                                                                 QuotedStr(VarToStr(mSheet.Cells[i, 11])),'1100000101'));
-                  mSCBO.SetFieldValueAsString('VatRate_ID',mOS.SQLSelectFirstAsString('select id from VatRates where tariff='+
-                                                                                                 IntToStr(trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 7])))),'02100X0000'));
-                  mUnits:=mSCBO.GetLoadedCollectionMonikerForFieldCode(mSCBO.GetFieldCode('StoreUnits'));
-                  mUnitBO:=mUnits.BusinessObject[0];
-                  mUnitBO.SetFieldValueAsString('Code',VarToStr(mSheet.Cells[i, 3]));
-                  mUnitBO.SetFieldValueAsString('EAN',VarToStr(mSheet.Cells[i, 8]));
-                  mUnitBO.SetFieldValueAsInteger('PLU',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 22]))));
-                  mSCBO.SetFieldValueAsString('X_DIN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 17]),12));
-                  mSCBO.SetFieldValueAsString('X_ISO',AnsiLeftStr(VarToStr(mSheet.Cells[i, 18]),12));
-                  mSCBO.SetFieldValueAsString('X_CSN',AnsiLeftStr(VarToStr(mSheet.Cells[i, 19]),12));
-                  mscbo.SetFieldvalueasInteger('X_PRUMER',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 20]))));
-                  mSCBO.SetFieldvalueasInteger('X_DELKA',trunc(NxIBStrToFloat(VarToStr(mSheet.Cells[i, 21]))));
+  mLabel := TLabel.Create(AForm);
+  mLabel.Parent := AForm;
+  mLabel.Caption := ACaption;
+  mLabel.Left := 16;
+  mLabel.Top := ATop + 4;
+end;
 
-                  mSCBO.SetFieldValueAsString('MainUnitCode',VarToStr(mSheet.Cells[i, 3]));
-                  mSCBO.save;
-                  mStoreCard_ID:=mSCBO.OID;
-                  mSCBO.free;
-                  if NxIBStrToFloat(VarToStr(mSheet.Cells[i, 14]))>0 then begin
-                    mStorePriceBO:=mOS.CreateObject(Class_StorePrice);
-                    mStorePriceBO.new;
-                    mStorePriceBO.prefill;
-                    mStorePriceBO.SetFieldValueAsString('PriceList_ID','1100000101');
-                    mStorePriceBO.SetFieldValueAsString('StoreCard_ID',mStoreCard_ID);
-                    mStorePrices:=mStorePriceBO.GetLoadedCollectionMonikerForFieldCode(mStorePriceBO.GetFieldCode('PriceRows'));
-                    mStorePriceRowBO:=mStorePrices.AddNewObject;
-                    mStorePriceRowBO.SetFieldValueAsString('Price_ID','1000000101');
-                    mStorePriceRowBO.SetFieldValueAsFloat('Amount',NxIBStrToFloat(VarToStr(mSheet.Cells[i, 14])));
-                    mStorePriceRowBO.SetFieldValueAsString('Qunit',VarToStr(mSheet.Cells[i, 3]));
-                    mStorePriceBO.save;
-                    mStorePriceBO.free;
-                  end;
-                end;
-               Inc(i);
-               WaitWin.ChangeText(IntToStr(i+1) + ' / ' + IntToStr(k));
-               WaitWin.StepIt;
-          end;
-          WaitWin.Stop;
-          mWB.Close;
-    finally
+function AddColumnPicker(AForm: TForm; const ACaption: string; ATop: Integer;
+  AHeaders: TStringList): TComboBox;
+begin
+  AddImportLabel(AForm, ACaption, ATop);
+  Result := TComboBox.Create(AForm);
+  Result.Parent := AForm;
+  Result.Left := 200;
+  Result.Top := ATop;
+  Result.Width := 290;
+  Result.Style := csDropDownList;
+  Result.Items.Add('0 – nepoužít');
+  Result.Items.AddStrings(AHeaders);
+  Result.ItemIndex := 0;
+end;
 
+function SelectSupplierImport(ASite: TSiteForm; AHeaders: TStringList;
+  var AFirmID: string; var AOwnCol, ASupplierCol, ANameCol: Integer): Boolean;
+var
+  mForm: TForm;
+  mFirm: TRollComboEdit;
+  mOwnCol, mSupplierCol, mNameCol: TComboBox;
+  mOK, mCancel: TButton;
+begin
+  Result := False;
+  mForm := TForm.Create(ASite);
+  try
+    mForm.Caption := 'Import dodavatelských kódů';
+    mForm.BorderStyle := bsDialog;
+    mForm.Position := poScreenCenter;
+    mForm.ClientWidth := 506;
+    mForm.ClientHeight := 184;
+
+    AddImportLabel(mForm, 'Dodavatel', 16);
+    mFirm := TRollComboEdit.Create(mForm);
+    mFirm.Parent := mForm;
+    mFirm.Left := 200;
+    mFirm.Top := 16;
+    mFirm.Width := 290;
+    mFirm.ClassID := Roll_Firms;
+    mFirm.TextField := 'Name';
+    mFirm.Prefilling := pmNone;
+    mFirm.Complete := True;
+
+    mOwnCol := AddColumnPicker(mForm, 'Sloupec vlastního kódu', 48, AHeaders);
+    mSupplierCol := AddColumnPicker(mForm, 'Sloupec dodavatelského kódu', 80, AHeaders);
+    mNameCol := AddColumnPicker(mForm, 'Sloupec dodavatelského názvu', 112, AHeaders);
+
+    mOK := TButton.Create(mForm);
+    mOK.Parent := mForm;
+    mOK.Caption := 'Importovat';
+    mOK.Left := 318;
+    mOK.Top := 147;
+    mOK.Width := 82;
+    mOK.Default := True;
+    mOK.ModalResult := mrOK;
+
+    mCancel := TButton.Create(mForm);
+    mCancel.Parent := mForm;
+    mCancel.Caption := 'Zrušit';
+    mCancel.Left := 408;
+    mCancel.Top := 147;
+    mCancel.Width := 82;
+    mCancel.Cancel := True;
+    mCancel.ModalResult := mrCancel;
+
+    while mForm.ShowModal(ASite) = mrOK do begin
+      AFirmID := mFirm.DataText;
+      AOwnCol := mOwnCol.ItemIndex;
+      ASupplierCol := mSupplierCol.ItemIndex;
+      ANameCol := mNameCol.ItemIndex;
+      if NxIsEmptyOID(AFirmID) then
+        NxShowSimpleMessage('Vyberte firmu dodavatele.', ASite)
+      else if (AOwnCol < 1) or (ASupplierCol < 1) then
+        NxShowSimpleMessage('Vyberte sloupec vlastního i dodavatelského kódu.', ASite)
+      else begin
+        Result := True;
+        Exit;
+      end;
     end;
-   end;
+  finally
+    mForm.Free;
+  end;
+end;
+
+function UpdateSupplierForCode(AOS: TNxCustomObjectSpace; AMatches: TStringList;
+  const AFirmID, AFirmICO, AOwnCode, AExternalCode, AExternalName: string;
+  var ARemoved: Integer): string;
+const
+  cExternalCodeLength = 40;
+  cExternalNameLength = 100;
+var
+  mCardID, mSupplierID, mSupplierSQL, mFirmMatch, mExternalCode, mExternalName: string;
+  mSupplier, mDuplicate: TNxCustomBusinessObject;
+  i, mRemoved: Integer;
+  mNeedsSave: Boolean;
+begin
+  Result := '';
+  ARemoved := 0;
+  AMatches.Clear;
+  AOS.SQLSelect('select ID from StoreCards where Hidden = ''N'' and Code = ' +
+    QuotedStr(AOwnCode), AMatches);
+  if AMatches.Count <> 1 then begin
+    if AMatches.Count = 0 then
+      Result := 'Skladová karta nebyla nalezena.'
+    else
+      Result := 'Vlastní kód odpovídá více skladovým kartám.';
+    Exit;
+  end;
+  mCardID := AMatches.Strings[0];
+
+  mExternalCode := LeftStr(AExternalCode, cExternalCodeLength);
+  mExternalName := LeftStr(AExternalName, cExternalNameLength);
+  mSupplierSQL := 'select s.ID from Suppliers s join Firms f on f.ID = s.Firm_ID ' +
+    'where s.StoreCard_ID = ' + QuotedStr(mCardID) + ' and (';
+  mFirmMatch := 'f.ID = ' + QuotedStr(AFirmID) + ' or f.Firm_ID = ' + QuotedStr(AFirmID);
+  mRemoved := 0;
+
+  AOS.StartTransaction(taReadCommited);
+  try
+    AMatches.Clear;
+    AOS.SQLSelect(mSupplierSQL + mFirmMatch + ') order by ' +
+      'case when f.ID = ' + QuotedStr(AFirmID) + ' then 0 else 1 end, s.ID', AMatches);
+    mSupplierID := '';
+    if AMatches.Count > 0 then
+      mSupplierID := AMatches.Strings[0];
+
+    if AFirmICO <> '' then begin
+      AMatches.Clear;
+      AOS.SQLSelect(mSupplierSQL + mFirmMatch + ' or trim(f.OrgIdentNumber) = ' +
+        QuotedStr(AFirmICO) + ')', AMatches);
+    end;
+    for i := 0 to AMatches.Count - 1 do begin
+      if AMatches.Strings[i] <> mSupplierID then begin
+        mDuplicate := AOS.CreateObject(Class_Supplier);
+        try
+          mDuplicate.ExplicitTransaction := True;
+          mDuplicate.Load(AMatches.Strings[i], nil);
+          mDuplicate.Delete;
+          Inc(mRemoved);
+        finally
+          mDuplicate.Free;
+        end;
+      end;
+    end;
+
+    mSupplier := AOS.CreateObject(Class_Supplier);
+    try
+      mSupplier.ExplicitTransaction := True;
+      if NxIsEmptyOID(mSupplierID) then begin
+        mSupplier.New;
+        mSupplier.Prefill;
+        mSupplier.SetFieldValueAsString('StoreCard_ID', mCardID);
+        mSupplier.SetFieldValueAsString('Firm_ID', AFirmID);
+        mSupplier.SetFieldValueAsString('QUnit', AOS.SQLSelectFirstAsString(
+          'select MainUnitCode from StoreCards where ID = ' + QuotedStr(mCardID), ''));
+        mNeedsSave := True;
+      end else begin
+        mSupplier.Load(mSupplierID, nil);
+        mNeedsSave := (mSupplier.GetFieldValueAsString('ExternalNumber') <> mExternalCode) or
+          ((mExternalName <> '') and (mSupplier.GetFieldValueAsString('Name') <> mExternalName));
+        if mSupplier.GetFieldValueAsString('Firm_ID') <> AFirmID then begin
+          mSupplier.SetFieldValueAsString('Firm_ID', AFirmID);
+          mNeedsSave := True;
+        end;
+      end;
+      if mNeedsSave then begin
+        mSupplier.SetFieldValueAsString('ExternalNumber', mExternalCode);
+        if mExternalName <> '' then
+          mSupplier.SetFieldValueAsString('Name', mExternalName);
+        mSupplier.Save;
+      end;
+    finally
+      mSupplier.Free;
+    end;
+    AOS.Commit;
+    ARemoved := mRemoved;
+  except
+    Result := ExceptionMessage;
+    AOS.RollBack;
+  end;
+end;
+
+procedure ShowSupplierImportResult(ASite: TSiteForm; AProcessed, ARemoved: Integer; AIssues: TStringList);
+var
+  mSaveDlg: TFileSaveDialog;
+  mSummary: string;
+begin
+  mSummary := 'Zpracováno ' + IntToStr(AProcessed) + ' položek. Přeskočeno ' + IntToStr(AIssues.Count) + '.';
+  if ARemoved > 0 then
+    mSummary := mSummary + #13#10 + 'Odstraněné duplicitní záznamy dodavatelů: ' + IntToStr(ARemoved) + '.';
+  if AIssues.Count <= 20 then begin
+    if AIssues.Count > 0 then
+      mSummary := mSummary + #13#10 + AIssues.Text;
+    NxShowSimpleMessage(mSummary, ASite);
+    Exit;
+  end;
+
+  AIssues.Insert(0, '');
+  AIssues.Insert(0, mSummary);
+  mSaveDlg := TFileSaveDialog.Create(ASite);
+  try
+    mSaveDlg.Title := 'Uložení úplného logu importu dodavatelů';
+    mSaveDlg.Filter := 'Textový soubor (*.txt)|*.txt';
+    mSaveDlg.DefaultExtension := 'txt';
+    mSaveDlg.FileName := 'import_dodavatelu_log.txt';
+    mSaveDlg.Options := [ofOverwritePrompt];
+    while mSaveDlg.Execute do begin
+      try
+        AIssues.SaveToFile(mSaveDlg.FileName, TEncoding.UTF8);
+      except
+        NxShowSimpleMessage('Log se nepodařilo uložit. ' + ExceptionMessage, ASite);
+        Continue;
+      end;
+      NxShowSimpleMessage(mSummary + #13#10 + 'Log uložen do ' + mSaveDlg.FileName, ASite);
+      Exit;
+    end;
+    NxShowSimpleMessage(mSummary + #13#10 + 'Uložení logu bylo zrušeno.', ASite);
+  finally
+    mSaveDlg.Free;
+  end;
+end;
+
+procedure ImportSupplierSheet(ASite: TSiteForm; ASheet: Variant);
+var
+  mOS: TNxCustomObjectSpace;
+  mHeaders, mMatches, mIssues: TStringList;
+  mFirmID, mFirmICO, mOwnCode, mExternalCode, mExternalName, mError: string;
+  mOwnCol, mSupplierCol, mNameCol, mLastCol, mLastRow, i, mProcessed, mRemoved, mRowRemoved: Integer;
+begin
+  mLastRow := ASheet.UsedRange.Row + ASheet.UsedRange.Rows.Count - 1;
+  if mLastRow < 2 then begin
+    NxShowSimpleMessage('První list neobsahuje položky pod hlavičkou.', ASite);
+    Exit;
+  end;
+
+  mHeaders := TStringList.Create;
+  mMatches := TStringList.Create;
+  mIssues := TStringList.Create;
+  try
+    mLastCol := ASheet.UsedRange.Column + ASheet.UsedRange.Columns.Count - 1;
+    for i := 1 to mLastCol do
+      mHeaders.Add(IntToStr(i) + ' – ' + Trim(VarToStr(ASheet.Cells[1, i].Value2)));
+    if not SelectSupplierImport(ASite, mHeaders, mFirmID, mOwnCol, mSupplierCol, mNameCol) then
+      Exit;
+
+    mOS := ASite.BaseObjectSpace;
+    mFirmID := mOS.SQLSelectFirstAsString('select f.ID from Firms f join Firms selectedfirm ' +
+      'on f.ID = coalesce(selectedfirm.Firm_ID, selectedfirm.ID) where f.Hidden = ''N'' ' +
+      'and selectedfirm.ID = ' + QuotedStr(mFirmID), '');
+    if NxIsEmptyOID(mFirmID) then begin
+      NxShowSimpleMessage('Vybraná firma nemá dostupný aktuální záznam.', ASite);
+      Exit;
+    end;
+    mFirmICO := Trim(mOS.SQLSelectFirstAsString('select OrgIdentNumber from Firms where ID = ' +
+      QuotedStr(mFirmID), ''));
+
+    mProcessed := 0;
+    mRemoved := 0;
+    WaitWin.StartProgress('Importuji dodavatelské kódy…', '', mLastRow - 1);
+    try
+      for i := 2 to mLastRow do begin
+        mOwnCode := Trim(VarToStr(ASheet.Cells[i, mOwnCol].Value2));
+        mExternalCode := Trim(VarToStr(ASheet.Cells[i, mSupplierCol].Value2));
+        mExternalName := '';
+        if mNameCol > 0 then
+          mExternalName := Trim(VarToStr(ASheet.Cells[i, mNameCol].Value2));
+
+        if (mOwnCode <> '') or (mExternalCode <> '') or (mExternalName <> '') then begin
+          mError := '';
+          if (mOwnCode = '') or (mExternalCode = '') then
+            mError := 'Chybí vlastní nebo dodavatelský kód.'
+          else
+            try
+              mError := UpdateSupplierForCode(mOS, mMatches, mFirmID, mFirmICO,
+                mOwnCode, mExternalCode, mExternalName, mRowRemoved);
+            except
+              mError := ExceptionMessage;
+            end;
+          if mError = '' then begin
+            Inc(mProcessed);
+            Inc(mRemoved, mRowRemoved);
+          end else
+            mIssues.Add('Řádek ' + IntToStr(i) + ' (' + mOwnCode + '): ' + mError);
+        end;
+        WaitWin.ChangeText(IntToStr(i - 1) + ' / ' + IntToStr(mLastRow - 1));
+        WaitWin.StepIt;
+      end;
+    finally
+      WaitWin.Stop;
+    end;
+
+    ShowSupplierImportResult(ASite, mProcessed, mRemoved, mIssues);
+  finally
+    mIssues.Free;
+    mMatches.Free;
+    mHeaders.Free;
+  end;
+end;
+
+procedure UpdateSuppliers(Sender: TComponent);
+var
+  mSite: TSiteForm;
+  mOpenDlg: TFileOpenDialog;
+  mExcel, mWorkbook: Variant;
+  mFileName, mExtension: string;
+begin
+  mSite := Sender.BusRollSite;
+  if not Assigned(mSite) then
+    Exit;
+  mOpenDlg := TFileOpenDialog.Create(Sender);
+  try
+    mOpenDlg.Title := 'Vyberte soubor s dodavatelskými kódy';
+    mOpenDlg.Filter := 'Všechny soubory (*.*)|*.*|Excel (*.xlsx)|*.xlsx|Excel 97–2003 (*.xls)|*.xls';
+    if not mOpenDlg.Execute then
+      Exit;
+    mFileName := mOpenDlg.FileName;
+  finally
+    mOpenDlg.Free;
+  end;
+
+  mExtension := ExtractFileExt(mFileName);
+  if not SameText(mExtension, '.xlsx') and not SameText(mExtension, '.xls') then begin
+    NxShowSimpleMessage('Vyberte soubor XLSX nebo XLS.', mSite);
+    Exit;
+  end;
+
+  mExcel := CreateOleObject('Excel.Application');
+  try
+    mExcel.DisplayAlerts := False;
+    mExcel.AutomationSecurity := 3;
+    mWorkbook := mExcel.Workbooks.Open(mFileName, 0, True);
+    try
+      ImportSupplierSheet(mSite, mWorkbook.Worksheets[1]);
+    finally
+      mWorkbook.Close(False);
+    end;
+  finally
+    mExcel.Quit;
+  end;
 end;
 
 begin
