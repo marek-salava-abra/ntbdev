@@ -5,7 +5,7 @@
     "id": "20I0000101",
     "name": "eu.abra.masa.barton.SCfromXLS",
     "license_holder": "BARTON_Market_servis,_s.r.o._25133691",
-    "objversion": 29,
+    "objversion": 31,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 29,
+      "objversion": 31,
       "posindex": 1,
-      "contenthash": "0b10ec6ec4d09bead1c39519a2c8dcaef19f75d4"
+      "contenthash": "12251b16c559388183721cb5f4b46fb8cdc19c53"
     }
   ]
 }
