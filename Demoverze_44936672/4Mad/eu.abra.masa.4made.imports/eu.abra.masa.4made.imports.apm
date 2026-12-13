@@ -1,0 +1,81 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1010000101",
+    "name": "eu.abra.masa.4made.imports",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 12,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 1,
+      "contenthash": "1b15db4ad1f3d1e989435fdc15809560213d92c4"
+    },
+    {
+      "scriptid": "O5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Zakazky_O5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 2,
+      "contenthash": "b1b300c363f0a23caab4117430df077914257f9f"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 6,
+      "posindex": 3,
+      "contenthash": "36f88db7674615a8e600ba45aa4c3c4a32251e8f"
+    },
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 4,
+      "contenthash": "f7f63c37d326a4b9c69372ced4d3a4877617f903"
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 5,
+      "contenthash": "d3d40e5c52cb987ce2268dcbee6cd91588c50dd4"
+    },
+    {
+      "scriptid": "W41A21CP33DL35IV01C0CX3F40",
+      "filename": "AG_Ostatnivydaje_W41A21CP33DL35IV01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 6,
+      "contenthash": "b07001082a4264f0731cc8fe06bd6d709297e2c8"
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 9,
+      "posindex": 7,
+      "contenthash": "8bdd0c5e289f72b358a536daa672732ab1fbd8eb"
+    },
+    {
+      "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
+      "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 8,
+      "contenthash": "98ef54fdd149eab47d717debfd359609e465203a"
+    }
+  ]
+}
