@@ -194,7 +194,8 @@ Var
 begin
   Result:='';
   mContext:=NxCreateNotLoggedContext(AOS);
-  mContext.LogOn('Josef Novák','XDQcJZwc2SKRfZ1epob8');
+  //mContext.LogOn('Josef Novák','XDQcJZwc2SKRfZ1epob8');
+  mContext.LogOn('Alza Sender','XDQcJZwc2SKRfZ1epob8');
   mOS:= mContext.GetObjectSpace;
   if not(ato='') then begin
    try

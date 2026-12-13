@@ -5,7 +5,7 @@
     "id": "~000000A04",
     "name": "eu.abra.masa.obb.JosefNovakScripts",
     "license_holder": "OBB_stavebni_materialy,_spol._s_r.o._64611809",
-    "objversion": 18,
+    "objversion": 20,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "GKH5VV0IGKLOTAGKVJTPDM4JMK",
       "filename": "RL_E-mailoveucty_GKH5VV0IGKLOTAGKVJTPDM4JMK.pas",
       "scriptkind": 3,
-      "objversion": 18,
+      "objversion": 20,
       "posindex": 1,
-      "contenthash": "670c2b46eec49a4b6325c65913922df1e4c1c4d6"
+      "contenthash": "6fc160fe842714195d1a63bbfb517c6d20dc7718"
     }
   ]
 }
