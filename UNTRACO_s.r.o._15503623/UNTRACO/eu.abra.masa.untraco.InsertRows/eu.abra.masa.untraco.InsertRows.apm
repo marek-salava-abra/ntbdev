@@ -18,14 +18,16 @@
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "9db537a746cd5200c2ec32d6ac3a2324f58f1d8b"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "9db537a746cd5200c2ec32d6ac3a2324f58f1d8b"
     }
   ]
 }

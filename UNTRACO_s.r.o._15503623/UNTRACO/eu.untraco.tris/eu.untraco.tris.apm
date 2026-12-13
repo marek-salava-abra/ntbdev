@@ -5,7 +5,7 @@
     "id": "1O50000101",
     "name": "eu.untraco.tris",
     "license_holder": "UNTRACO_s.r.o._15503623",
-    "objversion": 143,
+    "objversion": 144,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -18,91 +18,104 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 77,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "829bc1b4908420a07c06fe7572f22825dd481e81"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 65,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "f2dad0b282d5160fd535a84af1b0a4bb3cdc45c7"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 67,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "e9660afd5815fcbba9e3d02dce709cc12ef19cda"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 67,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "d8fdc39d0d9664ceaaf0329c129b348ac54da6cf"
     },
     {
       "scriptid": "doc",
       "filename": "doc.pas",
       "scriptkind": 0,
       "objversion": 66,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "ade4c59a484c0e60c17c18cb8aadeecd3cf8f539"
     },
     {
       "scriptid": "FileQueue",
       "filename": "FileQueue.pas",
       "scriptkind": 0,
-      "objversion": 97,
-      "posindex": 7
+      "objversion": 98,
+      "posindex": 7,
+      "contenthash": "df2d453674059031f0222f27c96e8bffaadbd00a"
     },
     {
       "scriptid": "BT0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Inventarnimanka_BT0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 66,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "f23c7f09179b8299d02a48791db4b20da64295ab"
     },
     {
       "scriptid": "BP0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 66,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "8872a848d7a5dbd4b44ff298f99a3e70d62880f0"
     },
     {
       "scriptid": "NN20CW0TDQSODH2FPC5IVSYIKW",
       "filename": "AG_Vratkyprijemek_NN20CW0TDQSODH2FPC5IVSYIKW.pas",
       "scriptkind": 2,
       "objversion": 66,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "ae50036b1f9857d7c1790dbefeb976c8e9ca565a"
     },
     {
       "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Vratkydodacichlistu_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 66,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "ae50036b1f9857d7c1790dbefeb976c8e9ca565a"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 64,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "7060538cbeaedcf46677d2cec5775a1993e353d2"
     },
     {
       "scriptid": "RC",
       "filename": "RC.pas",
       "scriptkind": 0,
       "objversion": 79,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "77fcfb18f1122a4351ce1ee717c3f181dbdd3e13"
     },
     {
       "scriptid": "InsertQuantity",
       "filename": "InsertQuantity.pas",
       "scriptkind": 0,
       "objversion": 61,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "08e4cfd4825f9e8f31db5ef268ddcc2fb38ab955"
     }
   ]
 }

@@ -18,70 +18,80 @@
       "filename": "BO_ObalEKOKOM_3DROIEGQRFMOH4ZT4I53BZCXKO.pas",
       "scriptkind": 1,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8b5dcd56140261757bcae022d9ea512370211893"
     },
     {
       "scriptid": "YNDO524TCAO4Z0EIWTI2XMGIS4",
       "filename": "AG_ObalyEKO-KOM_YNDO524TCAO4Z0EIWTI2XMGIS4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "cc3a2302c432d4d56a6b666f19eeda013d45c764"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "031f13b4f1a10a28888543dda7f2de16ca1aeaf7"
     },
     {
       "scriptid": "Report",
       "filename": "Report.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "ed85aa9890a9523d10ba572349ee267327f06821"
     },
     {
       "scriptid": "Convert",
       "filename": "Convert.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "35dae7b754d60ca07a1d87c164fbe118baa45245"
     },
     {
       "scriptid": "Settings",
       "filename": "Settings.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "1cbf981a4c84a9d18973645ed883c72b6528f119"
     },
     {
       "scriptid": "Progress",
       "filename": "Progress.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "592c78b37346a9300d0800ba7ca7cb87d2228e18"
     },
     {
       "scriptid": "TabEkoKom",
       "filename": "TabEkoKom.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "77303467ce3e4e5f7e16575d21485cc2e24b050f"
     },
     {
       "scriptid": "Lib",
       "filename": "Lib.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "31be892ba138c4ab2345617125b7e501f3d808ef"
     },
     {
       "scriptid": "uLicence",
       "filename": "uLicence.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "a1bd28153af110f33667fb347d4aaf98b2d039a6"
     }
   ]
 }

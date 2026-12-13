@@ -18,63 +18,72 @@
       "filename": "uScXML.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "320c3a79e88e500bad8305123a1fb03995715db8"
     },
     {
       "scriptid": "uScFunc",
       "filename": "uScFunc.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "73bac5b64d96c1f52c536d98d9e96fc66aa4f951"
     },
     {
       "scriptid": "uScPersistParam",
       "filename": "uScPersistParam.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "6f3cedc16a7fd7bd0981f1a3474b0c05025e9718"
     },
     {
       "scriptid": "uScOLEFunc",
       "filename": "uScOLEFunc.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "4d94b77c69b082df69d6804b1ab2150d3ea325a2"
     },
     {
       "scriptid": "uScSiteFunc",
       "filename": "uScSiteFunc.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "c5bc4c9a22f7fc793ac584b989c7e5bb7d0a72eb"
     },
     {
       "scriptid": "uScOLEClasses",
       "filename": "uScOLEClasses.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "5c7e13e4ddf44c0e9f63ac1dd1fa592d2a16bf01"
     },
     {
       "scriptid": "uScFuncOS",
       "filename": "uScFuncOS.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "119b93d54240e0302aa5abe7c9213d8734a67e5b"
     },
     {
       "scriptid": "uScBookFunc",
       "filename": "uScBookFunc.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "4ec03dcaa8bef089ec89aecfddf73589cdfcbda5"
     },
     {
       "scriptid": "uScDialog",
       "filename": "uScDialog.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "da0ffaa47e86b7bbee518582c9fde7f7d7439266"
     }
   ]
 }

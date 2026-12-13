@@ -586,7 +586,8 @@ begin
                       for t:=0 to mXMLHead.getElementsCountInArray('POLOZKY.POLOZKA['+IntToStr(s)+'].VLASTNOSTI.EXPIRACE')-1 do begin
                         mSBRowBO:=mSBRows.AddNewObject;
                         mSBRowBO.Prefill;
-                        mSBRowBO.SetFieldValueAsString('X_Name', mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(s)+'].VLASTNOSTI.EXPIRACE['+IntToStr(t)+'].EXPIRACE_KOD'));
+                        //mSBRowBO.SetFieldValueAsString('X_Name', mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(s)+'].VLASTNOSTI.EXPIRACE['+IntToStr(t)+'].EXPIRACE_KOD'));
+                        mSBRowBO.SetFieldValueAsString('X_Name', copy(mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(s)+'].VLASTNOSTI.EXPIRACE['+IntToStr(t)+'].EXPIRACE_KOD'),10,100));
                         mSBRowBO.SetFieldValueAsFloat('X_Quantity', NxIBStrToFloat(mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(s)+'].VLASTNOSTI.EXPIRACE['+IntToStr(t)+'].EXPIRACE_KS')));
                         try
                          mDate:=AnsiLeftStr(mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(s)+'].VLASTNOSTI.EXPIRACE['+IntToStr(t)+'].EXPIRACE_KOD'),8);

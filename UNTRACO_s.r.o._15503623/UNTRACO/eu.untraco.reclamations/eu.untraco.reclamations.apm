@@ -18,14 +18,16 @@
       "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
       "scriptkind": 2,
       "objversion": 78,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "32ccd2868cdb44225d76298704eedad3fd57a924"
     },
     {
       "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
       "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
       "scriptkind": 1,
       "objversion": 42,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "f345df392c1e2fb6dbaa875b2bef9066e25cab69"
     }
   ]
 }

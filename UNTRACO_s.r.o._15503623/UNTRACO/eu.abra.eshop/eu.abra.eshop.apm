@@ -18,21 +18,24 @@
       "filename": "library.pas",
       "scriptkind": 0,
       "objversion": 144,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f9ff3e9a3a05a9202f1fa24e558b8551a3cd43e3"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 88,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "00c254e41e43b71cb7fede84870e3f34e405dd95"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 72,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "292167c2cbe7bbdcb1544a5853878e22b6b16786"
     }
   ]
 }

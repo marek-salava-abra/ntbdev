@@ -18,14 +18,16 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "24a955a35f4fe5a745f001a9b4cbf6beef316389"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a33f96e3d5b2c0de0c108169fcf4ce6a8e9be115"
     }
   ]
 }
