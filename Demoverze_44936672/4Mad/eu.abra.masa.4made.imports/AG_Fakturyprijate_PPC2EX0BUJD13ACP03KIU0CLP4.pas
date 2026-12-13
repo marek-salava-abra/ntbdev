@@ -30,7 +30,8 @@ var
   msumZklSniz, msumZklSniz2, msumZklZakl, msumOsv, mjuhSumMen, mjuhSum:Extended;
   mFirm_ID, mCurrency_ID, mBusOrder_ID, mPeriod_ID, mBusOrderCode, mStorno, mInvoice_ID, mDocument_ID, mRelation_ID, mFlexiVarSymbol, mFlags:string;
   mDocContents, mInvoiceEIDS, mDocEIDS, mRows:TNxCustomBusinessMonikerCollection;
-  msumDphZaklMen, msumDphSnizMen, msumDphSniz2Men, msumDphZakl, msumDphSniz, msumDphSniz2:Extended;
+  msumDphZaklMen, msumDphSnizMen, msumDphSniz2Men, msumDphZakl, msumDphSniz, msumDphSniz2, msumCelkZaklMen, msumCelkemMen:Extended;
+  msumCelkSnizMen, msumCelkSniz2Men:Extended;
 begin
   mSite := TComponent(Sender).Site;
   mOS:=msite.BaseObjectSpace;
@@ -88,6 +89,10 @@ begin
               try msumZklSnizMen:=NxIBStrToFloat(currNode.selectSingleNode('sumZklSnizMen').text); except end;
               try msumZklSniz2Men:=NxIBStrToFloat(currNode.selectSingleNode('sumZklSniz2Men').text); except end;
               try msumZklZaklMen:=NxIBStrToFloat(currNode.selectSingleNode('sumZklZaklMen').text); except end;
+              try msumCelkSnizMen:=NxIBStrToFloat(currNode.selectSingleNode('sumCelkSnizMen').text); except end;
+              try msumCelkSniz2Men:=NxIBStrToFloat(currNode.selectSingleNode('sumCelkSniz2Men').Text); except end;
+              try msumCelkZaklMen:=NxIBStrToFloat(currNode.selectSingleNode('sumCelkZaklMen').text); except end;
+              try msumCelkemMen:=NxIBStrToFloat(currNode.selectSingleNode('sumCelkemMen').Text); except end;
               try msumOsvMen:=NxIBStrToFloat(currNode.selectSingleNode('sumOsvMen').text); except end;
               try msumZklSniz:=NxIBStrToFloat(currNode.selectSingleNode('sumZklSniz').text); except end;
               try msumZklSniz2:=NxIBStrToFloat(currNode.selectSingleNode('sumZklSniz2').text); except end;
@@ -244,6 +249,7 @@ begin
                     end;
                 end;
                   if mKurz>0 then begin
+                   if (msumCelkSnizMen+msumCelkSniz2Men+msumCelkZaklMen)=msumCelkemMen then begin
                     if not(msumOsvMen=0) then begin
                      mRowBO:=mRows.AddNewObject;
                      mRowBO.prefill;
@@ -283,6 +289,15 @@ begin
                      mRowBO.SetFieldValueAsString('Division_ID', mDivision_ID);
                      mRowBO.SetFieldValueAsString('BusOrder_ID', mBusOrder_ID);
                     end;
+                   end else begin
+                     mRowBO:=mRows.AddNewObject;
+                     mRowBO.prefill;
+                     mRowBo.SetFieldValueAsString('VatRate_ID','00000X0000');
+                     mRowBo.SetFieldValueAsFloat('TAmountWithoutVAT', msumCelkemMen);
+                     mRowBO.SetFieldValueAsString('Text', AnsiLeftStr(mPopis,160));
+                     mRowBO.SetFieldValueAsString('Division_ID', mDivision_ID);
+                     mRowBO.SetFieldValueAsString('BusOrder_ID', mBusOrder_ID);
+                   end;
                 end;
                 mBO.SetFieldValueAsString('InternalText', mPopis);
                 mBO.Save;
