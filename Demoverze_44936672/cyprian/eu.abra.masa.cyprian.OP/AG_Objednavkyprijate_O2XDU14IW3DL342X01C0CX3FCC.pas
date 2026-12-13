@@ -504,6 +504,21 @@ begin
   end;
 end;
 
+procedure XLSImportOnUpdate(Sender: TObject);
+var
+  mAction: TAction;
+  mSite: TDynSiteForm;
+  mEnabled: Boolean;
+begin
+  mAction := TAction(Sender);
+  mSite := mAction.DynSite;
+  mEnabled := False;
+  if Assigned(mSite) then
+    if Assigned(mSite.ActiveDataSet) then
+      mEnabled := mSite.ActiveDataSet.State in [dsEdit, dsInsert];
+  mAction.Enabled := mEnabled;
+end;
+
 procedure InitSite_Hook(Self: TSiteForm);
 var
   mAction: TAction;
@@ -515,7 +530,9 @@ begin
   mAction.Caption := cImportCaption;
   mAction.Hint := cImportHint;
   mAction.Category := 'tabDetail';
+  mAction.Enabled := False;
   mAction.OnExecute := @XLSImport;
+  mAction.OnUpdate := @XLSImportOnUpdate;
   mAction.ShortCut := TextToShortCut('Ctrl+Q');
 end;
 
