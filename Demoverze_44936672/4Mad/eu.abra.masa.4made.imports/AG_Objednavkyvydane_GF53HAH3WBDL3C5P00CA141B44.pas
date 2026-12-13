@@ -21,6 +21,7 @@ procedure SaveIssuedOrder(AOS: TNxCustomObjectSpace; AOrder: TNxCustomBusinessOb
   AOrderNode: Variant; AExternalID: string);
 var
   mRows: TNxCustomBusinessMonikerCollection;
+  mRow: TNxCustomBusinessObject;
   mItems, mItem: Variant;
   mDocDate, mPeriodCode, mPeriodID, mExternalNumber: string;
   mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mCurrencyID, mVATCountryID: string;
@@ -91,6 +92,12 @@ begin
   end;
   if XmlText(AOrderNode, 'stavUzivK') = 'stavDoklObch.hotovo' then
     AOrder.SetFieldValueAsBoolean('Closed', True);
+  // Zahrne i řádky, které ABRA předvyplnila sama.
+  for i := 0 to mRows.Count - 1 do begin
+    mRow := mRows.BusinessObject[i];
+    if NxIsEmptyOID(Trim(mRow.GetFieldValueAsString('Division_ID'))) then
+      mRow.SetFieldValueAsString('Division_ID', cDefaultDivisionID);
+  end;
   AOrder.Save;
 end;
 

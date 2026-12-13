@@ -275,7 +275,6 @@ begin
     mRow.SetFieldValueAsString('Store_ID', cImportStoreID);
     mRow.SetFieldValueAsString('StoreCard_ID', mStoreCardID);
   end;
-  mRow.SetFieldValueAsString('Division_ID', ADivisionID);
   if not NxIsEmptyOID(ABusOrderID) then
     mRow.SetFieldValueAsString('BusOrder_ID', ABusOrderID);
   if (mText <> '') or (mRowType <> 3) then
@@ -334,6 +333,7 @@ begin
       mRow.SetFieldValueAsFloat('UnitPrice', mPrice);
     end;
   end;
+  mRow.SetFieldValueAsString('Division_ID', ADivisionID);
 
   // Delší text pokračuje na samostatném řádku, protože Text má v ABRA limit 160 znaků.
   while Length(mText) > 160 do begin
@@ -342,10 +342,10 @@ begin
     mRow.Prefill;
     mRow.SetFieldValueAsInteger('RowType', 0);
     mRow.SetFieldValueAsInteger('PosIndex', ARows.Count - 1);
-    mRow.SetFieldValueAsString('Division_ID', ADivisionID);
     if not NxIsEmptyOID(ABusOrderID) then
       mRow.SetFieldValueAsString('BusOrder_ID', ABusOrderID);
     mRow.SetFieldValueAsString('Text', LeftStr(mText, 160));
+    mRow.SetFieldValueAsString('Division_ID', ADivisionID);
   end;
 end;
 
