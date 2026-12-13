@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1B00000101",
+    "name": "eu.abra.qr",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 7,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "81c05750970a8894d8ee55be67e0a14fa95cac7e"
+    }
+  ]
+}

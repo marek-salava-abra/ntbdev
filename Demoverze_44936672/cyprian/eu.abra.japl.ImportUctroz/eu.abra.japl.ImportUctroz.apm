@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1900000101",
+    "name": "eu.abra.japl.ImportUctroz",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 2,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "MHC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Uctovyrozvrh_MHC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "62df26e941c54851ee7274550ba50644e5887e0d"
+    },
+    {
+      "scriptid": "ParseData",
+      "filename": "ParseData.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "964fd78bddd22bbb1142569ea84629b6a23995e8"
+    },
+    {
+      "scriptid": "Progress",
+      "filename": "Progress.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
+    }
+  ]
+}

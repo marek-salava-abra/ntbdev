@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1C00000101",
+    "name": "eu.abra.masa.cyprian.SetJO4BODRow",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 8,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 1,
+      "contenthash": "740b68fa800ff948787da9c14236dbc7af7cbcc3"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 2,
+      "contenthash": "26aad2e3c7a09c404769ef950175f8d0c978d0bb"
+    },
+    {
+      "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
+      "filename": "AG_Vyrobniprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
+      "scriptkind": 2,
+      "objversion": 5,
+      "posindex": 3,
+      "contenthash": "4292ceca9fd2017583f2b8a4d4c253b34c521bab"
+    }
+  ]
+}

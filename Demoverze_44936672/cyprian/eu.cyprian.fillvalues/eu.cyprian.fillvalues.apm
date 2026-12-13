@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1000000101",
+    "name": "eu.cyprian.fillvalues",
+    "license_holder": "Demoverze_44936672",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "ZNJNWH3UCWTOPHPQZM2UZTEOG4",
+      "filename": "BO_Kooperace_ZNJNWH3UCWTOPHPQZM2UZTEOG4.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "e0f6e6b805ae913fbaae6debe4d23e2f15a8e16d"
+    }
+  ]
+}
