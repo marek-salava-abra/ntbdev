@@ -86,12 +86,10 @@ begin
       ' WHERE (SU.EAN LIKE ''%s'') AND (LEN(SU.EAN) = 13) '+
       ' ORDER BY LEFT(RIGHT(SU.EAN,'+IntToStr(ALen-Length(APrefix))+'),'+IntToStr(ALen-Length(APrefix)-1)+') ASC',[APrefix+NxReplicate('_', ALen-Length(APrefix))]),mList);
 
-    if mList.Count < 2 then begin
-      if mList.Count = 0 then begin
-        mNumPart:= NxPadL(FloatToStr(1), (ALen - 1) - Length(APrefix), '0');   //začínám jedničkou
-      end else begin
-        mNumPart:= NxPadL(FloatToStr(NxIBStrToFloat(mList[0]) +1), (ALen - 1) - Length(APrefix), '0');
-      end;
+    if mList.Count = 0 then begin
+      mNumPart:= NxPadL('1', (ALen - 1) - Length(APrefix), '0');
+    end else if (APrefix = '222') and (StrToInt(mList[0]) > 1) then begin
+      mNumPart:= NxPadL('1', (ALen - 1) - Length(APrefix), '0');
     end else begin
       for i:=0 to mList.Count - 1 do begin
         if (i < mList.count-1) then begin

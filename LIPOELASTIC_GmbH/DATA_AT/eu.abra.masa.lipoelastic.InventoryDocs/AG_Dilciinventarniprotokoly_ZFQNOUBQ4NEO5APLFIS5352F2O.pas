@@ -18,11 +18,11 @@ var
   mSite: TSiteForm;
   mOS: TNxCustomObjectSpace;
   mSCBO: TNxCustomBusinessObject;
-  i, mRowCount, mSC_Category: integer;
+  i, mFirstRow, mRowCount, mSC_Category: integer;
   mFileName: string;
   mExcel, mWorkbook, mWorksheet, mUsedRange: variant;
-  mDIPBO, mMIPBO, mDIPRowBO: TNxCustomBusinessObject;
-  mEAN, mBatchName, mQUnit, mStoreCard_ID, mStoreBatch_ID, mMIPRow_ID, mDIPRow_ID: string;
+  mDIPBO, mDIPRowBO: TNxCustomBusinessObject;
+  mEAN, mBatchName, mQUnit, mStoreCard_ID, mStoreBatch_ID, mDIPRow_ID: string;
   mQuantity: Extended;
   mLogList, mIDsList: TStringList;
 begin
@@ -41,12 +41,35 @@ mSite:= Sender.Site;
   mLogList:= TStringList.Create;
   mDIPBO:= TDynSiteForm(mSite).CurrentObject;
   try
+    if not Assigned(mDIPBO) then
+    begin
+      NxShowSimpleMessage('Select a partial inventory protocol before importing.', mSite);
+      Exit;
+    end;
+    if mDIPBO.GetFieldValueAsBoolean('Closed') or
+       mDIPBO.GetFieldValueAsBoolean('MainProtocol_ID.Closed') then
+    begin
+      NxShowSimpleMessage('Inventory counts can only be imported into an open inventory protocol.', mSite);
+      Exit;
+    end;
+    if mDIPBO.GetFieldValueAsDateTime('MainProtocol_ID.StartedAt$DATE') = 0 then
+    begin
+      NxShowSimpleMessage('Start the inventory from the main inventory protocol before importing counts.', mSite);
+      Exit;
+    end;
+    if mDIPBO.GetFieldValueAsBoolean('MainProtocol_ID.IsLogistic') then
+    begin
+      NxShowSimpleMessage('This XLSX import does not support inventories with warehouse positions.', mSite);
+      Exit;
+    end;
+
     mExcel.Visible:= false;
     mWorkbook:= mExcel.Workbooks.Open(mFileName);
 
     try
       mWorksheet := mWorkbook.Worksheets[1];
       mUsedRange := mWorksheet.UsedRange;
+      mFirstRow := mUsedRange.Row;
       mRowCount := mUsedRange.Rows.Count;
       WaitWin.StartProgress('Import', 'Import', mRowCount);
       for i:= 2 to mRowCount do
@@ -90,10 +113,15 @@ mSite:= Sender.Site;
           TNxPartialInvProtocol(mDIPBO).StoreCards_Find(mStoreCard_ID, '', mIDsList);
           if mIDsList.Count = 0 then
           begin
-            if mSC_Category in [1,2] then
-              mDIPRow_ID:= TNxPartialInvProtocol(mDIPBO).StoreCards_Add(mStoreCard_ID)
-            else
-              mDIPRow_ID:= TNxPartialInvProtocol(mDIPBO).StoreCards_Add(mStoreCard_ID, '', mQuantity);
+            try
+              if mSC_Category in [1,2] then
+                mDIPRow_ID:= TNxPartialInvProtocol(mDIPBO).StoreCards_Add(mStoreCard_ID)
+              else
+                mDIPRow_ID:= TNxPartialInvProtocol(mDIPBO).StoreCards_Add(mStoreCard_ID, '', mQuantity);
+            except
+              RaiseException(Format('Worksheet row %d, EAN %s, quantity %s. %s',
+                [mFirstRow + i - 1, mEAN, FloatToStr(mQuantity), ExceptionMessage]));
+            end;
           end else
           begin
             mDIPRow_ID:= mIDsList[0];

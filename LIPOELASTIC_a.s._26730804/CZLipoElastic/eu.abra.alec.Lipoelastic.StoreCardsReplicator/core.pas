@@ -3,6 +3,22 @@
 const
   cSQL_X_Aktivni = ' AND X_Aktivni = ''A'' ';
 
+procedure ClearClonedStoreCardEANs(AStoreCard: TNxCustomBusinessObject);
+var
+  mUnits, mEANs: TNxCustomBusinessMonikerCollection;
+  mUnit: TNxCustomBusinessObject;
+  i: integer;
+begin
+  AStoreCard.SetFieldValueAsString('EAN', '');
+  mUnits := AStoreCard.GetLoadedCollectionMonikerForFieldCode(AStoreCard.GetFieldCode('StoreUnits'));
+  for i := 0 to mUnits.Count - 1 do begin
+    mUnit := mUnits.BusinessObject[i];
+    mUnit.SetFieldValueAsString('EAN', '');
+    mEANs := mUnit.GetLoadedCollectionMonikerForFieldCode(mUnit.GetFieldCode('StoreEANs'));
+    mEANs.MarkForDeleteAll;
+  end;
+end;
+
 Procedure actStoreCardReplicator(sender:TComponent);
 var
   mExcel, objWorkbook, mXLS: Variant;
@@ -12,7 +28,7 @@ var
   mOS: TNxCustomObjectSpace;
   mBO, mOrigBO, mOrigMenuLinksBO, mMenuLinksBO, mOrigSupplierBO, mSupplierBO, mEANBO: TNxCustomBusinessObject;
   mUnits, mEANs: TNxCustomBusinessMonikerCollection;
-  i, j, m, s, k: Integer;
+  i, j, m, s: Integer;
   mCode, mName, mForeignName, mNameIT, mNameFR, mNameNL, mNameDE, mNameSK, mSpec2, mEANType, mWeight, mIntrastatWeight, mCatalogNumberUK : string;
   mProductType, mKind, mStyle, mSize, mColor, mCollection, mMat1, mMatProc1, mMat2, mMatProc2, mMat3, mMatProc3, mMat4, mMatProc4, mEAN: string;
   mProductTypeID, mKindID, mStyleID, mSizeID, mColorID, mMat1ID, mMat2ID, mMat3ID, mMat4ID: string;
@@ -73,7 +89,7 @@ begin
               mNameDE :=          NxLeft(VarToStr(mXLS.Cells[i,7]), 200);
               mNameSK :=          NxLeft(VarToStr(mXLS.Cells[i,8]), 200);
               mSpec2 :=           NxLeft(VarToStr(mXLS.Cells[i,9]), 30);
-              mEANType :=         NxLeft(VarToStr(mXLS.Cells[i,10]), 1);
+              mEANType :=         Trim(VarToStr(mXLS.Cells[i,10]));
               mWeight :=          NxLeft(VarToStr(mXLS.Cells[i,11]), 15);
               mIntrastatWeight := NxLeft(VarToStr(mXLS.Cells[i,12]), 15);
               mCatalogNumberUK := NxLeft(VarToStr(mXLS.Cells[i,13]), 10);
@@ -104,12 +120,16 @@ begin
               mMat4ID:=        GetIDFromDefRollData(mOS, 'BZ3C14G0Q0J4PJ31FGVB4N4FBS', 'Code', mMat4);
 
               //na základě vstupu se rozhodneme zda budeme generovat EAN, pokud ano tak ve kterém segmentu
-              case mEANType of
-                '':  mEAN := '';
-                '2': mEAN := GetLatestEAN(mOS, '222', 13);
-                '8': mEAN := GetLatestEAN(mOS, '8591846', 13);
+              mEAN := '';
+              if mEANType = '2' then
+                mEAN := GetLatestEAN(mOS, '222', 13)
+              else if mEANType = '8' then
+                mEAN := GetLatestEAN(mOS, '8591846', 13)
+              else if mEANType <> '' then begin
+                mErrLog := mErrLog + #10#13 + 'Řádek ' + IntToStr(i) + ' (' + mCode +
+                  '): Neplatný typ EAN "' + mEANType + '". Očekává se 2, 8 nebo prázdná buňka.';
+                continue;
               end;
-
 
               mBO.SetFieldValueAsString('Code', mCode);
               mBO.SetFieldValueAsString('Name', mName);
@@ -120,19 +140,17 @@ begin
               mBO.SetFieldValueAsString('X_Name_DE', mNameDE);
               mBO.SetFieldValueAsString('X_Name_SK', mNameSK);
               mBO.SetFieldValueAsString('Specification2', mSpec2);
+              ClearClonedStoreCardEANs(mBO);
               mUnits:= mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('StoreUnits'));
               for j:= 0 to mUnits.Count -1 do begin
-                //ALEC 24.10.2023 úprava mazání kolekce eanů u klonované karty
-                mEANS:= mUnits.BusinessObject[j].GetLoadedCollectionMonikerForFieldCode(mUnits.BusinessObject[j].GetFieldCode('StoreEANs'));
-                for k:= 0 to mEANs.Count -1 do begin
-                  mEANs.BusinessObject[k].MarkForDelete;
-                end;
                 if mUnits.BusinessObject[j].GetFieldValueAsString('Code') = mBO.GetFieldValueAsString('MainUnitCode') then begin
                   mUnits.BusinessObject[j].SetFieldValueAsFloat('Weight', NxIBStrToFloat(NxSearchReplace(mWeight, ',', '.', [srAll])));
-                  mEANBO:= mEANs.AddNewObject;
-                  mEANBO.SetFieldValueAsString('EAN', mEAN);
-                  //mUnits.BusinessObject[j].SetFieldValueAsString('EAN', mEAN);
-                  mEANBO.SetFieldValueAsString('Parent_ID.EAN', mEAN);
+                  if mEAN <> '' then begin
+                    mEANs := mUnits.BusinessObject[j].GetLoadedCollectionMonikerForFieldCode(mUnits.BusinessObject[j].GetFieldCode('StoreEANs'));
+                    mEANBO := mEANs.AddNewObject;
+                    mEANBO.SetFieldValueAsString('EAN', mEAN);
+                    mEANBO.SetFieldValueAsString('Parent_ID.EAN', mEAN);
+                  end;
                 end;
               end;
               mBO.SetFieldValueAsFloat('IntrastatWeight', NxIBStrToFloat(mIntrastatWeight));

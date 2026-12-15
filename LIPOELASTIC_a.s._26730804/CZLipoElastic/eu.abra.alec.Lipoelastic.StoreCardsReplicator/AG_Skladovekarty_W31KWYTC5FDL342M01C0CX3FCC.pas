@@ -22,6 +22,17 @@ begin
   mAction.OnExecuteItem := @CloneOrImportSwitch;
 end;
 
+procedure _AfterCloneRec_Hook(Self: TRollSiteForm);
+var
+  mStoreCard: TNxCustomBusinessObject;
+begin
+  mStoreCard := TBusRollSiteForm(Self).CurrentObject;
+  if Assigned(mStoreCard) then begin
+    ClearClonedStoreCardEANs(mStoreCard);
+    TBusRollSiteForm(Self).DataSet.RefreshCurrentItem;
+  end;
+end;
+
 procedure CloneOrImportSwitch(Sender: TComponent; Index: integer);
 begin
   case Index of

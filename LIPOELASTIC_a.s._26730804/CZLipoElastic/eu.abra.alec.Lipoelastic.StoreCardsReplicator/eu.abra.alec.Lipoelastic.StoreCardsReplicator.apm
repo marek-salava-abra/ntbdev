@@ -5,7 +5,7 @@
     "id": "~000000005",
     "name": "eu.abra.alec.Lipoelastic.StoreCardsReplicator",
     "license_holder": "LIPOELASTIC_a.s._26730804",
-    "objversion": 103,
+    "objversion": 107,
     "description": "@@",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,25 +17,25 @@
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 69,
+      "objversion": 72,
       "posindex": 1,
-      "contenthash": "f839f26a4c7c90565af94ec65d4222ede7218902"
+      "contenthash": "714f9fb374e38b366832bac983079532d03cfe94"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
-      "objversion": 53,
+      "objversion": 56,
       "posindex": 2,
-      "contenthash": "a2f59384cbcad7f268a82d3cb672a9542359f24c"
+      "contenthash": "ba47409e8cc57007026ab5bbd93650e11501deb3"
     },
     {
       "scriptid": "core",
       "filename": "core.pas",
       "scriptkind": 0,
-      "objversion": 83,
+      "objversion": 87,
       "posindex": 3,
-      "contenthash": "3073038b58172825422d90426d1f3bdcca96b834"
+      "contenthash": "baa47d12baa68300f84825f682a1da2f6fe7fba3"
     }
   ]
 }
