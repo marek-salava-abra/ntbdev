@@ -1,408 +1,189 @@
-uses '.receivedOrder', '.BillOfDelivery_JSON', '.API', '.const';
+uses '.API', '.lib';
 
+procedure InitSite_Hook(Self: TSiteForm);
+var
+  mAction: TBasicAction;
+begin
+  mAction := Self.GetNewAction;
+  mAction.ShowControl := True;
+  mAction.ShowMenuItem := True;
+  mAction.Name := 'actSendOVoverAPI';
+  mAction.Caption := '##Synchronizovat do ČR##';
+  mAction.Hint := 'Odešle objednávku do ČR';
+  mAction.Category := 'tabList';
+  mAction.OnExecute := @SendOverAPI;
+end;
+
+procedure SendOverAPI(Sender:TComponent);
 const
-  cMQ_State_Done = 1;
-  cMQ_State_Error = 2;
-
-procedure ProcessMessageQueue(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+  cTradeTypeEU = 2;
 var
-  mMQList, mLogs: TStringList;
-  mMessageQueueBO: TNxCustomBusinessObject;
-  i: Integer;
-  mMQ_Code, mMQ_DocType: string;
+  mSite: tSiteForm;
+  mHeaderJSON, mRowJSON, mResultJSON, mLogJSON: TJSONSuperObject;
+  mBO, mRowBO: TNxCustomBusinessObject;
+  i,j: integer;
+  mRows: TNxCustomBusinessMonikerCollection;
+  mMessage, mErrorMessage,mReceivedOrderCZ_ID:string;
+  mInvalidTradeTypeOrders: string;
+  mList:TStringList;
 begin
-  Success := True;
-  LogInfoStr := '';
-  mLogs := TStringList.Create;
-  mMQList := TStringList.Create;
+  mSite:=TComponent(Sender).DynSite;
+  mList:=TStringList.Create;
   try
-    OS.SQLSelect(
-      'SELECT ID FROM DefRollData' +
-      ' WHERE CLSID = ' + QuotedStr(Class_MessageQueue) +
-      ' AND X_MQ_State = 0' +
-      ' AND Hidden = ' + QuotedStr('N'),
-      mMQList
-    );
+    TDynSiteForm(mSite).List.GetSelectedId(mList);
+    if mList.Count = 0 then
+      exit;
 
-    mLogs.Add(DateTimeToStr(Now) + ' queue.started');
-    mLogs.Add(DateTimeToStr(Now) + ' queue.loaded count=' + IntToStr(mMQList.Count));
-
-    for i := 0 to mMQList.Count - 1 do begin
-      mMessageQueueBO := OS.CreateObject(Class_MessageQueue);
-      try
-        mMessageQueueBO.Load(mMQList.Strings[i], nil);
-
-        mMQ_Code:= mMessageQueueBO.GetFieldValueAsString('Code');
-        mMQ_DocType:= mMessageQueueBO.GetFieldValueAsString('X_MQ_DocumentType');
-
-        case mMQ_DocType of
-          'RO': CreateOrder(OS, mMessageQueueBO);
-        else
-          Set_MessageQueue_Result(mMessageQueueBO, cMQ_State_Error, 'document.unsupported type=' + mMQ_DocType);
-        end;
-
-        if mMessageQueueBO.GetFieldValueAsInteger('X_MQ_State') = cMQ_State_Error then begin
-          Success := False;
-        end;
-        mLogs.Add(
-          DateTimeToStr(Now) +
-          ' message.processed code=' + mMQ_Code +
-          ' state=' + IntToStr(mMessageQueueBO.GetFieldValueAsInteger('X_MQ_State')) +
-          ' result=' + mMessageQueueBO.GetFieldValueAsString('X_MQ_ResultMessage')
-        );
-      finally
-        mMessageQueueBO.Free;
-      end;
-    end;
-
-    mLogs.Add(DateTimeToStr(Now) + ' queue.finished');
-    LogInfoStr := NxCrLf + mLogs.Text;
-  finally
-    mMQList.Free;
-    mLogs.Free;
-  end;
-end;
-
-
-procedure Set_MessageQueue_Result(AMQBO: TNxCustomBusinessObject; AState: Integer; AResult: String);
-begin
-  AMQBO.SetFieldValueAsInteger('X_MQ_State', AState);
-  AMQBO.SetFieldValueAsString('X_MQ_ResultMessage', AResult);
-  AMQBO.Save;
-end;
-
-
-procedure Get_BillOfDelivery_IDs_SyncReady(AOS: TNxCustomObjectSpace; AIDs: TStringList);
-begin
-  AIDs.Clear;
-  // ABRA stores bills of delivery as type 21; the outgoing MQ message is type 20.
-  AOS.SQLSelect(
-    'SELECT ID FROM StoreDocuments WHERE DocumentType = ' + QuotedStr('21') +
-    ' AND PMState_ID = ' + QuotedStr(cMQ_BOD_PMState_ID_SYNC_READY), AIDs);
-end;
-
-
-function Get_BillOfDelivery_Sources(ABillOfDelivery: TNxCustomBusinessObject; var ATargetInstanceKey: String): TJSONSuperObject;
-var
-  mOrderIDs: TStringList;
-  mOrderBO: TNxCustomBusinessObject;
-  mSources, mSourceJSON: TJSONSuperObject;
-  mExternal_ID, mOrgIdentNumber, mInstanceKey: String;
-  mOrderIndex: Integer;
-begin
-  Result := nil;
-  ATargetInstanceKey := '';
-  mOrderBO := nil;
-  mSourceJSON := nil;
-  mSources := TJSONSuperObject.Create;
-  mOrderIDs := TStringList.Create;
-  try
-    ABillOfDelivery.ObjectSpace.SQLSelect(
-      'SELECT DISTINCT RO.ID FROM StoreDocuments2 SD2' +
-      ' JOIN ReceivedOrders2 RO2 ON RO2.ID = SD2.ProvideRow_ID' +
-      ' JOIN ReceivedOrders RO ON RO.ID = RO2.Parent_ID' +
-      ' WHERE SD2.Parent_ID = ' + QuotedStr(ABillOfDelivery.OID), mOrderIDs);
-    if mOrderIDs.Count = 0 then
-      RaiseException('source.not_found bill_of_delivery_id=' + ABillOfDelivery.OID);
-
-    mOrderBO := ABillOfDelivery.ObjectSpace.CreateObject(Class_ReceivedOrder);
-    for mOrderIndex := 0 to mOrderIDs.Count - 1 do begin
-      mOrderBO.Load(mOrderIDs.Strings[mOrderIndex], nil);
-      mExternal_ID := mOrderBO.GetFieldValueAsString('X_MQ_External_ID');
-      if NxIsEmptyOID(mExternal_ID) then
-        RaiseException('source.missing X_MQ_External_ID received_order_id=' + mOrderBO.OID);
-        
-      mOrgIdentNumber := Trim(mOrderBO.GetFieldValueAsString('Firm_ID.OrgIdentNumber'));
-      mInstanceKey := API_GetInstanceKey_By_OrgIdentNumber(mOrgIdentNumber);
-      if ATargetInstanceKey = '' then
-        ATargetInstanceKey := mInstanceKey;
-      if ATargetInstanceKey <> mInstanceKey then
-        RaiseException('source.multiple_instances bill_of_delivery_id=' + ABillOfDelivery.OID);
-
-      mSourceJSON := TJSONSuperObject.Create;
-      mSourceJSON.S['X_MQ_External_ID'] := mExternal_ID;
-      mSourceJSON.S['OrgIdentNumber'] := mOrgIdentNumber;
-      mSources.O[mOrderBO.OID] := mSourceJSON;
-      mSourceJSON := nil;
-    end;
-    Result := mSources;
-    mSources := nil;
-  finally
-    mSourceJSON.Free;
-    mSources.Free;
-    mOrderBO.Free;
-    mOrderIDs.Free;
-  end;
-end;
-
-
-function Create_IssuedInvoice_SK_JSON(AInvoice: TNxCustomBusinessObject; ADocQueueCode: String): TJSONSuperObject;
-var
-  mContext: TNxContext;
-  mJSON, mRowJSON, mBatchJSON: TJSONSuperObject;
-  mRow, mDeliveryRow, mBatch: TNxCustomBusinessObject;
-  mRows, mBatches: TNxCustomBusinessMonikerCollection;
-  mStoreCode, mDivisionCode, mDeliveryRow_ID: String;
-  i, j: Integer;
-begin
-  mContext := nil;
-  mDeliveryRow := nil;
-  mJSON := TJSONSuperObject.Create;
-  try
-    mContext := NxCreateContext_1(AInvoice);
-    mJSON.S['DocumentName'] := AInvoice.DisplayName;
-    mJSON.S['DocumentID'] := AInvoice.OID;
-    mJSON.S['DocQueueCode'] := ADocQueueCode;
-    mJSON.S['VarSymbol'] := AInvoice.GetFieldValueAsString('VarSymbol');
-    mJSON.DT8601['DocDate$DATE'] := AInvoice.GetFieldValueAsDateTime('DocDate$DATE');
-    mJSON.DT8601['DueDate$DATE'] := AInvoice.GetFieldValueAsDateTime('DueDate$DATE');
-    mJSON.DT8601['VATDate$DATE'] := AInvoice.GetFieldValueAsDateTime('VATDate$DATE');
-    mJSON.S['IssuerFirmName'] := mContext.GetCompanyCache.CompanyName;
-    mJSON.S['IssuerOrgIdentNumber'] := mContext.GetCompanyCache.OrgIdentNumber;
-    mJSON.S['IssuerVATIdentNumber'] := mContext.GetCompanyCache.VATIdentNumber;
-    mJSON.S['Description'] := AInvoice.GetFieldValueAsString('Description');
-    mJSON.S['BankAccount'] := AInvoice.GetFieldValueAsString('BankAccount_ID.BankAccount');
-    mJSON.S['PaymentTypeCode'] := AInvoice.GetFieldValueAsString('PaymentType_ID.Code');
-    mJSON.B['VATDocument'] := AInvoice.GetFieldValueAsBoolean('VATDocument');
-    mJSON.B['PricesWithVAT'] := AInvoice.GetFieldValueAsBoolean('PricesWithVAT');
-    mJSON.I['TradeType'] := AInvoice.GetFieldValueAsInteger('TradeType');
-    mJSON.S['VATCountryCode'] := AInvoice.GetFieldValueAsString('VATCountry_ID.Code');
-    mJSON.S['CountryCode'] := AInvoice.GetFieldValueAsString('Country_ID.Code');
-    mJSON.S['CurrencyCode'] := AInvoice.GetFieldValueAsString('Currency_ID.Code');
-    mJSON.D['CurrRate'] := AInvoice.GetFieldValueAsFloat('CurrRate');
-    mJSON.D['RefCurrRate'] := AInvoice.GetFieldValueAsFloat('RefCurrRate');
-    mJSON.D['Amount'] := AInvoice.GetFieldValueAsFloat('Amount');
-
-    mStoreCode := AInvoice.GetFieldValueAsString('DocQueue_ID.U_SK_StoreCode');
-    mDivisionCode := AInvoice.GetFieldValueAsString('DocQueue_ID.U_SK_DivisionCode');
-    mRows := AInvoice.GetLoadedCollectionMonikerForFieldCode(AInvoice.GetFieldCode('Rows'));
-    mJSON.O['Rows'] := mJSON.CreateJSONArray;
-    for i := 0 to mRows.Count - 1 do begin
-      mRow := mRows.BusinessObject[i];
-      mRowJSON := TJSONSuperObject.Create;
-      mJSON.A['Rows'].Add(mRowJSON);
-      mRowJSON.I['RowType'] := mRow.GetFieldValueAsInteger('RowType');
-      mRowJSON.S['StoreCode'] := mStoreCode;
-      mRowJSON.S['StoreCardCode'] := '';
-      if not NxIsEmptyOID(mRow.GetFieldValueAsString('StoreCard_ID')) then
-        mRowJSON.S['StoreCardCode'] := mRow.GetFieldValueAsString('StoreCard_ID.Code');
-      mRowJSON.D['Quantity'] := mRow.GetFieldValueAsFloat('Quantity');
-      mRowJSON.S['DivisionCode'] := mDivisionCode;
-      mRowJSON.S['Text'] := mRow.GetFieldValueAsString('Text');
-      mRowJSON.S['QUnit'] := mRow.GetFieldValueAsString('QUnit');
-      mRowJSON.S['Row_ID'] := mRow.OID;
-      mRowJSON.D['UnitPrice'] := mRow.GetFieldValueAsFloat('UnitPrice');
-      mRowJSON.D['TAmount'] := mRow.GetFieldValueAsFloat('TAmount');
-      mRowJSON.D['TAmountWithoutVAT'] := mRow.GetFieldValueAsFloat('TAmountWithoutVAT');
-      mRowJSON.D['VATRate'] := mRow.GetFieldValueAsFloat('VATRate_ID.Tariff');
-      mDeliveryRow_ID := mRow.GetFieldValueAsString('ProvideRow_ID');
-      mRowJSON.S['BODRowID'] := mDeliveryRow_ID;
-      mRowJSON.S['IORowID'] := '';
-      mRowJSON.O['StoreBatches'] := mRowJSON.CreateJSONArray;
-      if not NxIsEmptyOID(mDeliveryRow_ID) then begin
-        mRowJSON.S['IORowID'] := AInvoice.ObjectSpace.SQLSelectFirstAsString(
-          'SELECT RO2.X_ProvideRow_ID FROM StoreDocuments2 SD2' +
-          ' LEFT JOIN ReceivedOrders2 RO2 ON RO2.ID = SD2.ProvideRow_ID' +
-          ' WHERE SD2.ID = ' + QuotedStr(mDeliveryRow_ID), '');
-        if not Assigned(mDeliveryRow) then
-          mDeliveryRow := AInvoice.ObjectSpace.CreateObject(Class_BillOfDeliveryRow);
-        mDeliveryRow.Load(mDeliveryRow_ID, nil);
-        mBatches := mDeliveryRow.GetLoadedCollectionMonikerForFieldCode(mDeliveryRow.GetFieldCode('DocRowBatches'));
-        for j := 0 to mBatches.Count - 1 do begin
-          mBatch := mBatches.BusinessObject[j];
-          mBatchJSON := TJSONSuperObject.Create;
-          mRowJSON.A['StoreBatches'].Add(mBatchJSON);
-          mBatchJSON.S['Name'] := mBatch.GetFieldValueAsString('StoreBatch_ID.Name');
-          mBatchJSON.S['Note'] := mBatch.GetFieldValueAsString('StoreBatch_ID.Note');
-          mBatchJSON.S['Specification'] := mBatch.GetFieldValueAsString('StoreBatch_ID.Specification');
-          mBatchJSON.DT8601['ExpirationDate$DATE'] := mBatch.GetFieldValueAsDateTime('StoreBatch_ID.ExpirationDate$DATE');
-          mBatchJSON.D['Quantity'] := mBatch.GetFieldValueAsFloat('Quantity');
-          mBatchJSON.S['QUnit'] := mBatch.GetFieldValueAsString('QUnit');
-        end;
-      end;
-    end;
-    Result := mJSON;
-    mJSON := nil;
-  finally
-    mJSON.Free;
-    mDeliveryRow.Free;
-    mContext.Free;
-  end;
-end;
-
-
-procedure Sync_IssuedInvoice_To_SK(AInvoice: TNxCustomBusinessObject; ALogs: TStringList);
-const
-  cTargetInstanceKey = 'SK';
-  cInvoiceQueuePath = 'script/eu.abra.alec.Lipoelastic.SK_API/lib/InvoiceQueue';
-var
-  mJSON, mResponse: TJSONSuperObject;
-  mDocQueueCode, mInvoice_ID, mURL, mAuthorization: String;
-begin
-  mDocQueueCode := AInvoice.GetFieldValueAsString('DocQueue_ID.U_SK_ReceivedInvoiceCode');
-  if NxIsBlank(mDocQueueCode) then
-    RaiseException('invoice_sync.missing_received_invoice_queue doc_queue=' +
-      AInvoice.GetFieldValueAsString('DocQueue_ID.Code'));
-
-  mInvoice_ID := AInvoice.OID;
-  mResponse := nil;
-  mJSON := Create_IssuedInvoice_SK_JSON(AInvoice, mDocQueueCode);
-  try
-    API_LoadConnection(AInvoice.ObjectSpace, cTargetInstanceKey, mURL, mAuthorization);
-    mResponse := API_Request(AInvoice.ObjectSpace, 'POST', API_BuildURL(mURL, cInvoiceQueuePath), mAuthorization,
-      mJSON.AsJson, 'InvoiceQueue', cTargetInstanceKey, True);
-    if not Is_API_PUT_Response_Successful(mResponse) then
-      RaiseException('invoice_sync.post_failed id=' + mInvoice_ID +
-        ' error=' + Get_API_PUT_Response_ErrorMessage(mResponse));
-
-    ALogs.Add('invoice_sync.queued id=' + mInvoice_ID + ' queue_id=' + mResponse.S['id']);
-    AInvoice.Load(mInvoice_ID, nil);
-    if NxIsBlank(AInvoice.GetFieldValueAsString('U_ReceivedInvoice_SK')) then begin
-      AInvoice.SetFieldValueAsString('U_ReceivedInvoice_SK',
-        mDocQueueCode + '-XXX/' + AInvoice.GetFieldValueAsString('Period_ID.Code'));
-      AInvoice.Save;
-    end;
-  finally
-    mResponse.Free;
-    mJSON.Free;
-  end;
-end;
-
-
-procedure AutoSync_CreateAndSyncInvoice_DS(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
-var
-  mList, mLogs: TStringList;
-  mFirm_ID, mSQL, mOrder_ID: String;
-  mImportMan: TNxDocumentImportManager;
-  mInputParams: TNxParameters;
-  mParam: TNxParameter;
-  mInvoice: TNxCustomBusinessObject;
-  mDnes: TDateTime;
-  mPatek, mPosledniDen: boolean;
-begin
-  Success := True;
-  LogInfoStr := '';
-  mDnes := Date;
-  mPatek := DayOfWeek(mDnes) = 6;
-  mPosledniDen := DayOfTheMonth(mDnes) = DaysInMonth(mDnes);
-  if not (mPatek or mPosledniDen) then begin
-    LogInfoStr := 'Fakturace přeskočena. Datum: ' + FormatDateTime('d.m.yyyy', mDnes) +
-      ', den v týdnu: ' + FormatDateTime('dddd', mDnes) + '.';
-    Exit;
-  end;
-
-  mImportMan := nil;
-  mInputParams := nil;
-  mList := TStringList.Create;
-  mLogs := TStringList.Create;
-  try
+    mInvalidTradeTypeOrders := '';
+    mBO := mSite.BaseObjectSpace.CreateObject(Class_IssuedOrder);
     try
-      mFirm_ID:=OS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and firm_ID is null and OrgIdentNumber='+Quotedstr('53578341'),'');
-      mSQL:=  'SELECT a.ID FROM StoreDocuments A JOIN Firms F ON F.ID=A.Firm_ID'#13#10 +
-              'WHERE A.DocumentType=''21'''#13#10 +
-              'AND ((((A.DOCQUEUE_ID IN ('+QuotedStr(cMQ_BOD_DocQueue_ID_DLDS)+')) )) AND (F.ID='+Quotedstr(mFirm_ID)+' OR ((F.Firm_ID IS NOT NULL) AND (F.Firm_ID='+Quotedstr(mFirm_ID)+'))) '#13#10 +
-              'AND (((''A'' = ''A'') AND ((A.Finished = ''N'') AND (A.IsAvailableForDelivery = ''A''))) OR ((''A'' = ''N'') AND ((A.Finished ' +
-              '= ''A'') OR (A.IsAvailAbleForDelivery = ''N''))))) order by a.docdate$date desc';
-      OS.SQLSelect(mSQL, mList);
-      if mList.Count > 0 then begin
-        mOrder_ID := OS.SQLSelectFirstAsString(
-          'Select distinct(provide_id) from storedocuments2 where parent_id=' + QuotedStr(mList.Strings[0]), '');
-        mInputParams := TNxParameters.Create;
-        mParam := mInputParams.GetOrCreateParam(dtString, 'DocQueue_ID');
-        mParam.AsString := cMQ_II_DocQueue_ID_FVE;
-        mParam := mInputParams.GetOrCreateParam(dtString, 'SelectedHeader');
-        if NxIsEmptyOID(mOrder_ID) then
-          mParam.AsString := mList.Strings[0]
-        else
-          mParam.AsString := mOrder_ID;
-
-        mImportMan := NxCreateDocumentImportManager(OS, Class_BillOfDelivery, Class_IssuedInvoice);
-        mImportMan.AddInputDocuments(mList);
-        mImportMan.LoadParams(mInputParams);
-        mImportMan.Execute;
-        mInvoice := mImportMan.OutputDocument;
-        mInvoice.SetFieldValueAsString('DocQueue_ID', cMQ_II_DocQueue_ID_FVE);
-        mInvoice.SetFieldValueAsString('Firm_ID', mFirm_ID);
-        mInvoice.SetFieldValueAsString('Description', '');
-        mInvoice.Save;
-        mLogs.Add('invoice.created id=' + mInvoice.OID + ' name=' + mInvoice.DisplayName);
-        Sync_IssuedInvoice_To_SK(mInvoice, mLogs);
+      for j := 0 to mList.Count - 1 do begin
+        mBO.Load(mList.Strings[j], nil);
+        if mBO.GetFieldValueAsInteger('TradeType') <> cTradeTypeEU then
+          mInvalidTradeTypeOrders := mInvalidTradeTypeOrders + NxCrLf + mBO.DisplayName;
       end;
-    except
-      Success := False;
-      mLogs.Add(ExceptionMessage);
+    finally
+      mBO.Free;
     end;
-    LogInfoStr := NxCrLf + mLogs.Text;
-  finally
-    mImportMan.Free;
-    mInputParams.Free;
-    mList.Free;
-    mLogs.Free;
-  end;
-end;
+    if mInvalidTradeTypeOrders <> '' then begin
+      NxShowSimpleMessage('Přenos do ČR byl zrušen. U těchto objednávek nastavte typ obchodu „Do jiné země EU“:' +
+                          mInvalidTradeTypeOrders, mSite);
+      exit;
+    end;
 
+    mErrorMessage:='';
+    mLogJSON:=TJSONSuperObject.Create;
+    WaitWin.StartProgress('Přenáším do ČR ...', '', mList.Count);
+    for j:=0 to mList.count-1 do begin
+      mBO:=msite.BaseObjectSpace.CreateObject(Class_IssuedOrder);
+      mBO.Load(mList.strings[j],nil);
+      if Assigned(mBO) then begin
+        if Process_API_IssuedOrder(mbo, mLogJSON, mReceivedOrderCZ_ID) then begin
+         mErrorMessage:=mErrorMessage+nxCrLf+mLogJSON.S['error'];
+         mMessage:=mMessage+nxCrLf+mLogJSON.S['info'];
+         if NxGetActualUserID_1(mbo)='~S00000102' then
+          NxShowSimpleMessage('objednávka: '+mbo.DisplayName+nxcrlf+'Log: '+mLogJSON.AsString+NxCrLf+'mReceivedOrderCZ_ID: '+mReceivedOrderCZ_ID,mSite);
+        end else begin
+          mErrorMessage:=mErrorMessage+nxCrLf+mLogJSON.S['error'];
+          mMessage:=mMessage+nxCrLf+mLogJSON.S['info'];
+          if NxGetActualUserID_1(mbo)='~S00000102' then
+           NxShowSimpleMessage('objednávka: '+mbo.DisplayName+nxcrlf+'Log: '+mLogJSON.AsString+NxCrLf+'mReceivedOrderCZ_ID: '+mReceivedOrderCZ_ID,mSite);
+        end;
 
-procedure AutoSync_BillsOfDelivery_DS(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
-var
-  mIDs: TStringList;
-  mBO: TNxCustomBusinessObject;
-  mSources, mDocumentJSON, mMessageQueueJSON, mResponseJSON: TJSONSuperObject;
-  mTargetInstanceKey: String;
-  mIndex: Integer;
-begin
-  Success := True;
-  LogInfoStr := '';
-  mIDs := TStringList.Create;
-  try
-    Get_BillOfDelivery_IDs_SyncReady(OS, mIDs);
-    LogInfoStr := 'delivery_sync.loaded count=' + IntToStr(mIDs.Count) + NxCrLf;
-    for mIndex := 0 to mIDs.Count - 1 do begin
-      mBO := nil;
-      mSources := nil;
-      mDocumentJSON := nil;
-      mMessageQueueJSON := nil;
-      mResponseJSON := nil;
-      try
+          {if NxIsBlank(mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_StoreCode')) or
+            NxIsBlank(mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_DivisionCode')) or
+            NxIsBlank(mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_ReceivedOrderCode')) then begin
+            NxShowSimpleMessage('Řada dokladů '+#13#10+
+                                mbo.GetFieldValueAsString('DocQueue_ID.Code')+' - '+mbo.GetFieldValueAsString('DocQueue_ID.Name')+#13#10+
+                                'nemá nastaveny parametry pro odeslání do ČR. Ukončuji.',mSite);
+            exit;
+          end;
         try
-          mBO := OS.CreateObject(Class_BillOfDelivery);
-          mBO.Load(mIDs.Strings[mIndex], nil);
-          if mBO.GetFieldValueAsString('PMState_ID') = cMQ_BOD_PMState_ID_SYNC_READY then begin
-            mSources := Get_BillOfDelivery_Sources(mBO, mTargetInstanceKey);
-            mDocumentJSON := Create_BillOfDelivery_JSON(mBO, mSources);
-            mMessageQueueJSON := TJSONSuperObject.Create;
-            mMessageQueueJSON.S['X_MQ_DocumentType'] := '20';
-            mMessageQueueJSON.S['X_MQ_SourceABRA'] := cMQ_SourceInstanceKey;
-            mMessageQueueJSON.S['X_MQ_JSON'] := mDocumentJSON.AsString;
-            // Same as SK -> CZ: POST creates MessageQueue in the destination ABRA.
-            // Code, timestamps and default queue state are filled by the target BO.
-            mResponseJSON := API_POST(OS, mTargetInstanceKey, mMessageQueueJSON, cMQ_API_MessageQueue_Endpoint, False);
-            if not Is_API_PUT_Response_Successful(mResponseJSON) then
-              RaiseException('delivery_sync.post_failed target=' + mTargetInstanceKey +
-                ' error=' + Get_API_PUT_Response_ErrorMessage(mResponseJSON));
-            mBO.PMChangeState(cMQ_BOD_PMState_ID_ZPRACOVAVA_SE);
-            LogInfoStr := LogInfoStr + 'delivery_sync.sent id=' + mBO.OID +
-              ' target=' + mTargetInstanceKey + ' state=processing response=' + mResponseJSON.AsString + NxCrLf;
+          if Not(NxIsBlank(mBO.GetFieldValueAsString('X_ExternalDocument'))) then begin
+           if (NxSearch(mBO.GetFieldValueAsString('X_ExternalDocument'),'-',[srall],0)>0) and
+              (NxSearch(mBO.GetFieldValueAsString('X_ExternalDocument'),'/',[srall],0)>0) then begin
+              mErrorMessage:=mErrorMessage+#13#10+'Odeslání '+mBO.DisplayName+' již bylo provedeno. Nelze odeslat znovu.';
+              //exit;
+           end;
+          end else begin
+            mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('Rows'));
+            mHeaderJSON:=TJSONSuperObject.Create;
+            mHeaderJSON.S['DocQueueCode']:=mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_ReceivedOrderCode');
+            mHeaderJSON.S['IODocQueueCode']:=mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_IssuedOrderCode');
+            mHeaderJSON.S['CountryCode']:='SK';
+            mHeaderJSON.S['ExternalNumber']:=mBO.DisplayName;
+            mHeaderJSON.S['Description']:=mBO.GetFieldValueAsString('Description');
+            mHEaderJSON.S['Note']:=mBO.GetFieldValueAsString('X_Poznamka');
+            mHeaderJSON.S['ExpeditionNote']:=mBO.GetFieldValueAsString('X_Poznam_exp');
+            mHeaderJSON.S['IssuedOrder_ID']:=mBO.OID;
+            mHeaderJSON.DT8601['DeliveryDate']:=mBO.GetFieldValueAsDateTime('X_Datum_Dodani');
+            mHeaderJSON.O['Rows'] := mHeaderJSON.CreateJSONArray;
+            for i:=0 to mRows.count-1 do begin
+              mRowBO:=mRows.BusinessObject[i];
+              mRowJSON:=TJSONSuperObject.Create;
+              mrowJSON.I['RowType']:=mRowBO.GetFieldValueAsInteger('RowType');
+              mRowJSON.S['StoreCode']:=mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_StoreCode');
+              if not(NxIsEmptyOID(mRowBO.GetFieldValueAsString('StoreCard_ID'))) then
+                mRowJSON.S['StoreCardCode']:=mRowBO.GetFieldValueAsString('StoreCard_ID.Code') else
+                mRowJSON.S['StoreCardCode']:='';
+              mRowJSON.D['Quantity']:=mRowBO.GetFieldValueAsFloat('Quantity');
+              mRowJSON.S['DivisionCode']:=mBO.GetFieldValueAsString('DocQueue_ID.U_CZ_DivisionCode');
+              mRowJSON.S['Text']:=mRowBO.GetFieldValueAsString('Text');
+              mRowJSON.S['QUnit']:=mRowBO.GetFieldValueAsString('Qunit');
+              mRowJSON.S['Row_ID']:=mRowBO.OID;
+              mHeaderJSON.A['Rows'].Add(mRowJSON);
+            end;
+            mResultJSON:= TJSONSuperObject.Create;
+            if NxGetActualUserID_1(mBO)='~S00000102' then NxShowSimpleMessage(mHeaderJSON.AsString,mSite);
+            mResultJSON:= API_POST(mHeaderJSON, 'IssuedOrders');
+            if not(NxIsEmptyOID(mResultJSON.S['ID'])) then begin
+             mBO.SetFieldValueAsString('X_ExternalDocument',mResultJSON.S['Code']);
+             mBO.SetFieldValueAsBoolean('Issued',true);
+             mBO.SetFieldValueAsDateTime('X_SendDate$Date',Now);
+            end;
+            if not(NxIsBlank(mResultJSON.S['IODisplayName'])) then mMessage:='. Dále vznikla objednávka vydaná pro výrobu  s číslem '+mResultJSON.S['IODisplayName'];
+            if NxIsEmptyOID(mResultJSON.S['ID']) then begin
+              //ABO.SetFieldValueAsDateTime('X_SynchronizationDate$Date',0);
+              mErrorMessage:=mErrorMessage+#13#10+mResultJSON.S['Code'] + ' - doklad se nepodařilo synchronizovat.';
+              //NxShowSimpleMessage(mResultJSON.S['Code'] + ' - doklad se nepodařilo synchronizovat.', mSite);
+            end;
+            if mBO.NeedSave then begin
+              mBO.save;
+              TDynSiteForm(mSite).RefreshData;
+              TDynSiteForm(mSite).ActiveDataSet.SeekID(mBO.OID);
+              if NxIsValidEMail(mbo.GetFieldValueAsString('Firm_ID.ResidenceAddress_ID.Email'),False) then
+              SendInternalMail(mSite.BaseObjectSpace,mbo.GetFieldValueAsString('Firm_ID.ResidenceAddress_ID.Email'),'Nová objednávka '+mBO.GetFieldValueAsString('X_ExternalDocument'),
+                 'Ve české abře vznikla nová objednávka číslo '+mBO.GetFieldValueAsString('X_ExternalDocument')+' ze slovenské objednávky '+mbo.DisplayName+mMessage,'#300000001', mBO.OID, mbo.CLSID);
+              //NxShowSimpleMessage('Objednávka byla přenesena do ČR, přidělené číslo '+mBO.GetFieldValueAsString('ExternalNumber')+mMessage,mSite);
+              mBO.free;
+            end;
           end;
         except
-          Success := False;
-          LogInfoStr := LogInfoStr + 'delivery_sync.error id=' + mIDs.Strings[mIndex] +
-            ' error=' + ExceptionMessage + NxCrLf;
-        end;
-      finally
-        mResponseJSON.Free;
-        mMessageQueueJSON.Free;
-        mDocumentJSON.Free;
-        mSources.Free;
-        mBO.Free;
-      end;
-    end;
+          NxShowSimpleMessage(ExceptionMessage,mSite);
+          WaitWin.Stop;
+        end;  }
+     end;
+     WaitWin.ChangeText(IntToStr(1+j) + ' / ' + IntToStr(mlist.Count));
+     WaitWin.StepIt;
+     end;
+    WaitWin.Stop;
+    TDynSiteForm(mSite).RefreshData;
+    if not(NxIsBlank(mErrorMessage)) then NxShowSimpleMessage(mErrorMessage,mSite);
+    //mSite.ShowSite(Site_IssuedOrders,true,'QueryByUserDynSQLCondition;A.ID in ('+mlist.DelimitedText+')');
   finally
-    mIDs.Free;
+    mList.Free;
   end;
 end;
 
+procedure _CanDelete_Hook(Self: TDynSiteForm; var ACanDelete: Boolean);
+begin
+ if not(osNew in self.CurrentObject.State) then begin
+   if Not(NxIsBlank(self.CurrentObject.GetFieldValueAsString('X_ExternalDocument'))) then begin
+      if (NxSearch(self.CurrentObject.GetFieldValueAsString('X_ExternalDocument'),'-',[srall],0)>0) and
+         (NxSearch(self.CurrentObject.GetFieldValueAsString('X_ExternalDocument'),'/',[srall],0)>0) then begin
+               ACanDelete:=false;
+               NxShowSimpleMessage('Vymazání zamítnuto.Objednávka byla odeslána do ČR, vymažte napřed doklad v ČR.',Self);
+      end;
+   end;
+ end;
+end;
 
-
+procedure _CanEdit_Hook(Self: TDynSiteForm; var ACanEdit: Boolean);
+begin
+ if not(osNew in self.CurrentObject.State) then begin
+           if Not(NxIsBlank(self.CurrentObject.GetFieldValueAsString('X_ExternalDocument'))) then begin
+              if (NxSearch(self.CurrentObject.GetFieldValueAsString('X_ExternalDocument'),'-',[srall],0)>0) and
+                 (NxSearch(self.CurrentObject.GetFieldValueAsString('X_ExternalDocument'),'/',[srall],0)>0) then begin
+                    if (self.CompanyCache.GetUserID='SUPER00000') then begin
+                        NxShowSimpleMessage('Objednávka byla odeslána do ČR, opravujte jen hodnoty neovlivnující synchronizaci.',Self);
+                    end else begin
+                        ACanEdit:=false;
+                        NxShowSimpleMessage('Oprava zamítnuta.Objednávka byla odeslána do ČR, vymažte napřed doklad v ČR.',Self);
+                   end;
+              end;
+           end;
+ end;
+end;
 
 
 begin

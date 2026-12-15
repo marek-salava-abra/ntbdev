@@ -16,7 +16,7 @@ end;
 
 procedure SendOverAPI(Sender:TComponent);
 const
-  cTradeTypeEU = 6;
+  cTradeTypeEU = 2;
 var
   mSite: tSiteForm;
   mHeaderJSON, mRowJSON, mResultJSON, mLogJSON: TJSONSuperObject;
