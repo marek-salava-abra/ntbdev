@@ -51,7 +51,7 @@
   cMQ_RO_PMState_ID_ZPRACOVAVA_SE = '~S00000208';
   cMQ_RO_PMState_ID_VYFAKTUROVANA = '~000000903';
   cMQ_RO_PMState_ID_POZASTAVENA = '~S0000020A';
-  cMQ_RO_PMState_ID_STORNOVANA = '~000000904';
+  cMQ_RO_PMState_ID_STORNOVANA = '~000000803';
 
   // Automatický výběr uvolněných objednávek OPDS
   cMQ_RO_AutoSelectSQL = Format(

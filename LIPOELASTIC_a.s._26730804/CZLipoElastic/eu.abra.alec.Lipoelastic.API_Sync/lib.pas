@@ -1653,7 +1653,7 @@ var
  i,j:integer;
  mRows, mIORows:TNxCustomBusinessMonikerCollection;
  mOS:TNxCustomObjectSpace;
- mDocQueue_ID, mStore_ID, mDivision_ID, mIODocQueue_ID, mMainSupplier_ID, mReceivedOrder_ID,mBusProject_ID, mNotFoundCard, mStoreCard_ID:string;
+ mDocQueue_ID, mStore_ID, mDivision_ID, mIODocQueue_ID, mMainSupplier_ID, mReceivedOrder_ID,mBusProject_ID, mNotFoundCard, mStoreCard_ID, mStoreCardCode:string;
  mInputParams:TNxParameters;
  mParam:TNxParameter;
  mImportMan: TNxDocumentImportManager;
@@ -1705,9 +1705,15 @@ begin
              mRowBO.SetFieldValueAsString('Division_ID',mDivision_ID);
              if AInput.A['Rows'].O[i].I['RowType']=3 then begin
                mRowBO.SetFieldValueAsString('Store_ID',mStore_ID);
-               mStoreCard_ID:=mOS.SQLSelectFirstAsString('select id from storecards where hidden='+QuotedStr('N')+cSQL_X_Aktivni+' and code='+QuotedStr(AInput.A['Rows'].O[i].S['StoreCardCode']),'');
+               mStoreCardCode:=AInput.A['Rows'].O[i].S['StoreCardCode'];
+               mStoreCard_ID:=mOS.SQLSelectFirstAsString('select id from storecards where hidden='+QuotedStr('N')+cSQL_X_Aktivni+' and code='+QuotedStr(mStoreCardCode),'');
                mRowBO.SetFieldValueAsString('StoreCard_ID',mStoreCard_ID);
-               if NxIsEmptyOID(mStoreCard_ID) then mNotFoundCard:=mNotFoundCard+NxCrLf+AInput.A['Rows'].O[i].S['StoreCardCode'];
+               if NxIsEmptyOID(mStoreCard_ID) then begin
+                 mNotFoundCard:=mNotFoundCard+NxCrLf+mStoreCardCode;
+                 if not(NxIsEmptyOID(mOS.SQLSelectFirstAsString('select id from storecards where hidden='+QuotedStr('N')+
+                   ' and X_Aktivni='+QuotedStr('N')+' and code='+QuotedStr(mStoreCardCode),''))) then
+                   mNotFoundCard:=mNotFoundCard+' - karta je neaktivní';
+               end;
                if NxIsEmptyOID(mMainSupplier_ID)  and not(NxIsEmptyOID(mIODocQueue_ID)) then mMainSupplier_ID:=mRowBO.GetFieldValueAsString('Storecard_id.MainSupplier_ID.Firm_ID');
                mRowBO.SetFieldValueAsFloat('Quantity',AInput.A['Rows'].O[i].D['Quantity']);
                mRowBO.SetFieldValueAsFloat('UnitPrice',0);
