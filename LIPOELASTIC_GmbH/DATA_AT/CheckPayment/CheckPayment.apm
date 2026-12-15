@@ -18,35 +18,40 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 34,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "c074075ef6c07a4451fcec559cdb181e027fbb95"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 42,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "a8fd61a1e9075aeed2d0150a6a7ad366f708d1b5"
     },
     {
       "scriptid": "OBSCO4S1BRD13FY1010DELDFKK",
       "filename": "BO_Bankovnivypis-radek_OBSCO4S1BRD13FY1010DELDFKK.pas",
       "scriptkind": 1,
       "objversion": 14,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "1827ff43d6203316d0bae0b57b3ebbcc0854801d"
     },
     {
       "scriptid": "R1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "c685e1b70d88946b349e2d6bf4a98c9365522aa1"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "2a106450894fef4833ed2e778579d369416873b7"
     }
   ]
 }

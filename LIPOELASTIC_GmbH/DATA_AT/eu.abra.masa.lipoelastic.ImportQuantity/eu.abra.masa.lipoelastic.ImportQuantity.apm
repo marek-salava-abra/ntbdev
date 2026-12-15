@@ -18,14 +18,16 @@
       "filename": "AG_Sklady_OFZO2K155FDL3CL100C4RHECN0.pas",
       "scriptkind": 2,
       "objversion": 30,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d38143006692a6fcd8a4b0223be1df7ae8353d38"
     },
     {
       "scriptid": "API",
       "filename": "API.pas",
       "scriptkind": 0,
       "objversion": 19,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "7bf1bc07ddd5efe1b6993d5aef36f0813c5d3230"
     }
   ]
 }

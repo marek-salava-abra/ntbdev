@@ -85,7 +85,7 @@ begin
   for i := 0 to mItems.length - 1 do begin
     mItem := mItems.item(i);
     try
-      AddOrderRow(AOS, mRows, mItem, mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mVATCountryID);
+      AddOrderRow(AOS, mRows, mItem, mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mVATCountryID, True);
     except
       RaiseException('Řádek ' + XmlText(mItem, 'cisRad') + ' – ' + ExceptionMessage);
     end;

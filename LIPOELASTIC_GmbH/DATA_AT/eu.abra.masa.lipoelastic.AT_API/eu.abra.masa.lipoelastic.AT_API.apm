@@ -18,35 +18,40 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 105,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5953ed43444ca3f8165d142575715c4294e925eb"
     },
     {
       "scriptid": "API",
       "filename": "API.pas",
       "scriptkind": 0,
       "objversion": 33,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4e1367426eee3bdd1c082dab9080e1fcfd484fdd"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 35,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "803428e5a59a16c1b31a5516e962e3bd83e91bd0"
     },
     {
       "scriptid": "NTC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Radydokladu_NTC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 29,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "d932b30bd9f5b18bef75f64d255345dbe3c15c62"
     },
     {
       "scriptid": "005WXDGLTVDL342W01C0CX3FCC",
       "filename": "AG_Sarze-seriovacisla_005WXDGLTVDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "504dda1f8ac221a3016e49f10a8408e4a23b1daf"
     }
   ]
 }

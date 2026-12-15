@@ -1,5 +1,4 @@
-﻿uses
-  '.QR';
+﻿uses '.QR';
 
 const
   cISSUED_INVOICE_DYNSOURCE = '40SBPEINEFD13ACM03KIU0CLP4';
@@ -14,12 +13,12 @@ var
 begin
   mAction:= Self.GetNewAction;
   mAction.Name:= 'actPrintPDFWithXML';
-  mAction.Caption:= 'PDF + ebInterface XML (Entwurf)';
+  mAction.Caption:= 'PDF + ebInterface XML 6.1';
   mAction.Category:= 'tabList';
   mAction.OnExecute:= @PrintPDFWithXML;
   mAction:= Self.GetNewAction;
   mAction.Name:= 'actExportEbInterfaceXML';
-  mAction.Caption:= 'ebInterface XML (Entwurf)';
+  mAction.Caption:= 'e-Rechnung.gv.at (ebInterface 6.1 XML)';
   mAction.Category:= 'tabList';
   mAction.OnExecute:= @ExportEbInterfaceXML;
 end;
@@ -29,14 +28,15 @@ var
   mSite: TSiteForm;
   mBO: TNxCustomBusinessObject;
   mStream: TMemoryStream;
+  mBytesXML: TBytes;
   mSaveDialog: TSaveDialog;
 begin
   mSite:= Sender.Site;
   mBO:= TDynSiteForm(mSite).CurrentObject;
-  if not Assigned(mBO) then RaiseException('ebInterface: select an issued invoice.');
+  mBytesXML:= BuildEbInterfaceXML(mBO);
   mStream:= TMemoryStream.Create;
   try
-    mStream.SetBytes(BuildEbInterfaceXML(mBO));
+    mStream.SetBytes(mBytesXML);
     mSaveDialog:= TSaveDialog.Create(nil);
     try
       mSaveDialog.Filter:= 'ebInterface XML (*.xml)|*.xml';
@@ -66,7 +66,7 @@ var
 begin
   mSite:= Sender.Site;
   mBO:= TDynSiteForm(mSite).CurrentObject;
-  if not Assigned(mBO) then RaiseException('ebInterface: select an issued invoice.');
+  mBytesXML:= BuildEbInterfaceXML(mBO);
   mList:= TStringList.Create;
   mStreamPDF:= TMemoryStream.Create;
   mStreamXML:= TMemoryStream.Create;
@@ -75,8 +75,6 @@ begin
     mList.Add(mBO.OID);
     mFileName:= NxSearchReplace(mBO.DisplayName, '/', '-', [srAll]) + ' - ' + mBO.GetFieldValueAsString('VarSymbol');
 
-    // Build directly from the invoice. No AEF dependency and no PDF inside XML.
-    mBytesXML:= BuildEbInterfaceXML(mBO);
     mStreamXML.SetBytes(mBytesXML);
     mBytesPDF:= CFxReportManager.PrintByIDsToBytes(mSite.SiteContext, mList, cISSUED_INVOICE_DYNSOURCE, cPRINT_REPORT_ID, pekPDF, '');
     mStreamPDF.SetBytes(mBytesPDF);
@@ -87,7 +85,7 @@ begin
 
     mPDF.AttachedFiles[mIndex].LoadFromStream(mStreamXML);
     mPDF.AttachedFiles[mIndex].FileName:= mFileName + '.xml';
-    mPDF.AttachedFiles[mIndex].Description:= 'ebInterface 6.1 draft';
+    mPDF.AttachedFiles[mIndex].Description:= 'ebInterface 6.1';
     mPDF.AttachedFiles[mIndex].SubType:= 'application/xml';
 
     mPDF.Close(True);
@@ -111,7 +109,6 @@ begin
     mStreamXML.Free;
     mPDF.Free;
     mList.Free;
-    mBO.Free;
   end;
 end;
 

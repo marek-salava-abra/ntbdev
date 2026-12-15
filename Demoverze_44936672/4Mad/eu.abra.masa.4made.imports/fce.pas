@@ -227,28 +227,40 @@ begin
 end;
 
 procedure AddOrderRow(AOS: TNxCustomObjectSpace; ARows: TNxCustomBusinessMonikerCollection;
-  ARowNode: Variant; ADivisionID, ABusOrderID, ADeadline, ACurrencyCode, AVATCountryID: string);
+  ARowNode: Variant; ADivisionID, ABusOrderID, ADeadline, ACurrencyCode, AVATCountryID: string;
+  AAllowMissingCard: Boolean = False);
 var
   mRow: TNxCustomBusinessObject;
   mRowType: Integer;
-  mFlexiType, mCatalogRef, mStoreCardID, mRef, mUnitCode, mActualUnit: string;
+  mFlexiType, mCatalogRef, mCardCode, mStoreCardID, mRef, mUnitCode, mActualUnit: string;
   mText, mDate, mVATRateID: string;
   mVATRate, mPrice: Extended;
 begin
   mFlexiType := XmlText(ARowNode, 'typPolozkyK');
   mCatalogRef := Trim(XmlText(ARowNode, 'cenik'));
+  mText := XmlText(ARowNode, 'nazev');
   if (mCatalogRef <> '') or (mFlexiType = 'typPolozky.katalog') then begin
-    mRowType := 3;
-    if mCatalogRef = '' then
-      RaiseException('Chybí odkaz na ceníkovou položku.');
-    if LeftStr(mCatalogRef, 5) = 'code:' then
-      mStoreCardID := ResolveCode(AOS, 'StoreCards', mCatalogRef, 'Kód skladové karty')
-    else begin
+    mStoreCardID := '';
+    if LeftStr(mCatalogRef, 5) = 'code:' then begin
+      mCardCode := FlexiCode(mCatalogRef);
+      mStoreCardID := FindActiveCode(AOS, 'StoreCards', mCardCode);
+      if NxIsEmptyOID(mStoreCardID) and (mCardCode <> Trim(mCardCode)) then
+        mStoreCardID := FindActiveCode(AOS, 'StoreCards', Trim(mCardCode));
+    end else if mCatalogRef <> '' then
       mStoreCardID := AOS.SQLSelectFirstAsString(
         'select SC.ID from StoreCards SC join StoreCardEIDS E on E.Parent_ID = SC.ID' +
         ' where SC.Hidden = ''N'' and E.ExternalID = ' + QuotedStr(mCatalogRef), '');
-      if NxIsEmptyOID(mStoreCardID) then
-        RaiseException('Skladová karta ' + mCatalogRef + ' nebyla nalezena.');
+
+    if not NxIsEmptyOID(mStoreCardID) then
+      mRowType := 3
+    else if AAllowMissingCard then begin
+      mRowType := 2;
+      if mCatalogRef <> '' then
+        mText := Trim(Trim(FlexiCode(mCatalogRef)) + ' ' + mText);
+    end else begin
+      if mCatalogRef = '' then
+        RaiseException('Chybí odkaz na ceníkovou položku.');
+      RaiseException('Skladová karta ' + mCatalogRef + ' nebyla nalezena.');
     end;
   end else if mFlexiType = 'typPolozky.text' then
     mRowType := 0
@@ -266,7 +278,6 @@ begin
   if Trim(mRef) <> '' then
     ABusOrderID := ResolveCode(AOS, 'BusOrders', mRef, 'Kód zakázky');
 
-  mText := XmlText(ARowNode, 'nazev');
   mRow := ARows.AddNewObject;
   mRow.Prefill;
   mRow.SetFieldValueAsInteger('RowType', mRowType);

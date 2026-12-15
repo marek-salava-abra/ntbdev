@@ -18,56 +18,64 @@
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 249,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "668b81b257b9de6b96ce357310711196350bb4b6"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 220,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "7372fba4945eb9437ff23d6ce5a5c8d064fcf1ee"
     },
     {
       "scriptid": "IssuedInvoices",
       "filename": "IssuedInvoices.pas",
       "scriptkind": 0,
       "objversion": 203,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "a8817f0f9291ef799416c827b297237188c5053d"
     },
     {
       "scriptid": "CreditNotes",
       "filename": "CreditNotes.pas",
       "scriptkind": 0,
       "objversion": 131,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "47fceaf628df2bc1178cd7db9fe779b738b4850f"
     },
     {
       "scriptid": "OrdersIn",
       "filename": "OrdersIn.pas",
       "scriptkind": 0,
       "objversion": 69,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "258fe599e1b32ccafac3920d57648071339639e0"
     },
     {
       "scriptid": "dataset",
       "filename": "dataset.pas",
       "scriptkind": 0,
       "objversion": 11,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "59e9839a5b2005b6dc2e59d09766b1a66555351b"
     },
     {
       "scriptid": "legacy",
       "filename": "legacy.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "8ca4da81ecd7c3ac19236573e5d18284658a0f36"
     },
     {
       "scriptid": "BankStatements",
       "filename": "BankStatements.pas",
       "scriptkind": 0,
       "objversion": 14,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "2841f60f3aeaafabbce6d19630ccf6967a86fc22"
     }
   ]
 }

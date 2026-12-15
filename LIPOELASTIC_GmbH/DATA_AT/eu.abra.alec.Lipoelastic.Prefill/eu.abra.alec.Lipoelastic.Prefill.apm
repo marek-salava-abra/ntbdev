@@ -18,35 +18,40 @@
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 21,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "be7a8dba5acb30c8152f3c1a4ecb6535d24a878f"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 12,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "120621264126405665ab70d1fd5f5405f78088cd"
     },
     {
       "scriptid": "LN2RG42OWZVODHSAIXNA5PY1PS",
       "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
       "scriptkind": 1,
       "objversion": 12,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "447f0a7edf42eec28d281b6fe28a8c82c1d70050"
     },
     {
       "scriptid": "OBSCO4S1BRD13FY1010DELDFKK",
       "filename": "BO_Bankovnivypis-radek_OBSCO4S1BRD13FY1010DELDFKK.pas",
       "scriptkind": 1,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "d75a3cd1c3cff7d9ee031fb1d5c9d92ee7e34850"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 6,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "3c5a72e382a61893fea56ae2529ea28f90854f24"
     }
   ]
 }

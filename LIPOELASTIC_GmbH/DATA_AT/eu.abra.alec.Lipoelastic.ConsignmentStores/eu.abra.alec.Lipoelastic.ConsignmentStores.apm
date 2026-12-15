@@ -18,42 +18,48 @@
       "filename": "AG_Sklady_OFZO2K155FDL3CL100C4RHECN0.pas",
       "scriptkind": 2,
       "objversion": 40,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "354116268dcdf72effa9e6bc7fb713b6aa85885a"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 40,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "21a643ab9524af33a01cf7d70d38a7f77e44b9e0"
     },
     {
       "scriptid": "datamatrix",
       "filename": "datamatrix.pas",
       "scriptkind": 0,
       "objversion": 44,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "e41180dadfa66dee3ae79bdc1f6bbadaf976b06b"
     },
     {
       "scriptid": "legacy",
       "filename": "legacy.pas",
       "scriptkind": 0,
       "objversion": 36,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "e92c97fb5a5a8f3e1115f98a7642a5c3b8a5863c"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 63,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "c0e8270a1c2c472f4d57b951d5378cd1cac45add"
     },
     {
       "scriptid": "import",
       "filename": "import.pas",
       "scriptkind": 0,
       "objversion": 27,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "2370a2912499986a3f7fcb134cccd43f0d4ec6ab"
     }
   ]
 }

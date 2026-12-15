@@ -117,7 +117,7 @@ mSite:= Sender.Site;
           mDIPRowBO:= mOS.CreateObject(Class_PartialInvProtocolRow);
           try
             mDIPRowBO.Load(mDIPRow_ID, nil);
-            TNxPartialInvProtocolRow(mDIPRowBO).StoreBatches_Add(mStoreBatch_ID, '', mQuantity);
+            TNxPartialInvProtocolRow(mDIPRowBO).StoreBatches_Add(mStoreBatch_ID, mQUnit, mQuantity);
           finally
             mDIPRowBO.Free;
           end;

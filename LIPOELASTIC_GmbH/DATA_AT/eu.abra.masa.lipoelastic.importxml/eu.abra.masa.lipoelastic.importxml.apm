@@ -18,63 +18,72 @@
       "filename": "AG_Sklady_OFZO2K155FDL3CL100C4RHECN0.pas",
       "scriptkind": 2,
       "objversion": 227,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "73ad0badb6049bb0b6d198006e5990a6147ed0ee"
     },
     {
       "scriptid": "CKAUTOW5YRDL3C5P00CA141B44",
       "filename": "AG_Zpusobyuhrady_CKAUTOW5YRDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 213,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "20a9c42f13ab9969e97e72932824e87b52aeee05"
     },
     {
       "scriptid": "COAUTOW5YRDL3C5P00CA141B44",
       "filename": "AG_Zpusobydopravy_COAUTOW5YRDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 212,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "06c8c0b790e254fef5fced50aa8ed4e289027856"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 244,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "8e3bde5f88a0460ffa287de47e8db477fb50cd77"
     },
     {
       "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 213,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "eb289b716778bf8d2cdbb0d3ade25087abc79375"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 189,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "7f3d56cfe4cee515844c4eb8c53d29cf0ecee2a4"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 166,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "ec3388a574e31b9e9a46d0c75cd506cb633f3b86"
     },
     {
       "scriptid": "G5GESPQ23FE13DQC01C0CX3F40",
       "filename": "AG_Ceniky_G5GESPQ23FE13DQC01C0CX3F40.pas",
       "scriptkind": 2,
       "objversion": 138,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "b57eb009976fdf0a1556d6b7af879dfeba39a15a"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 124,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "4103e107ebde8e79dc4e5a998cb85dbb1da4f272"
     }
   ]
 }

@@ -18,14 +18,16 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ecbc5ccbee2f315aed5267b32c309b922debaa21"
     },
     {
       "scriptid": "BP0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "261c942bb6a901140fa2cbce1f978d4980b9552d"
     }
   ]
 }

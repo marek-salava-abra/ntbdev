@@ -5,10 +5,10 @@
     "id": "~000000C04",
     "name": "eu.abra.alec.Lipoelastic.PrintPDFWithXML",
     "license_holder": "LIPOELASTIC_GmbH",
-    "objversion": 17,
+    "objversion": 23,
     "description": "",
     "cryptForExport": false,
-    "usageState": 2,
+    "usageState": 0,
     "usageStateTestConnection": 3,
     "runOrder": 0
   },
@@ -17,15 +17,17 @@
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 14,
-      "posindex": 1
+      "objversion": 20,
+      "posindex": 1,
+      "contenthash": "1037af0a4017255d9e709f83e84e0098c7195f47"
     },
     {
       "scriptid": "QR",
       "filename": "QR.pas",
       "scriptkind": 0,
-      "objversion": 11,
-      "posindex": 2
+      "objversion": 16,
+      "posindex": 2,
+      "contenthash": "0219bcd1b22991514f6107244c5ef1320c14b99b"
     }
   ]
 }

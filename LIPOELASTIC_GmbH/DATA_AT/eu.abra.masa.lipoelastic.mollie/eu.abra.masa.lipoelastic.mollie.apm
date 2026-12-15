@@ -18,14 +18,16 @@
       "filename": "AG_Bankovnivypisy_R1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 100,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "4970bbd788060d33754f1bf5f78ce0c5147421d0"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 63,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "991a3786cc593a764e957d103e4cff2eab6a6750"
     }
   ]
 }

@@ -18,91 +18,104 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 165,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f6e0d24f17f6422bfff8b0ae3de03102fd0cddf2"
     },
     {
       "scriptid": "3PO4P4CZ0NMOJDFFNZKX4USK5C",
       "filename": "AG_Sendcloud-stavyzasilek_3PO4P4CZ0NMOJDFFNZKX4USK5C.pas",
       "scriptkind": 2,
       "objversion": 148,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "891af3b1cff03bdf1991a04c50a13411c8f8baff"
     },
     {
       "scriptid": "COAUTOW5YRDL3C5P00CA141B44",
       "filename": "AG_Zpusobydopravy_COAUTOW5YRDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 152,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9c5f18faab872c24ff8f071355e79adac0d16613"
     },
     {
       "scriptid": "KQSRQSPU1JO43IINYNOQKKYHVO",
       "filename": "AG_Postovniposkytovatele_KQSRQSPU1JO43IINYNOQKKYHVO.pas",
       "scriptkind": 2,
       "objversion": 112,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "981fe901ef32ea62ff841ff56e473fd234b363b0"
     },
     {
       "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
       "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
       "scriptkind": 2,
       "objversion": 89,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "efdf6bc8254361aff17403700ccd6365046f8fd3"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 103,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "a6387d3cb821ae3a33f561027b35564615881b80"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 161,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "78df7e57b3fab6239bbd34e01ee4516ab7755612"
     },
     {
       "scriptid": "API",
       "filename": "API.pas",
       "scriptkind": 0,
       "objversion": 168,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "f35200cd7cda8a61fee3fc7f726104687eb4e645"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 253,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "bd6889beb2b1d8cfdd822c1b205c28d034565f7f"
     },
     {
       "scriptid": "POST",
       "filename": "POST.pas",
       "scriptkind": 0,
       "objversion": 98,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "29bb17b7b5019f86860c035965b3426e7ce93a56"
     },
     {
       "scriptid": "JSON",
       "filename": "JSON.pas",
       "scriptkind": 0,
       "objversion": 44,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "40c03e7d703fff161ccc1be3950eb19c248efc76"
     },
     {
       "scriptid": "1D0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkaprijem_1D0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 25,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "d18f6051a0ed0ca037ea917daa876c1fcf3951f4"
     },
     {
       "scriptid": "BH0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-prijmy_BH0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 23,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "bd17528ccfcc1134312de6434bb356be8babb20e"
     }
   ]
 }

@@ -18,14 +18,16 @@
       "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f8d6d9d69391e944597173167b0b0bafefb9e647"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "913db95b0932828133702d9b32d45a36b0a9af32"
     }
   ]
 }

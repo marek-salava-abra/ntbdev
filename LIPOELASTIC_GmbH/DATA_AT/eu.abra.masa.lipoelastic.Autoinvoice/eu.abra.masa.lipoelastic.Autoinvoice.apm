@@ -18,63 +18,72 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 189,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2f5dc3a08c254de208dd13321f55443d4b02a178"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 122,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "490886a2364c60f55c6a3bfee62f35fbfe10a596"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 131,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "eb590c7691f847ff0c3ba4cea5d9912b704c9562"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 145,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "66142fe0a225f4998449b9d6f03931d7d7b88c87"
     },
     {
       "scriptid": "T1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Dobropisyfakturvydanych_T1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 92,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "9463e2cef35a7aef50a6bd2f955d13a4f022270f"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 81,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "b986f83652e342fe6a3d5ccecc8cc9bdcf42b732"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 80,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "0b12af37defec93172462c7f6949ff2f8f51c447"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 28,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "3de78a73f7c661afeda788b5418786cc2e5b0de7"
     },
     {
       "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "1095e0b5da9631469a27fead1a1c49a549cc4302"
     }
   ]
 }

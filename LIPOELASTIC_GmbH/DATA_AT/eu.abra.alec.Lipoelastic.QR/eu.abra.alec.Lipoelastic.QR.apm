@@ -18,14 +18,16 @@
       "filename": "QR.pas",
       "scriptkind": 0,
       "objversion": 48,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "b767bcf81b0dc7595732f0e7942cc770b95ed9d8"
     },
     {
       "scriptid": "auto",
       "filename": "auto.pas",
       "scriptkind": 0,
       "objversion": 20,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "bfcff9d6cb128c3189c62f49ae7bf897f927ee78"
     }
   ]
 }
