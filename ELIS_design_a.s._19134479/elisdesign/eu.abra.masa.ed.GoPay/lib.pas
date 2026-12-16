@@ -222,6 +222,43 @@ begin
   end;
 end;
 
+procedure AdjustGoPayOtherIncome(AOS: TNxCustomObjectSpace; AOtherIncome_ID: string;
+  APaymentAmount: Extended; ALogs: TStringList);
+const
+  cAmountEpsilon = 0.000001;
+var
+  mOtherIncome: TNxCustomBusinessObject;
+  mOriginalAmount, mDifference, mSavedAmount: Extended;
+begin
+  mOtherIncome := AOS.CreateObject(Class_OtherIncome);
+  try
+    mOtherIncome.ExplicitTransaction := AOS.InTransaction;
+    mOtherIncome.Load(AOtherIncome_ID, nil);
+    if mOtherIncome.GetFieldValueAsString('Currency_ID.Code') <> 'CZK' then
+      Exit;
+
+    mOriginalAmount := mOtherIncome.GetFieldValueAsFloat('Amount');
+    mDifference := APaymentAmount - mOriginalAmount;
+    if (Abs(mDifference) < cAmountEpsilon) or (Abs(mDifference) > 1 + cAmountEpsilon) then
+      Exit;
+
+    mOtherIncome.SetFieldValueAsFloat('RoundingAmount',
+      mOtherIncome.GetFieldValueAsFloat('RoundingAmount') + mDifference);
+    mOtherIncome.Save;
+
+    mSavedAmount := AOS.SQLSelectFirstAsExtended(
+      'SELECT Amount FROM OtherIncomes WHERE ID = ' + QuotedStr(AOtherIncome_ID), -1);
+    if Abs(mSavedAmount - APaymentAmount) >= cAmountEpsilon then
+      RaiseException('Haléřové vyrovnání dokladu ' + mOtherIncome.DisplayName +
+        ' neodpovídá částce platby GoPay ' + FloatToStr(APaymentAmount) + ' Kč.');
+
+    ALogs.Add(mOtherIncome.DisplayName + ' – celková částka upravena z ' +
+      FloatToStr(mOriginalAmount) + ' na ' + FloatToStr(mSavedAmount) + ' Kč.');
+  finally
+    mOtherIncome.Free;
+  end;
+end;
+
 function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
 var
  i, j:integer;
@@ -233,14 +270,24 @@ var
  mDate, mAmount:Extended;
  mCreditNoteVarSymbol, mOtherIncome_ID:string;
  mLogCode, mLogSQL, mUserXLink_ID:string;
+ mStatementInCZK, mOwnTransaction: Boolean;
 begin
  //mDefaultFirm_ID:=aOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and  firm_id is null and orgidentnumber='+Quotedstr('26730804'),'');
  mDefaultFirm_ID:='AAA1000000';
  mRowList:=TStringList.create;
  mRowList.Delimiter:=';';
  mLogs:=TStringList.Create;
- mBankStatement_ID:=aOS.SQLSelectFirstAsString('Select id from bankstatements where BankAccount_id='+QuotedStr(aBankAccount_ID)+' and docdate$date='+IntToStr(Trunc(aDate)),'');
  mBO:=aOS.CreateObject(Class_BankStatement);
+ try
+ mStatementInCZK := aOS.SQLSelectFirstAsString(
+   'SELECT c.Code FROM BankAccounts ba JOIN Currencies c ON c.ID = ba.Currency_ID' +
+   ' WHERE ba.ID = ' + QuotedStr(aBankAccount_ID), '') = 'CZK';
+ mOwnTransaction := mStatementInCZK and not aOS.InTransaction;
+ if mOwnTransaction then
+   aOS.StartTransaction(taReadCommited);
+ try
+ mBO.ExplicitTransaction := mStatementInCZK and aOS.InTransaction;
+ mBankStatement_ID:=aOS.SQLSelectFirstAsString('Select id from bankstatements where BankAccount_id='+QuotedStr(aBankAccount_ID)+' and docdate$date='+IntToStr(Trunc(aDate)),'');
  if NxIsEmptyOID(mBankStatement_ID) then begin
   mBO.new;
   mBO.Prefill;
@@ -318,6 +365,8 @@ begin
            ' WHERE dq.Code = ''OSPS'' AND oi.VarSymbol = '+QuotedStr(mVarSymbol)+
            ' HAVING COUNT(*) = 1','');
          if not NxIsEmptyOID(mOtherIncome_ID) then begin
+           if mStatementInCZK then
+             AdjustGoPayOtherIncome(aOS, mOtherIncome_ID, mAmount, mLogs);
            mRowBO.SetFieldValueAsString('PDocumentType','01');
            mRowBO.SetFieldValueAsString('PDocument_ID',mOtherIncome_ID);
          end;
@@ -346,8 +395,15 @@ begin
     mLogs.add(DateTimeToStr(Now)+' '+ansirightstr('000'+IntToStr(i),4)+'   pohyb:  '+mIDPohybu+'  datum:  '+DateTimeToStr(mDate)+'   var symbol: '+mVarSymbol+'  částka: '+FloatToStr(mAmount)+'   '+mTyp+'    '+mText);
  end;
  mbo.save;
+ if mOwnTransaction then begin
+   aOS.Commit;
+   mOwnTransaction := False;
+ end;
+ finally
+   if mOwnTransaction then
+     aOS.RollBack;
+ end;
  mLogs.add(GetHorizontalSplitter(50));
- try
    mBankStatement_ID:=mBO.OID;
    mLogCode:='Banka '+mBO.DisplayName;
    mLogSQL:='SELECT pl.ID FROM PRFLogs pl WHERE pl.DocQueue_ID='+QuotedStr('10E2000101')+
@@ -398,6 +454,8 @@ begin
    end;
  finally
    mBO.Free;
+   mLogs.Free;
+   mRowList.Free;
  end;
 end;
 

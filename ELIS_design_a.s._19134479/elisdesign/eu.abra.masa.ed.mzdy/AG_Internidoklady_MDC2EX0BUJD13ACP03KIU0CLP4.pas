@@ -1,11 +1,13 @@
 ﻿function ImportXmlValue(ARow: Variant; ATag: string): string;
 var
-  mNode: Variant;
+  mNodes, mNode: Variant;
 begin
   Result := '';
-  mNode := ARow.selectSingleNode(ATag);
-  if not (VarIsNull(mNode) or VarIsEmpty(mNode)) then
-    Result := Trim(mNode.text);
+  mNodes := ARow.selectNodes(ATag);
+  if mNodes.length = 0 then
+    Exit;
+  mNode := mNodes.item(0);
+  Result := Trim(mNode.text);
 end;
 
 function LoadPayrollXml(AXml: Variant; AFileName: string): Boolean;
@@ -72,10 +74,10 @@ var
   mRowsDataSet: TNxRowsObjectDataSet;
   mRow: TNxCustomBusinessObject;
   mOpenDialog: TOpenDialog;
-  mXml, mXmlRows, mXmlRow, mParseError, mTextNode: Variant;
+  mXml, mXmlRows, mXmlRow, mParseError, mTextNodes, mTextNode: Variant;
   mColumns, mImportLines: TStringList;
   mIndex, mCount: Integer;
-  mDebitCode, mCreditCode, mCode, mNameCondition, mAmountText: string;
+  mDebitCode, mCreditCode, mDivisionCode, mProjectCode, mAmountText: string;
   mFileName, mErrorLine, mErrorReason: string;
   mAmount: Extended;
 begin
@@ -147,17 +149,17 @@ begin
           try
             mDebitCode := ImportXmlValue(mXmlRow, 'md');
             mCreditCode := ImportXmlValue(mXmlRow, 'dal');
-            mCode := ImportXmlValue(mXmlRow, 'stkod');
+            mDivisionCode := ImportXmlValue(mXmlRow, 'stkod');
+            mProjectCode := ImportXmlValue(mXmlRow, 'zkkod');
             mAmountText := ImportXmlValue(mXmlRow, 'celkem');
-            mTextNode := mXmlRow.selectSingleNode('popis');
-            if (mDebitCode = '') or (mCreditCode = '') or (mCode = '') or (mAmountText = '') then
+            mTextNodes := mXmlRow.selectNodes('popis');
+            if (mDebitCode = '') or (mCreditCode = '') or (mDivisionCode = '') or (mAmountText = '') then
               mErrorReason := 'Tagy md, dal, stkod a celkem musí být vyplněné.'
-            else if VarIsNull(mTextNode) or VarIsEmpty(mTextNode) then
+            else if mTextNodes.length = 0 then
               mErrorReason := 'Chybí XML tag <popis>.'
             else begin
               mAmount := NxIBStrToFloat(mAmountText);
-              mCode := IntToStr(StrToInt(mCode));
-              mNameCondition := 'Name LIKE ' + QuotedStr('%(' + mCode + ')%');
+              mDivisionCode := IntToStr(StrToInt(mDivisionCode));
               mColumns.Clear;
               mErrorReason := StageImportReference(mObjectSpace, mColumns, 'Accounts',
                 'Code = ' + QuotedStr(mDebitCode), 'Účet MD ' + mDebitCode);
@@ -166,10 +168,19 @@ begin
                   'Code = ' + QuotedStr(mCreditCode), 'Účet Dal ' + mCreditCode);
               if mErrorReason = '' then
                 mErrorReason := StageImportReference(mObjectSpace, mColumns, 'Divisions',
-                  mNameCondition, 'Středisko pro stkod ' + mCode);
+                  'Name LIKE ' + QuotedStr('%(' + mDivisionCode + ')%'), 'Středisko pro stkod ' + mDivisionCode);
               if mErrorReason = '' then begin
-                mColumns.Add(FindImportReferenceID(mObjectSpace, 'BusProjects',
-                  mNameCondition + ' OR Name = ' + QuotedStr(mCode)));
+                if (mProjectCode = '') or (mProjectCode = '0') then
+                  mColumns.Add('')
+                else begin
+                  mProjectCode := IntToStr(StrToInt(mProjectCode));
+                  mErrorReason := StageImportReference(mObjectSpace, mColumns, 'BusProjects',
+                    'Name LIKE ' + QuotedStr('%(' + mProjectCode + ')%'),
+                    'Projekt s číslem (' + mProjectCode + ') v názvu');
+                end;
+              end;
+              if mErrorReason = '' then begin
+                mTextNode := mTextNodes.item(0);
                 mColumns.Add(Trim(mTextNode.text));
                 mColumns.Add(NxFloatToIBStr(mAmount));
                 mImportLines.Add(mColumns.DelimitedText);
