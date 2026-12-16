@@ -12,7 +12,7 @@ var
  mParam: TNxParameter;
  mCislo:string;
  mBool, mStoreCardNotFound:Boolean;
- mStoreDoc_ID,mSarzeString, mDate:string;
+ mStoreDoc_ID,mSarzeString, mDate, mExpiryCode:string;
  mStoreDocBO, mStoreDocRowBO:TNxCustomBusinessObject;
  mFirm_ID, mFirmOffice_ID, mDoc_ID:string;
  mReceivedOrder_ID, mOutGoingTransfer_ID, mIncomingStore_ID, mIncomingTransfer_ID, mTempCode, mStoreCardCode, mStoreCard_ID:string;
@@ -130,10 +130,17 @@ begin
               end;
                   if  ElementExists(mXMLHead, 'POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.SARZE.SARZE_KOD') then begin
                    mSarzeString:='';
+                   mDate:='';
+                   try
+                     mExpiryCode:=mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.EXPIRACE[0].EXPIRACE_KOD');
+                   except
+                     mExpiryCode:='';
+                   end;
+                   if Trim(mExpiryCode)<>'' then
+                     mDate:=AnsiRightStr(mExpiryCode,2)+'.'+
+                            AnsiLeftStr(AnsiRightStr(mExpiryCode,4),2)+'.'+
+                            AnsiLeftStr(mExpiryCode,4);
                    for k:=0 to mXMLHead.getElementsCountInArray('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.SARZE')-1 do begin
-                     mDate:=AnsiRightStr(mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.EXPIRACE['+IntToStr(0)+'].EXPIRACE_KOD'),2)+'.'+
-                            AnsiLeftStr(AnsiRightStr(mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.EXPIRACE['+IntToStr(0)+'].EXPIRACE_KOD'),4),2)+'.'+
-                            AnsiLeftStr(mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.EXPIRACE['+IntToStr(0)+'].EXPIRACE_KOD'),4);
                      if k=0 then mSarzeString:=mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.SARZE['+IntToStr(k)+'].SARZE_KOD')+';'+mDate else
                        mSarzeString:=mSarzeString+#13#10+mXMLHead.getElementAsString('POLOZKY.POLOZKA['+IntToStr(i)+'].VLASTNOSTI.SARZE['+IntToStr(k)+'].SARZE_KOD')+';'+mDate;
 
