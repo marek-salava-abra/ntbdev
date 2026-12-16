@@ -16,7 +16,8 @@ end;
 
 procedure SendOverAPI(Sender:TComponent);
 const
-  cTradeTypeEU = 2;
+  cTradeTypeEUWithPrices = 2;
+  cTradeTypeEUWithoutPrices = 6;
 var
   mSite: tSiteForm;
   mHeaderJSON, mRowJSON, mResultJSON, mLogJSON: TJSONSuperObject;
@@ -25,6 +26,8 @@ var
   mRows: TNxCustomBusinessMonikerCollection;
   mMessage, mErrorMessage,mReceivedOrderCZ_ID:string;
   mInvalidTradeTypeOrders: string;
+  mExpectedTradeType: Integer;
+  mExpectedTradeTypeName: string;
   mList:TStringList;
 begin
   mSite:=TComponent(Sender).DynSite;
@@ -39,14 +42,22 @@ begin
     try
       for j := 0 to mList.Count - 1 do begin
         mBO.Load(mList.Strings[j], nil);
-        if mBO.GetFieldValueAsInteger('TradeType') <> cTradeTypeEU then
-          mInvalidTradeTypeOrders := mInvalidTradeTypeOrders + NxCrLf + mBO.DisplayName;
+        if mBO.GetFieldValueAsBoolean('WithPrices') then begin
+          mExpectedTradeType := cTradeTypeEUWithPrices;
+          mExpectedTradeTypeName := 'Z jiné země EU (režim "reverse charge" nebo třístranný obchod)';
+        end else begin
+          mExpectedTradeType := cTradeTypeEUWithoutPrices;
+          mExpectedTradeTypeName := 'Z jiné země EU';
+        end;
+        if mBO.GetFieldValueAsInteger('TradeType') <> mExpectedTradeType then
+          mInvalidTradeTypeOrders := mInvalidTradeTypeOrders + NxCrLf + mBO.DisplayName +
+                                     ' – zvolte „' + mExpectedTradeTypeName + '“';
       end;
     finally
       mBO.Free;
     end;
     if mInvalidTradeTypeOrders <> '' then begin
-      NxShowSimpleMessage('Přenos do ČR byl zrušen. U těchto objednávek nastavte typ obchodu „Do jiné země EU“:' +
+      NxShowSimpleMessage('Přenos do ČR byl zrušen. V poli „Typ obchodu“ vyberte uvedenou možnost.' +
                           mInvalidTradeTypeOrders, mSite);
       exit;
     end;
