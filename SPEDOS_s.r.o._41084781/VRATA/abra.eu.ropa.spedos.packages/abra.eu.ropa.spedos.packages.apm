@@ -18,35 +18,40 @@
       "filename": "BO_BusinessobjektBaliku_YGVSTABUU0Q432KCDJE3QQW0PW.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "3d426735d4c5c9795aa684fa2e0ba9f53b506995"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "89a25c70672577fdbd0f0bc8785a858fc3c84015"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "388bd2ec108626ad16743b9efcb1db7df246713d"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "2886f77a67bc74d84288dbca8d3c4594cd0a53f0"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "c36ce930c7112b135bb35bcb791e64bbe74a6c4e"
     }
   ]
 }

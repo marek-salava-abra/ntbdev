@@ -5,7 +5,7 @@
     "id": "2NV1000101",
     "name": "eu.abra.spedos.VP",
     "license_holder": "SPEDOS_s.r.o._41084781",
-    "objversion": 15,
+    "objversion": 18,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,29 +17,33 @@
       "scriptid": "OBPCSAJGCVF13JXS00KEZYD5AW",
       "filename": "AG_Mzdovelisty_OBPCSAJGCVF13JXS00KEZYD5AW.pas",
       "scriptkind": 2,
-      "objversion": 14,
-      "posindex": 1
+      "objversion": 17,
+      "posindex": 1,
+      "contenthash": "b83069e6da9aa4cbfdd11fd08298c9119f4aa25e"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
-      "objversion": 9,
-      "posindex": 2
+      "objversion": 11,
+      "posindex": 2,
+      "contenthash": "bf9623d10771a004cfdce6686aab524d06b083e3"
     },
     {
       "scriptid": "mail",
       "filename": "mail.pas",
       "scriptkind": 0,
-      "objversion": 10,
-      "posindex": 3
+      "objversion": 12,
+      "posindex": 3,
+      "contenthash": "1961b730956dc65b9c69637add85acd0262f353d"
     },
     {
       "scriptid": "CPP5AZU1CVF13JXS00KEZYD5AW",
       "filename": "BO_Zamestnanec_CPP5AZU1CVF13JXS00KEZYD5AW.pas",
       "scriptkind": 1,
-      "objversion": 9,
-      "posindex": 4
+      "objversion": 11,
+      "posindex": 4,
+      "contenthash": "79b612cb0c18c7bae5076f8f6c3da53511403d96"
     }
   ]
 }

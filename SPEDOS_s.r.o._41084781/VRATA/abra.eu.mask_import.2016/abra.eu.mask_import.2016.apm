@@ -18,21 +18,24 @@
       "filename": "Objednavka_prijata.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5bb35d852324468bff32d6778019f6ab068c594a"
     },
     {
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "49a1987772f921da5e2b3ebe92fc17e574bb2027"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 8,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "61e7ae1a50f2ba061e8021f8885e73fbd7f49219"
     }
   ]
 }

@@ -18,21 +18,24 @@
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 38,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "216a42073bb0a630c8575ad9f61b5ff461625782"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 47,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6f9a089b70b2e1a5ebe1ecda8b215ba17e949f42"
     },
     {
       "scriptid": "S24RE20IPZDL342W01C0CX3FCC",
       "filename": "AG_Dilciskl.karty_S24RE20IPZDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 63,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "e4c28e46b0a445ca4c69d3403b657f13498b7269"
     }
   ]
 }

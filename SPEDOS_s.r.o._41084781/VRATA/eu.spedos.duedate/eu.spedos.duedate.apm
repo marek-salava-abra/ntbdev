@@ -18,28 +18,32 @@
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "bb71242f358bf2e41cae5df24442a821bac9c4d0"
     },
     {
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "94aa3e68a9cff5988682097f93f95a227d84aa4c"
     },
     {
       "scriptid": "S4RQ0AMDM3DL35J301C0CX3F40",
       "filename": "AG_Zalohovelistyvydane_S4RQ0AMDM3DL35J301C0CX3F40.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "d30ee9e62a04420d9e8445c30d74663c97d052a3"
     },
     {
       "scriptid": "T5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Zalohovelistyprijate_T5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "c0f0e69062f1195e57cd8c4c9f0c5780f9ab546b"
     }
   ]
 }

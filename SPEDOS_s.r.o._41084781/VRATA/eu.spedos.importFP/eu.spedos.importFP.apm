@@ -18,21 +18,24 @@
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8c88116da08c6ccdf8daaf1129f1285a10d0b6c6"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "992913e625f95f0ba58241649d981d9abd0f1239"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 8,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "b8166ab037ecc2d62c6d66a060d0286e14e36b20"
     }
   ]
 }

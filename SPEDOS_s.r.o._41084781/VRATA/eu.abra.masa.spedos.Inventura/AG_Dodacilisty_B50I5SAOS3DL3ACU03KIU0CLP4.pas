@@ -47,8 +47,8 @@ begin
                    mBO.new;
                    mbo.Prefill;
                    mbo.SetFieldValueAsString('Firm_ID','AG21000101');
-                   mbo.SetFieldValueAsString('Period_ID','34C0000101');
-                   mbo.SetFieldValueAsDateTime('DocDate$Date',StrToDate('7.3.2026'));
+                   mbo.SetFieldValueAsString('Period_ID','34E0000101');
+                   mbo.SetFieldValueAsDateTime('DocDate$Date',StrToDate('21.9.2026'));
                    mbo.SetFieldValueAsString('DocQueue_ID',GetDocQueue_ID(mOS,VarToStr(mSheet.Cells[i, 5])));
                    mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetfieldCode('Rows'));
                  end;

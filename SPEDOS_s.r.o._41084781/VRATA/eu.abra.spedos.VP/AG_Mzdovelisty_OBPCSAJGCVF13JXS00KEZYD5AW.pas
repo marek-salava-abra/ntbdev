@@ -33,7 +33,7 @@ begin
  mOS:=TDynSiteForm(mSite).BaseObjectSpace;
  mVLList:=TStringList.create;
  TDynSiteForm(mSite).List.GetSelectedId(mVLList);
- mReport_ID:='3OY2000101';
+ mReport_ID:='5OV3000101';
  mDivision_ID:='2000000101';
  if mVLList.count>0 then begin
  if NxMessageBox('Dotaz','Přejete si odeslat '+IntToStr(mVLList.count)+' výplatních pásek?' , mdConfirm, mdbYesNo, 0, 0, False, msite)= mrYes then begin

@@ -18,14 +18,16 @@
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "04db9d8b2687c50f21873c3b26f4ab54e3f08cd4"
     },
     {
       "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 14,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1c89dbc984eb5975346ec14bfbcdaca65df2b4d9"
     }
   ]
 }

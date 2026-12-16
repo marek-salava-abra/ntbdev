@@ -18,21 +18,24 @@
       "filename": "AM_SystemoveUdalosti_S2FMB2WMS4U4NIBGZVCWYYPFYK.pas",
       "scriptkind": 5,
       "objversion": 120,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "2c0f4e1fe269c1e99c745460400e8b24f989f946"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 63,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "2e7cfd75319d93c27a730eb1af50c36d75cd8e9b"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 55,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "a019206f54f6da02c07e912303325970970e19f5"
     }
   ]
 }

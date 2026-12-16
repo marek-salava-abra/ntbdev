@@ -18,14 +18,16 @@
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 12,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f0393bbcf4f8a82c4182807ca10d334d2ab78efb"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "5414d9bffee20f3f4ed5fb0267c41707efc58229"
     }
   ]
 }

@@ -18,28 +18,32 @@
       "filename": "ca.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7ddcc15e57c19a5e0ab3f1310b043f86e076697f"
     },
     {
       "scriptid": "templateImpl",
       "filename": "templateImpl.pas",
       "scriptkind": 0,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "82da44b419a063b74d4bb4f8eda897d5b8120b30"
     },
     {
       "scriptid": "func",
       "filename": "func.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "259fefbfc3c45a930d580d3314fdf43953c6d06f"
     },
     {
       "scriptid": "common",
       "filename": "common.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "51da38e7dfd9dc08cc9316dfe970a3553c25ea58"
     }
   ]
 }

@@ -18,28 +18,32 @@
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 33,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "29560fba6217d8a53e31a88018fe501e3c495bd9"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "dae470933ca82746592607a5c30fefc755f92e80"
     },
     {
       "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
       "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9fb6a4fd026190625324e1c8327d4f5cb85ba370"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 8,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "25e332a009c466e5ae795c10cef3a3115719c0a4"
     }
   ]
 }

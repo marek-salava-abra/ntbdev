@@ -18,14 +18,16 @@
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 2,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "36cfeb881651bbc45b0aa3509ee91809320eb2e2"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "19fd93e7cf47472a9766f1850d603e85e80b22f5"
     }
   ]
 }

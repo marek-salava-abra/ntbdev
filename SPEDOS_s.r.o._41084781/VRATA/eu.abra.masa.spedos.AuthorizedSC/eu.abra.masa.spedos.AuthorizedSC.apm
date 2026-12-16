@@ -18,21 +18,24 @@
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 13,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "172d8cfd7b842b6b43c9257776ff0e444d838b8d"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 11,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "3c8f39fd35c33c6f72c0d07cb7dae359009f2b8c"
     },
     {
       "scriptid": "EFGI2WXAJMEOV2UCIIVJPBUMOC",
       "filename": "BO_Pozadaveknavyrobu-kusovnik_EFGI2WXAJMEOV2UCIIVJPBUMOC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "4eb6214daeebfd7d757d5359a3c6b29bbd074c25"
     }
   ]
 }

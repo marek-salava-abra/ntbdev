@@ -18,14 +18,16 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 22,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "792609ba0035230b99f0bac0334f2a38efc01cab"
     },
     {
       "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
       "filename": "AG_Vyrobniprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "6c7de994ca8700ffd3364becb9e0fe933d95b231"
     }
   ]
 }

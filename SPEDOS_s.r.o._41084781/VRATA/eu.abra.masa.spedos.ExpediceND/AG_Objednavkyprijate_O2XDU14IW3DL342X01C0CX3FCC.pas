@@ -125,7 +125,10 @@ begin
                       //Náhled tisku
                       //CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'2L52000101'),'2L52000101',rtoPreview,pekPDF,'','');
                       //Tisk balikove soupisky podle počtu balíků
-                      CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'5OA3000101'),'5OA3000101',rtoPrint,pekPDF,'Tisk_stitky', '');
+                      if NxGetComputerName in ['VRATASKLAD7'] then
+                       CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'5OA3000101'),'5OA3000101',rtoPrint,pekPDF,'Tisk_stitky', '');
+                      if NxGetComputerName in ['VYROBAPC06'] then
+                       CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'5OA3000101'),'5OA3000101',rtoPrint,pekPDF,'PRT_207', '');
                       end;
                       mPrintParams.GetOrCreateParam(dtInteger,'pocet').AsInteger:=1;
   end;
@@ -179,7 +182,13 @@ begin
                       //Náhled tisku
                       //CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'2L52000101'),'2L52000101',rtoPreview,pekPDF,'','');
                       //Tisk balikove soupisky podle počtu balíků
-                      CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'5OA3000101'),'5OA3000101',rtoPrint,pekPDF,'Tisk_stitky', '');
+                      // Nxshowsimplemessage(NxGetComputerName,msite);
+                      if NxGetComputerName in ['VRATASKLAD7'] then  begin
+                       //Nxshowsimplemessage('smyčka', mSite);
+                       CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'5OA3000101'),'5OA3000101',rtoPrint,pekPDF,'Tisk_stitky', '');
+                      end;
+                      if NxGetComputerName in ['VYROBAPC06'] then
+                       CFxReportManager.PrintByIDs(NxCreateContext(mOS),mPrintList,GetDynSource(mOS,'5OA3000101'),'5OA3000101',rtoPrint,pekPDF,'PRT_207', '');
                       end;
                       mPrintParams.GetOrCreateParam(dtInteger,'pocet').AsInteger:=1;
                       //Tisk dodacího listu

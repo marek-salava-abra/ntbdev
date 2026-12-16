@@ -18,21 +18,24 @@
       "filename": "IM_Import_LGXLSSO10IROLAGTUXLIGORBK0_LGXLSSO10IROLAGTUXLIGORBK0.pas",
       "scriptkind": 4,
       "objversion": 39,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8fc8b5997ab50e938461b27301812750a9f282b4"
     },
     {
       "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 20,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "76b99f1ae061d7f2b6cdf1bf23eede451e462bd7"
     },
     {
       "scriptid": "ZUMBGNJTXF44H4YIMBETLJJRQ0",
       "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
       "scriptkind": 4,
       "objversion": 8,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "51c22664eebf5ac7c55f7b3c5107bcb25e921b89"
     }
   ]
 }

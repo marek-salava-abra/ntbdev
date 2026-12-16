@@ -18,70 +18,80 @@
       "filename": "Objednavky_prijate.pas",
       "scriptkind": 0,
       "objversion": 516,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7ef578d5ed4913b4c27584913a14dcb809266222"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 375,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "287277e95f1fa1ad91d3de7b3c093a478a62de1a"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 248,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "cc2adf679d7e1d06de20c65e01408835efe984a6"
     },
     {
       "scriptid": "CMZLUMXCRVL4JDZDLC4YFU1CU0",
       "filename": "AG_Obchodni_dokumentace_CMZLUMXCRVL4JDZDLC4YFU1CU0.pas",
       "scriptkind": 2,
       "objversion": 235,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "c5e8d47096aa145e05332ff856f12f445c256fb0"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 199,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "a2998caf10b0a8c370780f33689de8768aebeb9a"
     },
     {
       "scriptid": "GF53HAH3WBDL3C5P00CA141B44",
       "filename": "AG_Objednavkyvydane_GF53HAH3WBDL3C5P00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 196,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "3d80bc5c82f97ccf66b7822bea90e00292b5c0c1"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 177,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "157bf8dcf8f05ca7533ded71813e1a7d5b450b78"
     },
     {
       "scriptid": "QGK21PXOQRT4ZEPWEBIC0KFCDO",
       "filename": "BO_Obchodnidok-Pozice_QGK21PXOQRT4ZEPWEBIC0KFCDO.pas",
       "scriptkind": 1,
       "objversion": 97,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "8cb45bea775ab2031651129b8f53a95f90e07050"
     },
     {
       "scriptid": "H3DLVNUZC4KOJBA5D2VT00FKWK",
       "filename": "AG_Vyrobky_H3DLVNUZC4KOJBA5D2VT00FKWK.pas",
       "scriptkind": 2,
       "objversion": 66,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "18f27d843cf170f2aa13c485dff7766b294cec4a"
     },
     {
       "scriptid": "XNAVPBFTCRO4BBYJZ2FN14T51O",
       "filename": "BO_Vyrobky_XNAVPBFTCRO4BBYJZ2FN14T51O.pas",
       "scriptkind": 1,
       "objversion": 69,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "62a86f7a64ac23ffa0f7b1f9a82daa71f9cfc565"
     }
   ]
 }

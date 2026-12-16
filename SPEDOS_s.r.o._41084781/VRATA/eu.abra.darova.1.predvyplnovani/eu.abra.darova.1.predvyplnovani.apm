@@ -18,14 +18,16 @@
       "filename": "BO_Stredisko_O1X54EUXPZCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 2,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "b43f42ae55be28a344de1e59d208f6e86d0ab25b"
     },
     {
       "scriptid": "knihovna1",
       "filename": "knihovna1.pas",
       "scriptkind": 0,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "1b48056ef363be5459dfc7e3f1c4aaf6c032c6c7"
     }
   ]
 }

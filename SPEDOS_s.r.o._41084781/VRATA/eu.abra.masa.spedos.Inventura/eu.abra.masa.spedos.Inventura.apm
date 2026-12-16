@@ -5,7 +5,7 @@
     "id": "2NF1000101",
     "name": "eu.abra.masa.spedos.Inventura",
     "license_holder": "SPEDOS_s.r.o._41084781",
-    "objversion": 69,
+    "objversion": 83,
     "description": "Zakládání Dodacích listů a Příjemek dle položek z excelu (Tlačítka na seznamu agend)",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,22 +17,25 @@
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 57,
-      "posindex": 1
+      "objversion": 68,
+      "posindex": 1,
+      "contenthash": "1d2b7f1a2a67a90c61c7797ed3b0c7fce8875262"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
-      "objversion": 36,
-      "posindex": 2
+      "objversion": 43,
+      "posindex": 2,
+      "contenthash": "b14533fe8e3621e84cc75a36db75c5004090dcde"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 54,
-      "posindex": 3
+      "objversion": 65,
+      "posindex": 3,
+      "contenthash": "2c101c5b0532b40e5f3a9c2dcb189d6eb33e6173"
     }
   ]
 }
