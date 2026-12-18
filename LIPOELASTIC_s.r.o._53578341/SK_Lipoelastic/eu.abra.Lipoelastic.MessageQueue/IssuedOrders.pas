@@ -252,6 +252,7 @@ begin
           mIssuedOrder.SetFieldValueAsString('DocQueue_ID', cMQ_IO_DocQueue_ID_OVDS);
           mIssuedOrder.SetFieldValueAsString('Firm_ID', AIssuedOrderFirm_ID);
           mIssuedOrder.SetFieldValueAsInteger('TradeType', 2);
+          mIssuedOrder.SetFieldValueAsString('Country_ID', cMQ_IO_Country_ID_CZ);
           mIssuedOrder.SetFieldValueAsString('IntrastatDeliveryTerm_ID', 'D000000000');
           mIssuedOrder.SetFieldValueAsString('IntrastatTransactionType_ID', '1000000000');
           mIssuedOrder.SetFieldValueAsString('IntrastatTransportationType_ID', '2000000000');

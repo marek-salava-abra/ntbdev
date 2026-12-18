@@ -26,6 +26,7 @@
 
   // Dodavatel a doprava na vydané objednávce
   cMQ_IO_Firm_OrgIdentNumber = '26730804';
+  cMQ_IO_Country_ID_CZ = '00000CZ000';
   cMQ_IO_TransportStoreCardCategory_ID = '~000000002';
 
   // Druhy a stav platby

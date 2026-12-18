@@ -460,6 +460,8 @@ end;
 
 
 procedure CreateOrder(AOS: TNxCustomObjectSpace; var AMQBO: TNxCustomBusinessObject);
+const
+  cCzechCountry_ID = '00000CZ000';
 var
   mJSON, mAddressJSON: TJSONSuperObject;
   mRowsJSON: TJSONSuperObjectArray;
@@ -467,9 +469,10 @@ var
   mRows: TNxCustomBusinessMonikerCollection;
   mSourceIssuedOrder_ID, mSourceReceivedOrder_ID, mExistingOrder_ID: String;
   mFirm_ID, mCountry_ID, mVATCountry_ID, mCurrency_ID: String;
+  mDestinationCountryCode: String;
   mWarning, mDelivery, mCallbackError: String;
   mOrderCreated, mSourceCancelled: Boolean;
-  i: Integer;
+  i, mTradeType: Integer;
 begin
   mJSON := nil;
   mOrderBO := nil;
@@ -520,8 +523,19 @@ begin
         end;
 
         mFirm_ID := Get_Firm_ID_By_OrgIdentNumber(AOS, mJSON.S['IssuerOrgIdentNumber']);
-        mCountry_ID := Get_Value_ID_By_Code(AOS, 'Countries', mJSON.S['CountryCode']);
-        //mVATCountry_ID := Get_Value_ID_By_Code(AOS, 'Countries', mJSON.S['VATCountryCode']);
+        mTradeType := mJSON.I['TradeType'];
+        mDestinationCountryCode := mJSON.S['CountryCode'];
+        // U SK vydane objednavky je CZ zemi dodavatele. CZ prijata objednavka miri do zeme doruceni.
+        if (mTradeType = 2) and (mDestinationCountryCode = 'CZ') then begin
+          mDestinationCountryCode := mAddressJSON.S['CountryCode'];
+          if NxIsBlankEx(mDestinationCountryCode) then
+            mDestinationCountryCode := mJSON.S['VATCountryCode'];
+        end;
+
+        mCountry_ID := Get_Value_ID_By_Code(AOS, 'Countries', mDestinationCountryCode);
+        if (mTradeType = 2) and (NxIsEmptyOID(mCountry_ID) or (mCountry_ID = cCzechCountry_ID)) then
+          RaiseException('input.invalid field=Country_ID destination_country=' + mDestinationCountryCode + ' vat_country=CZ');
+
         mCurrency_ID := Get_Value_ID_By_Code(AOS, 'Currencies', mJSON.S['CurrencyCode']);
 
         mOrderBO := AOS.CreateObject(Class_ReceivedOrder);
@@ -533,11 +547,11 @@ begin
         mOrderBO.SetFieldValueAsString('ExternalNumber', mJSON.S['ExternalNumber']);
         mOrderBO.SetFieldValueAsString('X_MQ_External_ID', mSourceIssuedOrder_ID);
         mOrderBO.SetFieldValueAsString('X_MQ_OrderType', mJSON.S['X_MQ_OrderType']);
-        mOrderBO.SetFieldValueAsInteger('TradeType', mJSON.I['TradeType']);
+        mOrderBO.SetFieldValueAsInteger('TradeType', mTradeType);
         mOrderBO.SetFieldValueAsString('Description', mJSON.S['Description']);
         mOrderBO.SetFieldValueAsString('X_Poznam_exp', mJSON.S['X_Poznam_exp']);
+        mOrderBO.SetFieldValueAsString('VATCountry_ID', cCzechCountry_ID);
         mOrderBO.SetFieldValueAsString('Country_ID', mCountry_ID);
-        mOrderBO.SetFieldValueAsString('VATCountry_ID', '00000CZ000');
         mOrderBO.SetFieldValueAsString('Currency_ID', mCurrency_ID);
         mOrderBO.SetFieldValueAsBoolean('PricesWithVAT', mJSON.B['PricesWithVAT']);
         mOrderBO.SetFieldValueAsFloat('CurrRate', mJSON.D['CurrRate']);
