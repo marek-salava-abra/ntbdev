@@ -3,9 +3,6 @@
   cEBuryApiURL = 'https://api.ebury.io';
   cEBuryAuthClientID = 'jLAxeyxQ0tyW9ZjMlLbqdfUVXWPZj2qx';
   cEBuryAuthClientSecret = 'd9Hh8Bx2uMxuHsBo8Wpjxv2y8lnhr13M';
-  cEBuryRedirectURI = 'https://www.ebury.es/?param=data';
-  cEBuryEmail = 'api.ebury@elisdesign.cz';
-  cEBuryPassword = 'bivvod-tibfup-8voFcy';
   cEBuryApiKey = '';
   // Vyplnit, pokud má kontakt více klientů nebo klient více aktivních účtů HUF.
   cEBuryClientID = '';
@@ -30,30 +27,6 @@ begin
       Result := Result + Chr(mByte)
     else
       Result := Result + '%' + IntToHex(mByte, 2);
-  end;
-end;
-
-function EBuryQueryValue(AURL, AName: string): string;
-var
-  mPosition: Integer;
-  mQuery, mParam: string;
-begin
-  Result := '';
-  mPosition := Pos('?', AURL);
-  if mPosition = 0 then Exit;
-  mQuery := Copy(AURL, mPosition + 1, Length(AURL));
-  mPosition := Pos('#', mQuery);
-  if mPosition > 0 then
-    mQuery := Copy(mQuery, 1, mPosition - 1);
-  while mQuery <> '' do begin
-    mPosition := Pos('&', mQuery);
-    if mPosition = 0 then mPosition := Length(mQuery) + 1;
-    mParam := Copy(mQuery, 1, mPosition - 1);
-    if Pos(AName + '=', mParam) = 1 then begin
-      Result := Copy(mParam, Length(AName) + 2, Length(mParam));
-      Exit;
-    end;
-    mQuery := Copy(mQuery, mPosition + 1, Length(mQuery));
   end;
 end;
 
@@ -129,31 +102,87 @@ end;
 procedure EBuryAuthenticate(var AToken, AContactID, AClientID: string);
 var
   mHTTP: Variant;
-  mState, mLocation, mCode, mRequest: string;
+  mData, mResponse: TJSONSuperObject;
+  mFile: TStringList;
+  mTokenFile, mRefresh, mNewFile, mBackup, mLock: string;
+  mNow, mLifetime: Integer;
 begin
-  if (cEBuryEmail = '') or (cEBuryPassword = '') then
-    RaiseException('Chybí e-mail nebo heslo technického kontaktu Ebury.');
-  mState := NxUniqueID(32);
-  mHTTP := EBuryOpenRequest('POST', cEBuryAuthURL + '/login', 'application/json');
-  mHTTP.SetRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-  mRequest := 'email=' + EBuryFormEncode(cEBuryEmail) + '&password=' + EBuryFormEncode(cEBuryPassword) +
-    '&client_id=' + EBuryFormEncode(cEBuryAuthClientID) + '&state=' + mState;
-  mHTTP.Send(mRequest);
-  if mHTTP.Status = 200 then
-    RaiseException('Ebury požaduje druhý faktor (SCA). Pro automatický import musí Ebury povolit přihlášení API Technical contact bez interakce.');
-  EBuryCheckStatus(mHTTP, 302, 'Přihlášení technického kontaktu Ebury');
-  mLocation := mHTTP.GetResponseHeader('Location');
-  mCode := EBuryQueryValue(mLocation, 'code');
-  if (mCode = '') or (EBuryQueryValue(mLocation, 'state') <> mState) then
-    RaiseException('Přihlášení Ebury nevrátilo autorizační kód s odpovídajícím stavem.');
-
-  mHTTP := EBuryOpenRequest('POST', cEBuryAuthURL + '/token', 'application/json');
-  mHTTP.SetRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-  mHTTP.SetRequestHeader('Authorization', 'Basic ' +
-    EncodeBase64(TEncoding.UTF8.GetBytes(cEBuryAuthClientID + ':' + cEBuryAuthClientSecret)));
-  mHTTP.Send('grant_type=authorization_code&code=' + mCode + '&redirect_uri=' + EBuryFormEncode(cEBuryRedirectURI));
-  EBuryCheckStatus(mHTTP, 200, 'Získání přístupového tokenu Ebury');
-  EBuryReadIdentity(mHTTP.ResponseText, AToken, AContactID, AClientID);
+  // Složka musí mít omezená práva i pro nově vytvořené soubory.
+  mTokenFile := cEBuryArchiveDirectory + '\ebury_token.txt';
+  mNewFile := mTokenFile + '.new';
+  mBackup := mTokenFile + '.bak';
+  mLock := mTokenFile + '.lock';
+  if not CreateDir(mLock) then
+    RaiseException('Nelze vytvořit zámek Ebury. Ověřte souběžný běh a práva ke složce tokenu.');
+  try
+    if FileExists(mNewFile) or FileExists(mBackup) then
+      RaiseException('Nedokončené uložení tokenu Ebury. Ověřte soubory .new a .bak.');
+    mFile := TStringList.Create;
+    try
+      mFile.LoadFromFile(mTokenFile);
+      EBuryReadIdentity(mFile.Text, AToken, AContactID, AClientID);
+      mData := TJSONSuperObject.ParseString(mFile.Text, True);
+      try
+        if mData.S['client_id'] <> AClientID then
+          RaiseException('Klient v souboru neodpovídá identitě Ebury.');
+        mNow := DateTimeToUnix(Now, False);
+        // Rezerva na načtení pohybů za celé období.
+        if StrToIntDef(mData.S['expires_at'], 0) > mNow + 900 then Exit;
+        mRefresh := mData.S['refresh_token'];
+        if mRefresh = '' then RaiseException('Chybí refresh token Ebury.');
+        // Před rotací tokenu ověřit, že lze ve složce vytvořit a odstranit soubor.
+        mFile.Clear;
+        mFile.SaveToFile(mNewFile);
+        if not DeleteFile(mNewFile) then
+          RaiseException('Nelze odstranit zkušební soubor .new ve složce Ebury.');
+        mHTTP := EBuryOpenRequest('POST', cEBuryAuthURL + '/token', 'application/json');
+        mHTTP.SetRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        mHTTP.SetRequestHeader('Authorization', 'Basic ' +
+          EncodeBase64(TEncoding.UTF8.GetBytes(cEBuryAuthClientID + ':' + cEBuryAuthClientSecret)));
+        mHTTP.Send('grant_type=refresh_token&refresh_token=' + EBuryFormEncode(mRefresh));
+        EBuryCheckStatus(mHTTP, 200, 'Obnova tokenu Ebury');
+        try
+          mResponse := TJSONSuperObject.ParseString(mHTTP.ResponseText, True);
+          try
+            if mResponse.S['access_token'] = '' then RaiseException('Chybí access_token.');
+            mData.S['access_token'] := mResponse.S['access_token'];
+            if mResponse.S['refresh_token'] <> '' then
+              mData.S['refresh_token'] := mResponse.S['refresh_token'];
+            if mResponse.S['id_token'] <> '' then
+              mData.S['id_token'] := mResponse.S['id_token'];
+            mLifetime := StrToIntDef(mResponse.S['expires_in'], 3600);
+            mData.S['expires_at'] := IntToStr(mNow + mLifetime);
+            mData.S['refreshed_at'] := IntToStr(mNow);
+            mFile.Text := mData.AsJson;
+          finally
+            mResponse.Free;
+          end;
+        except
+          RaiseException('Neplatná odpověď při obnově tokenu Ebury.');
+        end;
+        mFile.SaveToFile(mNewFile);
+        mFile.LoadFromFile(mNewFile);
+        if Trim(mFile.Text) <> Trim(mData.AsJson) then
+          RaiseException('Kontrola zápisu nového tokenu Ebury selhala. Ověřte soubor .new.');
+        if not RenameFile(mTokenFile, mBackup) then
+          RaiseException('Nelze přejmenovat původní soubor. Nový token je v .new.');
+        if not RenameFile(mNewFile, mTokenFile) then begin
+          RenameFile(mBackup, mTokenFile);
+          RaiseException('Nelze dokončit uložení tokenu Ebury. Nový token je v .new.');
+        end;
+        if not DeleteFile(mBackup) then RaiseException('Nelze odstranit starý token Ebury z .bak.');
+        EBuryReadIdentity(mFile.Text, AToken, AContactID, AClientID);
+        if AClientID <> mData.S['client_id'] then
+          RaiseException('Po obnově tokenu se změnil klient Ebury.');
+      finally
+        mData.Free;
+      end;
+    finally
+      mFile.Free;
+    end;
+  finally
+    RemoveDir(mLock);
+  end;
 end;
 
 function EBuryAPIRequest(AMethod, APath, AAccept, AToken, AContactID: string): Variant;
@@ -198,70 +227,71 @@ begin
   if Result = '' then RaiseException('Ebury nevrátilo odpovídající aktivní účet HUF.');
 end;
 
-procedure EBuryDownloadStatement(AAccountPath, AClientQuery, AToken, AContactID, ADayText, AFileName: string);
+function EBuryCSVText(AValue: string): string;
 var
-  mHTTP: Variant;
-  mJSON: TJSONSuperObject;
-  mStream: TMemoryStream;
-  mFilePath, mPrefix, mStatus: string;
-  mPosition, I: Integer;
+  mFirst: string;
 begin
-  mPrefix := AAccountPath + '/statements/';
-  mHTTP := EBuryAPIRequest('POST', mPrefix + 'file' + AClientQuery + '&format=csv',
-    'application/json', AToken, AContactID);
-  mHTTP.SetRequestHeader('Content-Type', 'application/json');
-  mHTTP.Send('{"from_value_datetime":"' + ADayText + 'T00:00","to_value_datetime":"' + ADayText + 'T23:59"}');
-  EBuryCheckStatus(mHTTP, 202, 'Vyžádání CSV výpisu Ebury');
-  mJSON := TJSONSuperObject.ParseString(mHTTP.ResponseText, True);
-  try
-    mFilePath := mJSON.S['url'];
-  finally
-    mJSON.Free;
-  end;
-  if Pos(cEBuryApiURL + '/', mFilePath) = 1 then
-    mFilePath := Copy(mFilePath, Length(cEBuryApiURL) + 1, Length(mFilePath));
-  mPosition := Pos('?', mFilePath);
-  if mPosition > 0 then
-    mFilePath := Copy(mFilePath, 1, mPosition - 1);
-  if (Pos(mPrefix, mFilePath) <> 1) or
-     (Copy(mFilePath, Length(mPrefix) + 37, Length(mFilePath)) <> '/file') then
-    RaiseException('Ebury vrátilo neočekávanou cestu ke stažení výpisu.');
-
-  for I := 1 to 12 do begin
-    mHTTP := EBuryAPIRequest('GET', mFilePath + AClientQuery,
-      'text/csv, application/octet-stream, application/json', AToken, AContactID);
-    mHTTP.Send();
-    if mHTTP.Status = 200 then begin
-      mStream := TMemoryStream.Create;
-      try
-        mStream.SetBytes(mHTTP.ResponseBody);
-        mStream.SaveToFile(AFileName);
-      finally
-        mStream.Free;
-      end;
-      Exit;
-    end;
-    EBuryCheckStatus(mHTTP, 202, 'Stažení CSV výpisu Ebury');
-    mJSON := TJSONSuperObject.ParseString(mHTTP.ResponseText, True);
-    try
-      mStatus := mJSON.S['status'];
-    finally
-      mJSON.Free;
-    end;
-    if mStatus <> 'Pending' then RaiseException('Ebury nedokončilo generování výpisu.');
-    if I < 12 then NxSleep(2000);
-  end;
-  RaiseException('CSV výpis Ebury nebyl připraven v časovém limitu.');
+  mFirst := Copy(TrimLeft(AValue), 1, 1);
+  if (mFirst <> '') and (Pos(mFirst, '=+-@') > 0) then
+    AValue := '''' + AValue;
+  Result := '"' + StringReplace(AValue, '"', '""', [rfReplaceAll]) + '"';
 end;
 
-procedure EBuryAddRow(AStatement: TNxCustomBusinessObject; ATransaction: TJSONSuperObject;
-  ADay: TDateTime; AExternalID: string; AAmount: Extended);
+function EBuryCSVAmount(AAmount: Extended): string;
+begin
+  Result := StringReplace(FormatFloat('0.00', AAmount), '.', ',', [rfReplaceAll]);
+end;
+
+procedure EBurySaveCSV(ACSV: TStringList; AFileName: string);
 var
-  mRows, mIDs: TNxCustomBusinessMonikerCollection;
-  mRow, mID: TNxCustomBusinessObject;
+  mStream: Variant;
+begin
+  // UTF-8 s BOM pro otevření v českém Excelu.
+  mStream := CreateOleObject('ADODB.Stream');
+  mStream.Charset := 'utf-8';
+  mStream.Open();
+  try
+    mStream.WriteText(ACSV.Text);
+    mStream.SaveToFile(AFileName, 2);
+  finally
+    mStream.Close();
+  end;
+end;
+
+procedure EBuryAppendCSV(ACSV: TStringList; ATransaction: TJSONSuperObject;
+  AAmount: Extended; AName, ABankAccount: string);
+var
+  mBalance, mBalanceAmount: TJSONSuperObject;
+  mBalanceText: string;
+  mValue: Extended;
+begin
+  mBalanceText := '';
+  mBalance := ATransaction.O['balance'];
+  if mBalance <> nil then begin
+    mBalanceAmount := mBalance.O['amount'];
+    if mBalanceAmount <> nil then begin
+      if (mBalanceAmount.S['currency'] = 'HUF') and (mBalanceAmount.S['amount'] <> '') then begin
+        mValue := NxIBStrToFloat(mBalanceAmount.S['amount']);
+        if mBalance.S['credit_debit_indicator'] = 'Debit' then mValue := -Abs(mValue);
+        mBalanceText := EBuryCSVAmount(mValue);
+      end;
+    end;
+  end;
+  ACSV.Add(EBuryCSVText(ATransaction.S['booking_datetime']) + ';' +
+    EBuryCSVText(ATransaction.S['value_datetime']) + ';' +
+    EBuryCSVAmount(AAmount) + ';HUF;' + mBalanceText + ';' +
+    EBuryCSVText(ATransaction.S['credit_debit_indicator']) + ';' +
+    EBuryCSVText(AName) + ';' + EBuryCSVText(ABankAccount) + ';' +
+    EBuryCSVText(ATransaction.S['transaction_reference']) + ';' +
+    EBuryCSVText(ATransaction.S['transaction_information']) + ';' +
+    EBuryCSVText(ATransaction.S['additional_transaction_information']) + ';' +
+    EBuryCSVText(ATransaction.S['status']) + ';' + EBuryCSVText(ATransaction.S['transaction_id']));
+end;
+
+procedure EBuryCounterparty(ATransaction: TJSONSuperObject; var mCredit: Boolean;
+  var mName, mBankAccount: string);
+var
   mAccount: TJSONSuperObject;
-  mCredit: Boolean;
-  mName, mBankAccount, mReference: string;
 begin
   mCredit := ATransaction.S['credit_debit_indicator'] = 'Credit';
   if not mCredit and (ATransaction.S['credit_debit_indicator'] <> 'Debit') then
@@ -278,6 +308,45 @@ begin
     mBankAccount := mAccount.S['iban'];
     if mBankAccount = '' then mBankAccount := mAccount.S['account_number'];
   end;
+end;
+
+function EBuryCreditVarSymbol(AReference: string): string;
+var
+  I, mDigits: Integer;
+  mCandidate: string;
+begin
+  Result := '';
+  // Prozatímní pravidlo pro HUF: celá skupina číslic musí mít tvar 226xxxxx.
+  AReference := AReference + ' ';
+  mDigits := 0;
+  for I := 1 to Length(AReference) do begin
+    if (AReference[I] >= '0') and (AReference[I] <= '9') then
+      mDigits := mDigits + 1
+    else begin
+      if mDigits = 8 then begin
+        mCandidate := Copy(AReference, I - 8, 8);
+        if Copy(mCandidate, 1, 3) = '226' then begin
+          // Při více různých kandidátech nechat párování na obsluze.
+          if (Result <> '') and (Result <> mCandidate) then begin
+            Result := '';
+            Exit;
+          end;
+          Result := mCandidate;
+        end;
+      end;
+      mDigits := 0;
+    end;
+  end;
+end;
+
+procedure EBuryAddRow(AStatement: TNxCustomBusinessObject; ATransaction: TJSONSuperObject;
+  ADay: TDateTime; AExternalID: string; AAmount: Extended; mCredit: Boolean;
+  mName, mBankAccount: string);
+var
+  mRows, mIDs: TNxCustomBusinessMonikerCollection;
+  mRow, mID: TNxCustomBusinessObject;
+  mReference, mVarSymbol: string;
+begin
   mReference := ATransaction.S['transaction_reference'];
   if mReference = '' then mReference := ATransaction.S['transaction_information'];
 
@@ -292,6 +361,11 @@ begin
   mRow.SetFieldValueAsString('BankAccount', LeftStr(mBankAccount, 42));
   mRow.SetFieldValueAsString('FirmText', LeftStr(mName, 50));
   mRow.SetFieldValueAsString('Text', LeftStr('Ebury ' + mReference, 150));
+  if mCredit then begin
+    mVarSymbol := EBuryCreditVarSymbol(mReference);
+    if mVarSymbol <> '' then
+      mRow.SetFieldValueAsString('VarSymbol', mVarSymbol);
+  end;
   if NxIsEmptyOID(mRow.GetFieldValueAsString('Firm_ID')) then
     mRow.SetFieldValueAsString('Firm_ID', 'AAA1000000');
 
@@ -302,16 +376,21 @@ begin
 end;
 
 procedure EBuryImportTransactions(OS: TNxCustomObjectSpace; AAccountPath, AClientQuery, AToken, AContactID: string;
-  ADay: TDateTime; ALogs: TStringList);
+  ADay: TDateTime; ALogs, ACSV: TStringList);
 var
   mHTTP: Variant;
   mStatement: TNxCustomBusinessObject;
   mSeen: TStringList;
+  mCredit: Boolean;
+  mName, mBankAccount: string;
   mJSON, mTransaction, mAmountJSON: TJSONSuperObject;
   mStatementID, mExistingID, mExternalID, mDayText, mValueDate, mPath, mTotalText, mWhere: string;
   mPage, mTotal, mExpectedTotal, mRead, mPageLength, mAdded, mExisting, mZero, I: Integer;
   mAmount: Extended;
 begin
+  ACSV.Clear;
+  ACSV.Add('Zaúčtování;Valuta;Částka;Měna;Zůstatek HUF;Směr;Protistrana;Účet protistrany;' +
+    'Reference;Informace;Doplňující informace;Stav;ID transakce');
   mDayText := FormatDateTime('yyyy-mm-dd', ADay);
   // Dotaz pokrývá obě hranice dne. Do výpisu patří pouze pohyby s value date daného dne (UTC).
   mPath := AAccountPath + '/transactions' + AClientQuery + '&page_size=50' +
@@ -364,6 +443,11 @@ begin
               if (mAmountJSON.S['currency'] <> 'HUF') or (mAmountJSON.S['amount'] = '') then
                 RaiseException('Pohyb Ebury nemá platnou částku v HUF.');
               mAmount := NxIBStrToFloat(mAmountJSON.S['amount']);
+              EBuryCounterparty(mTransaction, mCredit, mName, mBankAccount);
+              mAmount := Abs(mAmount);
+              if not mCredit then mAmount := -mAmount;
+              // Archiv zahrnuje i pohyby dříve uložené v ABRA.
+              EBuryAppendCSV(ACSV, mTransaction, mAmount, mName, mBankAccount);
               mExistingID := OS.SQLSelectFirstAsString(
                 'SELECT MIN(r.ID) FROM BankStatementRowEIDS e JOIN BankStatements2 r ON r.ID=e.Parent_ID' +
                 ' JOIN BankStatements s ON s.ID=r.Parent_ID WHERE s.BankAccount_ID=' + QuotedStr(cEBuryBankAccountID) +
@@ -382,7 +466,7 @@ begin
                   end else
                     mStatement.Load(mStatementID);
                 end;
-                EBuryAddRow(mStatement, mTransaction, ADay, mExternalID, mAmount);
+                EBuryAddRow(mStatement, mTransaction, ADay, mExternalID, mAmount, mCredit, mName, mBankAccount);
                 mAdded := mAdded + 1;
               end;
             end;
@@ -405,7 +489,7 @@ end;
 
 procedure GetEBuryStatementHUF(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
-  mLogs: TStringList;
+  mLogs, mCSV: TStringList;
   mToken, mContactID, mClientID, mClientQuery, mAccountPath, mFileName, mDayText, mStage: string;
   mDay, mToday: Integer;
 begin
@@ -423,21 +507,26 @@ begin
         RaiseException('Účet ABRA ' + cEBuryBankAccountID + ' není dostupný účet v HUF.');
       if not ForceDirectories(cEBuryArchiveDirectory) then
         RaiseException('Složka archivu není dostupná: ' + cEBuryArchiveDirectory);
-      mStage := 'Přihlášení';
+      mStage := 'Načtení nebo obnova tokenu';
       EBuryAuthenticate(mToken, mContactID, mClientID);
       mClientQuery := '?client_id=' + EBuryFormEncode(mClientID);
       mStage := 'Výběr účtu HUF';
       mAccountPath := '/accounts/' + EBuryFormEncode(EBuryFindAccount(mToken, mContactID, mClientQuery));
       Success := True;
-      for mDay := mToday - 2 to mToday - 1 do begin
+      for mDay := mToday - 2 to mToday do begin
         mDayText := FormatDateTime('yyyy-mm-dd', mDay);
         mFileName := cEBuryArchiveDirectory + '\EBury_HUF_' + FormatDateTime('yyyymmdd', mDay) + '.csv';
         try
-          mStage := 'Stažení výpisu';
-          EBuryDownloadStatement(mAccountPath, mClientQuery, mToken, mContactID, mDayText, mFileName);
-          mLogs.Add(mDayText + ' – uložen výpis ' + mFileName);
-          mStage := 'Import pohybů';
-          EBuryImportTransactions(OS, mAccountPath, mClientQuery, mToken, mContactID, mDay, mLogs);
+          mCSV := TStringList.Create;
+          try
+            mStage := 'Import pohybů';
+            EBuryImportTransactions(OS, mAccountPath, mClientQuery, mToken, mContactID, mDay, mLogs, mCSV);
+            mStage := 'Uložení CSV';
+            EBurySaveCSV(mCSV, mFileName);
+            mLogs.Add(mDayText + ' – uložen výpis ' + mFileName);
+          finally
+            mCSV.Free;
+          end;
         except
           Success := False;
           mLogs.Add(mDayText + ' – ' + mStage + ': ' + ExceptionMessage);

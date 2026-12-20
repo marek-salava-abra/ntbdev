@@ -5,7 +5,7 @@
     "id": "20R1000101",
     "name": "eu.abra.masa.ed.eBury",
     "license_holder": "ELIS_design_a.s._19134479",
-    "objversion": 7,
+    "objversion": 15,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 7,
+      "objversion": 15,
       "posindex": 1,
-      "contenthash": "81a9ecb6caf159b0430da098b228e6170a64b5aa"
+      "contenthash": "82768adb5e0cdd20a9cc9925f0ff6fc807916e10"
     }
   ]
 }
