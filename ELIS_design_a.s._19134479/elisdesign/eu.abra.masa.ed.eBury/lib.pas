@@ -310,22 +310,23 @@ begin
   end;
 end;
 
-function EBuryCreditVarSymbol(AReference: string): string;
+function EBuryCreditVarSymbol(AReference: string; ADay: TDateTime): string;
 var
   I, mDigits: Integer;
-  mCandidate: string;
+  mCandidate, mPrefix, mPreviousPrefix: string;
 begin
   Result := '';
-  // Prozatímní pravidlo pro HUF: celá skupina číslic musí mít tvar 226xxxxx.
+  mPrefix := '2' + FormatDateTime('yy', ADay);
+  mPreviousPrefix := '2' + FormatDateTime('yy', IncYear(ADay, -1));
   AReference := AReference + ' ';
   mDigits := 0;
   for I := 1 to Length(AReference) do begin
     if (AReference[I] >= '0') and (AReference[I] <= '9') then
       mDigits := mDigits + 1
     else begin
-      if mDigits = 8 then begin
-        mCandidate := Copy(AReference, I - 8, 8);
-        if Copy(mCandidate, 1, 3) = '226' then begin
+      if (mDigits >= 7) and (mDigits <= 10) then begin
+        mCandidate := Copy(AReference, I - mDigits, mDigits);
+        if (Copy(mCandidate, 1, 3) = mPrefix) or (Copy(mCandidate, 1, 3) = mPreviousPrefix) then begin
           // Při více různých kandidátech nechat párování na obsluze.
           if (Result <> '') and (Result <> mCandidate) then begin
             Result := '';
@@ -362,7 +363,7 @@ begin
   mRow.SetFieldValueAsString('FirmText', LeftStr(mName, 50));
   mRow.SetFieldValueAsString('Text', LeftStr('Ebury ' + mReference, 150));
   if mCredit then begin
-    mVarSymbol := EBuryCreditVarSymbol(mReference);
+    mVarSymbol := EBuryCreditVarSymbol(mReference, ADay);
     if mVarSymbol <> '' then
       mRow.SetFieldValueAsString('VarSymbol', mVarSymbol);
   end;
