@@ -1,6 +1,6 @@
 ﻿procedure ExportForRetino (OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);             //ro2.busorder_id=''1700000101'' and
 const
-  cSQL = 'SELECT distinct(A.ID) FROM receivedorders A left join receivedorders2 ro2 on a.id=ro2.parent_id WHERE a.CreatedAt$Date>'+NxFloatToIBStr(date-7);
+  cSQL = 'SELECT distinct(A.ID) FROM receivedorders A left join receivedorders2 ro2 on a.id=ro2.parent_id WHERE ro2.busorder_id=''1000000S01'' and a.CreatedAt$Date>'+NxFloatToIBStr(date-7);
 var
   mList, mList2 : TStringList;
   mFileName:String;
@@ -26,7 +26,7 @@ begin
          mFTP.Passive:=true;
          mFTP.TransferType:=ftBinary;
          mFTP.ChangeDir('78d655baaa3e682a38b9bd5ca94d6c7e');
-         mftp.Put(mFileName, 'retino.xml');
+         mftp.Put(mFileName, 'retino_SK.xml');
          mFTP.Free;
 
   Success := True;

@@ -5,7 +5,7 @@
     "id": "~S00000V01",
     "name": "eu.abra.masa.lipoelastic.Retino",
     "license_holder": "LIPOELASTIC_s.r.o._53578341",
-    "objversion": 3,
+    "objversion": 5,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 3,
+      "objversion": 5,
       "posindex": 1,
-      "contenthash": "56621fde414ed18cad7c484ddc2b61bff1374854"
+      "contenthash": "7f84e6d0c50672b09741fb52d605dd00a04881cb"
     }
   ]
 }
