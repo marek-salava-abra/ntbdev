@@ -60,6 +60,120 @@ begin
   LogInfoStr := '' + NxCrLf + mLogs.Text;
 end;
 
+procedure GetStatementEUR(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+  mHorizontalSplitter, mToken: string;
+  mList, mLogs: TStringList;
+  mPostJSON: TJSONSuperObject;
+  mWinHTTP: Variant;
+  mStream: TMemoryStream;
+  mDateTo, mDateFrom:Extended;
+  l:integer;
+begin
+  mHorizontalSplitter := GetHorizontalSplitter(50);
+  mToken := GetToken(OS);
+  mList := TStringList.Create;
+  mLogs := TStringList.Create;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' Start of action');
+  mLogs.Add(mHorizontalSplitter);
+   for l:=trunc(date-1) to trunc(date) do begin
+   //for l:=46346 to trunc(date)-1 do begin
+      mDateFrom:=l;
+      mDateTo:=l;
+      mPostJSON := TJSONSuperObject.Create;
+      try
+        mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
+        mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
+        mPostJSON.S['goid'] := '8045289538';
+        mPostJSON.S['currency'] := 'EUR';
+        mPostJSON.S['format'] := 'CSV_A';
+
+        mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+        mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
+        mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+        mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
+        mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
+        mWinHTTP.Send(mPostJSON.AsJson);
+
+        mStream := TMemoryStream.Create;
+        try
+          mStream.SetBytes(mWinHTTP.ResponseBody);
+          mStream.Position := 0;
+          mList.LoadFromStream(mStream);
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo,'~000000B02');
+          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
+        finally
+          mStream.Free;
+        end;
+      finally
+        mPostJSON.Free;
+      end;
+    end;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' End of action');
+  mLogs.Add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := '' + NxCrLf + mLogs.Text;
+end;
+
+procedure GetStatementUSD(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
+var
+  mHorizontalSplitter, mToken: string;
+  mList, mLogs: TStringList;
+  mPostJSON: TJSONSuperObject;
+  mWinHTTP: Variant;
+  mStream: TMemoryStream;
+  mDateTo, mDateFrom:Extended;
+  l:integer;
+begin
+  mHorizontalSplitter := GetHorizontalSplitter(50);
+  mToken := GetToken(OS);
+  mList := TStringList.Create;
+  mLogs := TStringList.Create;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' Start of action');
+  mLogs.Add(mHorizontalSplitter);
+   for l:=trunc(date-1) to trunc(date) do begin
+   //for l:=46346 to trunc(date)-1 do begin
+      mDateFrom:=l;
+      mDateTo:=l;
+      mPostJSON := TJSONSuperObject.Create;
+      try
+        mPostJSON.S['date_from'] := FormatDateTime('YYYY-MM-DD', mDateFrom);
+        mPostJSON.S['date_to'] := FormatDateTime('YYYY-MM-DD', mDateTo);
+        mPostJSON.S['goid'] := '8045289538';
+        mPostJSON.S['currency'] := 'USD';
+        mPostJSON.S['format'] := 'CSV_A';
+
+        mWinHTTP := CreateOleObject('WinHttp.WinHttpRequest.5.1');
+        mWinHTTP.Open('POST', cURLGoPay + '/accounts/account-statement');
+        mWinHTTP.SetRequestHeader('Content-Type', 'application/json');
+        mWinHTTP.SetRequestHeader('Accept', 'application/octet-stream');
+        mWinHTTP.SetRequestHeader('Authorization', 'Bearer ' + mToken);
+        mWinHTTP.Send(mPostJSON.AsJson);
+
+        mStream := TMemoryStream.Create;
+        try
+          mStream.SetBytes(mWinHTTP.ResponseBody);
+          mStream.Position := 0;
+          mList.LoadFromStream(mStream);
+          if mList.Count>1 then CreateStatement(OS, mList, mDateTo,'~000000B03');
+          mLogs.add('Zpracovávané datum: '+DateToStr(mDateTo)+' počet operací: '+IntToStr(mList.Count-1));
+        finally
+          mStream.Free;
+        end;
+      finally
+        mPostJSON.Free;
+      end;
+    end;
+  mLogs.Add(mHorizontalSplitter);
+  mLogs.Add(DateTimeToStr(Now) + ' End of action');
+  mLogs.Add(mHorizontalSplitter);
+  Success := True;
+  LogInfoStr := '' + NxCrLf + mLogs.Text;
+end;
+
 function CreateStatement(Var aOS:TNxCustomObjectSpace; var aList:TStringList; var aDate:Extended; var aBankAccount_ID:string):boolean;
 var
  i, j:integer;
