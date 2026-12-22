@@ -19,7 +19,6 @@ begin
   mLogs.Add(mHorizontalSplitter);
   mLogs.Add(DateTimeToStr(Now) + ' Start of action');
   mLogs.Add(mHorizontalSplitter);
-  mLogs.Add(mToken);
    for l:=trunc(date-1) to trunc(date) do begin
    //for l:=46346 to trunc(date)-1 do begin
       mDateFrom:=l;
@@ -78,7 +77,6 @@ begin
   mLogs.Add(DateTimeToStr(Now) + ' Start of action');
   mLogs.Add(mHorizontalSplitter);
    for l:=trunc(date-1) to trunc(date) do begin
-   //for l:=46346 to trunc(date)-1 do begin
       mDateFrom:=l;
       mDateTo:=l;
       mPostJSON := TJSONSuperObject.Create;
@@ -135,7 +133,6 @@ begin
   mLogs.Add(DateTimeToStr(Now) + ' Start of action');
   mLogs.Add(mHorizontalSplitter);
    for l:=trunc(date-1) to trunc(date) do begin
-   //for l:=46346 to trunc(date)-1 do begin
       mDateFrom:=l;
       mDateTo:=l;
       mPostJSON := TJSONSuperObject.Create;
