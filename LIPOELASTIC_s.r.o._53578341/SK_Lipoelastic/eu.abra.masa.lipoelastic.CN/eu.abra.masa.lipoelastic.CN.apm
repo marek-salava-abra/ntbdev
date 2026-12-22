@@ -1,0 +1,49 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "~S00000V02",
+    "name": "eu.abra.masa.lipoelastic.CN",
+    "license_holder": "LIPOELASTIC_s.r.o._53578341",
+    "objversion": 2,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "11edd2b72806d3dbc561936a8c9ae2efcb8f0683"
+    },
+    {
+      "scriptid": "auto",
+      "filename": "auto.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 2,
+      "contenthash": "e2394d77cd7e4dcff8e3c53748d056a3b7e91195"
+    },
+    {
+      "scriptid": "dataMatrix",
+      "filename": "dataMatrix.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 3,
+      "contenthash": "30b327cba03b53b46f6a59b099ab5824386ae542"
+    },
+    {
+      "scriptid": "VNJGDP5MU4K4V5GWUFOHULYHVG",
+      "filename": "AG_Servisnaknizka_VNJGDP5MU4K4V5GWUFOHULYHVG.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 4,
+      "contenthash": "cb15af61af109051f9ae7ce2ccc65014da124fd7"
+    }
+  ]
+}
