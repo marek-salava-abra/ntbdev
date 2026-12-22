@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R50000101",
+    "name": "eu.eet",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "GMD500MLAJEL3JY400C5PPZRN0",
+      "filename": "AG_Uctenky_GMD500MLAJEL3JY400C5PPZRN0.pas",
+      "scriptkind": 2,
+      "objversion": 4,
+      "posindex": 1,
+      "contenthash": "62a342831bcb36c1a452f8e65a74a0cc7c2e1cf1"
+    }
+  ]
+}

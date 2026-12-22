@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5RM0000101",
+    "name": "eu.zjp.logstore",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 29,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "LNQ1VOVM1TE4XJDLGNXAK0I1FS",
+      "filename": "BO_Vyskladnenizpozic_LNQ1VOVM1TE4XJDLGNXAK0I1FS.pas",
+      "scriptkind": 1,
+      "objversion": 24,
+      "posindex": 1,
+      "contenthash": "ff32f8c4f8bb1716909a92eb75f2887c56518cae"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 2,
+      "contenthash": "8a483011c5b73e9cb2ec228e510801dcdb25445c"
+    },
+    {
+      "scriptid": "qr",
+      "filename": "qr.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 3,
+      "contenthash": "4ef50ea096d0e1591ab39ea418fdcf2bf3815ef2"
+    }
+  ]
+}

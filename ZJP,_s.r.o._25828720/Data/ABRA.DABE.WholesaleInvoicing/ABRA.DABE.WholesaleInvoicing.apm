@@ -1,0 +1,57 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4RM0000101",
+    "name": "ABRA.DABE.WholesaleInvoicing",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "Hromadná fakturace - Nástroje hromadného vytváření FV z OP a DL",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "WholesaleInvoicing",
+      "filename": "WholesaleInvoicing.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "c9de6cbe3e16b62d551aaa0843ef5cd342ad178a"
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "ab1d2c619b28ab6415f58c3b2ce9b1a46cc4d0d1"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "4791e724fad9ea30df57a2f7eaf553d6723de71b"
+    },
+    {
+      "scriptid": "LocalFunctions",
+      "filename": "LocalFunctions.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "af436ed58457729380db87cb173d7fb25e549a22"
+    },
+    {
+      "scriptid": "uLicence",
+      "filename": "uLicence.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 5,
+      "contenthash": "4888c538538efeefa8ed1efa24650a581fe2c849"
+    }
+  ]
+}

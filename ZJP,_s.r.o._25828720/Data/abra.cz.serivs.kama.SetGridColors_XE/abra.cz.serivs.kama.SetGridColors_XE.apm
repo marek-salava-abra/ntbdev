@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R20000101",
+    "name": "abra.cz.serivs.kama.SetGridColors_XE",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "Nastavování barev gridu ver. 2.3",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HS1OKPSIEDC4DG4SGRM0TSXJP4",
+      "filename": "AM_SpousteniAgend_HS1OKPSIEDC4DG4SGRM0TSXJP4.pas",
+      "scriptkind": 5,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "7aacc14e3b45df76730ef568ddbefffb720cc7e5"
+    },
+    {
+      "scriptid": "VBDOQW0WXSAOX52SP5UAP5WJBK",
+      "filename": "AG_Definicebarevgridu_VBDOQW0WXSAOX52SP5UAP5WJBK.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "8e8c6aa1d05febb46d8f3077fb3e6d016822ebca"
+    }
+  ]
+}

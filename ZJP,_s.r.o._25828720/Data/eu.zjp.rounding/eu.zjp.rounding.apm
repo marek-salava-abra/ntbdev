@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RC0000101",
+    "name": "eu.zjp.rounding",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "2d74ae2cac8f7d4e48e7bd56a3e988c120f0ff7d"
+    }
+  ]
+}

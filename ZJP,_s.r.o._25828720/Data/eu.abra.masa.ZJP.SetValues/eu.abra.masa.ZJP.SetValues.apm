@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RV0000101",
+    "name": "eu.abra.masa.ZJP.SetValues",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 9,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "LN2RG42OWZVODHSAIXNA5PY1PS",
+      "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
+      "scriptkind": 1,
+      "objversion": 8,
+      "posindex": 1,
+      "contenthash": "bcba1dba136e4376fe0b6670b12e0bad56b0750b"
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 2,
+      "contenthash": "550ac44c326164815312b55b27bfe9233f2594d8"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RN0000101",
+    "name": "eu.tomek.naklady",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 10
+  },
+  "scripts": [
+    {
+      "scriptid": "4M4R1JFNBREL31ME00C5PPBIWO",
+      "filename": "AG_Drobnymajetek_4M4R1JFNBREL31ME00C5PPBIWO.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "d10b8a8b299c8cd4569163bc2b3138e7372dd879"
+    },
+    {
+      "scriptid": "K0CPO0X11NEL314Z00C5PPZRR4",
+      "filename": "AG_Dlouhodobymajetek_K0CPO0X11NEL314Z00C5PPZRR4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "8de1bb06918e1581e1d3b878f3b3c978ebc47ccd"
+    }
+  ]
+}

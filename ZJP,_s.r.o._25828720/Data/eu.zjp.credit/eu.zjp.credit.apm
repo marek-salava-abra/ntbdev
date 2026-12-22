@@ -1,0 +1,57 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R70000101",
+    "name": "eu.zjp.credit",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 66,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 52,
+      "posindex": 1,
+      "contenthash": "8b0546c7ffddbf659c49f44d9ac6134ae410c037"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 17,
+      "posindex": 2,
+      "contenthash": "dddea79eb12c53556719e52718d7dd9113efbc3a"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 18,
+      "posindex": 3,
+      "contenthash": "095c20e97630967884851b62297c8719a1f6b2f6"
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 13,
+      "posindex": 4,
+      "contenthash": "970491540900765577cf07ca93b23029e5c3fbfb"
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 5,
+      "contenthash": "4256e41bbae9277819dbf0e00e920154cdb54e77"
+    }
+  ]
+}

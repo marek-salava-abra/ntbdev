@@ -1,0 +1,137 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RY0000101",
+    "name": "eu.abra.mavy.LabelPrinter.API",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 45,
+    "description": "v1.14",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "automat",
+      "filename": "automat.pas",
+      "scriptkind": 0,
+      "objversion": 25,
+      "posindex": 1,
+      "contenthash": "b503ca8f160fd031a3192bb4c56bf456bf4a8a7f"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 26,
+      "posindex": 2,
+      "contenthash": "63fd6e477eefdaa1f45b5370d7d1cef5818512d5"
+    },
+    {
+      "scriptid": "CreatePDM",
+      "filename": "CreatePDM.pas",
+      "scriptkind": 0,
+      "objversion": 31,
+      "posindex": 3,
+      "contenthash": "17423504054d9b88d9770448d4ac93c8d2710dd2"
+    },
+    {
+      "scriptid": "SendToLabelPrinter",
+      "filename": "SendToLabelPrinter.pas",
+      "scriptkind": 0,
+      "objversion": 28,
+      "posindex": 4,
+      "contenthash": "d3a36a9c1592e78544e45d9234f492c88ab651da"
+    },
+    {
+      "scriptid": "QVSAA1X2BWEOHH22MEPGEAGI0W",
+      "filename": "AG_Odeslanaposta_QVSAA1X2BWEOHH22MEPGEAGI0W.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 5,
+      "contenthash": "1e3df536071a7a998983dee18368c005c89b882c"
+    },
+    {
+      "scriptid": "KQSRQSPU1JO43IINYNOQKKYHVO",
+      "filename": "AG_Postovniposkytovatele_KQSRQSPU1JO43IINYNOQKKYHVO.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 6,
+      "contenthash": "f6198f33c81f1084028322d8872d3099fbae7c48"
+    },
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 7,
+      "contenthash": "5591251870443baa376b2b40aaaf89cd9b08bd07"
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 8,
+      "contenthash": "ca000243c1c52874057e4f4a8cd2fdc57953d15f"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 9,
+      "contenthash": "e8fc915d74ac85a08cf7973eaff47aa849467649"
+    },
+    {
+      "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prevodky-vydeje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 10,
+      "contenthash": "0ae87b3a16cd91480e3e245229a905b99ade43e1"
+    },
+    {
+      "scriptid": "FV3AMWTNCMZ4HFCECJRGW0JVW4",
+      "filename": "AG_LabelPrinter-stavyzasilek_FV3AMWTNCMZ4HFCECJRGW0JVW4.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 11,
+      "contenthash": "8a24b6d00d4973938d129862a2b36a6b9fa83e13"
+    },
+    {
+      "scriptid": "COAUTOW5YRDL3C5P00CA141B44",
+      "filename": "AG_Zpusobydopravy_COAUTOW5YRDL3C5P00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 25,
+      "posindex": 12,
+      "contenthash": "414b82398b269b00f6e9d79bbc42e9365a546a6e"
+    },
+    {
+      "scriptid": "EFMK3ZXZQGE4B1SSCYEBDGMCCK",
+      "filename": "BO_Odeslanaposta_EFMK3ZXZQGE4B1SSCYEBDGMCCK.pas",
+      "scriptkind": 1,
+      "objversion": 25,
+      "posindex": 13,
+      "contenthash": "5e4dac24a650de63ccaffb22af52d74017590d0e"
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 25,
+      "posindex": 14,
+      "contenthash": "f2354c1764acbc2a68f44e8d5f022172a63638c6"
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 29,
+      "posindex": 15,
+      "contenthash": "e56b50ae5880c4a63805bbdca23529e32e769bef"
+    }
+  ]
+}

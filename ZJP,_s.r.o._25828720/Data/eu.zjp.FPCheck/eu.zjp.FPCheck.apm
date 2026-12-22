@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R80000101",
+    "name": "eu.zjp.FPCheck",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 27,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 27,
+      "posindex": 1,
+      "contenthash": "9a96d77ee8a1c82ba32d4b5e2eb775e4a98d52e3"
+    }
+  ]
+}

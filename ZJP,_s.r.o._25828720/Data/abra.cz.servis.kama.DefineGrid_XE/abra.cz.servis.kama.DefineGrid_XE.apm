@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2B00000101",
+    "name": "abra.cz.servis.kama.DefineGrid_XE",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 6,
+    "description": "XE:OK Skript pro definici řádkového multigridu ver. 3.3 (od 14.53.xx)",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HS1OKPSIEDC4DG4SGRM0TSXJP4",
+      "filename": "AM_SpousteniAgend_HS1OKPSIEDC4DG4SGRM0TSXJP4.pas",
+      "scriptkind": 5,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "b4fc0584fc6fb5c2ded04fa6e932c748c89f4392"
+    }
+  ]
+}

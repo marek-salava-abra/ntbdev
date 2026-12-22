@@ -1,0 +1,153 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RL0000101",
+    "name": "eu.abra.rone_automaticka_fakturace",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "Odesílání faktur hromadně a elektronicky",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "f60485a125a7ed4dc1c4bee08fdaed65c6d1b887"
+    },
+    {
+      "scriptid": "Constants",
+      "filename": "Constants.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "42e84182e525fba575410a6196b1416c07066e75"
+    },
+    {
+      "scriptid": "uScFuncOS",
+      "filename": "uScFuncOS.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "87016bc559b7399dd097bb0f02d74b2ac310e428"
+    },
+    {
+      "scriptid": "Commons",
+      "filename": "Commons.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "76da86b131b38e43c57bb61c9861ed31a40eb3f9"
+    },
+    {
+      "scriptid": "5XOXR1PS5OAOR0NCB1MKDXURCO",
+      "filename": "AG_Odesilanidokladuhromadneaelektronicky-Nastaveni_5XOXR1PS5OAOR0NCB1MKDXURCO.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 5,
+      "contenthash": "bc1970d08fa95564251b0e767f4c72891b728462"
+    },
+    {
+      "scriptid": "EMails",
+      "filename": "EMails.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 6,
+      "contenthash": "bff58914f639c22f2b628ce61dd03f63aac13c5d"
+    },
+    {
+      "scriptid": "Wizard",
+      "filename": "Wizard.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 7,
+      "contenthash": "839a7b0d2a1606176ac5575e6689ed660840c6aa"
+    },
+    {
+      "scriptid": "Images",
+      "filename": "Images.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 8,
+      "contenthash": "07646dfdba2d1088144c5d9a1b4253da86037035"
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 9,
+      "contenthash": "aa0798d4fb3e8b4e3f7945a030dea95e2be7f6a9"
+    },
+    {
+      "scriptid": "Process",
+      "filename": "Process.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 10,
+      "contenthash": "f8fc5afffda5476d062181118ef3fea459df575e"
+    },
+    {
+      "scriptid": "S4RQ0AMDM3DL35J301C0CX3F40",
+      "filename": "AG_Zalohovelistyvydane_S4RQ0AMDM3DL35J301C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 11,
+      "contenthash": "1e5ae65190271410a2ede345800ff3653254e714"
+    },
+    {
+      "scriptid": "WEN033MLM3DL35J301C0CX3F40",
+      "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 12,
+      "contenthash": "ab9c8ddf433c21bd2c5009d992e65bb6b889d006"
+    },
+    {
+      "scriptid": "KA4H2HT5GEY4VBDAWWCQS0GAMW",
+      "filename": "AG_Odesilanidokladuhromadneaelektronicky-Nastavenitiskovychsestav_KA4H2HT5GEY4VBDAWWCQS0GAMW.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 13,
+      "contenthash": "c72a984a22f0720a06afdd797d70539393b9436d"
+    },
+    {
+      "scriptid": "Reports",
+      "filename": "Reports.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 14,
+      "contenthash": "7e2b1b0ab682967b00ee27526c3aaca2fbedf55d"
+    },
+    {
+      "scriptid": "uLicence",
+      "filename": "uLicence.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 15,
+      "contenthash": "355efc815c820c056d97738a9f6abb88fd2fe463"
+    },
+    {
+      "scriptid": "uTransactions",
+      "filename": "uTransactions.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 16,
+      "contenthash": "a27643404b35efec3262d2969af8ce4993c4e2a7"
+    },
+    {
+      "scriptid": "uSQLFunc",
+      "filename": "uSQLFunc.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 17,
+      "contenthash": "dd11aef75aadf277ea6cd58594a693dcdf2082c1"
+    }
+  ]
+}

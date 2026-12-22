@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RW0000101",
+    "name": "eu.abra.masa.zjp.API",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 8,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 1,
+      "contenthash": "8d6f8de542acb24868341590cadaa002bb2806b3"
+    },
+    {
+      "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
+      "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 2,
+      "contenthash": "e2acead7cb5996b802079d0266291d6a5f38c371"
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 3,
+      "contenthash": "ae59b28271174b298c9df84026b34dd4f8d125c6"
+    }
+  ]
+}

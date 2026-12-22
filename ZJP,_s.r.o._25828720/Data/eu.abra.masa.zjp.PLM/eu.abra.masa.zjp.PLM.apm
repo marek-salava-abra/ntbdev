@@ -1,0 +1,97 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RS0000101",
+    "name": "eu.abra.masa.zjp.PLM",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 83,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "2OW0D2JQZH441AE0FA0A0GKZ4K",
+      "filename": "BO_VyrobniprikazyZJP_2OW0D2JQZH441AE0FA0A0GKZ4K.pas",
+      "scriptkind": 1,
+      "objversion": 41,
+      "posindex": 1,
+      "contenthash": "cb0f40d052953a1374aea614591812456d1e694a"
+    },
+    {
+      "scriptid": "ZobrazData",
+      "filename": "ZobrazData.pas",
+      "scriptkind": 0,
+      "objversion": 39,
+      "posindex": 2,
+      "contenthash": "af125de604396da275adcbb835f21bd23df02327"
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 39,
+      "posindex": 3,
+      "contenthash": "6ea7a183a22d0589e78ea300c76e2a148e6bcbbd"
+    },
+    {
+      "scriptid": "T2FWDKF0NSSOBC2KLELLUBPBXW",
+      "filename": "AG_Pohybynaobjednavkachprijatych_T2FWDKF0NSSOBC2KLELLUBPBXW.pas",
+      "scriptkind": 2,
+      "objversion": 40,
+      "posindex": 4,
+      "contenthash": "e13df3ae54e1b5f1e538ff27fa226f4843b38d9c"
+    },
+    {
+      "scriptid": "Split",
+      "filename": "Split.pas",
+      "scriptkind": 0,
+      "objversion": 37,
+      "posindex": 5,
+      "contenthash": "0d69a39727972c38b5a7eea3a3a9d1e0b35a5a8e"
+    },
+    {
+      "scriptid": "PL",
+      "filename": "PL.pas",
+      "scriptkind": 0,
+      "objversion": 42,
+      "posindex": 6,
+      "contenthash": "f1333f9d586a0cf4f65b16f38f936fe7ed253e9e"
+    },
+    {
+      "scriptid": "NGYRT2CAPA54RFPOPJGGLFN144",
+      "filename": "AG_VyrobniprikazyZJP_NGYRT2CAPA54RFPOPJGGLFN144.pas",
+      "scriptkind": 2,
+      "objversion": 51,
+      "posindex": 7,
+      "contenthash": "5269fd6444e38ab40168b1532f67ee80878b1964"
+    },
+    {
+      "scriptid": "VMV",
+      "filename": "VMV.pas",
+      "scriptkind": 0,
+      "objversion": 45,
+      "posindex": 8,
+      "contenthash": "a5eae27fa73e5113d78f9e49d5a2aa83bcd3c3d8"
+    },
+    {
+      "scriptid": "AS",
+      "filename": "AS.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 9,
+      "contenthash": "1932e6f50dd55f349b40c9c2932705e9aa47b4a9"
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 20,
+      "posindex": 10,
+      "contenthash": "60428a19952bd0a9102b4acb8cd3c2dd91ad69df"
+    }
+  ]
+}

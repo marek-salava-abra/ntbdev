@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "BRT0000101",
+    "name": "eu.abra.alec.FloresUserGen",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 3,
+    "description": "Generátor uživatelského kódu k přihlášení do čtečky Flores",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "bf06da037a406d89b60645a33e3c420110c17424"
+    },
+    {
+      "scriptid": "KTOSXMYWAVE13C5S00CA141B44",
+      "filename": "AG_Uzivatele_KTOSXMYWAVE13C5S00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 2,
+      "contenthash": "366df1907f3694e979fee7c5038bf692884991ae"
+    }
+  ]
+}

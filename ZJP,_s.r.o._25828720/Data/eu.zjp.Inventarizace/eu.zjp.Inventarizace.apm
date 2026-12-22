@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5R31000101",
+    "name": "eu.zjp.Inventarizace",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 12,
+    "description": "Průbežná inventarizace - včerejší PR na skl karty",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 1,
+      "contenthash": "ab113eb0260c70822b79442974d6ff7e0b4342f5"
+    }
+  ]
+}

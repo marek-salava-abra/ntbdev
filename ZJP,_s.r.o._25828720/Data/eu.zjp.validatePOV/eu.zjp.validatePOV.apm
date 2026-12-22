@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3K00000101",
+    "name": "eu.zjp.validatePOV",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "SM1XUDRS2BE1342X01C0CX3FCC",
+      "filename": "BO_Pozadaveknaobjednavkuvydanou_SM1XUDRS2BE1342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "d061c80c73020a0595a0aeb55065c972933ec702"
+    }
+  ]
+}

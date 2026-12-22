@@ -1,0 +1,49 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4RY0000101",
+    "name": "eu.abra.mavy.libs",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "v1.03",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "beaab2b182572b2de9aad92e8d9c78767f38b795"
+    },
+    {
+      "scriptid": "konstanty",
+      "filename": "konstanty.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "bec4716778ee943fe33149fadb298c8863e76d84"
+    },
+    {
+      "scriptid": "Forms",
+      "filename": "Forms.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "c8a9f5c8467bd45f679936afa43184b65c98ed0e"
+    },
+    {
+      "scriptid": "progress",
+      "filename": "progress.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "0aaf89d51a81871ec93fed42c19d4262aa748ea4"
+    }
+  ]
+}

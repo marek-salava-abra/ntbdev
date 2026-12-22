@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4R71000101",
+    "name": "eu.abra.masa.zjp.ConfirmedDoc",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 26,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 1
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 26,
+      "posindex": 1,
+      "contenthash": "904f554e74e64f434daa7ccf8a1b0e4dfaad2c43"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RE0000101",
+    "name": "eu.zjp.dl",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 25,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 21,
+      "posindex": 1,
+      "contenthash": "4e0d85b9dec47bc4337b4b8b9ccc0bd6c29a0095"
+    }
+  ]
+}

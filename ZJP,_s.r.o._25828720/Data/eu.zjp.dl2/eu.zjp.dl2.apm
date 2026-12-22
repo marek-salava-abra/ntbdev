@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R21000101",
+    "name": "eu.zjp.dl2",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 22,
+    "description": "Varování u DL pro platby - hotovost",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 22,
+      "posindex": 1,
+      "contenthash": "bc65288dd8949d9b1e684cb58e0c3c044affb559"
+    }
+  ]
+}

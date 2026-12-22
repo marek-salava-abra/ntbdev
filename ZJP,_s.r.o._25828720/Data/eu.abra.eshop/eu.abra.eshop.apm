@@ -1,0 +1,49 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2G00000101",
+    "name": "eu.abra.eshop",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 3,
+    "description": "Automaticky vytvořený balíček pro webové služby",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "library",
+      "filename": "library.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "b36a924000db9b6b4a227491378667ac5e97c3cf"
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2,
+      "contenthash": "17cb4c6b30f7c94fc343ed236dcd715afc8950c1"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 3,
+      "contenthash": "7a821955d6b30ea37b9b22aa23471e541a229a8d"
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 4,
+      "contenthash": "3eb372b86b114167d516119cd038cf44e99ad2be"
+    }
+  ]
+}

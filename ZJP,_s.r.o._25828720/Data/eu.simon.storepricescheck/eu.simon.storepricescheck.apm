@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RB0000101",
+    "name": "eu.simon.storepricescheck",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "GHYLVQXQ3FE13DQC01C0CX3F40",
+      "filename": "BO_Cenikovacena_GHYLVQXQ3FE13DQC01C0CX3F40.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "55449eae4e3c88876df343e3c5b4afab7493b599"
+    }
+  ]
+}

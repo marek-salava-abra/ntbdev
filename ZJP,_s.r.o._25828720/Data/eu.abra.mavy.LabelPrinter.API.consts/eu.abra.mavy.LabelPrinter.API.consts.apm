@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5RY0000101",
+    "name": "eu.abra.mavy.LabelPrinter.API.consts",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 13,
+    "description": "v1.14",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "consts",
+      "filename": "consts.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 1,
+      "contenthash": "b2b6d290eac7621c9b12ead26c65d1a42d64c6a2"
+    }
+  ]
+}

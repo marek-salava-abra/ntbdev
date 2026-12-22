@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1700000101",
+    "name": "eu.abra.jipe.fv_ceny",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "106c30a882292eb2bb813b3fac47561a2e5718e7"
+    },
+    {
+      "scriptid": "S2FMB2WMS4U4NIBGZVCWYYPFYK",
+      "filename": "AM_SystemoveUdalosti_S2FMB2WMS4U4NIBGZVCWYYPFYK.pas",
+      "scriptkind": 5,
+      "objversion": 3,
+      "posindex": 2,
+      "contenthash": "5dc464e1268abdbd5316467db7dfbf34f8be90ca"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4RX0000101",
+    "name": "eu.abra.masa.zjp.FirmScript",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 6,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
+      "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 1,
+      "contenthash": "aa5ec357fc652b0e81593e28313c9e837aebd81f"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4RO0000101",
+    "name": "eu.abra.masa.zjp.BGC",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 14,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "NDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarosob_NDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 14,
+      "posindex": 1,
+      "contenthash": "e3f8276b25aa4818cee301d0bb491a77104425ef"
+    }
+  ]
+}

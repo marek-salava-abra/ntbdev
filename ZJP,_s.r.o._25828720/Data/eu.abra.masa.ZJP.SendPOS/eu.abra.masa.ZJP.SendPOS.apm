@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R51000101",
+    "name": "eu.abra.masa.ZJP.SendPOS",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 24,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 1,
+      "contenthash": "e868f18b2fdc207d51f81f540b23662008cf79b0"
+    }
+  ]
+}

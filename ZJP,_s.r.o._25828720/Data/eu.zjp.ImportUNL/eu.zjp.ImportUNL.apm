@@ -1,0 +1,57 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R10000101",
+    "name": "eu.zjp.ImportUNL",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 143,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 136,
+      "posindex": 1,
+      "contenthash": "88f3b316d591f536a67b91d2a40101d5e0df7da5"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 76,
+      "posindex": 2,
+      "contenthash": "95824e425ea8e62bcb36ce098f49a0b379837d26"
+    },
+    {
+      "scriptid": "progress",
+      "filename": "progress.pas",
+      "scriptkind": 0,
+      "objversion": 68,
+      "posindex": 3,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 48,
+      "posindex": 4,
+      "contenthash": "7c67cb7bb5b668f664444610f292042e6bf090af"
+    },
+    {
+      "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
+      "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
+      "scriptkind": 2,
+      "objversion": 23,
+      "posindex": 5,
+      "contenthash": "caf9c43799651b747b7b3a03335617b36b4ed9bb"
+    }
+  ]
+}

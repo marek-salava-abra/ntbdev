@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R11000101",
+    "name": "eu.abra.masa.zjp.ValidateOP",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 8,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 8,
+      "posindex": 1,
+      "contenthash": "eb4be78ab986ab8f74eb765952d4bdafc803cff8"
+    }
+  ]
+}

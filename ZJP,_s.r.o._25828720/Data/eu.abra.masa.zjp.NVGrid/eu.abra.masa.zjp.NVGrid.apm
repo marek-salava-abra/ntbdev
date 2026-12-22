@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RR0000101",
+    "name": "eu.abra.masa.zjp.NVGrid",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 11,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
+      "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 1,
+      "contenthash": "5619f9d96596279b5ff3298146ad4ea566c2813a"
+    }
+  ]
+}

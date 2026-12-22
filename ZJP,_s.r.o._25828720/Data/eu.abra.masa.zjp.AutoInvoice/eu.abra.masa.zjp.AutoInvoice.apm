@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "AR11000101",
+    "name": "eu.abra.masa.zjp.AutoInvoice",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 83,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 83,
+      "posindex": 1,
+      "contenthash": "33cb2f840e5255bff4a71a52b12398c70243401d"
+    }
+  ]
+}

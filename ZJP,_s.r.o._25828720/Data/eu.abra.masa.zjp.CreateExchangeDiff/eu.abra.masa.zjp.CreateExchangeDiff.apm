@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R41000101",
+    "name": "eu.abra.masa.zjp.CreateExchangeDiff",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 9,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "VNJGDP5MU4K4V5GWUFOHULYHVG",
+      "filename": "AG_Servisniknizka_VNJGDP5MU4K4V5GWUFOHULYHVG.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "bf9efd762ba190f1ee31177f400a74e8ba7c186f"
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 2,
+      "contenthash": "bdebc62aef6570771e75c64878b7ca65e0f8d08c"
+    }
+  ]
+}

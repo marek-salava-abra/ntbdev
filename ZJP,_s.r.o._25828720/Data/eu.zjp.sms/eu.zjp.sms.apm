@@ -1,0 +1,57 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R90000101",
+    "name": "eu.zjp.sms",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 79,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 68,
+      "posindex": 1,
+      "contenthash": "515bcc30f52ba892eae8c0a3bedae48f808c9f4c"
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 10,
+      "posindex": 2,
+      "contenthash": "d9c46e06c599c22f5615bd1611259d36da0781ce"
+    },
+    {
+      "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
+      "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
+      "scriptkind": 4,
+      "objversion": 11,
+      "posindex": 3,
+      "contenthash": "a6b95b48ab19eea58966cd5acd4174981aaceb76"
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 6,
+      "posindex": 4,
+      "contenthash": "d9c46e06c599c22f5615bd1611259d36da0781ce"
+    },
+    {
+      "scriptid": "OYC0P3TDDY1ORIJO2SKTP2KZKG",
+      "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
+      "scriptkind": 2,
+      "objversion": 5,
+      "posindex": 5,
+      "contenthash": "e0ff3463ca3d8d83ff41edced1350a2ca88d393a"
+    }
+  ]
+}

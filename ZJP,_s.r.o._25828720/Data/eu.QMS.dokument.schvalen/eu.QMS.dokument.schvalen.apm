@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R71000101",
+    "name": "eu.QMS.dokument.schvalen",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 11,
+    "description": "Zrušeno  ---  Balíček skriptů generovaný pro kontrolní bod QMS – dokument schválen",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "QMSDOCWATCH",
+      "filename": "QMSDOCWATCH.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 1,
+      "contenthash": "fff39eb136c274cf17091456067723f3c29144bf"
+    },
+    {
+      "scriptid": "GAMJ5NQHOZ2OFHL1VV3ISBVUVG",
+      "filename": "BO_Dokument_GAMJ5NQHOZ2OFHL1VV3ISBVUVG.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 2,
+      "contenthash": "1c1b704feef225a854cf7edc9b0f2408d4f7d286"
+    }
+  ]
+}

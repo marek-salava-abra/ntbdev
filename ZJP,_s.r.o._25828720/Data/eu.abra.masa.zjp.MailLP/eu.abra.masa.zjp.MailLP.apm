@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4RZ0000101",
+    "name": "eu.abra.masa.zjp.MailLP",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 37,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 37,
+      "posindex": 1,
+      "contenthash": "aca266fdd35d97b007cdbd24a647b1d562701e98"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 19,
+      "posindex": 2,
+      "contenthash": "69e367f24d0d57f408c07450701d917c993b5bd7"
+    }
+  ]
+}

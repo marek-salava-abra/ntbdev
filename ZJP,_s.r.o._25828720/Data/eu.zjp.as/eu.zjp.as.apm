@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2D00000101",
+    "name": "eu.zjp.as",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 9,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 1,
+      "contenthash": "0b5ad09d846273882ac621fc1841ec7d01298eb7"
+    }
+  ]
+}

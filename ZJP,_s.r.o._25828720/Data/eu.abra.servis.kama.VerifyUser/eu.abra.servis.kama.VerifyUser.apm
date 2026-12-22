@@ -1,0 +1,65 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2C00000101",
+    "name": "eu.abra.servis.kama.VerifyUser",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 4,
+    "description": "Ověření uživatele ve skladových dokladech pomocí PIN",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "LNQ1VOVM1TE4XJDLGNXAK0I1FS",
+      "filename": "BO_Vyskladnenizpozic_LNQ1VOVM1TE4XJDLGNXAK0I1FS.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "52cde5e59b759c67998f34bcc5bfa640feae7695"
+    },
+    {
+      "scriptid": "AAGUVTRZU4EOT0AOVQMU2DY300",
+      "filename": "BO_Naskladnenidopozic_AAGUVTRZU4EOT0AOVQMU2DY300.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "5a39427acdb0385632b9b9a03fe30fb9ff5c6496"
+    },
+    {
+      "scriptid": "IFQWSXYA5XBOH3ZUHIYD4C4WY0",
+      "filename": "BO_Presunmezipozicemi_IFQWSXYA5XBOH3ZUHIYD4C4WY0.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "5626e4bacb4d9667c035445b562c4b2e506c31d9"
+    },
+    {
+      "scriptid": "Form",
+      "filename": "Form.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "01602085f88b11f81f0c97c33c714dbd7a7801e3"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 5,
+      "contenthash": "acbd64e3e50c23fde76d5943df606ae509f24c2a"
+    },
+    {
+      "scriptid": "BL0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Vratkydodacichlistu_BL0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 6,
+      "contenthash": "e2b460e095ccb812467a34808a5cf072cb707587"
+    }
+  ]
+}

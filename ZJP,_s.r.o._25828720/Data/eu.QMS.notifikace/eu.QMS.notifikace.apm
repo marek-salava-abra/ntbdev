@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4R61000101",
+    "name": "eu.QMS.notifikace",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 39,
+    "description": "Automatické notifikace QMS dokumentů",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "QMSMAIL",
+      "filename": "QMSMAIL.pas",
+      "scriptkind": 0,
+      "objversion": 36,
+      "posindex": 1,
+      "contenthash": "c3718abfd1be5199768b9315a58fc9c3f1d34ead"
+    }
+  ]
+}

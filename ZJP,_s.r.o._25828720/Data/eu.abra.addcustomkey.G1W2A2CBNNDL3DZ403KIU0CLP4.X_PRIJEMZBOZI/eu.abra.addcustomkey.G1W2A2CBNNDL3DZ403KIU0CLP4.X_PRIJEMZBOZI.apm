@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3Q00000101",
+    "name": "eu.abra.addcustomkey.G1W2A2CBNNDL3DZ403KIU0CLP4.X_PRIJEMZBOZI",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "Automaticky vytvořený balíček pro klíč def.položky X_PRIJEMZBOZI",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "G1W2A2CBNNDL3DZ403KIU0CLP4",
+      "filename": "RL_Uzivatele_G1W2A2CBNNDL3DZ403KIU0CLP4.pas",
+      "scriptkind": 3,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "c02fb093a6c69b936b322e158c8f756cde108c1d"
+    }
+  ]
+}

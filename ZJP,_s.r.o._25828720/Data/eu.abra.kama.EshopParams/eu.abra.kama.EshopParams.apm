@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RA0000101",
+    "name": "eu.abra.kama.EshopParams",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "Snadná editace parametrů ke skladovým kartám ver. 1.8",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "6d14fef1c5589e8337f66b38348f45acaf96c8ff"
+    },
+    {
+      "scriptid": "JF1P4PG3DFW4HG3MPZDJ1BLSQG",
+      "filename": "RL_Eshop-Ciselnikovehodnotyvlastnostiskladovekarty_JF1P4PG3DFW4HG3MPZDJ1BLSQG.pas",
+      "scriptkind": 3,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "a7653fbdbf32256adcede253709ad2cf2b3193e5"
+    },
+    {
+      "scriptid": "GTBN5PZAVZP41EHWQVCF4YCHHW",
+      "filename": "RL_Eshop-Vlastnosti_GTBN5PZAVZP41EHWQVCF4YCHHW.pas",
+      "scriptkind": 3,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "240a26a503d274ba9b22c2de79861c8bbce0d331"
+    }
+  ]
+}

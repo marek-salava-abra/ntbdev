@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1500000101",
+    "name": "eu.abra.mask.ceny_dl",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 22,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "S2FMB2WMS4U4NIBGZVCWYYPFYK",
+      "filename": "AM_SystemoveUdalosti_S2FMB2WMS4U4NIBGZVCWYYPFYK.pas",
+      "scriptkind": 5,
+      "objversion": 15,
+      "posindex": 2,
+      "contenthash": "10e5c020e62c129cd9fb6c2ba28b7dc675519b0a"
+    },
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 13,
+      "posindex": 3,
+      "contenthash": "824d58dbe73da0939530253dc8585d6850546312"
+    },
+    {
+      "scriptid": "ZUMBGNJTXF44H4YIMBETLJJRQ0",
+      "filename": "IM_Import_ZUMBGNJTXF44H4YIMBETLJJRQ0_ZUMBGNJTXF44H4YIMBETLJJRQ0.pas",
+      "scriptkind": 4,
+      "objversion": 12,
+      "posindex": 4,
+      "contenthash": "5f067f079cfba1f30f8daa4e7825f6b3afedf588"
+    }
+  ]
+}

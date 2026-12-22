@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5R61000101",
+    "name": "eu.QMS.watchdog",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 8,
+    "description": "Balíček skriptů generovaný pro kontrolní bod QMS - požadavek na schválení",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "QMSWATCHDOG",
+      "filename": "QMSWATCHDOG.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "964e626ef003d7cee4e4f6c7c0ea471c3468bafd"
+    },
+    {
+      "scriptid": "2NQH4TZTWE3OV3WBIKM34NQC1S",
+      "filename": "BO_Schvalovanidokladu-radek_2NQH4TZTWE3OV3WBIKM34NQC1S.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 2,
+      "contenthash": "a35253d41bee6b64ff56252328d76a9a58fe7bcf"
+    }
+  ]
+}

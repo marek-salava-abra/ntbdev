@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3800000101",
+    "name": "abra.eu.MASK.Low_limit",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 23,
+    "description": "Doplnění spodních limitů podle obrátkovosti zboží za 90 dní - nesmí se použit",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "S24RE20IPZDL342W01C0CX3FCC",
+      "filename": "AG_Dilciskl.karty_S24RE20IPZDL342W01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 22,
+      "posindex": 1,
+      "contenthash": "0240e1ee625ab4bae0e8b3dfca74576291611565"
+    }
+  ]
+}

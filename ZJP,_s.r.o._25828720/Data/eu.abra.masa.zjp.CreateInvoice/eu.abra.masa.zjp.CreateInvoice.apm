@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5RZ0000101",
+    "name": "eu.abra.masa.zjp.CreateInvoice",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 83,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 83,
+      "posindex": 1,
+      "contenthash": "28c329c504cfa61c96222b744fb6994b7e5985f0"
+    }
+  ]
+}

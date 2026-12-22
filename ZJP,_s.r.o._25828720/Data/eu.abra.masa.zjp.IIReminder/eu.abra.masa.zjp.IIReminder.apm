@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RZ0000101",
+    "name": "eu.abra.masa.zjp.IIReminder",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 5,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 4,
+      "posindex": 1,
+      "contenthash": "0511d1cc95a1e2e7fefd78cb8062486930504c00"
+    },
+    {
+      "scriptid": "GenMail",
+      "filename": "GenMail.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 2,
+      "contenthash": "9c4ca7977c296d9c0cc75dba5aeb2b835a5497f6"
+    }
+  ]
+}

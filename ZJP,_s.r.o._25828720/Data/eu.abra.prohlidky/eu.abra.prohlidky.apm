@@ -1,0 +1,105 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RG0000101",
+    "name": "eu.abra.prohlidky",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 17,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "MUMU1ZHTUMNOJ0WDLC5VGK2JTW",
+      "filename": "AG_Prohlidkyarevize_MUMU1ZHTUMNOJ0WDLC5VGK2JTW.pas",
+      "scriptkind": 2,
+      "objversion": 9,
+      "posindex": 1,
+      "contenthash": "b80f2d49810029ec08c8f408e906f11999a0fb3a"
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 2,
+      "contenthash": "48d6a747558e73cf40affc261a2fa5eecf350658"
+    },
+    {
+      "scriptid": "AS",
+      "filename": "AS.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 3,
+      "contenthash": "1976e0f3bb86ed752bc92dcd23c44e080e549aee"
+    },
+    {
+      "scriptid": "qr",
+      "filename": "qr.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 4,
+      "contenthash": "b9a4b1ab7d5eb11785e84a8b08def404f4477785"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 5,
+      "contenthash": "adbe01ad828b3fcda451584fe4a821adb430bdb9"
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 10,
+      "posindex": 6,
+      "contenthash": "f56ea1257b1a73f81da1a214e28c2cb9ed13cb59"
+    },
+    {
+      "scriptid": "NDC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Adresarosob_NDC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 9,
+      "posindex": 7,
+      "contenthash": "c3adfd5a715bcbc6db603b007771c1f9b1b0b537"
+    },
+    {
+      "scriptid": "K0CPO0X11NEL314Z00C5PPZRR4",
+      "filename": "AG_Dlouhodobymajetek_K0CPO0X11NEL314Z00C5PPZRR4.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 8,
+      "contenthash": "fddb43fcc36fe4957074760d35dc26642f512921"
+    },
+    {
+      "scriptid": "4M4R1JFNBREL31ME00C5PPBIWO",
+      "filename": "AG_Drobnymajetek_4M4R1JFNBREL31ME00C5PPBIWO.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 9,
+      "contenthash": "1f9bb68e097fe1d1f072ef9f331f104a97561bb0"
+    },
+    {
+      "scriptid": "ARTV4LHETHOOZ0OAN4IM2CYGQS",
+      "filename": "BO_BOProhlidekarevizi_ARTV4LHETHOOZ0OAN4IM2CYGQS.pas",
+      "scriptkind": 1,
+      "objversion": 10,
+      "posindex": 10,
+      "contenthash": "992cb382217e840deec3dd27023f665bf91e7dbe"
+    },
+    {
+      "scriptid": "BXWUAG20IGR4X45HSTIOUSKTE4",
+      "filename": "AG_Druhyprohlidekarevizi_BXWUAG20IGR4X45HSTIOUSKTE4.pas",
+      "scriptkind": 2,
+      "objversion": 8,
+      "posindex": 11,
+      "contenthash": "325a7262f5af08800d2be3a5dcebdeaf376c360d"
+    }
+  ]
+}

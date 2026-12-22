@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4RH0000101",
+    "name": "eu.zjp.MailZLV",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 13,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 1,
+      "contenthash": "08899241b5c64cc892ab8be8789b2b0800e521d6"
+    }
+  ]
+}

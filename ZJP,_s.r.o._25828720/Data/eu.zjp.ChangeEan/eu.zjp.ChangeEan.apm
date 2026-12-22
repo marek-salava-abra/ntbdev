@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R00000101",
+    "name": "eu.zjp.ChangeEan",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 28,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 10
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 28,
+      "posindex": 1,
+      "contenthash": "732f67ec659f58cc508c02fc0cb0111f273fe584"
+    }
+  ]
+}

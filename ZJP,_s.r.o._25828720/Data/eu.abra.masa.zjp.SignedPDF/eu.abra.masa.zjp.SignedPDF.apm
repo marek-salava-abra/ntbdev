@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3R01000101",
+    "name": "eu.abra.masa.zjp.SignedPDF",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 14,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 5
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 1,
+      "contenthash": "e7c03289db9ae69df3efcc05125291ce4f3002fa"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 2,
+      "contenthash": "7ae8f5b8cc5d18e0b74bab6177e9a313058d3ee0"
+    }
+  ]
+}

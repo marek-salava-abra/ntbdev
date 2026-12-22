@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "8RT0000101",
+    "name": "REST_SkladTerm_PLM",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 4,
+    "description": "Vyplní ID řádku kusovníku do textu v řádku VMV",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "MIKSG2WSF4JOTBWLBBB0SZPAC0",
+      "filename": "IM_Import_MIKSG2WSF4JOTBWLBBB0SZPAC0_MIKSG2WSF4JOTBWLBBB0SZPAC0.pas",
+      "scriptkind": 4,
+      "objversion": 4,
+      "posindex": 1,
+      "contenthash": "90319d8d97a5ffb99d2737edc4255ccaecd73789"
+    }
+  ]
+}

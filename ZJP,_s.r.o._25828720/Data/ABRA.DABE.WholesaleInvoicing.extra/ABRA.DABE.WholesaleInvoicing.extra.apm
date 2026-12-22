@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3RM0000101",
+    "name": "ABRA.DABE.WholesaleInvoicing.extra",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 2,
+    "description": "Hromadná fakturace - individuální nastavení",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Individuals",
+      "filename": "Individuals.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "8a977ea971ee7bfdead1fdee97a8a9a7b6183e5d"
+    }
+  ]
+}

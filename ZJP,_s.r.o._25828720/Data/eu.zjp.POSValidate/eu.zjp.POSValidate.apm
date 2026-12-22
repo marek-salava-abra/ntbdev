@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3J00000101",
+    "name": "eu.zjp.POSValidate",
+    "license_holder": "ZJP,_s.r.o._25828720",
+    "objversion": 5,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "AKOBC4TC4GM43DMRKS3MTQATXK",
+      "filename": "AM_ObchodniKasa_AKOBC4TC4GM43DMRKS3MTQATXK.pas",
+      "scriptkind": 5,
+      "objversion": 5,
+      "posindex": 1,
+      "contenthash": "55494aa87837b0e50e31ce9e54536381f73a06ce"
+    }
+  ]
+}
