@@ -1,6 +1,6 @@
 ﻿procedure CreateAutoInvoice(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
- mFirmList, mDLList, mTempDLList, mPrintlist:TStringList;
+ mFirmList, mDLList, mTempDLList:TStringList;
  mDLBO, mInvoiceBO, mBO, mTextBO, mFirmBO:TNxCustomBusinessObject;
  i,j,k,l:integer;
  mMessage:string;
@@ -8,7 +8,7 @@ var
  mImportMan:TNxDocumentImportManager;
  mInputParams:TNxParameters;
  mParam:TNxParameter;
- mInvoice_ID, mOrder_ID, mSubject, mMailText, mTo, mFileName, mMena:string;
+ mInvoice_ID, mOrder_ID, mSubject, mMailText, mTo, mMena:string;
  mCastka, mPatek, mPosledniDen, mNulovaCena, mNizkaMarze,mPatnacteho:boolean;
  mInvoiceRows:TNxCustomBusinessMonikerCollection;
 begin
@@ -104,7 +104,6 @@ begin
                       mTextBO:=OS.CreateObject(Class_URBOTexts);
                       mTextBO.Load('2D66000101',nil);
                       mSubject:=mTextBO.GetFieldValueAsString('X_Subject');
-                      mPrintList:=TStringList.create;
                       mBO:=Os.CreateObject(Class_IssuedInvoice);
                       mMailText:=mTextBO.GetFieldValueAsString('X_Note');
                       mBO.Load(mInvoice_ID,nil);
@@ -116,9 +115,6 @@ begin
                       //mto:='klara.zidkova@simonfm.cz;sarka.skotnicova@simonfm.cz';
                       mTO:=mBO.GetFieldValueAsString('Firm_ID.ElectronicAddress_ID.Email');
                       if not(NxIsValidEMail(mTo,false)) then mTO:='katerina.veprkova@zjp.cz';
-                      mPrintList:=TStringList.Create;
-                      mPrintList.Add(mBO.OID);
-                      mFileName:=NxSearchReplace(mBO.DisplayName,'/','-',[srAll])+'.pdf';
                       mMena:= mBO.GetFieldValueAsString('Currency_ID.Symbol');
                       mMailText:= NxSearchReplace(mMailText, '#CISLOFAKTURY#',    mBO.DisplayName,[srAll]);
                       mMailText:= NxSearchReplace(mMailText, '#VARSYMBOL#',       mBO.GetFieldValueAsString('VarSymbol'), [srAll]);
@@ -126,15 +122,7 @@ begin
                       mMailText:= NxSearchReplace(mMailText, '#DATUMSPLATNOSTI#', DateToStr(mBO.GetFieldValueAsDateTime('DueDate$Date')), [srAll]);
                       mMailText:= NxSearchReplace(mMailText, '#CASTKA_MENA#',     NxFormatNumeric('0.00,', mBO.GetFieldValueAsFloat('Amount')) + ' ' + mMena, [srAll]);
                       mMailText:= NxSearchReplace(mMailText, '#NEHRAZENACASTKA#', NxFormatNumeric('0.00,', mBO.GetFieldValueAsFloat('Amount') - mBO.GetFieldValueAsFloat('PaidAmount')) + ' ' + mMena,[srAll]);
-                      CFxReportManager.PrintByIDs(NxCreateContext_1(mBO),mPrintList,GetDynSource(OS,mtextbo.GetFieldValueAsString('X_Form_ID')), mtextbo.GetFieldValueAsString('X_Form_ID'),rtoFile,pekPDF,NxGetTempDir,mFileName);
-                      //mTo:='marek.salava@abra.eu';
-                      SendInternalMail(OS, mTO,'','katerina.veprkova@zjp.cz',
-                                       mSubject+' '+mbo.DisplayName,mMailText,
-                                       NxGetTempDir+ mFileName ,'',mbo.GetFieldValueAsString('Firm_ID'),
-                                       mbo.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('Division_ID'),
-                                       mbo.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('BusTransaction_ID'),
-                                       '2020000101', mbo.OID);
-                      DeleteFile(NxGetTempDir+mFileName);
+                      SendInvoiceMail(OS,mBO,mTextBO.GetFieldValueAsString('X_Form_ID'),mTo,'katerina.veprkova@zjp.cz',mSubject,mMailText);
                       mbo.free;
                except
                  mMessage:=mMessage+#13#10+ExceptionMessage;
@@ -148,9 +136,54 @@ begin
   LogInfoStr := ''+mMessage;
 end;
 
+procedure SendInvoiceMail(OS: TNxCustomObjectSpace; AInvoice: TNxCustomBusinessObject;
+                          AForm_ID, ATo, ABCC, ASubject, ABody: String);
+const
+  cExport_ID = 'K000000001';
+var
+  mPrintList: TStringList;
+  mContext: TNxContext;
+  mPDFName, mPDFPath, mISDOCPath, mDataSource: String;
+  mRow: TNxCustomBusinessObject;
+begin
+  mDataSource:=OS.SQLSelectFirstAsString('SELECT DataSource FROM B2BExports WHERE ID='+QuotedStr(cExport_ID),'');
+  if mDataSource='' then
+    RaiseException('Nenalezen datový zdroj B2B exportu '+cExport_ID);
+
+  mPDFName:=NxSearchReplace(AInvoice.DisplayName,'/','-',[srAll])+'.pdf';
+  mPDFPath:=NxGetTempDir+mPDFName;
+  mISDOCPath:=ChangeFileExt(mPDFPath,'.isdoc');
+  mPrintList:=TStringList.Create;
+  try
+    mPrintList.Add(AInvoice.OID);
+    if FileExists(mISDOCPath) then
+      if not DeleteFile(mISDOCPath) then
+        RaiseException('Nelze odstranit předchozí ISDOC '+mISDOCPath);
+    mContext:=NxCreateContext_1(AInvoice);
+    try
+      CFxReportManager.PrintByIDs(mContext,mPrintList,GetDynSource(OS,AForm_ID),AForm_ID,rtoFile,pekPDF,NxGetTempDir,mPDFName);
+      CFxReportManager.B2BExportByIDs(mContext,mPrintList,mDataSource,cExport_ID,2,'',mISDOCPath);
+      if not FileExists(mISDOCPath) then
+        RaiseException('B2B export nevytvořil soubor '+mISDOCPath);
+
+      mRow:=AInvoice.GetLoadedCollectionMonikerForFieldCode(AInvoice.GetFieldCode('Rows')).BusinessObject[0];
+      SendInternalMail(OS,ATo,'',ABCC,ASubject+' '+AInvoice.DisplayName,ABody,
+                       mPDFPath,mISDOCPath,AInvoice.GetFieldValueAsString('Firm_ID'),
+                       mRow.GetFieldValueAsString('Division_ID'),mRow.GetFieldValueAsString('BusTransaction_ID'),
+                       '2020000101',AInvoice.OID);
+    finally
+      DeleteFile(mISDOCPath);
+      DeleteFile(mPDFPath);
+      mContext.Free;
+    end;
+  finally
+    mPrintList.Free;
+  end;
+end;
+
 procedure CreateAutoInvoiceDLH(OS: TNxCustomObjectSpace; var Success: Boolean; var LogInfoStr: String);
 var
- mFirmList, mDLList, mTempDLList, mPrintlist:TStringList;
+ mFirmList, mDLList, mTempDLList:TStringList;
  mDLBO, mInvoiceBO, mBO, mTextBO, mFirmBO:TNxCustomBusinessObject;
  i,j,k,l, mTradeType:integer;
  mMessage:string;
@@ -158,7 +191,7 @@ var
  mImportMan:TNxDocumentImportManager;
  mInputParams:TNxParameters;
  mParam:TNxParameter;
- mInvoice_ID, mOrder_ID, mSubject, mMailText, mTo, mFileName, mMena, mInvoiceDQ_ID:string;
+ mInvoice_ID, mOrder_ID, mSubject, mMailText, mTo, mMena, mInvoiceDQ_ID:string;
  mCastka, mPatek, mPosledniDen, mNulovaCena, mNizkaMarze,mPatnacteho:boolean;
  mInvoiceRows:TNxCustomBusinessMonikerCollection;
 begin
@@ -266,7 +299,6 @@ begin
                       mTextBO:=OS.CreateObject(Class_URBOTexts);
                       mTextBO.Load('2D66000101',nil);
                       mSubject:=mTextBO.GetFieldValueAsString('X_Subject');
-                      mPrintList:=TStringList.create;
                       mBO:=Os.CreateObject(Class_IssuedInvoice);
                       mMailText:=mTextBO.GetFieldValueAsString('X_Note');
                       mBO.Load(mInvoice_ID,nil);
@@ -278,9 +310,6 @@ begin
                       //mto:='klara.zidkova@simonfm.cz;sarka.skotnicova@simonfm.cz';
                       mTO:=mBO.GetFieldValueAsString('Firm_ID.ElectronicAddress_ID.Email');
                       if not(NxIsValidEMail(mTo,false)) then mTO:='SCfakturace@zjp.cz';
-                      mPrintList:=TStringList.Create;
-                      mPrintList.Add(mBO.OID);
-                      mFileName:=NxSearchReplace(mBO.DisplayName,'/','-',[srAll])+'.pdf';
                       mMena:= mBO.GetFieldValueAsString('Currency_ID.Symbol');
                       mMailText:= NxSearchReplace(mMailText, '#CISLOFAKTURY#',    mBO.DisplayName,[srAll]);
                       mMailText:= NxSearchReplace(mMailText, '#VARSYMBOL#',       mBO.GetFieldValueAsString('VarSymbol'), [srAll]);
@@ -288,15 +317,7 @@ begin
                       mMailText:= NxSearchReplace(mMailText, '#DATUMSPLATNOSTI#', DateToStr(mBO.GetFieldValueAsDateTime('DueDate$Date')), [srAll]);
                       mMailText:= NxSearchReplace(mMailText, '#CASTKA_MENA#',     NxFormatNumeric('0.00,', mBO.GetFieldValueAsFloat('Amount')) + ' ' + mMena, [srAll]);
                       mMailText:= NxSearchReplace(mMailText, '#NEHRAZENACASTKA#', NxFormatNumeric('0.00,', mBO.GetFieldValueAsFloat('Amount') - mBO.GetFieldValueAsFloat('PaidAmount')) + ' ' + mMena,[srAll]);
-                      CFxReportManager.PrintByIDs(NxCreateContext_1(mBO),mPrintList,GetDynSource(OS,mtextbo.GetFieldValueAsString('X_Form_ID')), mtextbo.GetFieldValueAsString('X_Form_ID'),rtoFile,pekPDF,NxGetTempDir,mFileName);
-                      //mTo:='marek.salava@abra.eu';
-                      SendInternalMail(OS, mTO,'','SCfakturace@zjp.cz',
-                                       mSubject+' '+mbo.DisplayName,mMailText,
-                                       NxGetTempDir+ mFileName ,'',mbo.GetFieldValueAsString('Firm_ID'),
-                                       mbo.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('Division_ID'),
-                                       mbo.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('Rows')).BusinessObject[0].GetFieldValueAsString('BusTransaction_ID'),
-                                       '2020000101', mbo.OID);
-                      DeleteFile(NxGetTempDir+mFileName);
+                      SendInvoiceMail(OS,mBO,mTextBO.GetFieldValueAsString('X_Form_ID'),mTo,'SCfakturace@zjp.cz',mSubject,mMailText);
                       mbo.free;
                except
                  mMessage:=mMessage+#13#10+ExceptionMessage;

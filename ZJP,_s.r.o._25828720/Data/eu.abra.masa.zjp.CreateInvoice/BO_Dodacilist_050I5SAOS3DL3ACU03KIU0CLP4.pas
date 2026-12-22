@@ -156,7 +156,7 @@ begin
                          end;
 
 
-                         if (mImportMan.OutputDocument.GetFieldValueAsString('PaymentType_ID.Code') in ['P1','FZ'])
+                         if (mImportMan.OutputDocument.GetFieldValueAsString('PaymentType_ID.Code')='FZ')
                           and (mImportMan.OutputDocument.GetFieldValueAsString('TransportationType_ID.Code')='O1') then begin
                           //CFxReportManager.PrintByIDs(NxCreateContext(self.ObjectSpace),mIIList,GetDynSource(self.ObjectSpace,'54Q1000101'),'54Q1000101',rtoPrint,pekPDF,'pr109.zjp.cz', '');
                           CFxReportManager.PrintByIDs(NxCreateContext(self.ObjectSpace),mBODList,GetDynSource(self.ObjectSpace,'5411000101'),'5411000101',rtoPrint,pekPDF,'pr109.zjp.cz', '');
@@ -167,7 +167,7 @@ begin
                           CFxReportManager.PrintByIDs(NxCreateContext(self.ObjectSpace),mBODList,GetDynSource(self.ObjectSpace,'64F1000101'),'64F1000101',rtoPrint,pekPDF,'pr109.zjp.cz', '');
                           CFxReportManager.PrintByIDs(NxCreateContext(self.ObjectSpace),mBODList,GetDynSource(self.ObjectSpace,'64F1000101'),'64F1000101',rtoPrint,pekPDF,'pr109.zjp.cz', '');
                          end;
-                         if (mImportMan.OutputDocument.GetFieldValueAsString('PaymentType_ID.Code')='H1')
+                         if (mImportMan.OutputDocument.GetFieldValueAsString('PaymentType_ID.Code') in ['P1','H1'])
                           and (mImportMan.OutputDocument.GetFieldValueAsString('TransportationType_ID.Code')='O1') then begin
                           CFxReportManager.PrintByIDs(NxCreateContext(self.ObjectSpace),mIIList,GetDynSource(self.ObjectSpace,'54Q1000101'),'54Q1000101',rtoPrint,pekPDF,'pr109.zjp.cz', '');
                           //CFxReportManager.PrintByIDs(NxCreateContext(self.ObjectSpace),mBODList,GetDynSource(self.ObjectSpace,'64F1000101'),'64F1000101',rtoPrint,pekPDF,'pr109.zjp.cz', '');

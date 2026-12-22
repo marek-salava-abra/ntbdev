@@ -5,7 +5,7 @@
     "id": "AR11000101",
     "name": "eu.abra.masa.zjp.AutoInvoice",
     "license_holder": "ZJP,_s.r.o._25828720",
-    "objversion": 83,
+    "objversion": 85,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
-      "objversion": 83,
+      "objversion": 85,
       "posindex": 1,
-      "contenthash": "33cb2f840e5255bff4a71a52b12398c70243401d"
+      "contenthash": "5c5618854a6b65cc99320f816404366f0851d0ad"
     }
   ]
 }
