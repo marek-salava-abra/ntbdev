@@ -277,19 +277,19 @@ var
   mInputParams: TNxParameters;
   mParam: TNxParameter;
   mInvoice: TNxCustomBusinessObject;
-  mDnes: TDateTime;
-  mPatek, mPosledniDen: boolean;
+  // mDnes: TDateTime;
+  // mPatek, mPosledniDen: boolean;
 begin
   Success := True;
   LogInfoStr := '';
-  mDnes := Date;
-  mPatek := DayOfWeek(mDnes) = 6;
-  mPosledniDen := DayOfTheMonth(mDnes) = DaysInMonth(mDnes);
-  if not (mPatek or mPosledniDen) then begin
-    LogInfoStr := 'Fakturace přeskočena. Datum: ' + FormatDateTime('d.m.yyyy', mDnes) +
-      ', den v týdnu: ' + FormatDateTime('dddd', mDnes) + '.';
-    Exit;
-  end;
+  // mDnes := Date;
+  // mPatek := DayOfWeek(mDnes) = 6;
+  // mPosledniDen := DayOfTheMonth(mDnes) = DaysInMonth(mDnes);
+  // if not (mPatek or mPosledniDen) then begin
+  //   LogInfoStr := 'Fakturace přeskočena. Datum: ' + FormatDateTime('d.m.yyyy', mDnes) +
+  //     ', den v týdnu: ' + FormatDateTime('dddd', mDnes) + '.';
+  //   Exit;
+  // end;
 
   mImportMan := nil;
   mInputParams := nil;
