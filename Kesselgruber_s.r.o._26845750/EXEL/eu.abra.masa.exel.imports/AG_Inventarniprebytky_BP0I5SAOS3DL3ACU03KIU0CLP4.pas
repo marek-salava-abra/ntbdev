@@ -11,12 +11,12 @@ begin
   mAction.OnExecute := @ImportXLS;
 end;
 
-function FindOrCreateCard(AOS: TNxCustomObjectSpace; ACode, AName, AUnit: string): string;
+function FindOrCreateCard(AOS: TNxCustomObjectSpace; ACode, AName: string; var AUnit: string): string;
 const
   cStoreCardCategory_ID = '1000000101';
   cVATRate_ID = '02100X0000';
 var
-  mSQL: string;
+  mSQL, mUnitCode: string;
   mCard, mUnit: TNxCustomBusinessObject;
   mUnits: TNxCustomBusinessMonikerCollection;
 begin
@@ -24,7 +24,18 @@ begin
   Result := AOS.SQLSelectFirstAsString(mSQL + ' and Name=' + QuotedStr(AName), '');
   if NxIsEmptyOID(Result) then
     Result := AOS.SQLSelectFirstAsString(mSQL, '');
-  if not NxIsEmptyOID(Result) then Exit;
+  if not NxIsEmptyOID(Result) then begin
+    // Přednost má jednotka z Excelu. Alternativní zápis litru musí na kartě existovat.
+    mSQL := 'select Code from StoreUnits where Parent_ID=' + QuotedStr(Result) +
+            ' and upper(Code)=upper(';
+    mUnitCode := AOS.SQLSelectFirstAsString(mSQL + QuotedStr(AUnit) + ')', '');
+    if (mUnitCode = '') and SameText(AUnit, 'l') then
+      mUnitCode := AOS.SQLSelectFirstAsString(mSQL + QuotedStr('lt') + ')', '');
+    if mUnitCode = '' then
+      RaiseException('Na skladové kartě ' + ACode + ' nebyla nalezena jednotka ' + AUnit + '.');
+    AUnit := mUnitCode;
+    Exit;
+  end;
 
   mCard := AOS.CreateObject(Class_StoreCard);
   try
@@ -57,32 +68,34 @@ const
 var
   i, mLastRow, mCount: Integer;
   mCode, mName, mUnit, mCard_ID: string;
-  mQuantity, mPrice: Variant;
+  mQuantity, mTotalPrice: Variant;
   mRow: TNxCustomBusinessObject;
 begin
-  // V tiskové sestavě je nadpis Stav v M5, hodnoty jsou ve sloupci L.
+  // Nadpisy Stav a Ocenění skladů jsou v M5 a V4, hodnoty v L a U.
   if (Trim(VarToStr(ASheet.Cells[5, 2].Value2)) <> 'Kód') or
      (Trim(VarToStr(ASheet.Cells[5, 4].Value2)) <> 'Název') or
      (Trim(VarToStr(ASheet.Cells[5, 13].Value2)) <> 'Stav') or
      (Trim(VarToStr(ASheet.Cells[5, 15].Value2)) <> 'M.j.') or
-     (Pos('Jedn. VNC', VarToStr(ASheet.Cells[4, 17].Value2)) <> 1) then
+     (Pos('Ocenění', VarToStr(ASheet.Cells[4, 22].Value2)) <> 1) or
+     (Pos('skladů', VarToStr(ASheet.Cells[4, 22].Value2)) = 0) then
     RaiseException('První list neodpovídá inventurnímu soupisu s oceněním.');
 
-  // Nejprve ověřit celý soupis. Poznámky pod součtem mají text jen ve sloupci B.
+  // Nejprve ověřit celý soupis. Součet má jen cenu v U, poznámky jen text v B.
   mLastRow := ASheet.UsedRange.Row + ASheet.UsedRange.Rows.Count - 1;
   mCount := 0;
   for i := cFirstRow to mLastRow do begin
     mName := Trim(VarToStr(ASheet.Cells[i, 4].Value2));
     mQuantity := ASheet.Cells[i, 12].Value2;
     mUnit := Trim(VarToStr(ASheet.Cells[i, 15].Value2));
-    mPrice := ASheet.Cells[i, 17].Value2;
-    if (mName = '') and (mUnit = '') and VarIsEmpty(mQuantity) and VarIsEmpty(mPrice) then
-      Continue;
     mCode := Trim(VarToStr(ASheet.Cells[i, 2].Value2));
+    mTotalPrice := ASheet.Cells[i, 21].Value2;
+    if (mName = '') and (mUnit = '') and VarIsEmpty(mQuantity) and
+       ((mCode = '') or VarIsEmpty(mTotalPrice)) then
+      Continue;
     if (mCode = '') or (mName = '') or (mUnit = '') or
-       (VarType(mQuantity) <> varDouble) or (VarType(mPrice) <> varDouble) then
+       (VarType(mQuantity) <> varDouble) or (VarType(mTotalPrice) <> varDouble) then
       RaiseException('Řádek ' + IntToStr(i) + ' – zkontrolujte kód, název, stav, jednotku a cenu.');
-    if (mQuantity <= 0) or (mPrice < 0) then
+    if (mQuantity <= 0) or (mTotalPrice < 0) then
       RaiseException('Řádek ' + IntToStr(i) + ' – stav musí být kladný a cena nezáporná.');
     Inc(mCount);
   end;
@@ -104,7 +117,7 @@ begin
       mRow.SetFieldValueAsString('Division_ID', cDivision_ID);
       mRow.SetFieldValueAsString('QUnit', mUnit);
       mRow.SetFieldValueAsFloat('UnitQuantity', ASheet.Cells[i, 12].Value2);
-      mRow.SetFieldValueAsFloat('UnitPrice', ASheet.Cells[i, 17].Value2);
+      mRow.SetFieldValueAsFloat('TotalPrice', ASheet.Cells[i, 21].Value2);
     end;
   finally
     try
