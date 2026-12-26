@@ -18,14 +18,16 @@
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 2,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "bf06da037a406d89b60645a33e3c420110c17424"
     },
     {
       "scriptid": "KTOSXMYWAVE13C5S00CA141B44",
       "filename": "AG_Uzivatele_KTOSXMYWAVE13C5S00CA141B44.pas",
       "scriptkind": 2,
       "objversion": 2,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "366df1907f3694e979fee7c5038bf692884991ae"
     }
   ]
 }

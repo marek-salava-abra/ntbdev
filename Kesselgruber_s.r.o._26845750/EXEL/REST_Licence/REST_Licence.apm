@@ -18,28 +18,32 @@
       "filename": "libSecurity.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "5d811e0a9644b130f8fd36f2684939b5fda98e57"
     },
     {
       "scriptid": "libConst",
       "filename": "libConst.pas",
       "scriptkind": 0,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8e708f2974c54f5d1f13086bb4c0f2ae0cec9e1a"
     },
     {
       "scriptid": "RV5F5HCAZ41OD0QWKMGRZI0VD0",
       "filename": "BO_Licencovanazarizeni_RV5F5HCAZ41OD0QWKMGRZI0VD0.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "bb874011fd0788b4dc617454a2c4fc3da5dd1447"
     },
     {
       "scriptid": "ABB2MO2CCN3OX3MFF1HPDUIB04",
       "filename": "AG_Licencovanazarizeni_ABB2MO2CCN3OX3MFF1HPDUIB04.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "fde996fb00398fea557e3e1e722e064d43c2c3fc"
     }
   ]
 }

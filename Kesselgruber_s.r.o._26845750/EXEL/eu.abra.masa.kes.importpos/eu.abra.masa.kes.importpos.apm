@@ -18,14 +18,16 @@
       "filename": "AG_Skladovepozice_DBG4IHIKXAK4RDZSV0HO1HB3FW.pas",
       "scriptkind": 2,
       "objversion": 15,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "c758321806fad508a8ec04f13f2ebfbcc89aadb7"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8451565b04fca2715fe86f131f316cca89d137e0"
     }
   ]
 }

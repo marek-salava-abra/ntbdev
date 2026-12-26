@@ -18,28 +18,32 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "1caea556d10aae5e39f4cb6ead6278d34234ff33"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "2f25c70c20207d861b4ae81bb35cf0e06ade2434"
     },
     {
       "scriptid": "ImportFile",
       "filename": "ImportFile.pas",
       "scriptkind": 0,
       "objversion": 11,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "b237c8e3dc8df978f86d08ceac31ed9e8b2af945"
     }
   ]
 }

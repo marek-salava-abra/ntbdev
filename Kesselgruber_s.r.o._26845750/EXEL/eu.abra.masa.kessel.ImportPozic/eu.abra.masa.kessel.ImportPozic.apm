@@ -18,14 +18,16 @@
       "filename": "AG_Naskladnenidopozic_VQL23RLXWQM4XGN2I0S5VXCAPC.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f72145e4db49ccec8a99447417cec7d9e4ee6d58"
     },
     {
       "scriptid": "VBZQNX5M0OCOZ2JYXQ4OHME1EC",
       "filename": "AG_Vyskladnenizpozic_VBZQNX5M0OCOZ2JYXQ4OHME1EC.pas",
       "scriptkind": 2,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "d230336da90bb9f1159981c306ab01b70112b953"
     }
   ]
 }

@@ -18,14 +18,16 @@
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "708c354772d87099dbc76a3b8f17c3274e901b0f"
     },
     {
       "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "3b23902080ab1b3d4af995bf6bac47413625c9c8"
     }
   ]
 }
