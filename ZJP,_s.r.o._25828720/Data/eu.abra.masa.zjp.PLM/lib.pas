@@ -370,6 +370,7 @@ var
     mCbCcStoreBatch: TLabel;
 
 begin
+ Result:=False;
  if ASite <> nil then begin
     dsite:=ASite;
     mForm:= TForm.Create(ASite);  //Form mus=i být vytvářen na Site , kvuli přebráni Contextu
@@ -482,12 +483,12 @@ begin
     mResult := mForm.ShowModal(ASite);
     //aresult:=mresult;
    // if mButCancel.OnC
-    if mResult = 1 then
-
-         aStoreCard_ID:=mCbMaterial.DataText;
-         aStoreBatch_id:=mCbStoreBatch.DataText;
-         aQuantity:=mNumEd.value;
-        Result:=true;
+    if mResult = 1 then begin
+      aStoreCard_ID:=mCbMaterial.DataText;
+      aStoreBatch_id:=mCbStoreBatch.DataText;
+      aQuantity:=mNumEd.value;
+      Result:=True;
+    end;
     //ShowMessage(mCb.DataText);
     //Result := mCb.DataText;
     mForm.free;
