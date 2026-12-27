@@ -61,7 +61,7 @@ begin
           mUnitCode:='';
           mTyp:='';
           try mPrice := NxIBStrToFloat(currNode.selectSingleNode('cenaZaklBezDph').text); except end;
-          try mFlexiID := currNode.selectSingleNode('id').text; except end;
+          mFlexiID := Trim(XmlText(currNode, 'id'));
           try mStoreCardCode := currNode.selectSingleNode('kod').text; except end;
           try mStoreCardName := currNode.selectSingleNode('nazev').text; except end;
           try mPopis := currNode.selectSingleNode('popis').text; except end;
@@ -81,7 +81,7 @@ begin
             mTyp := '';
           end;
           mUnitCode:=LowerCase(mUnitCode);
-          mStoreCard_ID:=mOS.SQLSelectFirstAsString('Select SC.id from StoreCards SC join StoreCardeids SCids on sc.id=SCids.parent_id where sc.hidden=''N'' and SCids.ExternalID='+QuotedStr(mFlexiID),'');
+          mStoreCard_ID:=FindFlexiID(mOS, 'StoreCardEIDS', mFlexiID);
           mStoreCardCategory_ID:='1000000101';
           case mTyp of
            'ZBOŽÍ': mStoreCardCategory_ID:='1000000101';
@@ -108,7 +108,7 @@ begin
             mStoreCardEIDS:=mBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('ExternalIDs'));
             mStoreCardEIDBO:=mStoreCardEIDS.AddNewObject;
             mStoreCardEIDBO.Prefill;
-            mStoreCardEIDBO.SetFieldValueAsString('ExternalID', mFlexiID);
+            mStoreCardEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mFlexiID));
             mBO.save;
             mStoreCard_ID:=mBO.OID;
           end;

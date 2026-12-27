@@ -1,4 +1,6 @@
-﻿procedure FormCreate_Hook(Self: TSiteForm);
+﻿uses '.fce';
+
+procedure FormCreate_Hook(Self: TSiteForm);
 var
   mAction: TBasicAction;
 begin
@@ -21,7 +23,7 @@ var
   mOpenDlg: TOpenDialog;
   mCount, i, j: integer;
   mFirmName, mFirmICO, mFirmDIC, mFirmStreet, mFirmCity, mFirmPSC, mFirmCode, mFirmTel, mFirmTel2, mFirmEmail, mFirmWWW, mFirmNote:string;
-  mFlexiID, mFirm_ID, mErr:string;
+  mFlexiID, mFirm_ID, mOldICO, mErr:string;
   mBO, mFirmOfficeBO, mDocBO, mRelBO, mDocContent, mFirmEIDBO, mDocEIDBO :TNxCustomBusinessObject;
   mFirmPostName, mFirmPostStreet, mFirmPostCity, mFirmPostCode, mFirmCountry, mVATCountry_ID, mDocument_ID: string;
   mFirmPostCountry, mFirmPostRegion, mRelation_ID, mFirmCountryNyme: string;
@@ -50,6 +52,7 @@ begin
           mCount := 0;
         mBO:=mOS.CreateObject(Class_Firm);
         try
+        mErr := '';
         WaitWin.StartProgress('Čekejte, prosím ...', '', mCount);
         for i := 0 to mCount - 1 do begin
           currNode := EntryNode.Item(i);
@@ -84,7 +87,7 @@ begin
             mFirmCountry := '';
           end;
           try mFirmCountryNyme:=currNode.selectSingleNode('stat').getAttribute('showAs'); except end;
-          try mFlexiID := currNode.selectSingleNode('id').text; except end;
+          mFlexiID := Trim(XmlText(currNode, 'id'));
           try mFirmCode := currNode.selectSingleNode('kod').text; except end;
           try mFirmName := currNode.selectSingleNode('nazev').text; except end;
           try mFirmICO  := currNode.selectSingleNode('ic').text; except end;
@@ -104,7 +107,7 @@ begin
           try mFirmPostCode := currNode.selectSingleNode('faPsc').text; except end;
           try mFirmPostCountry := currNode.selectSingleNode('faStat').text; except end;
           try mFirmPostRegion := currNode.selectSingleNode('faRegion').text; except end;
-          mFirm_ID:=mOS.SQLSelectFirstAsString('Select f.id from firms f join firmeids fids on f.id=fids.parent_id where f.firm_id is null and f.hidden=''N'' and fids.ExternalID='+QuotedStr(mFlexiID),'');
+          mFirm_ID:=FindFlexiID(mOS, 'FirmEIDS', mFlexiID);
           if not(mFirmCountry='GB') then
           mVATCountry_ID:=mOS.SQLSelectFirstAsString('select c.id from countries c join countries2 c2 on c.id=c2.parent_id where c.hidden=''N'' and c2.eumember=''A'' and c.code='+QuotedStr(mFirmCountry),'');
           if NxIsEmptyOID(mFirm_ID) then begin
@@ -128,7 +131,7 @@ begin
             mFirmEIDS:=mBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('ExternalIDs'));
             mFirmEIDBO:=mFirmEIDS.AddNewObject;
             mFirmEIDBO.Prefill;
-            mFirmEIDBO.SetFieldValueAsString('ExternalID', mFlexiID);
+            mFirmEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mFlexiID));
             if not(mFirmPostovniShodna) then begin
               mFirmOffices:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('FirmOffices'));
               mFirmOfficeBO:=mFirmOffices.AddNewObject;
@@ -144,6 +147,12 @@ begin
             mBO.save;
             end else begin
              mbo.load(mFirm_ID,nil);
+             mOldICO := Trim(mBO.GetFieldValueAsString('OrgIdentNumber'));
+             if (mOldICO <> '') and (Trim(mFirmICO) <> '') and (mOldICO <> Trim(mFirmICO)) then begin
+               mErr := mErr + NxCrLf + mFirmCode + ' (' + mFlexiID + '): IČO ' + mOldICO + ' / ' + mFirmICO;
+               WaitWin.StepIt;
+               Continue;
+             end;
              mBO.SetFieldValueAsString('OrgIdentNumber', mFirmICO);
              mBO.SetFieldValueAsString('VATIdentNumber', mFirmDIC);
              mBO.SetFieldValueAsString('ResidenceAddress_ID.Street', AnsiLeftStr(mFirmStreet,60));
@@ -165,11 +174,11 @@ begin
                 mAttachName := '';
                 mAttachID := '';
                 mBase64 := '';
-                try mAttachID := AttachNode.selectSingleNode('id').text; except end;
+                mAttachID := Trim(XmlText(AttachNode, 'id'));
                 try mAttachName := AttachNode.selectSingleNode('nazSoub').text; except end;
                 try mBase64 := AttachNode.selectSingleNode('content').text; except end;
+                mDocument_ID := FindFlexiID(mOS, 'DocumentEIDS', mAttachID);
                 mDocBO:=mOS.CreateObject(Class_Document);
-                mDocument_ID:=mOS.SQLSelectFirstAsString('Select d.id from documents d join DOCUMENTEIDS dids on d.id=dids.parent_id where dids.ExternalID='+QuotedStr(mAttachID),'');
                 try
                  if NxIsEmptyOID(mDocument_ID) then begin
                   mDocBO.new;
@@ -180,7 +189,7 @@ begin
                   mDocEIDS:=mDocBO.GetLoadedCollectionMonikerForFieldCode(mDocBO.GetFieldCode('ExternalIDs'));
                   mDocEIDBO:=mDocEIDS.AddNewObject;
                   mDocEIDBO.Prefill;
-                  mDocEIDBO.SetFieldValueAsString('ExternalID', mAttachID);
+                  mDocEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mAttachID));
                   mDocContents:= mDocBO.GetLoadedCollectionMonikerForFieldCode(mDocBO.GetFieldCode('Contents'));
                   mDocContent:= mDocContents.AddNewObject;
                   mDocContent.SetFieldValueAsString('FileName',mAttachName);
@@ -204,7 +213,7 @@ begin
                       mRelBO.New;
                       mrelbo.Prefill;
                       mRelBO.SetFieldValueAsString('LeftSide_ID',mBO.OID);
-                      mrelbo.SetFieldValueAsString('RightSide_ID',mDocBO.OID);
+                      mrelbo.SetFieldValueAsString('RightSide_ID',mDocument_ID);
                       mrelbo.SetFieldValueAsInteger('Rel_Def', 650);
                       mrelbo.save;
                       mrelbo.free;
@@ -223,6 +232,8 @@ begin
           WaitWin.StepIt;
          end;
          WaitWin.Stop;
+         if mErr <> '' then
+           NxShowSimpleMessage('Vynechané firmy s rozdílným IČO (ABRA / XML):' + mErr, mSite);
         finally
          mBO.free;
         end;

@@ -3,29 +3,37 @@
 const
   cOrderQueueID = '4200000101';
 
-function ImportOrder(AOS: TNxCustomObjectSpace; AOrderNode: Variant): Boolean;
+function ImportOrder(AOS: TNxCustomObjectSpace; AOrderNode: Variant; var AWarnings: string): Boolean;
 var
-  mOrder, mExternalIDRow: TNxCustomBusinessObject;
-  mRows, mExternalIDs: TNxCustomBusinessMonikerCollection;
-  mItems, mItem: Variant;
+  mOrder: TNxCustomBusinessObject;
+  mItems: Variant;
+  mOrderID: string;
   mFlexiID, mOrderCode, mDocDate, mPeriodCode, mPeriodID, mExternalNumber: string;
-  mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mCurrencyID, mVATCountryID: string;
+  mCurrencyCode, mCurrencyID, mVATCountryID: string;
   mRate, mRefRate: Extended;
-  i, mItemCount: Integer;
 begin
   Result := False;
-  if XmlText(AOrderNode, 'storno') = 'true' then
+  if (XmlText(AOrderNode, 'storno') = 'true') or
+     (XmlText(AOrderNode, 'stavUzivK') = 'stavDoklObch.storno') then
     Exit;
   mFlexiID := Trim(XmlText(AOrderNode, 'id'));
   if mFlexiID = '' then
     RaiseException('Chybí externí ID objednávky.');
-  if not NxIsEmptyOID(AOS.SQLSelectFirstAsString(
-    'select Parent_ID from ReceivedOrderEIDS where ExternalID = ' + QuotedStr(mFlexiID), '')) then
-    Exit;
-
+  mOrderID := FindFlexiID(AOS, 'ReceivedOrderEIDS', mFlexiID);
   mItems := AOrderNode.selectNodes('polozkyObchDokladu/objednavka-prijata-polozka[not(stornoPol = "true")]');
-  mItemCount := mItems.length;
-  if mItemCount = 0 then
+  if not NxIsEmptyOID(mOrderID) then begin
+    mOrder := AOS.CreateObject(Class_ReceivedOrder);
+    try
+      mOrder.Load(mOrderID, nil);
+      Result := SyncOrderRows(AOS, mOrder, AOrderNode, mItems, False, False, AWarnings);
+      if Result then
+        mOrder.Save;
+    finally
+      mOrder.Free;
+    end;
+    Exit;
+  end;
+  if mItems.length = 0 then
     RaiseException('Objednávka neobsahuje žádné platné položky.');
 
   mDocDate := XmlText(AOrderNode, 'datVyst');
@@ -39,10 +47,7 @@ begin
   mRefRate := XmlNumber(AOrderNode, 'kurzMnozstvi');
   if (mCurrencyCode <> '') and (mCurrencyCode <> 'CZK') and ((mRate <= 0) or (mRefRate <= 0)) then
     RaiseException('Chybí platný kurz měny ' + mCurrencyCode + '.');
-  mDivisionID := FindActiveCode(AOS, 'Divisions', FlexiCode(XmlText(AOrderNode, 'stredisko')));
-  mBusOrderID := ResolveCode(AOS, 'BusOrders', XmlText(AOrderNode, 'zakazka'), 'Kód zakázky');
   mVATCountryID := ResolveCode(AOS, 'Countries', XmlText(AOrderNode, 'statDph'), 'Kód země DPH');
-  mDeadline := XmlText(AOrderNode, 'datTermin');
   mOrderCode := XmlText(AOrderNode, 'kod');
   mExternalNumber := Trim(XmlText(AOrderNode, 'cisDosle'));
   if mExternalNumber = '' then
@@ -72,24 +77,11 @@ begin
     if not NxIsEmptyOID(mVATCountryID) then begin
       mOrder.SetFieldValueAsString('VATCountry_ID', mVATCountryID);
       mOrder.SetFieldValueAsBoolean('VATDocument', True);
-    end else if mOrder.GetFieldValueAsBoolean('VATDocument') then
-      mVATCountryID := mOrder.GetFieldValueAsString('VATCountry_ID');
+    end;
     mOrder.SetFieldValueAsFloat('DocumentDiscount', XmlNumber(AOrderNode, 'slevaDokl'));
 
-    mExternalIDs := mOrder.GetLoadedCollectionMonikerForFieldCode(mOrder.GetFieldCode('ExternalIDs'));
-    mExternalIDRow := mExternalIDs.AddNewObject;
-    mExternalIDRow.Prefill;
-    mExternalIDRow.SetFieldValueAsString('ExternalID', mFlexiID);
-
-    mRows := mOrder.GetLoadedCollectionMonikerForFieldCode(mOrder.GetFieldCode('Rows'));
-    for i := 0 to mItemCount - 1 do begin
-      mItem := mItems.item(i);
-      try
-        AddOrderRow(AOS, mRows, mItem, mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mVATCountryID);
-      except
-        RaiseException('Řádek ' + XmlText(mItem, 'cisRad') + ' – ' + ExceptionMessage);
-      end;
-    end;
+    AddExternalID(mOrder, mFlexiID);
+    SyncOrderRows(AOS, mOrder, AOrderNode, mItems, False, True, AWarnings);
     if XmlText(AOrderNode, 'stavUzivK') = 'stavDoklObch.hotovo' then
       mOrder.SetFieldValueAsBoolean('Closed', True);
     mOrder.Save;
@@ -105,7 +97,7 @@ var
   mOS: TNxCustomObjectSpace;
   mOpenDlg: TOpenDialog;
   mXML, mOrders, mOrderNode: Variant;
-  mErrors, mSummary: string;
+  mErrors, mSummary, mWarnings: string;
   i, mCount, mImported, mSkipped, mFailed: Integer;
 begin
   mSite := TComponent(Sender).Site;
@@ -142,12 +134,13 @@ begin
     mSkipped := 0;
     mFailed := 0;
     mErrors := '';
+    mWarnings := '';
     WaitWin.StartProgress('Importuji přijaté objednávky…', '', mCount);
     try
       for i := 0 to mCount - 1 do begin
         mOrderNode := mOrders.item(i);
         try
-          if ImportOrder(mOS, mOrderNode) then
+          if ImportOrder(mOS, mOrderNode, mWarnings) then
             mImported := mImported + 1
           else
             mSkipped := mSkipped + 1;
@@ -167,6 +160,8 @@ begin
       ', s chybou ' + IntToStr(mFailed) + '.' + mErrors;
     if mFailed > 10 then
       mSummary := mSummary + NxCrLf + 'Zobrazeno prvních 10 chyb.';
+    if mWarnings <> '' then
+      mSummary := mSummary + NxCrLf + 'Řádky ke kontrole:' + mWarnings;
     NxShowSimpleMessage(mSummary, mSite);
   finally
     mOpenDlg.Free;

@@ -6,29 +6,25 @@ const
   cAttachmentCategoryID = '5000000000';
   cAttachmentRelation = 632;
 
-procedure AddExternalID(ABO: TNxCustomBusinessObject; AExternalID: string);
-var
-  mIDs: TNxCustomBusinessMonikerCollection;
-  mID: TNxCustomBusinessObject;
-begin
-  mIDs := ABO.GetLoadedCollectionMonikerForFieldCode(ABO.GetFieldCode('ExternalIDs'));
-  mID := mIDs.AddNewObject;
-  mID.Prefill;
-  mID.SetFieldValueAsString('ExternalID', AExternalID);
-end;
-
-procedure SaveIssuedOrder(AOS: TNxCustomObjectSpace; AOrder: TNxCustomBusinessObject;
-  AOrderNode: Variant; AExternalID: string);
+function SaveIssuedOrder(AOS: TNxCustomObjectSpace; AOrder: TNxCustomBusinessObject;
+  AOrderNode: Variant; AExternalID, AOrderID: string; var AWarnings: string): Boolean;
 var
   mRows: TNxCustomBusinessMonikerCollection;
   mRow: TNxCustomBusinessObject;
-  mItems, mItem: Variant;
+  mItems: Variant;
   mDocDate, mPeriodCode, mPeriodID, mExternalNumber: string;
-  mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mCurrencyID, mVATCountryID: string;
+  mCurrencyCode, mCurrencyID, mVATCountryID: string;
   mRate, mRefRate: Extended;
   i: Integer;
 begin
   mItems := AOrderNode.selectNodes('polozkyObchDokladu/objednavka-vydana-polozka[not(stornoPol = "true")]');
+  if not NxIsEmptyOID(AOrderID) then begin
+    AOrder.Load(AOrderID, nil);
+    Result := SyncOrderRows(AOS, AOrder, AOrderNode, mItems, True, False, AWarnings);
+    if Result then
+      AOrder.Save;
+    Exit;
+  end;
   if mItems.length = 0 then
     RaiseException('Objednávka neobsahuje žádné platné položky.');
 
@@ -43,12 +39,9 @@ begin
   mRefRate := XmlNumber(AOrderNode, 'kurzMnozstvi');
   if (mCurrencyCode <> '') and (mCurrencyCode <> 'CZK') and ((mRate <= 0) or (mRefRate <= 0)) then
     RaiseException('Chybí platný kurz měny ' + mCurrencyCode + '.');
-  mDivisionID := FindActiveCode(AOS, 'Divisions', FlexiCode(XmlText(AOrderNode, 'stredisko')));
-  mBusOrderID := ResolveCode(AOS, 'BusOrders', XmlText(AOrderNode, 'zakazka'), 'Kód zakázky');
   mVATCountryID := '';
   if LeftStr(XmlText(AOrderNode, 'sazbaDphZakl'), 7) = 'key:CZ_' then
     mVATCountryID := ResolveCode(AOS, 'Countries', 'CZ', 'Kód země DPH');
-  mDeadline := XmlText(AOrderNode, 'datTermin');
   mExternalNumber := Trim(XmlText(AOrderNode, 'cisDosle'));
   if mExternalNumber = '' then
     mExternalNumber := XmlText(AOrderNode, 'kod');
@@ -76,20 +69,12 @@ begin
   if not NxIsEmptyOID(mVATCountryID) then begin
     AOrder.SetFieldValueAsString('VATCountry_ID', mVATCountryID);
     AOrder.SetFieldValueAsBoolean('VATDocument', True);
-  end else if AOrder.GetFieldValueAsBoolean('VATDocument') then
-    mVATCountryID := AOrder.GetFieldValueAsString('VATCountry_ID');
+  end;
   AOrder.SetFieldValueAsFloat('DocumentDiscount', XmlNumber(AOrderNode, 'slevaDokl'));
 
   AddExternalID(AOrder, AExternalID);
   mRows := AOrder.GetLoadedCollectionMonikerForFieldCode(AOrder.GetFieldCode('Rows'));
-  for i := 0 to mItems.length - 1 do begin
-    mItem := mItems.item(i);
-    try
-      AddOrderRow(AOS, mRows, mItem, mDivisionID, mBusOrderID, mDeadline, mCurrencyCode, mVATCountryID, True);
-    except
-      RaiseException('Řádek ' + XmlText(mItem, 'cisRad') + ' – ' + ExceptionMessage);
-    end;
-  end;
+  SyncOrderRows(AOS, AOrder, AOrderNode, mItems, True, True, AWarnings);
   if XmlText(AOrderNode, 'stavUzivK') = 'stavDoklObch.hotovo' then
     AOrder.SetFieldValueAsBoolean('Closed', True);
   // Zahrne i řádky, které ABRA předvyplnila sama.
@@ -99,6 +84,7 @@ begin
       mRow.SetFieldValueAsString('Division_ID', cDefaultDivisionID);
   end;
   AOrder.Save;
+  Result := True;
 end;
 
 function ImportOrderAttachment(AOS: TNxCustomObjectSpace; AOrder: TNxCustomBusinessObject;
@@ -116,8 +102,7 @@ begin
   if Trim(mFileName) = '' then
     RaiseException('Chybí název souboru přílohy.');
 
-  mDocumentID := AOS.SQLSelectFirstAsString(
-    'select Parent_ID from DocumentEIDS where ExternalID = ' + QuotedStr(mExternalID), '');
+  mDocumentID := FindFlexiID(AOS, 'DocumentEIDS', mExternalID);
   if NxIsEmptyOID(mDocumentID) then begin
     mBase64 := Trim(XmlText(AAttachment, 'content'));
     if mBase64 = '' then
@@ -171,7 +156,7 @@ begin
 end;
 
 procedure ImportOrderAttachments(AOS: TNxCustomObjectSpace; AOrder: TNxCustomBusinessObject;
-  AOrderNode, AAttachments: Variant; AExistingOrderID: string;
+  AOrderNode, AAttachments: Variant;
   var ALinked, AFailed: Integer; var AErrors: string);
 var
   mAttachment: Variant;
@@ -183,8 +168,6 @@ begin
 
   mOrderCode := XmlText(AOrderNode, 'kod');
   try
-    if not NxIsEmptyOID(AExistingOrderID) then
-      AOrder.Load(AExistingOrderID, nil);
     mDivisionID := FindActiveCode(AOS, 'Divisions', FlexiCode(XmlText(AOrderNode, 'stredisko')));
     if NxIsEmptyOID(mDivisionID) then
       mDivisionID := cDefaultDivisionID;
@@ -217,7 +200,7 @@ var
   mOpenDlg: TOpenDialog;
   mOrder: TNxCustomBusinessObject;
   mXML, mOrders, mOrderNode, mAttachments: Variant;
-  mErrors, mAttachmentErrors, mOrderID, mExternalID: string;
+  mErrors, mAttachmentErrors, mWarnings, mOrderID, mExternalID: string;
   i, mCount, mImported, mFailed, mLinked, mAttachmentsFailed: Integer;
 begin
   mSite := TComponent(Sender).Site;
@@ -256,6 +239,7 @@ begin
     mAttachmentsFailed := 0;
     mAttachmentErrors := '';
     mErrors := '';
+    mWarnings := '';
     WaitWin.StartProgress('Importuji vydané objednávky…', '', mCount);
     try
       for i := 0 to mCount - 1 do begin
@@ -269,19 +253,14 @@ begin
           mExternalID := Trim(XmlText(mOrderNode, 'id'));
           if mExternalID = '' then
             RaiseException('Chybí externí ID objednávky.');
-          mOrderID := mOS.SQLSelectFirstAsString(
-            'select Parent_ID from IssuedOrderEIDS where ExternalID = ' + QuotedStr(mExternalID), '');
+          mOrderID := FindFlexiID(mOS, 'IssuedOrderEIDS', mExternalID);
           mAttachments := mOrderNode.selectNodes('prilohy/priloha');
-          if not NxIsEmptyOID(mOrderID) and (mAttachments.length = 0) then
-            Continue;
 
           mOrder := mOS.CreateObject(Class_IssuedOrder);
           try
-            if NxIsEmptyOID(mOrderID) then begin
-              SaveIssuedOrder(mOS, mOrder, mOrderNode, mExternalID);
+            if SaveIssuedOrder(mOS, mOrder, mOrderNode, mExternalID, mOrderID, mWarnings) then
               mImported := mImported + 1;
-            end;
-            ImportOrderAttachments(mOS, mOrder, mOrderNode, mAttachments, mOrderID,
+            ImportOrderAttachments(mOS, mOrder, mOrderNode, mAttachments,
               mLinked, mAttachmentsFailed, mAttachmentErrors);
           finally
             mOrder.Free;
@@ -296,10 +275,12 @@ begin
       WaitWin.Stop;
     end;
 
+    if mWarnings <> '' then
+      mWarnings := NxCrLf + 'Řádky ke kontrole:' + mWarnings;
     NxShowSimpleMessage(
       Format('Uloženo %d, přeskočeno %d, s chybou %d.', [mImported, mCount - mImported - mFailed, mFailed]) +
       NxCrLf + Format('Připojeno příloh %d, s chybou %d.', [mLinked, mAttachmentsFailed]) +
-      mErrors + mAttachmentErrors, mSite);
+      mErrors + mAttachmentErrors + mWarnings, mSite);
   finally
     mOpenDlg.Free;
   end;

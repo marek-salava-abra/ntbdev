@@ -101,7 +101,7 @@ begin
               try msumDphZakl:=NxIBStrToFloat(currNode.selectSingleNode('sumDphZakl').text); except end;
               try msumDphSniz:=NxIBStrToFloat(currNode.selectSingleNode('sumDphSniz').text); except end;
               try msumDphSniz2:=NxIBStrToFloat(currNode.selectSingleNode('sumDphSniz2').text); except end;
-              try mFlexiID := currNode.selectSingleNode('id').text; except end;
+              mFlexiID := Trim(XmlText(currNode, 'id'));
               try mPopis := currNode.selectSingleNode('popis').text; except end;
               try mDokladKod := currNode.selectSingleNode('kod').text; except end;
               try mCisloDosle := currNode.selectSingleNode('cisDosle').text; except end;
@@ -141,8 +141,6 @@ begin
               end;
               try
                 mFirmaCode := currNode.selectSingleNode('firma').text;
-                if Pos(':', mFirmaCode) > 0 then
-                  mFirmaCode := Copy(mFirmaCode, Pos(':', mFirmaCode) + 1, Length(mFirmaCode));
               except
                 mFirmaCode := '';
               end;
@@ -163,7 +161,7 @@ begin
               end;
               mFirm_ID:='';
               if not(NxIsBlank(mFirmaCode)) then
-               mFirm_ID:=mOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and code='+QuotedStr(mFirmaCode),'');
+               mFirm_ID:=FindFlexiFirm(mOS, mFirmaCode);
               if NxIsEmptyOID(mFirm_ID) then begin
                 mFirm_ID:=GetOrCreateFirm(mOS, mFirmaName, mFirmaICO, mFirmaDIC, mFirmaStreet, mFirmaCity,mFirmaPostcode, mFirmCountry, mFirmCountryNyme);
               end;
@@ -171,7 +169,7 @@ begin
               // mFirmaName+NxCrLf+ mFirmaICO+NxCrLf+ mFirmaDIC+NxCrLf+ mFirmaStreet+NxCrLf+ mFirmaCity+NxCrLf+mFirmaPostcode+NxCrLf+ mFirmCountry+NxCrLf+ mFirmCountryNyme,mSite);
               mCurrency_ID:=mOS.SQLSelectFirstAsString('Select id from currencies where code='+QuotedStr(mCurrencyCode),'');
               mBusOrder_ID:=mOS.SQLSelectFirstAsString('Select id from busorders where hidden=''N'' and code='+QuotedStr(mBusOrderCode),'');
-              mInvoice_ID:=mOS.SQLSelectFirstAsString('Select RI.id from OtherExpenses RI join OtherExpenseeids RIids on RI.id=RIids.parent_id where RIids.ExternalID='+QuotedStr(mFlexiID),'');
+              mInvoice_ID:=FindFlexiID(mOS, 'OtherExpenseEIDS', mFlexiID);
               mBO:=mOS.CreateObject(Class_OtherExpense);
               if NxIsEmptyOID(mInvoice_ID) then begin
                try
@@ -198,7 +196,7 @@ begin
                 mInvoiceEIDS:=mBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('ExternalIDs'));
                 mRIEIDBO:=mInvoiceEIDS.AddNewObject;
                 mRIEIDBO.Prefill;
-                mRIEIDBO.SetFieldValueAsString('ExternalID', mFlexiID);
+                mRIEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mFlexiID));
                 mRows:=mBO.GetLoadedCollectionMonikerForFieldCode(mBO.GetFieldCode('Rows'));
                 if mKurz=0 then begin
                     if not(msumOsv=0) then begin
@@ -304,11 +302,11 @@ begin
                 mAttachName := '';
                 mAttachID := '';
                 mBase64 := '';
-                try mAttachID := AttachNode.selectSingleNode('id').text; except end;
+                mAttachID := Trim(XmlText(AttachNode, 'id'));
                 try mAttachName := AttachNode.selectSingleNode('nazSoub').text; except end;
                 try mBase64 := AttachNode.selectSingleNode('content').text; except end;
+                mDocument_ID := FindFlexiID(mOS, 'DocumentEIDS', mAttachID);
                 mDocBO:=mOS.CreateObject(Class_Document);
-                mDocument_ID:=mOS.SQLSelectFirstAsString('Select d.id from documents d join DOCUMENTEIDS dids on d.id=dids.parent_id where dids.ExternalID='+QuotedStr(mAttachID),'');
                 try
                  if NxIsEmptyOID(mDocument_ID) then begin
                   mDocBO.new;
@@ -324,7 +322,7 @@ begin
                   mDocEIDS:=mDocBO.GetLoadedCollectionMonikerForFieldCode(mDocBO.GetFieldCode('ExternalIDs'));
                   mDocEIDBO:=mDocEIDS.AddNewObject;
                   mDocEIDBO.Prefill;
-                  mDocEIDBO.SetFieldValueAsString('ExternalID', mAttachID);
+                  mDocEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mAttachID));
                   mDocContents:= mDocBO.GetLoadedCollectionMonikerForFieldCode(mDocBO.GetFieldCode('Contents'));
                   mDocContent:= mDocContents.AddNewObject;
                   mDocContent.SetFieldValueAsString('FileName',mAttachName);

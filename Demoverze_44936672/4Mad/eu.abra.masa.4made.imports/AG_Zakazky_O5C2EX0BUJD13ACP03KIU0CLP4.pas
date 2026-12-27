@@ -68,8 +68,6 @@ begin
           mDateKonec:=0;
           try
             mFirmCode := currNode.selectSingleNode('firma').text;
-            if Pos(':', mFirmCode) > 0 then
-              mFirmCode := Copy(mFirmCode, Pos(':', mFirmCode) + 1, Length(mFirmCode));
           except
             mFirmCode := '';
           end;
@@ -110,14 +108,14 @@ begin
           end;
           mBusOrderState_ID:=GetBusOrderState(mOS, mBusOrderStateCode, mBusOrderStateName);
           mBusOrderType_ID:=GetBusOrderType(mOS, mBusOrderTypeCode, mBusOrderTypeName);
-          try mFlexiID := currNode.selectSingleNode('id').text; except end;
+          mFlexiID := Trim(XmlText(currNode, 'id'));
           try mDateString := currNode.selectSingleNode('lastUpdate').text; except end;
           try mDateZahajString := currNode.selectSingleNode('datZahaj').text; except end;
           try mDateKonecString := currNode.selectSingleNode('datKonec').text; except end;
           try mBusOrderCode := currNode.selectSingleNode('kod').text; except end;
           try mBusOrderName := currNode.selectSingleNode('nazev').text; except end;
-          mBusOrder_ID:=mOS.SQLSelectFirstAsString('Select BO.id from BusOrders BO join BusOrdereids BOids on BO.id=BOids.parent_id where bo.hidden=''N'' and BOids.ExternalID='+QuotedStr(mFlexiID),'');
-          mFirm_ID:=mOS.SQLSelectFirstAsString('Select id from firms where hidden=''N'' and code='+QuotedStr(mFirmCode),'');
+          mBusOrder_ID:=FindFlexiID(mOS, 'BusOrderEIDS', mFlexiID);
+          mFirm_ID:=FindFlexiFirm(mOS, mFirmCode);
           case mDivisionCode of
            'C': mDivision_ID:='1000000101';
            'E': mDivision_ID:='2000000101';
@@ -148,7 +146,7 @@ begin
             mBusOrderEIDS:=mBO.GetLoadedCollectionMonikerForFieldCode(mbo.GetFieldCode('ExternalIDs'));
             mBusOrderEIDBO:=mBusOrderEIDS.AddNewObject;
             mBusOrderEIDBO.Prefill;
-            mBusOrderEIDBO.SetFieldValueAsString('ExternalID', mFlexiID);
+            mBusOrderEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mFlexiID));
             mBO.Save;
            end else begin
             mBO.Load(mBusOrder_ID,nil);
@@ -166,11 +164,11 @@ begin
                 mAttachName := '';
                 mAttachID := '';
                 mBase64 := '';
-                try mAttachID := AttachNode.selectSingleNode('id').text; except end;
+                mAttachID := Trim(XmlText(AttachNode, 'id'));
                 try mAttachName := AttachNode.selectSingleNode('nazSoub').text; except end;
                 try mBase64 := AttachNode.selectSingleNode('content').text; except end;
+                mDocument_ID := FindFlexiID(mOS, 'DocumentEIDS', mAttachID);
                 mDocBO:=mOS.CreateObject(Class_Document);
-                mDocument_ID:=mOS.SQLSelectFirstAsString('Select d.id from documents d join DOCUMENTEIDS dids on d.id=dids.parent_id where dids.ExternalID='+QuotedStr(mAttachID),'');
                 try
                  if NxIsEmptyOID(mDocument_ID) then begin
                   mDocBO.new;
@@ -184,7 +182,7 @@ begin
                   mDocEIDS:=mDocBO.GetLoadedCollectionMonikerForFieldCode(mDocBO.GetFieldCode('ExternalIDs'));
                   mDocEIDBO:=mDocEIDS.AddNewObject;
                   mDocEIDBO.Prefill;
-                  mDocEIDBO.SetFieldValueAsString('ExternalID', mAttachID);
+                  mDocEIDBO.SetFieldValueAsString('ExternalID', NormalizeFlexiID(mAttachID));
                   mDocContents:= mDocBO.GetLoadedCollectionMonikerForFieldCode(mDocBO.GetFieldCode('Contents'));
                   mDocContent:= mDocContents.AddNewObject;
                   mDocContent.SetFieldValueAsString('FileName',mAttachName);
@@ -208,7 +206,7 @@ begin
                       mRelBO.New;
                       mrelbo.Prefill;
                       mRelBO.SetFieldValueAsString('LeftSide_ID',mBO.OID);
-                      mrelbo.SetFieldValueAsString('RightSide_ID',mDocBO.OID);
+                      mrelbo.SetFieldValueAsString('RightSide_ID',mDocument_ID);
                       mrelbo.SetFieldValueAsInteger('Rel_Def', 679);
                       mrelbo.save;
                       mrelbo.free;
