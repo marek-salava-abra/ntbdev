@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1700000101",
+    "name": "eu.polmarkus.nullprice",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
+      "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "a3543809ef7e332eb634576d70fd66d2a14a2f64"
+    }
+  ]
+}

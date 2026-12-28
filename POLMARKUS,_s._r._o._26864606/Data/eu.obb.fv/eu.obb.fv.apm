@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1800000101",
+    "name": "eu.obb.fv",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 36,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 36,
+      "posindex": 1,
+      "contenthash": "527ce61e55bec32fed72742780a8891d3afb3be2"
+    },
+    {
+      "scriptid": "ParseData",
+      "filename": "ParseData.pas",
+      "scriptkind": 0,
+      "objversion": 21,
+      "posindex": 2,
+      "contenthash": "66c823dd3f60cc044f62530ab9f35dfa19268a46"
+    },
+    {
+      "scriptid": "Progress",
+      "filename": "Progress.pas",
+      "scriptkind": 0,
+      "objversion": 18,
+      "posindex": 3,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1W90000101",
+    "name": "eu.abra.matl.import_skl_pozic",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "DBG4IHIKXAK4RDZSV0HO1HB3FW",
+      "filename": "AG_Skladovepozice_DBG4IHIKXAK4RDZSV0HO1HB3FW.pas",
+      "scriptkind": 2,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "5ada77c970e7dc545f6d77ead9441c41d106afa8"
+    }
+  ]
+}

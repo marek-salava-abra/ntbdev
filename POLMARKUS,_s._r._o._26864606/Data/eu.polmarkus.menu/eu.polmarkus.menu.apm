@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1S00000101",
+    "name": "eu.polmarkus.menu",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 8,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
+      "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 6,
+      "posindex": 1,
+      "contenthash": "23a2e49bee48238fc3c3bac25f166777a3ec1cf2"
+    },
+    {
+      "scriptid": "ParseData",
+      "filename": "ParseData.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 2,
+      "contenthash": "43998053ef8561488a3f75cbafa1cc2425606024"
+    },
+    {
+      "scriptid": "Progress",
+      "filename": "Progress.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 3,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
+    }
+  ]
+}

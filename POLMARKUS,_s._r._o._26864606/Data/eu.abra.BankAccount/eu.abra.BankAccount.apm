@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2000000101",
+    "name": "eu.abra.BankAccount",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 16,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "d1ae7e60c86665dbd8bb220e9a56ac79f3c76b7f"
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 13,
+      "posindex": 2,
+      "contenthash": "d1ae7e60c86665dbd8bb220e9a56ac79f3c76b7f"
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 14,
+      "posindex": 3,
+      "contenthash": "c568061ac38f259ab14ca1497cf3cf7445a0baeb"
+    }
+  ]
+}

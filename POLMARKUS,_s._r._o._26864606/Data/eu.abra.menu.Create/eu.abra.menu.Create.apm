@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2WC0000101",
+    "name": "eu.abra.menu.Create",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 1,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 1,
+      "posindex": 1,
+      "contenthash": "43cacbb56b5ce1cf293d6794828b9582271fb247"
+    }
+  ]
+}

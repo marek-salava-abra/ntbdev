@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3K00000101",
+    "name": "abra.cz.servis.fika.FolderSupport",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 2,
+    "description": "\\\\SERVER2012-2",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "70fd52112a063286fc35e5899b6f3ae156819a9a"
+    },
+    {
+      "scriptid": "QRF",
+      "filename": "QRF.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "f942a1a3479f628f9e0fbb2ef605c117778ae662"
+    },
+    {
+      "scriptid": "Example",
+      "filename": "Example.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "e675f5548e3481ff2c16a7437f60921f545ea836"
+    }
+  ]
+}

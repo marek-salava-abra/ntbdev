@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2E00000101",
+    "name": "eu.polmarkus.importtxt",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 22,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 21,
+      "posindex": 1,
+      "contenthash": "c103e93faf9806de4293be608eec16b57e7c0593"
+    }
+  ]
+}

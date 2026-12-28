@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2W10000101",
+    "name": "eu.polmarkus.calculatelowlimt",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 17,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 17,
+      "posindex": 1,
+      "contenthash": "c7ede64640542c25b4d50539ccc7a3a61a425388"
+    }
+  ]
+}

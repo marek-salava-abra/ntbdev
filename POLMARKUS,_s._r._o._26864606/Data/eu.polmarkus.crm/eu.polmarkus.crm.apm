@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1M00000101",
+    "name": "eu.polmarkus.crm",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 2,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O3OWQQYWYJCL3J0B01K0LEIOE0",
+      "filename": "RL_Adresarfirem_O3OWQQYWYJCL3J0B01K0LEIOE0.pas",
+      "scriptkind": 3,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "57f8e0366a3d8d176dbfe5d46052a29f84fef0ab"
+    },
+    {
+      "scriptid": "QJPTXXMQE2S4HDB42E3R4VKVRO",
+      "filename": "AG_Casovyplan_QJPTXXMQE2S4HDB42E3R4VKVRO.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "b301d46b07c468ca3c90cc1f7c68ace24dfe9fb3"
+    },
+    {
+      "scriptid": "OYC0P3TDDY1ORIJO2SKTP2KZKG",
+      "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "a41f0b53a2ad5f6e08b30df78ebf2333120e4a47"
+    }
+  ]
+}

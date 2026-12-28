@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2G00000101",
+    "name": "eu.polmarkus.indivceny",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 37,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 36,
+      "posindex": 1,
+      "contenthash": "61f8d0a9a5bef1e777c745db6193a06c7ba6f74d"
+    }
+  ]
+}

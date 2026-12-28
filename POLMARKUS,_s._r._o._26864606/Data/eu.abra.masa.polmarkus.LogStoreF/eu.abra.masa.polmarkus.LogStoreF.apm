@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5WA0000101",
+    "name": "eu.abra.masa.polmarkus.LogStoreF",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 18,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 14,
+      "posindex": 1,
+      "contenthash": "953947ae2b083555273f0beee544c5b8b65ae903"
+    },
+    {
+      "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 2,
+      "contenthash": "ced2e3375843291b217bcf2a0a7ca4ee0a50cbf0"
+    },
+    {
+      "scriptid": "D42ABO5BCI3O1CC4PH21RIL2OW",
+      "filename": "AG_Pohybynaobjednavkachvydanych_D42ABO5BCI3O1CC4PH21RIL2OW.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 3,
+      "contenthash": "0a49861c2ec180b10ffe76985b7a07cab9a24c90"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1R00000101",
+    "name": "eu.polmarkus.kl",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 13,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 13,
+      "posindex": 1,
+      "contenthash": "d6853959cbccdd26fef644ed2e6929c66012304d"
+    }
+  ]
+}

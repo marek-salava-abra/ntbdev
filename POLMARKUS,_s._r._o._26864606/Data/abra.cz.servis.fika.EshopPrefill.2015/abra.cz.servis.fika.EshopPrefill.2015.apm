@@ -1,0 +1,105 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1K00000101",
+    "name": "abra.cz.servis.fika.EshopPrefill.2015",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 3,
+    "description": "Eshop - Obecné pomocné funkce při zadání XDF položek pro eshop",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "dfe2e8011a365e9dbe53b4425c98f45d230d1fb5"
+    },
+    {
+      "scriptid": "HTMLeditor",
+      "filename": "HTMLeditor.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "7b8286265f038ce6fdff0ed38dc1446cf165636f"
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "15ed418d994b8d4891b078f55bbb6758efa02f70"
+    },
+    {
+      "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
+      "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 4,
+      "contenthash": "922e39a61779d75f8b5dc9ea60492a07bc17d867"
+    },
+    {
+      "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
+      "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 5,
+      "contenthash": "9f6f8ef4197b0306b12ceed428aa1851f4975f08"
+    },
+    {
+      "scriptid": "42P1E2VUANDL342Q01C0CX3FCC",
+      "filename": "BO_Skladovemenu_42P1E2VUANDL342Q01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 6,
+      "contenthash": "8dc5879859299868b62f6b57778552c7e4e08e87"
+    },
+    {
+      "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
+      "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 7,
+      "contenthash": "ee2888545cfb6e570fb594c9f7ae801caa8aa99d"
+    },
+    {
+      "scriptid": "WEC02QYERNCL35CH000ILPWJF4",
+      "filename": "BO_Osoba_WEC02QYERNCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 8,
+      "contenthash": "2b547996bd7c239ae3f1ffd0aa3111babe302578"
+    },
+    {
+      "scriptid": "2553KM2TR12OZ43XADAUSSXSFS",
+      "filename": "BO_Eshop-Jazyky_2553KM2TR12OZ43XADAUSSXSFS.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 9,
+      "contenthash": "283908c8534d71f6b376cbcb56c2d1e560a63f96"
+    },
+    {
+      "scriptid": "2MV1EAYNMBW4RAH1W01CWIIWC0",
+      "filename": "BO_Eshop-Prislusenstvikeskladovymkartam_2MV1EAYNMBW4RAH1W01CWIIWC0.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 10,
+      "contenthash": "8c8ede6af9e0ccb4d2e35282c3e54b2e4aa49592"
+    },
+    {
+      "scriptid": "I1ULWKJ0G1K4RHJRMMPRTA5QC4",
+      "filename": "AG_Eshop-Prislusenstvikeskladovymkartam_I1ULWKJ0G1K4RHJRMMPRTA5QC4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 11,
+      "contenthash": "3ed716d52d512fe12dd9e7d8389897bfc754e312"
+    }
+  ]
+}

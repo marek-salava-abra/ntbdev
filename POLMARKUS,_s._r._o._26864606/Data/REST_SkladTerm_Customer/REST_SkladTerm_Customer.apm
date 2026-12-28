@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "5W80000101",
+    "name": "REST_SkladTerm_Customer",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "U_Func",
+      "filename": "U_Func.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "f628aa2c882c1510fc37ca13a510a107f58d960f"
+    },
+    {
+      "scriptid": "U_Requests",
+      "filename": "U_Requests.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 2,
+      "contenthash": "93c1a272961e6c8f00d118ce46355a0c06779bbf"
+    }
+  ]
+}

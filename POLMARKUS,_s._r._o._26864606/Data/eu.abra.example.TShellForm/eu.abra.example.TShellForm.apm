@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1F00000101",
+    "name": "eu.abra.example.TShellForm",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 5,
+    "description": "Příklad úprav Okna pro spouštění agend.",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "QWOSKVTSQCJOTGHJAYPSZLTHQG",
+      "filename": "FRM_QWOSKVTSQCJOTGHJAYPSZLTHQG.pas",
+      "scriptkind": 6,
+      "objversion": 5,
+      "posindex": 1,
+      "contenthash": "4f5a3a9db070dd794c6ddfcec0528dead2818508"
+    }
+  ]
+}

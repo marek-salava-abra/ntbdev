@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1O00000101",
+    "name": "eu.abra.masa.inventoryoverplus",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 7,
+    "description": "#",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "BP0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "a5926527f45e5be34899ab6483c32274f9cf8c3e"
+    }
+  ]
+}

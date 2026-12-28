@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1W20000101",
+    "name": "eu.polmarkus.Marze",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 47,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 33,
+      "posindex": 1,
+      "contenthash": "3480d426488ea0969516767f890f004395e3671b"
+    },
+    {
+      "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
+      "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
+      "scriptkind": 1,
+      "objversion": 37,
+      "posindex": 2,
+      "contenthash": "097210438c459b25b176c5e8da11173528083387"
+    }
+  ]
+}

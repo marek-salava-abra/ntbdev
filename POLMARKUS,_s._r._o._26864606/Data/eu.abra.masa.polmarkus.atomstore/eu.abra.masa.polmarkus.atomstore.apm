@@ -1,0 +1,57 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2WD0000101",
+    "name": "eu.abra.masa.polmarkus.atomstore",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 143,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "MainLib",
+      "filename": "MainLib.pas",
+      "scriptkind": 0,
+      "objversion": 134,
+      "posindex": 1,
+      "contenthash": "51bf8675e1e6d65ea49b568e1ec33eedc1357cf0"
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 68,
+      "posindex": 2,
+      "contenthash": "9044fe4f5cb019266b0751e677bb18e9ccc45bbf"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 72,
+      "posindex": 3,
+      "contenthash": "49150f06a27696174ab02b7fc6b182c192134b3e"
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 63,
+      "posindex": 4,
+      "contenthash": "67c95dad708f00abd86ffbac1503faf2106f6e59"
+    },
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 62,
+      "posindex": 5,
+      "contenthash": "a85094c5017dc3ba2f9219b26c88cb6d5cb42193"
+    }
+  ]
+}

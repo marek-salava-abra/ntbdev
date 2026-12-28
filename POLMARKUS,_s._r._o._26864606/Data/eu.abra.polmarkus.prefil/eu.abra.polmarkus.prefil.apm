@@ -1,0 +1,65 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1000000101",
+    "name": "eu.abra.polmarkus.prefil",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 31,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 18,
+      "posindex": 1,
+      "contenthash": "020fb90dcfb3e04abf55f7f5cf92bad2b96da5c1"
+    },
+    {
+      "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 9,
+      "posindex": 2,
+      "contenthash": "a15b350e4133e3913ebe6b18ff0d6a3750a8bda0"
+    },
+    {
+      "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 8,
+      "posindex": 3,
+      "contenthash": "a15b350e4133e3913ebe6b18ff0d6a3750a8bda0"
+    },
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 8,
+      "posindex": 4,
+      "contenthash": "69b8ec35a9dec69066aa6248c0ea8b9bc42ef4d0"
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 12,
+      "posindex": 5,
+      "contenthash": "c0b360cbcb5c56e098e6112360241c052be0fb2d"
+    },
+    {
+      "scriptid": "WG02MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Pokladniprijem_WG02MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 6,
+      "contenthash": "ff32a70826aebcdeeffaec301eba776361bfe84e"
+    }
+  ]
+}

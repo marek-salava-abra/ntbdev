@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1B00000101",
+    "name": "eu.polmarkus.SBCHoose",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 9,
+    "description": "Vypnuto 8.7.2020",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "K3TH0HR5TZDL342W01C0CX3FCC",
+      "filename": "BO_Skladovydoklad-pohybsarze-seriovehocisla_K3TH0HR5TZDL342W01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 8,
+      "posindex": 1,
+      "contenthash": "f64b40b3d9a837f267de1a3abb3d9ce76fff991c"
+    }
+  ]
+}

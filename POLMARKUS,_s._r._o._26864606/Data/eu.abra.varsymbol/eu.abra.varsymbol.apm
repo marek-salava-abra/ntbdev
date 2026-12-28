@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1200000101",
+    "name": "eu.abra.varsymbol",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 14,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 14,
+      "posindex": 1,
+      "contenthash": "409ec99f2a0d92fe06f449eb21c9d8271e5d7f70"
+    }
+  ]
+}

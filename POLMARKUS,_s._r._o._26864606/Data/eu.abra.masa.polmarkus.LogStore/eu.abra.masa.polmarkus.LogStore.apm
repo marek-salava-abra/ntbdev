@@ -1,0 +1,49 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "6WA0000101",
+    "name": "eu.abra.masa.polmarkus.LogStore",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 13,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 8,
+      "posindex": 1,
+      "contenthash": "57f4a611c8816a65ddbcc43f8abcecf69c1e6b92"
+    },
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 2,
+      "contenthash": "bc67eec677fdfaaf7f053195d4e230dbcc5923d5"
+    },
+    {
+      "scriptid": "22KUHRO1VHC4R0YJ5V5O4GYMEK",
+      "filename": "IM_Import_22KUHRO1VHC4R0YJ5V5O4GYMEK_22KUHRO1VHC4R0YJ5V5O4GYMEK.pas",
+      "scriptkind": 4,
+      "objversion": 7,
+      "posindex": 3,
+      "contenthash": "d72629b82ad4b4e5d9ca47f5faa2e716ca272631"
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 9,
+      "posindex": 4,
+      "contenthash": "930c40f68c70151407ac63ed6aa07c5da9c24d90"
+    }
+  ]
+}

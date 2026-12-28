@@ -1,0 +1,97 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1600000101",
+    "name": "eu.abra.mire.EkoKom",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 2,
+    "description": "Blíček scriptů pro vytváření výkazů pro EKO-KOM",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "3DROIEGQRFMOH4ZT4I53BZCXKO",
+      "filename": "BO_ObalEKOKOM_3DROIEGQRFMOH4ZT4I53BZCXKO.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "f02cab2585eecbb2ee7c9b52957aa611bf1b2825"
+    },
+    {
+      "scriptid": "YNDO524TCAO4Z0EIWTI2XMGIS4",
+      "filename": "AG_ObalyEKO-KOM_YNDO524TCAO4Z0EIWTI2XMGIS4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "107f4ee8d421f117554f39f39030442ab26588b6"
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "06dea1e4e4748457390c38b0029ae3337e80b297"
+    },
+    {
+      "scriptid": "Report",
+      "filename": "Report.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "e53e9caeffe8860ff1ff59eccf71b26afa1ac21a"
+    },
+    {
+      "scriptid": "Convert",
+      "filename": "Convert.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 5,
+      "contenthash": "ed14a38326c3e7716fc82d36b134058bdda108a3"
+    },
+    {
+      "scriptid": "Settings",
+      "filename": "Settings.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 6,
+      "contenthash": "b1e3dffae7875fd3151143975ff3c638f4122512"
+    },
+    {
+      "scriptid": "Progress",
+      "filename": "Progress.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 7,
+      "contenthash": "87946e0f331a21f387379763c20816ce57312c29"
+    },
+    {
+      "scriptid": "TabEkoKom",
+      "filename": "TabEkoKom.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 8,
+      "contenthash": "1aa93b6c01f8a20763f56d19c572adc63321e4c2"
+    },
+    {
+      "scriptid": "Lib",
+      "filename": "Lib.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 9,
+      "contenthash": "36d7503192f3e514bbb4faf2875d0b2bb9de0bd6"
+    },
+    {
+      "scriptid": "uLicence",
+      "filename": "uLicence.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 10,
+      "contenthash": "f3e5a824c2765e29455314e25d9e0a0f3a9e9e4b"
+    }
+  ]
+}

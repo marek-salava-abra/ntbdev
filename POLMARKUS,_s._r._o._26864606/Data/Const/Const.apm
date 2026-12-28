@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "4W80000101",
+    "name": "Const",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 11,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Const",
+      "filename": "Const.pas",
+      "scriptkind": 0,
+      "objversion": 10,
+      "posindex": 1,
+      "contenthash": "d765bbb5b0c0100c9dad6f9cd12da500829409eb"
+    }
+  ]
+}

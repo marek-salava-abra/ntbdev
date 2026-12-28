@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1L00000101",
+    "name": "eu.polmarkus.BODBatches",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 17,
+    "description": "Vypnuto 8.7.2020",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 11,
+      "posindex": 1,
+      "contenthash": "d92e569c672655b2b615d6210ef8e5f55323c386"
+    },
+    {
+      "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 9,
+      "posindex": 2,
+      "contenthash": "239afb74c1c18ab749f79954aaace768aa4810a8"
+    },
+    {
+      "scriptid": "K3TH0HR5TZDL342W01C0CX3FCC",
+      "filename": "BO_Skladovydoklad-pohybsarze-seriovehocisla_K3TH0HR5TZDL342W01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 11,
+      "posindex": 3,
+      "contenthash": "ec1e0e3dc93e691f8da7bea85e5ba09ffccf5fcf"
+    }
+  ]
+}

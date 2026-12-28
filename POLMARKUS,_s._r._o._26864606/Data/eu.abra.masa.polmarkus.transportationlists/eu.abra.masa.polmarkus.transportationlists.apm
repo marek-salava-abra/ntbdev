@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1W70000101",
+    "name": "eu.abra.masa.polmarkus.transportationlists",
+    "license_holder": "POLMARKUS,_s._r._o._26864606",
+    "objversion": 77,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 72,
+      "posindex": 1,
+      "contenthash": "88afab972240dc6fb5119dd4d278b57143a10a8d"
+    },
+    {
+      "scriptid": "dlg",
+      "filename": "dlg.pas",
+      "scriptkind": 0,
+      "objversion": 47,
+      "posindex": 2,
+      "contenthash": "f8ed139950a8321b79745b3e036cd84ee6161721"
+    },
+    {
+      "scriptid": "3UXZAXXTFSVOBBIO0TSWNFYNIO",
+      "filename": "BO_BOPrevoznichlistu_3UXZAXXTFSVOBBIO0TSWNFYNIO.pas",
+      "scriptkind": 1,
+      "objversion": 41,
+      "posindex": 3,
+      "contenthash": "2cc999bcf232a707470845ea4cab82348ea3d604"
+    }
+  ]
+}
