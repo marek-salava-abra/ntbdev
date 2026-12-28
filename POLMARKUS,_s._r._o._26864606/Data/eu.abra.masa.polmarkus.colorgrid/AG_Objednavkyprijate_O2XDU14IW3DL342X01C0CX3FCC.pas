@@ -11,9 +11,11 @@ const
     '  ELSE 0 END ' +
     'FROM StoreCards sc ' +
     'LEFT JOIN StoreSubCards stock ON stock.StoreCard_ID = sc.ID AND stock.Store_ID = %1:s ' +
-    'WHERE sc.ID = %0:s';
+    'WHERE sc.ID = %0:s ' +
+    '  AND NOT EXISTS (SELECT 1 FROM ReceivedOrders ro WHERE ro.ID = %3:s AND ro.Closed = ''A'')';
 var
   rows: TDataSet;
+  orderRow: TNxCustomBusinessObject;
   storeCardID, storeID, orderQuantity: String;
   stockCheck: TStringList;
 begin
@@ -25,13 +27,18 @@ begin
   if NxIsEmptyOID(storeCardID) then
     Exit;
 
+  orderRow := TNxRowsObjectDataSet(rows).ActiveObject;
+  if not Assigned(orderRow) then
+    Exit;
+
   storeID := rows.FieldByName('Store_ID').AsString;
-  orderQuantity := NxFloatToIBStr(rows.FieldByName('Quantity').AsFloat);
+  orderQuantity := NxFloatToIBStr(orderRow.GetFieldValueAsFloat('Quantity'));
 
   stockCheck := TStringList.Create;
   try
     rows.Site.BaseObjectSpace.SQLSelect(
-      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderQuantity]), stockCheck);
+      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderQuantity,
+        QuotedStr(orderRow.GetFieldValueAsString('Parent_ID'))]), stockCheck);
     if stockCheck.Count > 0 then
     begin
       if stockCheck.Strings[0] = '2' then
