@@ -5,7 +5,7 @@
     "id": "10A0000101",
     "name": "eu.abra.masa.exel.imports",
     "license_holder": "Kesselgruber_s.r.o._26845750",
-    "objversion": 8,
+    "objversion": 9,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -52,6 +52,14 @@
       "objversion": 7,
       "posindex": 5,
       "contenthash": "305d00eb68d8931ae6232caba8109193e01d10a6"
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 1,
+      "posindex": 6,
+      "contenthash": "9e9ae48eca9f1b767d71bdf1a47000303012a9df"
     }
   ]
 }
