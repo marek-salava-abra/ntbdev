@@ -6,31 +6,15 @@ end;
 procedure SetBackgroundColor(Sender: TObject; AColumn: TNxMultiGridCustomColumn; const AIndex: Integer; const AMultiSelect: Boolean; const ASelectedActiveRow: Boolean; var ABckColor: TColor);
 const
   cStockCheckSQL =
-    'SELECT CASE WHEN sc.IsProduct = ''A'' THEN ' +
-    '  CASE WHEN EXISTS ( ' +
-    '    SELECT 1 FROM SPMNorms n ' +
-    '    WHERE n.StoreCard_ID = sc.ID AND n.Quantity > 0 ' +
-    '      AND EXISTS (SELECT 1 FROM SPMNorms2 m WHERE m.Parent_ID = n.ID) ' +
-    '      AND NOT EXISTS ( ' +
-    '        SELECT 1 FROM SPMNorms2 m ' +
-    '        LEFT JOIN StoreSubCards s ON s.StoreCard_ID = m.StoreCard_ID ' +
-    '          AND s.Store_ID = %1:s ' +
-    '        WHERE m.Parent_ID = n.ID ' +
-    '        GROUP BY m.StoreCard_ID, s.Quantity ' +
-    '        HAVING COALESCE(s.Quantity, 0) < ROUND(' +
-    '          SUM(CAST(m.Quantity AS DOUBLE PRECISION) * (1 + m.WastePercentage / 100.00)) ' +
-    '          * %2:s * su.UnitRate / NULLIF(n.Quantity, 0), 6) ' +
-    '      ) ' +
-    '  ) THEN 0 ELSE 2 END ' +
-    '  WHEN COALESCE((SELECT s.Quantity FROM StoreSubCards s ' +
-    '    WHERE s.StoreCard_ID = sc.ID AND s.Store_ID = %1:s), 0) < %2:s * su.UnitRate THEN 1 ' +
+    'SELECT CASE WHEN sc.X_SCActivity = 1 THEN 2 ' +
+    '  WHEN COALESCE(stock.Quantity, 0) - COALESCE(stock.BookedQuantity, 0) < %2:s THEN 1 ' +
     '  ELSE 0 END ' +
     'FROM StoreCards sc ' +
-    'JOIN StoreUnits su ON su.Parent_ID = sc.ID AND su.Code = sc.MainUnitCode ' +
+    'LEFT JOIN StoreSubCards stock ON stock.StoreCard_ID = sc.ID AND stock.Store_ID = %1:s ' +
     'WHERE sc.ID = %0:s';
 var
   rows: TDataSet;
-  storeCardID, storeID, orderUnitQuantity: String;
+  storeCardID, storeID, orderQuantity: String;
   stockCheck: TStringList;
 begin
   rows := AColumn.Grid.DataSource.DataSet;
@@ -42,18 +26,18 @@ begin
     Exit;
 
   storeID := rows.FieldByName('Store_ID').AsString;
-  orderUnitQuantity := NxFloatToIBStr(rows.FieldByName('UnitQuantity').AsFloat);
+  orderQuantity := NxFloatToIBStr(rows.FieldByName('Quantity').AsFloat);
 
   stockCheck := TStringList.Create;
   try
     rows.Site.BaseObjectSpace.SQLSelect(
-      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderUnitQuantity]), stockCheck);
+      Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderQuantity]), stockCheck);
     if stockCheck.Count > 0 then
     begin
       if stockCheck.Strings[0] = '2' then
-        ABckColor := RGBToColor(255, 218, 170)
+        ABckColor := RGBToColor(255, 128, 128)
       else if stockCheck.Strings[0] = '1' then
-        ABckColor := RGBToColor(102, 204, 255);
+        ABckColor := RGBToColor(179, 240, 255);
     end;
   finally
     stockCheck.Free;
