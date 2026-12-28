@@ -5,7 +5,7 @@
     "id": "10A0000101",
     "name": "eu.abra.masa.exel.imports",
     "license_holder": "Kesselgruber_s.r.o._26845750",
-    "objversion": 19,
+    "objversion": 21,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,7 +17,7 @@
       "scriptid": "N1C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 9,
+      "objversion": 10,
       "posindex": 1,
       "contenthash": "e9823961fd216bff63b37e89c10d95218389f2d0"
     },
@@ -25,7 +25,7 @@
       "scriptid": "MHC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Uctovyrozvrh_MHC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 9,
+      "objversion": 10,
       "posindex": 2,
       "contenthash": "c49d7ce0ce35d179ecd73f4c1296e4314634c842"
     },
@@ -33,7 +33,7 @@
       "scriptid": "PPC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyprijate_PPC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 9,
+      "objversion": 10,
       "posindex": 3,
       "contenthash": "47094b5350c8372fc1ce706de2270069785b36de"
     },
@@ -41,7 +41,7 @@
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 9,
+      "objversion": 10,
       "posindex": 4,
       "contenthash": "0bb835f187c72c747d9fde3174398d735f2d350d"
     },
@@ -49,7 +49,7 @@
       "scriptid": "BP0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Inventarniprebytky_BP0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 12,
+      "objversion": 13,
       "posindex": 5,
       "contenthash": "305d00eb68d8931ae6232caba8109193e01d10a6"
     },
@@ -57,9 +57,9 @@
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 11,
+      "objversion": 13,
       "posindex": 6,
-      "contenthash": "96536f6d9532f04a3b0c79a416a7328227f5762e"
+      "contenthash": "67079a4d7cf6773899fd9b95c317647860c98835"
     }
   ]
 }
