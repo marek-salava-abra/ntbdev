@@ -5,7 +5,7 @@
     "id": "3S62000101",
     "name": "eu.abra.masa.simon.CancelIIPay",
     "license_holder": "SIMON_FM_s.r.o._26837358",
-    "objversion": 15,
+    "objversion": 16,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,7 +17,7 @@
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
-      "objversion": 15,
+      "objversion": 16,
       "posindex": 1,
       "contenthash": "4e357a337a6571a35ab9ee27b1af8ca9cce10646"
     }
