@@ -5,7 +5,7 @@
     "id": "1WF0000101",
     "name": "eu.abra.masa.polmarkus.colorgrid",
     "license_holder": "POLMARKUS,_s._r._o._26864606",
-    "objversion": 7,
+    "objversion": 11,
     "description": "",
     "cryptForExport": false,
     "usageState": 2,
@@ -17,9 +17,9 @@
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
-      "objversion": 7,
+      "objversion": 11,
       "posindex": 1,
-      "contenthash": "e8daf0a2726fe60749b9cf8a6501d974b09f9ac1"
+      "contenthash": "f7c8dbae51600ddfc63255eee4e128a696b56873"
     }
   ]
 }

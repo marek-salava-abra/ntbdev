@@ -3,7 +3,7 @@ begin
 	  Result := R or (G shl 8) or (B shl 16);
 end;
 
-procedure SetBackgroundColor(Sender: TObject; AColumn: TNxMultiGridCustomColumn; const AIndex: Integer; const AMultiSelect: Boolean; const ASelectedActiveRow: Boolean; var ABckColor: TColor);
+function GetStockStatus(AColumn: TNxMultiGridCustomColumn): String;
 const
   cStockCheckSQL =
     'SELECT CASE WHEN sc.X_SCActivity = 1 THEN 2 ' +
@@ -19,6 +19,10 @@ var
   storeCardID, storeID, orderQuantity: String;
   stockCheck: TStringList;
 begin
+  Result := '';
+  if not Assigned(AColumn) then
+    Exit;
+
   rows := AColumn.Grid.DataSource.DataSet;
   if rows.FieldByName('RowType').AsInteger <> 3 then
     Exit;
@@ -31,6 +35,9 @@ begin
   if not Assigned(orderRow) then
     Exit;
 
+  if orderRow.GetFieldValueAsString('Parent_ID.DocQueue_ID') <> '3200000101' then
+    Exit;
+
   storeID := rows.FieldByName('Store_ID').AsString;
   orderQuantity := NxFloatToIBStr(orderRow.GetFieldValueAsFloat('Quantity'));
 
@@ -40,15 +47,27 @@ begin
       Format(cStockCheckSQL, [QuotedStr(storeCardID), QuotedStr(storeID), orderQuantity,
         QuotedStr(orderRow.GetFieldValueAsString('Parent_ID'))]), stockCheck);
     if stockCheck.Count > 0 then
-    begin
-      if stockCheck.Strings[0] = '2' then
-        ABckColor := RGBToColor(255, 128, 128)
-      else if stockCheck.Strings[0] = '1' then
-        ABckColor := RGBToColor(179, 240, 255);
-    end;
+      Result := stockCheck.Strings[0];
   finally
     stockCheck.Free;
   end;
+end;
+
+procedure SetBackgroundColor(Sender: TObject; AColumn: TNxMultiGridCustomColumn; const AIndex: Integer; const AMultiSelect: Boolean; const ASelectedActiveRow: Boolean; var ABckColor: TColor);
+var
+  stockStatus: String;
+begin
+  stockStatus := GetStockStatus(AColumn);
+  if stockStatus = '2' then
+    ABckColor := RGBToColor(255, 128, 128)
+  else if stockStatus = '1' then
+    ABckColor := RGBToColor(179, 240, 255);
+end;
+
+procedure SetCellFontProps(Sender: TObject; var AActColumn: TNxMultiGridCustomColumn; var AFont: TFont);
+begin
+  if GetStockStatus(AActColumn) = '1' then
+    AFont.Color := RGBToColor(0, 0, 0);
 end;
 
 {
@@ -61,6 +80,7 @@ var mGrdRows: TMultiGrid;
 begin
     mGrdRows:= TMultiGrid(NxFindChildControl(Self, 'grdRows'));
     mGrdRows.OnGetBackgroundColor:= @SetBackgroundColor;
+    mGrdRows.OnGetCellFontProps:= @SetCellFontProps;
 end;
 
 begin
