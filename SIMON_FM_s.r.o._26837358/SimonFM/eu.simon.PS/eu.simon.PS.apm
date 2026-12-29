@@ -18,49 +18,56 @@
       "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
       "scriptkind": 1,
       "objversion": 107,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "94279cf2e722a410c81527507107d36a991c465e"
     },
     {
       "scriptid": "0P0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydej_0P0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 104,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "7723228c8530ab8be3278fa483f30ab2b415db70"
     },
     {
       "scriptid": "1D0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkaprijem_1D0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 107,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "2c4fba5f28d37aeaa7b2b35bcee0918b507afc09"
     },
     {
       "scriptid": "050I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 105,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "91da952916e6618b9c9e16ca5a95d484282b3135"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 174,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "26bec6f14bf5c8e98b04037a425170fef256eff2"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 99,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "8dca90c520a7c6b90c3f2ef17d02cab34862a492"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 92,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f2fa3f6c2042478102d8ef5ba028061c4d5ab831"
     }
   ]
 }

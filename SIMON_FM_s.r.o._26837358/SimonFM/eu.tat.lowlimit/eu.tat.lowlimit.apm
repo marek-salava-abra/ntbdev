@@ -18,28 +18,32 @@
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "34cd64b2a253f8dc2db49d36990798e2fab87161"
     },
     {
       "scriptid": "dialog",
       "filename": "dialog.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "445e86eb4e31197289b4af4d82d81628c35df217"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 6,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "d7fe792532abc959ebca66a0d0e4c2a85b3f968c"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "e9f3cc0aa51e2710b82533f5a411eba0a22d8f28"
     }
   ]
 }

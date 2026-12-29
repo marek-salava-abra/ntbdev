@@ -18,14 +18,16 @@
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 18,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "e5a537882efde4be1696dbe07f290ee0d1a7d459"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 12,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "2b8d7b7ad0b8256e71001c23fc874966c4b8e527"
     }
   ]
 }

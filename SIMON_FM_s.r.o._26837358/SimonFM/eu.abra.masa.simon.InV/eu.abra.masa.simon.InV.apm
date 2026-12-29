@@ -18,21 +18,24 @@
       "filename": "AG_Premeny-prijmy_HEXW4ANPOVOONHN5GTAHG4KKHC.pas",
       "scriptkind": 2,
       "objversion": 11,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "9a78e824107f5ca261dad2b85e8372413b0f6704"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 9,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "e4543eb3564465c3ee7f821deae5a223171a1b2d"
     },
     {
       "scriptid": "1R5YABXVW0DOD23YKZUXCZQUZK",
       "filename": "AG_Premeny-vydeje_1R5YABXVW0DOD23YKZUXCZQUZK.pas",
       "scriptkind": 2,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "5f5f8126106e406cd81bf255731f8082c3197834"
     }
   ]
 }

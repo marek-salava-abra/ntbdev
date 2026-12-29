@@ -18,14 +18,16 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "bb1e569ddcfe97939470deeb1b932484f25a2db0"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c7710ae5a6d6378eb62c6c069d7c966574f782fc"
     }
   ]
 }

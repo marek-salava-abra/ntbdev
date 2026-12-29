@@ -18,21 +18,24 @@
       "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
       "scriptkind": 1,
       "objversion": 68,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7c24165d661d97c6ad54d77b2b0680599eb4d898"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 60,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "25349cb2120e08f39f102964b8860f455ffa4255"
     },
     {
       "scriptid": "PF4TQ3LG5DW4DH5PGK2NVO3MZW",
       "filename": "IM_Import_PF4TQ3LG5DW4DH5PGK2NVO3MZW_PF4TQ3LG5DW4DH5PGK2NVO3MZW.pas",
       "scriptkind": 4,
       "objversion": 2,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "0912884caf64ca9e1a15fa83570ec165fddd6f11"
     }
   ]
 }

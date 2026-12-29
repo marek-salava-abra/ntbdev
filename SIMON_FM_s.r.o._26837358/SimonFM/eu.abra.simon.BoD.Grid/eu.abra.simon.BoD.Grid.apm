@@ -18,70 +18,80 @@
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 54,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "e91f0fb1f9adc877fc6241db44f2e21dadbd2cfc"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 59,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4a7e2fb271ff6ed3efe60bf56c0009fa507fcfb4"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 48,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "9799181b29a753a45b9f1f0c5670ecf9433eb49b"
     },
     {
       "scriptid": "O1C4ERBIVNIOT4WASH5MYY14CK",
       "filename": "AG_Nabidkyvydane_O1C4ERBIVNIOT4WASH5MYY14CK.pas",
       "scriptkind": 2,
       "objversion": 42,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "9678ae0a7442b14ed65438d2f5047be3e2ef4d64"
     },
     {
       "scriptid": "PLC2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Fakturyvydane_PLC2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 47,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "82ab9bb712cca6f70e35bd9ec4d6a850de3105dc"
     },
     {
       "scriptid": "S5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 39,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "f0eddea93580e2a06209353773daac0d5447ccb4"
     },
     {
       "scriptid": "BD0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prevodky-vydeje_BD0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 41,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "5b16835ae5add1d59c3c9a39e08ce6ca95eb6be8"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 32,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "39eeefe85ed49071fb7d63267ea0a715293a0fc3"
     },
     {
       "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
       "filename": "BO_Nabidkavydana-radek_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
       "scriptkind": 1,
       "objversion": 15,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "39eeefe85ed49071fb7d63267ea0a715293a0fc3"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 9,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "63a5fb90fa61e6218c420590aba98a87c02bc0b4"
     }
   ]
 }

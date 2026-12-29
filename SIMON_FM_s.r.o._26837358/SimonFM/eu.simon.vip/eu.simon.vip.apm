@@ -18,28 +18,32 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 7,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "4fb51ac1c24aa123759bafe106b4d6f6ec3ea47e"
     },
     {
       "scriptid": "OYC0P3TDDY1ORIJO2SKTP2KZKG",
       "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "56e086c614191fb1ac1590ffceadcfa2fbb6cdff"
     },
     {
       "scriptid": "S5C2EX0BUJD13ACP03KIU0CLP4",
       "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "56e086c614191fb1ac1590ffceadcfa2fbb6cdff"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "56e086c614191fb1ac1590ffceadcfa2fbb6cdff"
     }
   ]
 }

@@ -18,28 +18,32 @@
       "filename": "AG_Skladovepozice_DBG4IHIKXAK4RDZSV0HO1HB3FW.pas",
       "scriptkind": 2,
       "objversion": 14,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ce360f8e83211fae948171e87c9e8709937e2ed5"
     },
     {
       "scriptid": "TIJJBJCDUOJOLJXAQQDINSNAKC",
       "filename": "AG_KategorieZbozi.cz_TIJJBJCDUOJOLJXAQQDINSNAKC.pas",
       "scriptkind": 2,
       "objversion": 9,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4b81c54c3055116fd0eb56d7f73a81f76571ecba"
     },
     {
       "scriptid": "YYWOOBQY2L5OXJKJMEJ45HWNL4",
       "filename": "AG_KategorieHeureka.cz_YYWOOBQY2L5OXJKJMEJ45HWNL4.pas",
       "scriptkind": 2,
       "objversion": 8,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "727b10fcf0d1e5db087f99c2a8bbb8e32a415962"
     },
     {
       "scriptid": "4MP1E2VUANDL342Q01C0CX3FCC",
       "filename": "AG_Skladovemenu_4MP1E2VUANDL342Q01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "224665c1e02d8dbf9211aa689b62329f74ccec48"
     }
   ]
 }

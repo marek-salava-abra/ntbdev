@@ -18,21 +18,24 @@
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 52,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "b379d78ed217d211d26057e9d2b2cccc2422c9db"
     },
     {
       "scriptid": "50DTJ50PAPB433M5031NC4P3EK",
       "filename": "AM_Modul_50DTJ50PAPB433M5031NC4P3EK_50DTJ50PAPB433M5031NC4P3EK.pas",
       "scriptkind": 5,
       "objversion": 35,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "12819ff6e2e6794ec6c398d6e6a1d30705074291"
     },
     {
       "scriptid": "B10I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Prijemky_B10I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 31,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "c06bb0ff2e03737716ea122de2c7fbabe6279371"
     }
   ]
 }

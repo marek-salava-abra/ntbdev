@@ -18,21 +18,24 @@
       "filename": "AG_Skupinyparametruskladovychkaret_0L1VJHPYN3QOHC2U4W2ZOKJZS0.pas",
       "scriptkind": 2,
       "objversion": 22,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "7b63c48d40187b98d011f5f2d2fba97613b03d34"
     },
     {
       "scriptid": "OD4JP4GMMNRO5DTOIFTDVCLISC",
       "filename": "BO_BOskupinparametruskladovychkaret_OD4JP4GMMNRO5DTOIFTDVCLISC.pas",
       "scriptkind": 1,
       "objversion": 8,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4d09521d1fa011780c952643558598a30d5e93fe"
     },
     {
       "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
       "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 10,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "88aab600a65a5257aca5db804530d549a2dedee0"
     }
   ]
 }

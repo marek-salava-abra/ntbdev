@@ -18,14 +18,16 @@
       "filename": "AM_ObchodniKasa_AKOBC4TC4GM43DMRKS3MTQATXK.pas",
       "scriptkind": 5,
       "objversion": 8,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "d08988a5c7b9c5f7852a0242c0716fc33a90706a"
     },
     {
       "scriptid": "LH2MTEL5B0FOL1KJUWDHV3AKWK",
       "filename": "AM_Modul_LH2MTEL5B0FOL1KJUWDHV3AKWK_LH2MTEL5B0FOL1KJUWDHV3AKWK.pas",
       "scriptkind": 5,
       "objversion": 7,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c0dcab857d1f4d60bc4a2a85d74023876f5e7ea2"
     }
   ]
 }

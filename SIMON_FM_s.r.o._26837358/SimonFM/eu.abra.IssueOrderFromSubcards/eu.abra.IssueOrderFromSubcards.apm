@@ -18,56 +18,64 @@
       "filename": "AG_Dilciskl.karty_S24RE20IPZDL342W01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 132,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "b5f45e09f6a03f82de27607498d735030930d6b9"
     },
     {
       "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
       "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 172,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "e9c67db53faf8be82d211dcec6e9fdf68b079208"
     },
     {
       "scriptid": "fcesql",
       "filename": "fcesql.pas",
       "scriptkind": 0,
       "objversion": 131,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "6914a27286fc56bcd07f138419034b8102b2248e"
     },
     {
       "scriptid": "CreateZamestnanec",
       "filename": "CreateZamestnanec.pas",
       "scriptkind": 0,
       "objversion": 155,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "f2e0e7620a9326853cc01a936e4c09cd3d98b830"
     },
     {
       "scriptid": "0P0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydej_0P0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 108,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "b39d706bdd322b419404678d71507e6b288c68bc"
     },
     {
       "scriptid": "progress",
       "filename": "progress.pas",
       "scriptkind": 0,
       "objversion": 98,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "3fbdf4b10e7fe45cd26f9fc416a2fff145daf4d0"
     },
     {
       "scriptid": "ZamTisk",
       "filename": "ZamTisk.pas",
       "scriptkind": 0,
       "objversion": 48,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "f0c8c2da722f48088036fbc5a16bd3dd70cb29f7"
     },
     {
       "scriptid": "Theft",
       "filename": "Theft.pas",
       "scriptkind": 0,
       "objversion": 22,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "ba9363f4d56c2e6c9ea7c11c541d4551334cc15a"
     }
   ]
 }

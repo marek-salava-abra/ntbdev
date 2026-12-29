@@ -18,14 +18,16 @@
       "filename": "AG_Vyskladnenizpozic_VBZQNX5M0OCOZ2JYXQ4OHME1EC.pas",
       "scriptkind": 2,
       "objversion": 5,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8a5b5d277eaab5ea0efec74a4866759bffdc7c9b"
     },
     {
       "scriptid": "WVLRWHM4N2MO12X3VNL3HALEKW",
       "filename": "AG_Presunmezipozicemi_WVLRWHM4N2MO12X3VNL3HALEKW.pas",
       "scriptkind": 2,
       "objversion": 4,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "8a5b5d277eaab5ea0efec74a4866759bffdc7c9b"
     }
   ]
 }

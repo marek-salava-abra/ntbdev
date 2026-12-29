@@ -18,98 +18,112 @@
       "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
       "scriptkind": 1,
       "objversion": 319,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "c9b2b5e2ff29d0d58421ac9a60e8061ec9699b81"
     },
     {
       "scriptid": "OYC0P3TDDY1ORIJO2SKTP2KZKG",
       "filename": "AG_Aktivity_OYC0P3TDDY1ORIJO2SKTP2KZKG.pas",
       "scriptkind": 2,
       "objversion": 354,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "ec79b0016d80295e03d0d359689054fd9460d35b"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 308,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "6a581f8c1a6e0d5361a61d5cd26944af66f584f9"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 308,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "b7f7ec8c8febd51d0c544fe078b849b6954defb5"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 308,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "9c8f53a7d7bfc830666f80e954891ad8c07ad089"
     },
     {
       "scriptid": "WK02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 308,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "9c8f53a7d7bfc830666f80e954891ad8c07ad089"
     },
     {
       "scriptid": "Service",
       "filename": "Service.pas",
       "scriptkind": 0,
       "objversion": 366,
-      "posindex": 7
+      "posindex": 7,
+      "contenthash": "e5067355a4a31b3d326a75b47ebae89171a13aa3"
     },
     {
       "scriptid": "Odvoz",
       "filename": "Odvoz.pas",
       "scriptkind": 0,
       "objversion": 243,
-      "posindex": 8
+      "posindex": 8,
+      "contenthash": "b88841be89114f15aed5b4bbbc10788291366143"
     },
     {
       "scriptid": "vyrizeni",
       "filename": "vyrizeni.pas",
       "scriptkind": 0,
       "objversion": 300,
-      "posindex": 9
+      "posindex": 9,
+      "contenthash": "bffea26450109ab76e583214a84df3e05fea450c"
     },
     {
       "scriptid": "VIYABDSJIN04RBJHJIL3OI54J0",
       "filename": "AG_Agendazarizenipujcovny_VIYABDSJIN04RBJHJIL3OI54J0.pas",
       "scriptkind": 2,
       "objversion": 210,
-      "posindex": 10
+      "posindex": 10,
+      "contenthash": "3ce3fb9988f779ff1a0ae837b4be58edd15f6ace"
     },
     {
       "scriptid": "zalohy",
       "filename": "zalohy.pas",
       "scriptkind": 0,
       "objversion": 191,
-      "posindex": 11
+      "posindex": 11,
+      "contenthash": "bf9f6a8250bc351997fa764610d9905781cb3a11"
     },
     {
       "scriptid": "reklamace",
       "filename": "reklamace.pas",
       "scriptkind": 0,
       "objversion": 207,
-      "posindex": 12
+      "posindex": 12,
+      "contenthash": "2e7340787a08326b7bdfcab3190c5f98e29e3d45"
     },
     {
       "scriptid": "B50I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "AG_Dodacilisty_B50I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 175,
-      "posindex": 13
+      "posindex": 13,
+      "contenthash": "b9e7366c63c4208fe5a3d466c8c598f029df4ab4"
     },
     {
       "scriptid": "complete",
       "filename": "complete.pas",
       "scriptkind": 0,
       "objversion": 53,
-      "posindex": 14
+      "posindex": 14,
+      "contenthash": "c1c6b1bc12e71deb90baeeaa002c260736df4f6a"
     }
   ]
 }

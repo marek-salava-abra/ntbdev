@@ -18,35 +18,40 @@
       "filename": "BO_Pokladniprijem-radek_WK02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 27,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "31b1e50727599cab0c6af051227d3246f1a6a3d7"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 33,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "03974f53e5d80d9655806586f78d2adf2d29be69"
     },
     {
       "scriptid": "WC02MSU3BBDL3ACR03KIU0CLP4",
       "filename": "BO_Dobropisfakturyvydane-radek_WC02MSU3BBDL3ACR03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 22,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "04d9c1c3de021ed9ecfb8730e25ce08c8b927fb7"
     },
     {
       "scriptid": "FLQIA44IVWM4B20GYRHC42BHGW",
       "filename": "BO_Prijemka-radek_FLQIA44IVWM4B20GYRHC42BHGW.pas",
       "scriptkind": 1,
       "objversion": 22,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "4e0d2ed85edfb92dfb9fa7fcd8ac6b536d2348a3"
     },
     {
       "scriptid": "0D2F3WQVEREL3JY400C5PPZRN0",
       "filename": "BO_Souhrnnypokladnidoklad-radek_0D2F3WQVEREL3JY400C5PPZRN0.pas",
       "scriptkind": 1,
       "objversion": 21,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "4ebe564761c2e08fcd533322fd73d75218f6fec4"
     }
   ]
 }

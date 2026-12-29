@@ -18,28 +18,32 @@
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 30,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "8a9bfa513040d79ab1a6c106aff4f25f6b57405a"
     },
     {
       "scriptid": "const",
       "filename": "const.pas",
       "scriptkind": 0,
       "objversion": 20,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "4a17f943789dbdeaebe28bb5cc6b3ae02dbd35b2"
     },
     {
       "scriptid": "fce",
       "filename": "fce.pas",
       "scriptkind": 0,
       "objversion": 21,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "67e0febf359f7b903444353095823b858dacad64"
     },
     {
       "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
       "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
       "scriptkind": 1,
       "objversion": 12,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "070cc660e2e6e8ef6a846902381ab3dbcec18100"
     }
   ]
 }

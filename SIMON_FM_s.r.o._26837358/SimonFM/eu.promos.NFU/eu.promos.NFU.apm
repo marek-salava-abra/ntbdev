@@ -18,42 +18,48 @@
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 4,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "ed9ce64fd828c67548893afcb34bf595e51d31ec"
     },
     {
       "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "b2edeb61fed5d1880471efe5fd1d082fce26b957"
     },
     {
       "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
       "filename": "BO_Nabidkavydana-radek_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "b2edeb61fed5d1880471efe5fd1d082fce26b957"
     },
     {
       "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
       "filename": "BO_Objednavkavydana-radek_CHMK5QAWZZDL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "b2edeb61fed5d1880471efe5fd1d082fce26b957"
     },
     {
       "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
       "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "b2edeb61fed5d1880471efe5fd1d082fce26b957"
     },
     {
       "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 3,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "b2edeb61fed5d1880471efe5fd1d082fce26b957"
     }
   ]
 }

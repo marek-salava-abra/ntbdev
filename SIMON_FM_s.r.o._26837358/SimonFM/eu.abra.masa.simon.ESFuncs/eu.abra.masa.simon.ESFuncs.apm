@@ -18,42 +18,48 @@
       "filename": "BO_Dodacilist_050I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 162,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "48f3a3c0760af5f4a9792883d8fda865eb6fc854"
     },
     {
       "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
       "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
       "scriptkind": 2,
       "objversion": 123,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "33a60e1c28853124809acf7a2d559bc67edd1258"
     },
     {
       "scriptid": "lib",
       "filename": "lib.pas",
       "scriptkind": 0,
       "objversion": 141,
-      "posindex": 3
+      "posindex": 3,
+      "contenthash": "170d9b85dc9fea9140ff6f5dccd6af0667bff920"
     },
     {
       "scriptid": "S4RQ0AMDM3DL35J301C0CX3F40",
       "filename": "AG_Zalohovelistyvydane_S4RQ0AMDM3DL35J301C0CX3F40.pas",
       "scriptkind": 2,
       "objversion": 114,
-      "posindex": 4
+      "posindex": 4,
+      "contenthash": "153db74d08ced70ce8168577a048346e089879f9"
     },
     {
       "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 102,
-      "posindex": 5
+      "posindex": 5,
+      "contenthash": "3939a946ea9d38a0668a90e48fbdbd3dc91a6c7d"
     },
     {
       "scriptid": "0P0I5SAOS3DL3ACU03KIU0CLP4",
       "filename": "BO_Prevodkavydej_0P0I5SAOS3DL3ACU03KIU0CLP4.pas",
       "scriptkind": 1,
       "objversion": 118,
-      "posindex": 6
+      "posindex": 6,
+      "contenthash": "f4e3db07f2002a3baae0806e8886f6a5b157b57d"
     }
   ]
 }

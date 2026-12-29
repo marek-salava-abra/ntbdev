@@ -18,14 +18,16 @@
       "filename": "AG_Adresarfirem_N1C2EX0BUJD13ACP03KIU0CLP4.pas",
       "scriptkind": 2,
       "objversion": 20,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "66df94cf377acf7dc6f2260546f3503a3b6f2254"
     },
     {
       "scriptid": "mail",
       "filename": "mail.pas",
       "scriptkind": 0,
       "objversion": 16,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "c2801d162d735cf85c78de7633e328d1a4a10d55"
     }
   ]
 }

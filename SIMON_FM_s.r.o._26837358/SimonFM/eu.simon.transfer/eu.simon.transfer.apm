@@ -18,14 +18,16 @@
       "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
       "scriptkind": 1,
       "objversion": 172,
-      "posindex": 1
+      "posindex": 1,
+      "contenthash": "f0f311c5f0aaec664988c0d4fd91961c743b4f6c"
     },
     {
       "scriptid": "JZ1ZP22A0ZK430HAFWLAERKTM0",
       "filename": "BO_LogPRF_JZ1ZP22A0ZK430HAFWLAERKTM0.pas",
       "scriptkind": 1,
       "objversion": 22,
-      "posindex": 2
+      "posindex": 2,
+      "contenthash": "7eb9fc9cd63af7b2363cd978889af605ce8def66"
     }
   ]
 }
