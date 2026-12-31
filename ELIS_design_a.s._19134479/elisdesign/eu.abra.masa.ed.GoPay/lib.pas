@@ -229,6 +229,7 @@ const
 var
   mOtherIncome: TNxCustomBusinessObject;
   mOriginalAmount, mDifference, mSavedAmount: Extended;
+  mDeposit_ID: string;
 begin
   mOtherIncome := AOS.CreateObject(Class_OtherIncome);
   try
@@ -241,6 +242,22 @@ begin
     mDifference := APaymentAmount - mOriginalAmount;
     if (Abs(mDifference) < cAmountEpsilon) or (Abs(mDifference) > 1 + cAmountEpsilon) then
       Exit;
+
+    // Ostatní příjem může být zároveň platbou již zúčtované zálohy.
+    if mOtherIncome.GetFieldValueAsString('PDocumentType') = '10' then begin
+      mDeposit_ID := AOS.SQLSelectFirstAsString(
+        'SELECT z.ID FROM OtherIncomes oi' +
+        ' JOIN IssuedDInvoices z ON z.ID = oi.PDocument_ID' +
+        ' WHERE oi.ID = ' + QuotedStr(AOtherIncome_ID) +
+        ' AND z.UsedAmount > 0 AND (z.Currency_ID <> oi.Currency_ID' +
+        ' OR z.PaidAmount - oi.PAmount + ' + NxFloatToIBStr(APaymentAmount) + ' < z.UsedAmount)', '');
+      if not NxIsEmptyOID(mDeposit_ID) then begin
+        ALogs.Add(mOtherIncome.DisplayName + ' – haléřové vyrovnání vynecháno, nelze zaručit krytí' +
+          ' zúčtované zálohy (ID ' + mDeposit_ID + '). Doklad ' + FloatToStr(mOriginalAmount) +
+          ' Kč, GoPay ' + FloatToStr(APaymentAmount) + ' Kč, rozdíl ' + FloatToStr(mDifference) + ' Kč.');
+        Exit;
+      end;
+    end;
 
     mOtherIncome.SetFieldValueAsFloat('RoundingAmount',
       mOtherIncome.GetFieldValueAsFloat('RoundingAmount') + mDifference);
