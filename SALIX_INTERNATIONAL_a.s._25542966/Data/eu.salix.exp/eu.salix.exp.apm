@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1R00000101",
+    "name": "eu.salix.exp",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "40f4a4b1b22ea7a5ceb32bf61ce3dcda87eb5593"
+    }
+  ]
+}

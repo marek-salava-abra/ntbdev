@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1N00000101",
+    "name": "eu.salix.validatesc",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 3,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
+      "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 1,
+      "contenthash": "f18b19f93de5c5b41260856bb8d2bd0d4d3ef4dd"
+    }
+  ]
+}

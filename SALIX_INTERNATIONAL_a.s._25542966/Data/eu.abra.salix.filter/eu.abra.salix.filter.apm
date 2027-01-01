@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1M00000101",
+    "name": "eu.abra.salix.filter",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 27,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 27,
+      "posindex": 1,
+      "contenthash": "27982100e7bdfdee214a2a6156d70174a39b86e6"
+    }
+  ]
+}

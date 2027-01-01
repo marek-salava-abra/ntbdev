@@ -1,0 +1,65 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10C0000101",
+    "name": "eu.abra.masa.salix.XLSImporty",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 42,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "OCV4S3AZGJ34N24NPT2U3RAXG0",
+      "filename": "AG_Dodavatelskeceniky_OCV4S3AZGJ34N24NPT2U3RAXG0.pas",
+      "scriptkind": 2,
+      "objversion": 28,
+      "posindex": 1,
+      "contenthash": "5fcf30cdde3dffbf8c080e5855128873605d68d3"
+    },
+    {
+      "scriptid": "progress",
+      "filename": "progress.pas",
+      "scriptkind": 0,
+      "objversion": 26,
+      "posindex": 2,
+      "contenthash": "bbe9ee08d59309e39e94092c780d763877ca54e4"
+    },
+    {
+      "scriptid": "G5GESPQ23FE13DQC01C0CX3F40",
+      "filename": "AG_Ceniky_G5GESPQ23FE13DQC01C0CX3F40.pas",
+      "scriptkind": 2,
+      "objversion": 30,
+      "posindex": 3,
+      "contenthash": "ec66688ffbb45d4bef27c46d6a76c237a2e50b7d"
+    },
+    {
+      "scriptid": "W31KWYTC5FDL342M01C0CX3FCC",
+      "filename": "AG_Skladovekarty_W31KWYTC5FDL342M01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 19,
+      "posindex": 4,
+      "contenthash": "a770e845625aee6270ce72c6c10dbdcb45989cd5"
+    },
+    {
+      "scriptid": "NWWNX02WFV2ORFJOXIW4BHBLWG",
+      "filename": "AG_Kusovniky_NWWNX02WFV2ORFJOXIW4BHBLWG.pas",
+      "scriptkind": 2,
+      "objversion": 13,
+      "posindex": 5,
+      "contenthash": "54d848582feddca92ece8970c7fe5c94fad89f72"
+    },
+    {
+      "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
+      "filename": "AG_Vyrobniprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
+      "scriptkind": 2,
+      "objversion": 13,
+      "posindex": 6,
+      "contenthash": "55ece31fe173778835db1868f9699acb21dfdd9d"
+    }
+  ]
+}

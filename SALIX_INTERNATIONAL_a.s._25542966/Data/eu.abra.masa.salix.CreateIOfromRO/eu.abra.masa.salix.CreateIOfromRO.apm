@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2070000101",
+    "name": "eu.abra.masa.salix.CreateIOfromRO",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 23,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 23,
+      "posindex": 1,
+      "contenthash": "b642f8774aa652b331110415cdd574dce1773413"
+    }
+  ]
+}

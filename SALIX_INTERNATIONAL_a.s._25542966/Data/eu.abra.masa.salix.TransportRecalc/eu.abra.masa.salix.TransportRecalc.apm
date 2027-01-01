@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1050000101",
+    "name": "eu.abra.masa.salix.TransportRecalc",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 11,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "ONWLBO0DUPX4B400AJEI4YETD4",
+      "filename": "AG_Pozadavkynavyrobu_ONWLBO0DUPX4B400AJEI4YETD4.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 1,
+      "contenthash": "f29381ccfe22b9bc40a1884dfc065171340d5698"
+    }
+  ]
+}

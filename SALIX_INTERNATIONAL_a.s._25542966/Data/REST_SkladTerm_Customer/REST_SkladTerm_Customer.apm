@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "50B0000101",
+    "name": "REST_SkladTerm_Customer",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 9,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "U_Func",
+      "filename": "U_Func.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 1,
+      "contenthash": "8d91720cdad865d86c557b55d5e4b233f991aea1"
+    },
+    {
+      "scriptid": "U_Requests",
+      "filename": "U_Requests.pas",
+      "scriptkind": 0,
+      "objversion": 9,
+      "posindex": 2,
+      "contenthash": "808b7a2f92182741c0b93b5e1eaa020274edd992"
+    }
+  ]
+}

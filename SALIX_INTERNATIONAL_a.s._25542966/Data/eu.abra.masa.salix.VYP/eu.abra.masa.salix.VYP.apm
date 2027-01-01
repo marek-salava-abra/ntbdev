@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1090000101",
+    "name": "eu.abra.masa.salix.VYP",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HTI3OTLGNRPO32EEISEPC0XZ0K",
+      "filename": "BO_Vyrobniprikaz_HTI3OTLGNRPO32EEISEPC0XZ0K.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 1,
+      "contenthash": "1e058ccd192e398c3b292ffe5515bd350736d04c"
+    }
+  ]
+}

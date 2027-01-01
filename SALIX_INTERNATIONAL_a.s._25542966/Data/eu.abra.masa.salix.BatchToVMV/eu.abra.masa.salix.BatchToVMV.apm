@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "70E0000101",
+    "name": "eu.abra.masa.salix.BatchToVMV",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 10,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "2MV0SHPYLFJOL3D4WN02HCPX5S",
+      "filename": "BO_Vydejmaterialudovyroby_2MV0SHPYLFJOL3D4WN02HCPX5S.pas",
+      "scriptkind": 1,
+      "objversion": 10,
+      "posindex": 1,
+      "contenthash": "f268a1929c79ab248083843fd3ec1859143d2856"
+    }
+  ]
+}

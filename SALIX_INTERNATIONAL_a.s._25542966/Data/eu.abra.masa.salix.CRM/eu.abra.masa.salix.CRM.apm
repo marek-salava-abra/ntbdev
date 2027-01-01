@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "40D0000101",
+    "name": "eu.abra.masa.salix.CRM",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 4,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HTI3OTLGNRPO32EEISEPC0XZ0K",
+      "filename": "BO_Vyrobniprikaz_HTI3OTLGNRPO32EEISEPC0XZ0K.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 1,
+      "contenthash": "7b400c7b01c4e8179a4d4bc829281a5e62ed324d"
+    }
+  ]
+}

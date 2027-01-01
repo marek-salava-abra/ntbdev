@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1G00000101",
+    "name": "Kontrola_cen_(NC)_by_MALU",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 4,
+    "description": "Kontrola cen (NC)  by MALU",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
+      "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "b3ac1a40bb8a18dbf9a51e2d82d66c18e4ece5b1"
+    }
+  ]
+}

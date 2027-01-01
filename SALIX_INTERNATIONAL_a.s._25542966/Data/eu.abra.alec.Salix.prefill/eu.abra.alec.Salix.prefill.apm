@@ -1,0 +1,81 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1010000101",
+    "name": "eu.abra.alec.Salix.prefill",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 31,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "0ITGDE00UJDL3HBT00C5OG4NF4",
+      "filename": "BO_Skladovydoklad-radek_0ITGDE00UJDL3HBT00C5OG4NF4.pas",
+      "scriptkind": 1,
+      "objversion": 16,
+      "posindex": 1,
+      "contenthash": "a52b9f6f6cb1d1923c6afc4cfbb45cf56409126f"
+    },
+    {
+      "scriptid": "common",
+      "filename": "common.pas",
+      "scriptkind": 0,
+      "objversion": 27,
+      "posindex": 2,
+      "contenthash": "add1865b299ccacb36ff2e410d4c3cc56a1dc68b"
+    },
+    {
+      "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
+      "filename": "BO_Nabidkavydana-radek_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
+      "scriptkind": 1,
+      "objversion": 14,
+      "posindex": 3,
+      "contenthash": "35f558d3b40f360e0360c29a3aacf5ac79656d67"
+    },
+    {
+      "scriptid": "05CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata-radek_05CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 14,
+      "posindex": 4,
+      "contenthash": "35f558d3b40f360e0360c29a3aacf5ac79656d67"
+    },
+    {
+      "scriptid": "CHMK5QAWZZDL342X01C0CX3FCC",
+      "filename": "BO_Objednavkavydana-radek_CHMK5QAWZZDL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 14,
+      "posindex": 5,
+      "contenthash": "35f558d3b40f360e0360c29a3aacf5ac79656d67"
+    },
+    {
+      "scriptid": "OBBDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana-radek_OBBDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 15,
+      "posindex": 6,
+      "contenthash": "63b60597107afe64ef50fe22500cd624066bc2dc"
+    },
+    {
+      "scriptid": "DLZDMEK40CKO32JT0TLTSGNUPK",
+      "filename": "BO_Kusovnik-radek_DLZDMEK40CKO32JT0TLTSGNUPK.pas",
+      "scriptkind": 1,
+      "objversion": 10,
+      "posindex": 7,
+      "contenthash": "35f558d3b40f360e0360c29a3aacf5ac79656d67"
+    },
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 8,
+      "contenthash": "35f558d3b40f360e0360c29a3aacf5ac79656d67"
+    }
+  ]
+}

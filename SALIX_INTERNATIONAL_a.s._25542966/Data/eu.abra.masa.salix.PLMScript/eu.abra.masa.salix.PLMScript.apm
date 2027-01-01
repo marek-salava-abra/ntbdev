@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "50D0000101",
+    "name": "eu.abra.masa.salix.PLMScript",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 23,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HTI3OTLGNRPO32EEISEPC0XZ0K",
+      "filename": "BO_Vyrobniprikaz_HTI3OTLGNRPO32EEISEPC0XZ0K.pas",
+      "scriptkind": 1,
+      "objversion": 13,
+      "posindex": 1,
+      "contenthash": "6c20880cc0a2e15c561f7d1b77b55ef26d604c3e"
+    },
+    {
+      "scriptid": "Q4EISOIDDKMOLF12IC3WFS0GDS",
+      "filename": "AG_Vyrobniprikazy_Q4EISOIDDKMOLF12IC3WFS0GDS.pas",
+      "scriptkind": 2,
+      "objversion": 20,
+      "posindex": 2,
+      "contenthash": "ea60d30ce1b8a0ff037f7791aae61f805844a1ea"
+    },
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 3,
+      "contenthash": "e278d9f7112d587df2323f289682656f97ae04d3"
+    }
+  ]
+}

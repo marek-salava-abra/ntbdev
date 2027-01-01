@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1S00000101",
+    "name": "eu.salix.roclosed",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 7,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "217bc67ceb78bc86444e76a3a135d6e7a92c81de"
+    }
+  ]
+}

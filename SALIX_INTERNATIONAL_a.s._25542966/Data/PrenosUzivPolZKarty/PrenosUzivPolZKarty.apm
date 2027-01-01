@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "2600000101",
+    "name": "PrenosUzivPolZKarty",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 4,
+    "description": "Prenos uzivatelsky definovane pol. ze skl. karty do dodaciho listu",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "0H0I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Dodacilist-radek_0H0I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    {
+      "scriptid": "110I5SAOS3DL3ACU03KIU0CLP4",
+      "filename": "BO_Prevodkavydej-radek_110I5SAOS3DL3ACU03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    }
+  ]
+}

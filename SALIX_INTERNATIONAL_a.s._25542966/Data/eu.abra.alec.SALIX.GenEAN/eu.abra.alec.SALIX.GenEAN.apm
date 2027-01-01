@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1060000101",
+    "name": "eu.abra.alec.SALIX.GenEAN",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 8,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "C3V5QDVZ5BDL342M01C0CX3FCC",
+      "filename": "BO_Skladovakarta_C3V5QDVZ5BDL342M01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 7,
+      "posindex": 1,
+      "contenthash": "f441c2e50d4679bfa4693fd0354dc11b9bbafeca"
+    },
+    {
+      "scriptid": "libs",
+      "filename": "libs.pas",
+      "scriptkind": 0,
+      "objversion": 7,
+      "posindex": 2,
+      "contenthash": "0166a75c04ee89f1307bcc1460fd875aad713725"
+    }
+  ]
+}

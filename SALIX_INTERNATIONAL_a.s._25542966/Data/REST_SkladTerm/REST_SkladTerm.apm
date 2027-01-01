@@ -1,0 +1,289 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "70B0000101",
+    "name": "REST_SkladTerm",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 15,
+    "description": "REST - Skladový terminál",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "SQL_Support",
+      "filename": "SQL_Support.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 1,
+      "contenthash": "9ac18c2825455a7f7fba05c57a220ac85c2a1b89"
+    },
+    {
+      "scriptid": "PA",
+      "filename": "PA.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 2,
+      "contenthash": "d7a83ef2c49ebaa7268b35b845bac9fda0a47c27"
+    },
+    {
+      "scriptid": "U_Const",
+      "filename": "U_Const.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 3,
+      "contenthash": "01c69f27d8995574f241a163adf7e55a8fd90d1e"
+    },
+    {
+      "scriptid": "U_Func",
+      "filename": "U_Func.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 4,
+      "contenthash": "728a36d45bfa2daf06ae87e6823f226c63dc782d"
+    },
+    {
+      "scriptid": "U_FuncJSON",
+      "filename": "U_FuncJSON.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 5,
+      "contenthash": "f96f4e5b885003358427fb740fcd0d7ea00c3b4b"
+    },
+    {
+      "scriptid": "U_Get",
+      "filename": "U_Get.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 6,
+      "contenthash": "b355e18776253dcac645a312baf5be4773953846"
+    },
+    {
+      "scriptid": "U_Put",
+      "filename": "U_Put.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 7,
+      "contenthash": "1cbfa0cf1f433975fca78f37f50b45141857ba2e"
+    },
+    {
+      "scriptid": "U_Post",
+      "filename": "U_Post.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 8,
+      "contenthash": "9e43abe7d1278bccb7a6b688261a228c6c8523ba"
+    },
+    {
+      "scriptid": "U_Login",
+      "filename": "U_Login.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 9,
+      "contenthash": "c5b3f6deafa45dfcceae66e38183d6f1df026755"
+    },
+    {
+      "scriptid": "U_StoreCard",
+      "filename": "U_StoreCard.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 10,
+      "contenthash": "1dcf6b3fcadd1b82a5368971bc498a23220f152f"
+    },
+    {
+      "scriptid": "U_Store",
+      "filename": "U_Store.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 11,
+      "contenthash": "66dae195dbe87deddd3e14d3e6c2ad4336ec104f"
+    },
+    {
+      "scriptid": "U_StorePosition",
+      "filename": "U_StorePosition.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 12,
+      "contenthash": "38cd92715f114a1ec5f75e629eea4ee53191f332"
+    },
+    {
+      "scriptid": "U_StoreBatch",
+      "filename": "U_StoreBatch.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 13,
+      "contenthash": "d35654aca0f7c3259d510ceca33b3de8a4169c44"
+    },
+    {
+      "scriptid": "U_Firm",
+      "filename": "U_Firm.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 14,
+      "contenthash": "3eb847910945cf798eed4624acdf0be9b2381d11"
+    },
+    {
+      "scriptid": "U_PackageShipping",
+      "filename": "U_PackageShipping.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 15,
+      "contenthash": "c82938aea342e0b4d7c369bd7b2182c78abfeddc"
+    },
+    {
+      "scriptid": "U_TemporaryStorage",
+      "filename": "U_TemporaryStorage.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 16,
+      "contenthash": "884434f757e5fb5b844ff1b3525e5f8ad3dbc651"
+    },
+    {
+      "scriptid": "U_TransferBetweenPositions",
+      "filename": "U_TransferBetweenPositions.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 17,
+      "contenthash": "00cd928e4b414eebf7a18fdeed37fdb432aa6262"
+    },
+    {
+      "scriptid": "U_Queue",
+      "filename": "U_Queue.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 18,
+      "contenthash": "997fd04fa9f62dfa20cb976157772e7a86168211"
+    },
+    {
+      "scriptid": "U_WithoutDoc",
+      "filename": "U_WithoutDoc.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 19,
+      "contenthash": "d974b984eead920d53eda63fd16abae12cf92cd9"
+    },
+    {
+      "scriptid": "U_LogStoreDocument",
+      "filename": "U_LogStoreDocument.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 20,
+      "contenthash": "77f2a47d2b32b7c543fe28fef13f291c19a5ca97"
+    },
+    {
+      "scriptid": "U_Requests",
+      "filename": "U_Requests.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 21,
+      "contenthash": "38010b193827b489a5ae65ed528bc3dd429c026c"
+    },
+    {
+      "scriptid": "U_Inventorization",
+      "filename": "U_Inventorization.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 22,
+      "contenthash": "a2ea6c6adf14253e03d256906d164e4e8e29232e"
+    },
+    {
+      "scriptid": "U_TransferWholePosition",
+      "filename": "U_TransferWholePosition.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 23,
+      "contenthash": "27b0d004a2d95471236024e11ae71b706f0c5689"
+    },
+    {
+      "scriptid": "U_Test",
+      "filename": "U_Test.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 24,
+      "contenthash": "87d2cb921270af32bcce03a87e14a79c6153522c"
+    },
+    {
+      "scriptid": "U_Translation",
+      "filename": "U_Translation.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 25,
+      "contenthash": "0a4f5789f735b09b14b0d42b4d766e9d5479ce41"
+    },
+    {
+      "scriptid": "U_SQLQueries",
+      "filename": "U_SQLQueries.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 26,
+      "contenthash": "634cbd94486340fac4b41a517dde7a5856d0b02d"
+    },
+    {
+      "scriptid": "U_Print",
+      "filename": "U_Print.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 27,
+      "contenthash": "d14cb936cb63f357cf5a34b0c27e48e5c4099164"
+    },
+    {
+      "scriptid": "KTOSXMYWAVE13C5S00CA141B44",
+      "filename": "AG_Uzivatele_KTOSXMYWAVE13C5S00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 28,
+      "contenthash": "d497733191fe81e9b92091117a175c3d848dff47"
+    },
+    {
+      "scriptid": "OFZO2K155FDL3CL100C4RHECN0",
+      "filename": "AG_Sklady_OFZO2K155FDL3CL100C4RHECN0.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 29,
+      "contenthash": "e7e5121262d5371edfe1f5401dc96f197bcd83bf"
+    },
+    {
+      "scriptid": "DWURJB4QZODON0WPV32RWEOGO0",
+      "filename": "AG_Procesnistavy_DWURJB4QZODON0WPV32RWEOGO0.pas",
+      "scriptkind": 2,
+      "objversion": 15,
+      "posindex": 30,
+      "contenthash": "d6e211b43144f201bcfba6c6dfb81d154de76f06"
+    },
+    {
+      "scriptid": "U_DialogRolls",
+      "filename": "U_DialogRolls.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 31,
+      "contenthash": "c87492b3c785185a67ccd6dd08ddc0eca4138f18"
+    },
+    {
+      "scriptid": "U_Rolls",
+      "filename": "U_Rolls.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 32,
+      "contenthash": "80b0dbed5b3f2e88a5b1b701cf9f4e96fbde546d"
+    },
+    {
+      "scriptid": "U_File",
+      "filename": "U_File.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 33,
+      "contenthash": "8034b3087ca215c4d5880b51d046a8ebb53db638"
+    },
+    {
+      "scriptid": "U_EntryPoint",
+      "filename": "U_EntryPoint.pas",
+      "scriptkind": 0,
+      "objversion": 15,
+      "posindex": 34,
+      "contenthash": "ddc164d6e28175d52fd2e6774ebd9b60c8750211"
+    }
+  ]
+}

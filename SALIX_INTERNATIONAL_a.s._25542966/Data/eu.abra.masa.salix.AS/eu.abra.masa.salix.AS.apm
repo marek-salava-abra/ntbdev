@@ -1,0 +1,49 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "3070000101",
+    "name": "eu.abra.masa.salix.AS",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 57,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "XTVGL0IK2F14PDPCEHMYNWX4T4",
+      "filename": "BO_Pracovnilistek_XTVGL0IK2F14PDPCEHMYNWX4T4.pas",
+      "scriptkind": 1,
+      "objversion": 39,
+      "posindex": 1,
+      "contenthash": "3d7a8d96e0804df07db62f557398522ce1e1698a"
+    },
+    {
+      "scriptid": "FP",
+      "filename": "FP.pas",
+      "scriptkind": 0,
+      "objversion": 24,
+      "posindex": 2,
+      "contenthash": "897b60398e7fd18c2dd430db4a4910995214f1f2"
+    },
+    {
+      "scriptid": "2MV0SHPYLFJOL3D4WN02HCPX5S",
+      "filename": "BO_Vydejmaterialudovyroby_2MV0SHPYLFJOL3D4WN02HCPX5S.pas",
+      "scriptkind": 1,
+      "objversion": 28,
+      "posindex": 3,
+      "contenthash": "ecbdb8433aa9c2755b43288c2f5e9c98a9571fa0"
+    },
+    {
+      "scriptid": "C3DLAMUSDJNOLDWCDBSBM2GAI0",
+      "filename": "BO_Prijemhotovychvyrobku_C3DLAMUSDJNOLDWCDBSBM2GAI0.pas",
+      "scriptkind": 1,
+      "objversion": 9,
+      "posindex": 4,
+      "contenthash": "3e1e04d916db22f2b2776d24171d1453efaa3f29"
+    }
+  ]
+}

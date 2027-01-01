@@ -1,0 +1,153 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1E00000101",
+    "name": "Admis.IVKO.ABridge_Sklad",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 3,
+    "description": "Převodový můstek ABridge",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "4K3EXM5PQBCL35CH000ILPWJF4",
+      "filename": "BO_Firma_4K3EXM5PQBCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "35a92232d7c5bc396ab6b4ba584a080a4cc4a1a2"
+    },
+    {
+      "scriptid": "K2WTYL304VD13ACL03KIU0CLP4",
+      "filename": "BO_Zakazka_K2WTYL304VD13ACL03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "O1X54EUXPZCL35CH000ILPWJF4",
+      "filename": "BO_Stredisko_O1X54EUXPZCL35CH000ILPWJF4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "KAWTYL304VD13ACL03KIU0CLP4",
+      "filename": "BO_Obchodnipripad_KAWTYL304VD13ACL03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "O3BDOKTWEFD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturavydana_O3BDOKTWEFD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 5,
+      "contenthash": "b9dce6196f7372bd5771606d618760aeaf754e3b"
+    },
+    {
+      "scriptid": "42HE04FZGJD13ACM03KIU0CLP4",
+      "filename": "BO_Fakturaprijata_42HE04FZGJD13ACM03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 6,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 7,
+      "contenthash": "d36a73cb9d8c6b2c0ba6dec24ebdf8f3b4e728d9"
+    },
+    {
+      "scriptid": "E03ZNUMDTCC4PDAUIEY1MBTJC0",
+      "filename": "BO_Prijemka_E03ZNUMDTCC4PDAUIEY1MBTJC0.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 8,
+      "contenthash": "d05b08aba4740020d60b8f2eebbcebb8054e2e32"
+    },
+    {
+      "scriptid": "012F3WQVEREL3JY400C5PPZRN0",
+      "filename": "BO_Souhrnnypokladnidoklad_012F3WQVEREL3JY400C5PPZRN0.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 9,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "42DPZGINFBEL3JY400C5PPZRN0",
+      "filename": "AG_Prodeje_42DPZGINFBEL3JY400C5PPZRN0.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 10,
+      "contenthash": "590d406b3b1353604df82a7755d4fde4e2492341"
+    },
+    {
+      "scriptid": "WEN033MLM3DL35J301C0CX3F40",
+      "filename": "BO_Zalohovylistvydany_WEN033MLM3DL35J301C0CX3F40.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 11,
+      "contenthash": "e03f050c4d7671a2de5a557371b2ea3cebb21f9a"
+    },
+    {
+      "scriptid": "KTOSXMYWAVE13C5S00CA141B44",
+      "filename": "AG_Uzivatele_KTOSXMYWAVE13C5S00CA141B44.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 12,
+      "contenthash": "5d651ce62c7c5f2e8d9b0decbb23698c6ebba4a0"
+    },
+    {
+      "scriptid": "C3S1BMBT4RD13ACL03KIU0CLP4",
+      "filename": "BO_Ucetnizapis-zadost_C3S1BMBT4RD13ACL03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 13,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "W402MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Dobropisfakturyvydane_W402MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 14,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "WED420SMBBDL3A2D01C0CSUFSG",
+      "filename": "BO_Dobropisfakturyprijate_WED420SMBBDL3A2D01C0CSUFSG.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 15,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "0RXJZGDLBBDL3ACR03KIU0CLP4",
+      "filename": "BO_Pokladnivydej_0RXJZGDLBBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 16,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    },
+    {
+      "scriptid": "WG02MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Pokladniprijem_WG02MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 17,
+      "contenthash": "72f5159ff5e77229ddd67d23c32e750ec619fdf9"
+    }
+  ]
+}

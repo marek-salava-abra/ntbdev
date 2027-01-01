@@ -1,0 +1,49 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1I00000101",
+    "name": "Admis.JIRO.VirtuosCashDrawer1",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 5,
+    "description": "Ovládání pokladní zásuvky Virtuos",
+    "cryptForExport": false,
+    "usageState": 0,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Common",
+      "filename": "Common.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 1,
+      "contenthash": "52dc966910d6b736ddb203254eaa69f4118f175e"
+    },
+    {
+      "scriptid": "VisualLib",
+      "filename": "VisualLib.pas",
+      "scriptkind": 0,
+      "objversion": 2,
+      "posindex": 2,
+      "contenthash": "8ca16439b6f8db67e94b37a57357628ca02a7be9"
+    },
+    {
+      "scriptid": "S5C2EX0BUJD13ACP03KIU0CLP4",
+      "filename": "AG_Pokladniprijmy_S5C2EX0BUJD13ACP03KIU0CLP4.pas",
+      "scriptkind": 2,
+      "objversion": 2,
+      "posindex": 3,
+      "contenthash": "70629e0bbc73cbec94db1dbbc81e9eb6d27e7957"
+    },
+    {
+      "scriptid": "WG02MSU3BBDL3ACR03KIU0CLP4",
+      "filename": "BO_Pokladniprijem_WG02MSU3BBDL3ACR03KIU0CLP4.pas",
+      "scriptkind": 1,
+      "objversion": 2,
+      "posindex": 4,
+      "contenthash": "6280700355a681d34d5fa20d04af9bda65606e66"
+    }
+  ]
+}

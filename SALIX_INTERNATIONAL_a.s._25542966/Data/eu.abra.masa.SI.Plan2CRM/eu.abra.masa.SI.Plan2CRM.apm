@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "A0G0000101",
+    "name": "eu.abra.masa.SI.Plan2CRM",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 29,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "HTI3OTLGNRPO32EEISEPC0XZ0K",
+      "filename": "BO_Vyrobniprikaz_HTI3OTLGNRPO32EEISEPC0XZ0K.pas",
+      "scriptkind": 1,
+      "objversion": 29,
+      "posindex": 1,
+      "contenthash": "6394a2edecc1820c32976e2b55a012a60e5ac5b4"
+    },
+    {
+      "scriptid": "AVV1JYV5AVNOZHQCK0D4CJFUCS",
+      "filename": "BO_Aktivita_AVV1JYV5AVNOZHQCK0D4CJFUCS.pas",
+      "scriptkind": 1,
+      "objversion": 13,
+      "posindex": 2,
+      "contenthash": "ace7ed1746c9a71b7b5172b91b7f05264dd38056"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "80E0000101",
+    "name": "eu.abra.masa.Salix.SetTechSpec",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 14,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "01CPMINJW3DL342X01C0CX3FCC",
+      "filename": "BO_Objednavkaprijata_01CPMINJW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 1,
+      "objversion": 14,
+      "posindex": 1,
+      "contenthash": "a302b86d62f23548e76f8742fc8d380292391fa5"
+    },
+    {
+      "scriptid": "LN2RG42OWZVODHSAIXNA5PY1PS",
+      "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
+      "scriptkind": 1,
+      "objversion": 3,
+      "posindex": 2,
+      "contenthash": "d6fce14857ffe71bc0dc9f72cecd8d7219082aaf"
+    }
+  ]
+}

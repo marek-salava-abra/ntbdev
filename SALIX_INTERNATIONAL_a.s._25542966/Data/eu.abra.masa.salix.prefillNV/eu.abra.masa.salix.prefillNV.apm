@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1040000101",
+    "name": "eu.abra.masa.salix.prefillNV",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 6,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "LN2RG42OWZVODHSAIXNA5PY1PS",
+      "filename": "BO_Nabidkavydana_LN2RG42OWZVODHSAIXNA5PY1PS.pas",
+      "scriptkind": 1,
+      "objversion": 4,
+      "posindex": 1,
+      "contenthash": "816cb4940399386006ac895878e7ef811affd0a8"
+    },
+    {
+      "scriptid": "QUKRMP2B4GN41IJGBQOQGY1GEC",
+      "filename": "BO_Nabidkavydana-radek_QUKRMP2B4GN41IJGBQOQGY1GEC.pas",
+      "scriptkind": 1,
+      "objversion": 5,
+      "posindex": 2,
+      "contenthash": "4f04674377c10d8851e5a6e51b878217610c3cdc"
+    }
+  ]
+}

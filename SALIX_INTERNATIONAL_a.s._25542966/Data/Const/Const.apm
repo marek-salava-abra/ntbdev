@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "10A0000101",
+    "name": "Const",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 5,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Const",
+      "filename": "Const.pas",
+      "scriptkind": 0,
+      "objversion": 5,
+      "posindex": 1,
+      "contenthash": "02b424ee3d0f13dc9170a42ac476c6d2313d8f85"
+    }
+  ]
+}

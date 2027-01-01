@@ -1,0 +1,25 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "60E0000101",
+    "name": "eu.abra.masa.salix.Transfer",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 13,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "O2XDU14IW3DL342X01C0CX3FCC",
+      "filename": "AG_Objednavkyprijate_O2XDU14IW3DL342X01C0CX3FCC.pas",
+      "scriptkind": 2,
+      "objversion": 13,
+      "posindex": 1,
+      "contenthash": "bb725c444f0dd5af257c4a4352f746372886e149"
+    }
+  ]
+}

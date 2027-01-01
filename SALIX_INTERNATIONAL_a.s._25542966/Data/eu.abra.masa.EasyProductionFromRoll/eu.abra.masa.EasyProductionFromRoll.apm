@@ -1,0 +1,41 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "50E0000101",
+    "name": "eu.abra.masa.EasyProductionFromRoll",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 13,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "Q5H34D4HCLX41E05WLBGJ3NAJO",
+      "filename": "AG_VyrobaSalix_Q5H34D4HCLX41E05WLBGJ3NAJO.pas",
+      "scriptkind": 2,
+      "objversion": 11,
+      "posindex": 1,
+      "contenthash": "1ee92223007977106a0011dafdeeec3a93d871e6"
+    },
+    {
+      "scriptid": "fce",
+      "filename": "fce.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 2,
+      "contenthash": "7e158dbb1b7622c94b38b5506eb1492092e5f687"
+    },
+    {
+      "scriptid": "const",
+      "filename": "const.pas",
+      "scriptkind": 0,
+      "objversion": 8,
+      "posindex": 3,
+      "contenthash": "401f6f1b3e84a16dbda4c476db942547f74d27b9"
+    }
+  ]
+}

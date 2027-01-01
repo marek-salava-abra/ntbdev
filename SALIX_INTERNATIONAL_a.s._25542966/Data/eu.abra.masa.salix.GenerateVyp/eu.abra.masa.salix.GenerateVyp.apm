@@ -1,0 +1,33 @@
+{
+  "type": "ABRAGEN_PACKAGE_METADATA",
+  "metadata_version": 1,
+  "package": {
+    "id": "1070000101",
+    "name": "eu.abra.masa.salix.GenerateVyp",
+    "license_holder": "SALIX_INTERNATIONAL_a.s._25542966",
+    "objversion": 24,
+    "description": "",
+    "cryptForExport": false,
+    "usageState": 2,
+    "usageStateTestConnection": 3,
+    "runOrder": 0
+  },
+  "scripts": [
+    {
+      "scriptid": "lib",
+      "filename": "lib.pas",
+      "scriptkind": 0,
+      "objversion": 12,
+      "posindex": 1,
+      "contenthash": "e4e2afe6bcde0b6e2219151d353456a1147ee8ba"
+    },
+    {
+      "scriptid": "IVJSI1K34CJORFG1QBJOMTSVAG",
+      "filename": "BO_Pozadaveknavyrobu_IVJSI1K34CJORFG1QBJOMTSVAG.pas",
+      "scriptkind": 1,
+      "objversion": 10,
+      "posindex": 2,
+      "contenthash": "e4d132d3f4aedba473bcdfe0c7badf7829908e93"
+    }
+  ]
+}
